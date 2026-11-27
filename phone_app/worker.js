@@ -95,9 +95,12 @@ export default {
       if (!b.symbol || !lot || lots < 1 || !(price > 0) || !["BUY", "SELL"].includes(b.side)) return J({ error: "Order details are incomplete." }, 400);
       if (lots > s.max_lots) return J({ error: `Limit is ${s.max_lots} lot(s) per order (change it in Settings).` }, 400);
       const rec = { id: "P" + Date.now(), date: istDate(), time: new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(11, 19), symbol: b.symbol, side: b.side, lots, qty: lots * lot, price, strategy: b.strategy, target: b.target, stop: b.stop,
-                    status: b.kind === "manual" ? "PLACED BY YOU in " + (b.broker || "broker app") : "PAPER - not sent" };
+                    status: b.kind === "manual" ? "Your note: placed by you in the " + (b.broker || "broker") + " app (this app sent nothing)" : "Paper trade - nothing sent" };
       const all = await getJSON(env, "paper_orders", []); all.unshift(rec); await env.KV.put("paper_orders", JSON.stringify(all.slice(0, 300)));
       return J({ ok: true, paper: true, order: rec });
+    }
+    if (p === "/api/journal/delete" && req.method === "POST") {
+      const b = await req.json(); const all = (await getJSON(env, "paper_orders", [])).filter(o => o.id !== b.id); await env.KV.put("paper_orders", JSON.stringify(all)); return J({ ok: true });
     }
     if (p === "/api/orders") {
       const paper = (await getJSON(env, "paper_orders", [])).slice(0, 50); let live = [], err = null;
@@ -213,13 +216,14 @@ async function render(){const m=$("#m");
   if(u)h+='<b>Upstox orders today</b>'+(u.live_error?'<div class="mut">'+esc(u.live_error)+'</div>':((u.live||[]).map(o=>card(o,"upstox")).join("")||'<div class="card mut">No Upstox orders today.</div>'));
   if(k)h+='<b>Kotak Neo orders today</b>'+(k.error?'<div class="mut">'+esc(k.error)+'</div>':((k.orders||[]).map(o=>card(o,"kotak")).join("")||'<div class="card mut">No Kotak orders today.</div>'));
   if(!u&&!k)h+='<div class="card mut">Log in to Upstox or Kotak above to track your real orders here.</div>';
-  h+='<div class="row"><b>My order journal</b><button class="btn ghost" style="width:auto;padding:6px 12px" onclick="render()">Refresh</button></div>'+((j.paper||[]).map(o=>'<div class="card"><div class="row"><span class="sym">'+esc(o.side)+' '+esc(o.symbol)+'</span><span class="pill WAITING">'+(/PAPER/.test(o.status)?"PAPER":"PLACED")+'</span></div><div class="mut">'+esc(o.date)+' '+esc(o.time)+' · '+o.lots+' lot(s) = '+o.qty+' · '+rs(o.price)+' · '+esc(o.strategy)+'</div><div class="mut">'+esc(o.status)+' · target '+(o.target==null?"expiry":rs(o.target))+' · stop '+(o.stop==null?"none":rs(o.stop))+'</div></div>').join("")||'<div class="card mut">Nothing yet.</div>');
+  h+='<div class="row"><b>My notes (this app never sends orders)</b><button class="btn ghost" style="width:auto;padding:6px 12px" onclick="render()">Refresh</button></div>'+((j.paper||[]).map(o=>'<div class="card"><div class="row"><span class="sym">'+esc(o.side)+' '+esc(o.symbol)+'</span><span class="pill WAITING">'+(/Paper|PAPER/.test(o.status)?"PAPER":"MY NOTE")+'</span></div><div class="mut">'+esc(o.date)+' '+esc(o.time)+' · '+o.lots+' lot(s) = '+o.qty+' · '+rs(o.price)+' · '+esc(o.strategy)+'</div><div class="mut">'+esc(o.status)+' · target '+(o.target==null?"expiry":rs(o.target))+' · stop '+(o.stop==null?"none":rs(o.stop))+'</div><button class="btn ghost" style="padding:6px" onclick="delJ(\\''+esc(o.id)+'\\')">Delete note</button></div>').join("")||'<div class="card mut">Nothing yet.</div>');
   m.innerHTML=h}
  if(tab==="settings"){const s=S.settings;m.innerHTML=brokers()+'<div class="card"><b>How orders work</b><span class="mut">Since 1 April 2026 SEBI requires API orders to come from a registered static IP. This app has no fixed IP, so it does not send orders. Copy the order and place it in the Upstox or Kotak app; this app tracks it.</span></div>'+
   '<div class="card"><label class="k" for="ml">Max lots per order (journal check)</label><input id="ml" type="number" min="1" max="10" value="'+s.max_lots+'"><button class="btn prim" onclick="saveLim()">Save</button></div>'+
   (S.upstox.connected?'<button class="btn ghost" onclick="api(\\'/upstox/logout\\',{}).then(load)">Log out of Upstox</button>':"")+(S.kotak.connected?'<button class="btn ghost" onclick="api(\\'/kotak/logout\\',{}).then(load)">Log out of Kotak</button>':"")+
   '<div class="card mut">Research results are history, not a promise. Selling options needs margin and can lose more than shown. Nothing here is personalised advice.</div>'}
 }
+async function delJ(id){await api("/api/journal/delete",{id});render()}
 async function saveLim(){await api("/api/settings",{max_lots:$("#ml").value});load()}
 function close(){$("#sheet").hidden=true;$("#dim").hidden=true}$("#dim").onclick=close;
 async function ord(i){const s=window._L[i];let lots=1;const sh=$("#sheet");$("#dim").hidden=false;sh.hidden=false;
@@ -227,8 +231,8 @@ async function ord(i){const s=window._L[i];let lots=1;const sh=$("#sheet");$("#d
  '<label class="k">Lots (lot = '+s.lot+')</label><div class="step"><button id="mi">−</button><input id="lt" value="1" inputmode="numeric" style="text-align:center"><button id="pl">+</button></div>'+
  '<label class="k" for="px">Limit price</label><input id="px" inputmode="decimal" value="'+(s.price??"")+'"><div class="mut" id="lp">'+(S.upstox.connected?"Live price: tap refresh":"Log in to Upstox to see the live price")+'</div>'+(S.upstox.connected?'<button class="btn ghost" id="rf">Refresh live price</button>':"")+
  '<div class="card" id="sum"></div>'+(s.status!=="FIRES"?'<div class="err">This signal is NOT firing now.</div>':"")+
- '<button class="btn prim" id="cp">Copy order</button><div class="mut">Then open the Upstox or Kotak app and place it. Come back and tap below to keep a record.</div>'+
- '<div class="row" style="flex-wrap:nowrap"><button class="btn '+(s.side==="BUY"?"buy":"sell")+'" id="pu">Placed in Upstox</button><button class="btn '+(s.side==="BUY"?"buy":"sell")+'" id="pk">Placed in Kotak</button></div>'+
+ '<button class="btn prim" id="cp">Copy order</button><div class="err" style="background:var(--abg);color:var(--a)">This app does NOT send orders. Open the Upstox or Kotak app and place it there. The buttons below only save a note for you.</div>'+
+ '<div class="row" style="flex-wrap:nowrap"><button class="btn ghost" id="pu">I placed it in Upstox - save note</button><button class="btn ghost" id="pk">I placed it in Kotak - save note</button></div>'+
  '<button class="btn ghost" id="pp">Save as paper trade</button><button class="btn ghost" onclick="close()">Close</button><div id="res"></div>';
  const upd=()=>{lots=Math.max(1,parseInt($("#lt").value)||1);$("#lt").value=lots;const q=lots*s.lot,px=parseFloat($("#px").value)||0;$("#sum").innerHTML='<div class="row"><span>Quantity</span><b>'+q+'</b></div><div class="row"><span>'+(s.side==="BUY"?"You pay":"You receive")+'</span><b>'+rs(q*px)+'</b></div><div class="row"><span>Target / stop</span><b>'+(s.target==null?"expiry":s.target===0?"expire":rs(s.target))+' / '+(s.stop==null?"none":rs(s.stop))+'</b></div>'};
  $("#mi").onclick=()=>{$("#lt").value=Math.max(1,lots-1);upd()};$("#pl").onclick=()=>{$("#lt").value=lots+1;upd()};$("#lt").oninput=upd;$("#px").oninput=upd;upd();
