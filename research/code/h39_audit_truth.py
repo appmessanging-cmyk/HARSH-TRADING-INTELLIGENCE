@@ -1,0 +1,95 @@
+"""H-2026-11-28-39 (SYS-4.0 audit, answers the two external audits): the full truth for every deployed strategy.
+For each rule: base rate vs the rule (does the filter beat random days of the same count?), slippage sensitivity (selling at the
+bid / buying at the ask), worst-5% average (expected shortfall), a crash stress test, the closing-time check, and what was never tested.
+Writes research/results/results_h39_truth.json, read by the dashboard and the phone app."""
+import os as _os
+_SLR = (_os.environ.get("STRATEGY_LAB_ROOT") or _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../.."))).replace("\\", "/").rstrip("/") + "/"
+import sys, json, numpy as np, pandas as pd
+sys.path.insert(0, _SLR + "research/code"); import s2_common as S2
+rng = np.random.default_rng(39)
+c = S2.NIFTY.c; r1 = c.pct_change(); vix = S2.VIX; LOT = 65; SPOT = float(c.iloc[-1])
+out = {}
+
+# ---------- closing-time check (1-minute NIFTY 2022-2026): does the 3:20 PM reading match the close?
+I = pd.read_parquet(_SLR + "data/intraday/NIFTY.parquet").sort_index(); day = I.index.normalize(); t = I.index.time
+cl = I.c.groupby(day).last(); a20 = I.c[t >= pd.Timestamp("15:20").time()].groupby(day[t >= pd.Timestamp("15:20").time()]).first()
+D = pd.DataFrame({"cl": cl, "a20": a20, "prev": cl.shift()}).dropna()
+def agree(th):
+    live = D.a20 / D.prev - 1 >= th if th else D.a20 > D.prev; fin = D.cl / D.prev - 1 >= th if th else D.cl > D.prev
+    return dict(days=len(D), signal_at_320_still_true_at_close_pct=round(float(fin[live].mean() * 100), 1), missed_because_it_turned_true_after_320_pct=round(float((~live[fin]).mean() * 100), 1))
+timing = {"green": agree(0), "plus080": agree(0.008)}
+out["timing_check"] = dict(timing, note="NIFTY level only. The option price at 3:20 PM vs the option close was NOT tested (no historical intraday option prices).")
+
+# ---------- SELL-80 index rules (weekly NIFTY puts held to expiry, h29 trades, real NSE closes, Rs 200/leg included)
+T = pd.read_csv(_SLR + "research/results/h29_otm_expiry_trades.csv", parse_dates=["entry", "expiry"])
+def st(s):
+    s = s * LOT; w, l = s[s > 0], s[s <= 0]
+    return dict(win_pct=round(float((s > 0).mean() * 100), 1), avg_rs=round(float(s.mean())), avg_win_rs=round(float(w.mean())) if len(w) else 0,
+                avg_loss_rs=round(float(l.mean())) if len(l) else 0, win_to_loss=round(float(w.mean() / -l.mean()), 1) if len(l) and l.mean() < 0 else None)
+for rid, k, otm, f, timing_key in [("SELL-80 #1", 3, 3, lambda d: d.r1 > 0, "green"), ("SELL-80 #2", 3, 3, lambda d: d.r1 >= 0.008, "plus080"),
+                                   ("SELL-80 #3", 3, 4, lambda d: d.r1 >= 0.008, "plus080"), ("SELL-80 #4", 7, 5, lambda d: (d.vix < 16) & (d.r1 > 0), "green")]:
+    a = T[(T.und == "NIFTY") & (T.type == "PE") & (T.sessions == k) & (T.otm == otm)].copy(); a["r1"] = r1.reindex(a.entry).values; a["vix"] = vix.reindex(a.entry).values
+    sel = a[f(a)]; rule = st(sel.short_pnl); base = st(a.short_pnl)
+    R = [st(a.sample(len(sel), random_state=int(rng.integers(1e9))).short_pnl) for _ in range(2000)]
+    p_win = float(np.mean([r["win_pct"] >= rule["win_pct"] for r in R])); p_avg = float(np.mean([r["avg_rs"] >= rule["avg_rs"] for r in R]))
+    slip = {f"{s}": st(sel.short_pnl - s) for s in (0.5, 1.0, 2.0)}
+    s = sel.short_pnl * LOT; es = float(s.nsmallest(max(1, int(len(s) * 0.05))).mean())
+    fall = float((c / c.shift(k) - 1).loc["2009":].min()); stress = max(0.0, -fall - otm / 100) * SPOT * LOT
+    margin_est = round(0.12 * SPOT * LOT)   # rough SPAN+exposure for a short OTM index option; the broker's number rules
+    yrs = sel.groupby(sel.entry.dt.year).short_pnl.sum() * LOT
+    verdict = "CONDITIONAL" if (p_win < 0.05 and p_avg < 0.05 and slip["1.0"]["win_pct"] >= 75) else ("REJECTED" if p_avg >= 0.2 else "CONDITIONAL")
+    reasons = []
+    if p_avg >= 0.2: reasons.append(f"the filter is no better than random weeks (p={p_avg:.2f}); selling every week did as well")
+    if slip["1.0"]["win_pct"] < 80: reasons.append(f"with Rs 1 worse fills the win rate falls to {slip['1.0']['win_pct']}%")
+    reasons.append(f"one crash like the worst {k}-session fall since 2009 ({fall * 100:.1f}%) would lose about Rs {stress:,.0f} per lot")
+    reasons.append("2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched")
+    out[rid] = dict(trades=len(sel), avg_premium_pts=round(float(sel.prem.mean()), 1), rule=rule, all_weeks_baseline=base, random_filter_p_win=round(p_win, 3), random_filter_p_avg=round(p_avg, 3),
+                    slippage=slip, expected_shortfall_5pct_rs=round(es), worst_trade_rs=round(float(s.min())), crash_stress_rs=-round(stress), crash_stress_basis=f"worst {k}-session NIFTY fall since 2009: {fall * 100:.1f}%",
+                    margin_estimate_rs=margin_est, losing_years=[int(y) for y, v in yrs.items() if v < 0], timing=timing[timing_key], status=verdict, reasons=reasons,
+                    not_tested=["option bid/ask at entry (only closes are in the data)", "option price at 3:20 PM vs close", "margin calls during a crash", "the 2016-2018 period (this trade file starts in 2019)"])
+
+# ---------- stock SELL-80 (#9-#11): slippage as a share of premium
+_p31 = _SLR + "research/results/h31_lost_stock_trades.csv"
+if not _os.path.exists(_p31): _p31 = "/home/user/strategy-lab/research/results/h31_lost_stock_trades.csv"   # large trade file kept in the research workspace
+S = pd.read_csv(_p31, parse_dates=["entry"])
+for rid, typ, k, otm in [("SELL-80 #9", "PE", 10, 12), ("SELL-80 #10", "CE", 7, 12), ("SELL-80 #11", "PE", 7, 10)]:
+    x = S[(S.type == typ) & (S.sessions == k) & (S.otm == otm)]
+    sl = {f"{p}%": round(float(((x.short_pnl_pct_spot - x.prem_pct * p / 100) > 0).mean() * 100), 1) for p in (5, 10, 20)}
+    out[rid] = dict(avg_premium_pct_of_share=round(float(x.prem_pct.mean()), 3), win_if_fill_worse_by_pct_of_premium=sl, status="CONDITIONAL",
+                    reasons=["stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
+                             "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
+                             "stock options are settled by delivery if in the money at expiry", "results include only the 30 stocks most liquid in 2022-24, which favours stocks that survived"],
+                    not_tested=["real bid/ask", "earnings and corporate events", "delivery settlement cost"])
+
+# ---------- +0.80 family (h27 trade files; buying/selling at the close, target/stop on daily high/low)
+for rid, f, side in [("I7", "h27_plus080_call_trades.csv", "BUY"), ("I8", "h27_plus080_sellput_trades.csv", "SELL"), ("I9", "h27_plus080_bn_sellput_either_trades.csv", "SELL")]:
+    x = pd.read_csv(_SLR + "research/results/" + f)
+    res = {}
+    for pct in (1, 2, 4):        # fills worse by pct of premium, on entry and exit
+        r = x.result_pct - 2 * pct
+        res[f"{pct}%"] = dict(win_pct=round(float((r > 0).mean() * 100), 1), avg_pct=round(float(r.mean()), 2))
+    out[rid] = dict(trades=len(x), win_if_fills_worse=res, timing=timing["plus080"], status="CONDITIONAL",
+                    reasons=["2024-26 trades were looked at while building the rule; the forward record is the only clean test",
+                             "same-day target+stop was counted as a loss (conservative)", "costs (~1% of premium) are NOT included in the headline numbers"],
+                    not_tested=["option price at 3:20 PM vs close", "gap risk beyond the stop (stop assumed filled at the stop price)"])
+
+# ---------- BUY-80 and rare events: real-price check
+P = pd.read_parquet(_SLR + "data/opt_NIFTY.parquet", columns=["date", "type", "strike", "S", "T", "contracts"])
+q = P[(P.type == "CE") & (P.contracts > 0) & (P["T"] > 0.4) & ((P.strike / P.S - 0.8).abs() < 0.03)]
+out["BUY-80"] = dict(status="INSUFFICIENT", real_trades_found=int(len(q)),
+                     reasons=[f"NSE data 2016-2026 has {len(q)} traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+                              "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode", "deep in-the-money long-dated options may have no seller at a fair price"],
+                     not_tested=["real fills", "bid/ask", "liquidity on the day VIX passes 25"])
+out["FOREX"] = dict(status="INSUFFICIENT", reasons=["tested on Yahoo spot FX daily bars, not on a contract you can trade on NSE", "no broker, spread, swap or lot size modelled"], not_tested=["NSE currency futures/options prices"])
+out["LOST-NIFTY"] = dict(status="CONDITIONAL", reasons=["same structure as SELL-80: many small wins, one crash week lost -1,738 pts (about Rs 1.1 lakh per lot) in March 2020"], not_tested=["bid/ask"])
+out["I1"] = dict(status="INSUFFICIENT", reasons=["only 8 crash episodes 2009-2022 - too few to trust a percentage", "option prices are model values (Black-Scholes with India VIX), not traded prices; paying 1.25x fair price turns 8/8 into 6/8", "on a VIX-30 day option spreads are very wide"], not_tested=["real fills on crash days", "bid/ask"])
+out["I5"] = dict(status="CONDITIONAL", reasons=["real NSE monthly option closes 2016-2024, but target and stop were checked on daily closes, not intraday", "76.6% is target-before-stop, not profit after costs; the headline does not include costs or worse fills", "rule shape was picked after looking at 2016-2024"], not_tested=["bid/ask at entry", "intraday stop fills"])
+out["I6"] = dict(status="CONDITIONAL", reasons=["wins only 46.5% of months - most months lose; the average is carried by a few big months", "the holdout profit factor 4.3 comes from only 15 trades", "a long straddle loses steadily in calm markets"], not_tested=["bid/ask on both legs", "IV crush after events"])
+out["I11"] = dict(status="CONDITIONAL", reasons=["stock option premiums 10% out of the money are tiny, so bid/ask gaps can wipe out much of the edge", "stock options settle by delivery if in the money at expiry", "results use the 30 stocks most liquid in 2022-24 (survivors)", "same short-put crash risk as SELL-80: rare large losses"], not_tested=["real bid/ask", "earnings and corporate events", "delivery cost"])
+out["STOCK-1:2"] = dict(status="CONDITIONAL", reasons=["each stock pattern was picked from a scan of many patterns, so some winners are luck (multiple testing)", "needs at least 5 past wins and 30% win rate on both periods - small samples per stock", "stock option bid/ask can be wide; the plan assumes buying at the last traded price"], not_tested=["real bid/ask", "earnings days"])
+out["meta"] = dict(created=str(pd.Timestamp.now(tz="UTC")), labels={"APPROVED": "passed an untouched test and the forward record", "CONDITIONAL": "worked in history but needs the forward record; trade small or paper",
+                                                                    "REJECTED": "failed a check; shown only for information", "INSUFFICIENT": "cannot be checked with real prices"},
+                   approved_count=0, why_none_approved="No strategy has a forward (after 28-Nov-2026) record yet. Every number is from history that was also used to pick the rule.")
+json.dump(out, open(_SLR + "research/results/results_h39_truth.json", "w"), indent=1, default=str)
+for k_, v in out.items():
+    if isinstance(v, dict) and "status" in v: print(k_, v["status"], "|", (v.get("rule") or {}).get("win_pct", ""), "| slip1:", (v.get("slippage") or {}).get("1.0", {}).get("win_pct", ""), "|", v.get("crash_stress_rs", ""))

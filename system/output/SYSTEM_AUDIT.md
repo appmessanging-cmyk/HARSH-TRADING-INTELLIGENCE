@@ -1,10 +1,10 @@
-# Harsh_Trading_Intelligence - System Audit (2026-11-28 03:24 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-11-28 04:11 IST)
 
-**PASS 74 · WARN 1 · FAIL 0** (last completed session: 2026-11-27)
+**PASS 88 · WARN 1 · FAIL 0** (last completed session: 2026-11-27)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
-| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-11-27 21:54 |
+| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-11-27 22:41 |
 | Data | NIFTY daily data up to last session | ✅ PASS | last 2026-11-27 vs session 2026-11-27 |
 | Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-11-27 vs session 2026-11-27 |
 | Data | India VIX up to last session | ✅ PASS | 2026-11-27 |
@@ -77,5 +77,19 @@
 | Dashboard | Today page shows 'Forex' | ✅ PASS |  |
 | Dashboard | Today page shows 'Tested and rejected' | ✅ PASS |  |
 | Dashboard | Today page shows 'Today at a glance' | ✅ PASS |  |
+| Truth | Truth registry covers every deployed family | ✅ PASS | all present |
+| Truth | Nothing labelled APPROVED without a forward record | ✅ PASS | No strategy has a forward (after 28-Nov-2026) record yet. Every number is from history that was also used to pick the ru |
+| Truth | SELL-80 #4 marked REJECTED (no better than random weeks) | ✅ PASS | 0.577 |
+| Truth | SELL-80 #1 card shows the Rs 1 worse-fill win rate | ✅ PASS | 79.6% |
+| Truth | SELL-80 #2 card shows the Rs 1 worse-fill win rate | ✅ PASS | 92.1% |
+| Truth | SELL-80 #3 card shows the Rs 1 worse-fill win rate | ✅ PASS | 78.9% |
+| Truth | SELL-80 #4 card shows the Rs 1 worse-fill win rate | ✅ PASS | 86.0% |
+| Truth | Every card shows 'Never tested' list | ✅ PASS | 26 |
+| Truth | Every phone-app signal carries an evidence label | ✅ PASS | 8 signals |
+| Truth | Futures stop is computed from the futures price (not spot) | ✅ PASS | tabs_simple futures card |
+| Security | Phone app PIN lockout after wrong tries | ✅ PASS |  |
+| Security | Phone app never stores Kotak MPIN | ✅ PASS | no KV write contains mpin |
+| Security | Relay requires HMAC signature + 120 s window | ✅ PASS |  |
+| Security | Phone app script parses (node --check) | ✅ PASS |  |
 | Governance | Forward ledger hash chain intact | ✅ PASS | {'decisions.jsonl': {'records': 8, 'chain_intact': True}, 'forecasts.jsonl': {'records': 8, 'chain_intact': True}, 'outc |
-| Tests | Automated test suite | ✅ PASS | 16 passed in 35.81s |
+| Tests | Automated test suite | ✅ PASS | 19 passed in 35.52s |

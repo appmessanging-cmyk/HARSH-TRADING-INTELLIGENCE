@@ -53,7 +53,14 @@ export default {
       if (p === "/") return new Response(page(SETUP), { headers: { "content-type": "text/html; charset=utf-8" } });
     }
     if (p === "/pin" && req.method === "POST") {
-      const f = await req.formData(); if (String(f.get("pin") || "") !== String(env.APP_PIN || "\u0000")) return new Response(page(PINPAGE.replace("{{ERR}}", '<div class="err">Wrong PIN</div>')), { status: 401, headers: { "content-type": "text/html; charset=utf-8" } });
+      const fails = await getJSON(env, "pin_fails", { n: 0, until: 0 });
+      if (fails.until > Date.now()) return new Response(page(PINPAGE.replace("{{ERR}}", '<div class="err">Too many wrong PINs. Locked for 15 minutes.</div>')), { status: 429, headers: { "content-type": "text/html; charset=utf-8" } });
+      const f = await req.formData();
+      if (String(f.get("pin") || "") !== String(env.APP_PIN || "\u0000")) {
+        fails.n += 1; if (fails.n >= 5) { fails.until = Date.now() + 15 * 60e3; fails.n = 0; } await env.KV.put("pin_fails", JSON.stringify(fails));
+        return new Response(page(PINPAGE.replace("{{ERR}}", '<div class="err">Wrong PIN</div>')), { status: 401, headers: { "content-type": "text/html; charset=utf-8" } });
+      }
+      await env.KV.put("pin_fails", JSON.stringify({ n: 0, until: 0 }));
       const exp = Date.now() + 30 * 864e5; const sig = await hmac(env.APP_PIN, "hti|" + exp);
       return new Response(null, { status: 302, headers: { Location: "/", "Set-Cookie": `hti=${exp}.${sig}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax` } });
     }
@@ -233,6 +240,7 @@ async function render(){const m=$("#m");
   '<div class="sym">'+esc(s.side)+' · '+esc(s.symbol)+'</div><div class="mut">'+esc(s.name)+'</div>'+
   '<div class="g3"><div><div class="k">Price</div><div class="v">'+rs(s.price)+'</div></div><div><div class="k">Target</div><div class="v" style="color:var(--g)">'+(s.target==null?"expiry":s.target===0?"expire":rs(s.target))+'</div></div><div><div class="k">Stop</div><div class="v" style="color:var(--r)">'+(s.stop==null?"none":rs(s.stop))+'</div></div></div>'+
   '<div class="mut">'+esc(s.prob)+' · lot '+esc(s.lot)+' · hold '+esc(s.hold_till)+'</div><div class="mut">'+esc(s.today||"")+'</div>'+
+  (s.evidence?'<div class="err" style="background:var(--abg);color:var(--ink)"><b style="color:var(--a)">'+esc(s.evidence)+'</b> · '+esc(s.truth||"history only, no forward record yet")+'</div>':"")+
   '<button class="btn '+(s.side==="BUY"?"buy":"sell")+'" onclick="ord('+i+')">'+(s.side==="BUY"?"Buy":"Sell")+' · order details'+(s.status==="FIRES"?"":" (not firing)")+'</button></div>').join(""):'<div class="card">No signals yet. The hourly cloud update uploads them on market days.</div>')}
  if(tab==="orders"){m.innerHTML=brokers()+'<div class="card mut">Loading orders…</div>';
   const [u,k,j]=await Promise.all([S.upstox.connected?api("/api/orders"):Promise.resolve(null),S.kotak.connected?api("/api/kotak/orders"):Promise.resolve(null),api("/api/orders")]);

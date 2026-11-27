@@ -44,6 +44,24 @@ def build(rep):
         if not p or str(h.get("timing", "")).startswith("STALE"): continue
         add(id=f'S-{h["stock"]}', name=f'{h["stock"]} 1:2 call · {h["pattern"]}', family="STOCK 1:2", status="FIRES", side="BUY", symbol=h.get("contract"), instrument_key=h.get("instrument_key"), lot=h.get("lot"),
             price=_num(p["buy"]), target=_num(p["sell_at"]), stop=_num(p["stop_at"]), hold_till=p.get("hold_till"), product="D", prob=f'{min(p["win_dev"], p["win_rec"]):.0f}% · avg {p["ev_dev"]:+.1f}%', today=h.get("timing"))
+    try: TR = json.load(open(__import__("common").ROOT + "research/results/results_h39_truth.json"))
+    except Exception: TR = {}
+    def key(o):
+        i = o["id"]
+        if i.startswith("SELL-80"): return i
+        if i.startswith("BUY-80") or i in ("I2", "I3", "I4", "I12", "I13"): return "BUY-80"
+        if i == "I10": return "LOST-NIFTY"
+        if i.startswith("S-"): return "STOCK-1:2"
+        return i
+    for o in out:
+        t = TR.get(key(o)) or {}
+        o["evidence"] = t.get("status", "NOT AUDITED")
+        bits = []
+        if t.get("slippage"): bits.append(f"win {t['rule']['win_pct']}% at the close price, {t['slippage']['1.0']['win_pct']}% if you sell Rs 1 lower")
+        if t.get("crash_stress_rs"): bits.append(f"crash stress about Rs {-t['crash_stress_rs']:,}/lot")
+        if t.get("win_if_fills_worse"): bits.append(f"avg {t['win_if_fills_worse']['2%']['avg_pct']:+.1f}% per trade if fills are 2% worse")
+        if key(o) == "BUY-80": bits.append("model prices - never traded in NSE data")
+        o["truth"] = "; ".join(bits)
     seen, uniq = set(), []
     for o in out:
         k = (o["id"], o["instrument_key"])

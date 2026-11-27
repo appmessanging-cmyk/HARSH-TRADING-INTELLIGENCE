@@ -141,3 +141,26 @@ def test_user_scenario_big_move_expensive_iv_gives_no_trade(rep_eod):
         t = {x["module"]: x for x in d["decision_trace"]}
         assert "expensive" in t["M2 implied vol"]["view"] and t["M1 large move"]["view"].endswith("(high)")
     assert out["decisions"][0]["final"] == "NO TRADE"      # NIFTY: no evidence-backed candidate on this day
+
+
+# ---------------- SYS-4.0 audit tests
+def test_truth_registry_complete_and_honest():
+    import json
+    t = json.load(open(common.ROOT + "research/results/results_h39_truth.json"))
+    for k in ["SELL-80 #1", "SELL-80 #2", "SELL-80 #3", "SELL-80 #4", "I7", "I8", "I9", "BUY-80", "FOREX", "LOST-NIFTY"]:
+        assert k in t and t[k]["status"] in ("APPROVED", "CONDITIONAL", "REJECTED", "INSUFFICIENT"), k
+    assert t["meta"]["approved_count"] == 0                     # nothing approved without a forward record
+    assert t["BUY-80"]["status"] == "INSUFFICIENT"             # model prices only
+    for k in ["SELL-80 #1", "SELL-80 #2", "SELL-80 #3", "SELL-80 #4"]:
+        assert t[k]["slippage"]["1.0"]["win_pct"] <= t[k]["rule"]["win_pct"] and t[k]["crash_stress_rs"] < 0
+
+def test_export_signals_carry_instrument_key_and_evidence():
+    import json, glob
+    d = json.load(open(common.ROOT + "system/output/signals.json"))
+    assert d["signals"], "no signals exported"
+    for s in d["signals"]:
+        assert s["instrument_key"] and s["lot"] and s["side"] in ("BUY", "SELL") and s.get("evidence")
+
+def test_futures_stop_shown_from_futures_price():
+    html = open(common.ROOT + "system/output/DASHBOARD.html").read()
+    assert "Risk per lot at the stop" in html and "Stop if bought at" in html and "Options look CHEAP" not in html

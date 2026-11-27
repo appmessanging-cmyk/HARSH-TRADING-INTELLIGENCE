@@ -90,6 +90,29 @@ chk("Dashboard", "Branded title Harsh_Trading_Intelligence", "<title>Harsh_Tradi
 for s in ["RARE EVENTS", "RANGE, NOT DIRECTION", "FUTURES", "+0.80 Strategy", "SELL-80", "BUY-80", "Lost Strategy", "95% predictions", "Forex", "Tested and rejected", "Today at a glance"]:
     chk("Dashboard", f"Today page shows '{s}'", s in html, "")
 
+# 5b. SYS-4.0 audit items (ChatGPT audits): full truth on every card and signal
+try:
+    TR = json.load(open(R + "research/results/results_h39_truth.json"))
+    need = ["SELL-80 #1", "SELL-80 #2", "SELL-80 #3", "SELL-80 #4", "SELL-80 #9", "SELL-80 #10", "SELL-80 #11", "I1", "I5", "I6", "I7", "I8", "I9", "I11", "BUY-80", "FOREX", "LOST-NIFTY", "STOCK-1:2"]
+    chk("Truth", "Truth registry covers every deployed family", all(k in TR for k in need), [k for k in need if k not in TR] or "all present")
+    chk("Truth", "Nothing labelled APPROVED without a forward record", not any(isinstance(v, dict) and v.get("status") == "APPROVED" for v in TR.values()), TR.get("meta", {}).get("why_none_approved", "")[:120])
+    chk("Truth", "SELL-80 #4 marked REJECTED (no better than random weeks)", TR["SELL-80 #4"]["status"] == "REJECTED", TR["SELL-80 #4"]["random_filter_p_avg"])
+    for k in ("SELL-80 #1", "SELL-80 #2", "SELL-80 #3", "SELL-80 #4"):
+        sl = TR[k]["slippage"]["1.0"]["win_pct"]; chk("Truth", f"{k} card shows the Rs 1 worse-fill win rate", f"{sl}%" in html, f"{sl}%")
+    chk("Truth", "Every card shows 'Never tested' list", html.count("Never tested") >= 10, html.count("Never tested"))
+    sig = json.load(open(OUT + "signals.json"))["signals"]
+    chk("Truth", "Every phone-app signal carries an evidence label", all(s_.get("evidence") not in (None, "NOT AUDITED") for s_ in sig), [s_["id"] for s_ in sig if s_.get("evidence") in (None, "NOT AUDITED")] or f"{len(sig)} signals")
+except Exception as e_: chk("Truth", "Truth registry", False, str(e_)[:150])
+
+chk("Truth", "Futures stop is computed from the futures price (not spot)", 'br["near_price"] - tv["stop_distance_pts"]' in open(R + "system/tabs_simple.py").read(), "tabs_simple futures card")
+w = open(R + "phone_app/worker.js").read()
+chk("Security", "Phone app PIN lockout after wrong tries", "pin_fails" in w, "")
+import re as _re
+chk("Security", "Phone app never stores Kotak MPIN", not any("mpin" in ln.lower() for ln in w.splitlines() if _re.search(r"KV\.put|\.put\(", ln)), "no KV write contains mpin")
+chk("Security", "Relay requires HMAC signature + 120 s window", "compare_digest" in open(R + "relay/relay.py").read() and "> 120" in open(R + "relay/relay.py").read(), "")
+nc = subprocess.run(["node", "--check", R + "phone_app/worker.js"], capture_output=True, text=True)
+chk("Security", "Phone app script parses (node --check)", nc.returncode == 0, nc.stderr[:150])
+
 # 6. ledger + tests
 try:
     import ledger; v = ledger.verify(); chk("Governance", "Forward ledger hash chain intact", bool(v.get("ok", v) if isinstance(v, dict) else v), str(v)[:120])

@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-28 03:24 IST",
- "version": "SYS-3.9",
+ "generated_at": "2026-11-28 04:13 IST",
+ "version": "SYS-4.0",
  "nifty": 25607.2,
  "banknifty": 63040.9,
  "vix": 16.55,
@@ -21,7 +21,9 @@
    "hold_till": "2026-12-11",
    "product": "D",
    "prob": "46.7% \u00b7 avg +8.0%/trade",
-   "today": "Nifty -1.07% (last close) - needs +0.80%"
+   "today": "Nifty -1.07% (last close) - needs +0.80%",
+   "evidence": "CONDITIONAL",
+   "truth": "avg +4.0% per trade if fills are 2% worse"
   },
   {
    "id": "I8",
@@ -38,7 +40,9 @@
    "hold_till": "2026-12-04",
    "product": "D",
    "prob": "84.1% \u00b7 avg +8.1%/trade",
-   "today": "Nifty -1.07% (last close) - needs +0.80%"
+   "today": "Nifty -1.07% (last close) - needs +0.80%",
+   "evidence": "CONDITIONAL",
+   "truth": "avg +4.1% per trade if fills are 2% worse"
   },
   {
    "id": "I9",
@@ -55,7 +59,9 @@
    "hold_till": "2026-12-04",
    "product": "D",
    "prob": "80.1% \u00b7 avg +5.2%/trade",
-   "today": "Nifty -1.07%, BankNifty -0.78% (last close) - not triggered"
+   "today": "Nifty -1.07%, BankNifty -0.78% (last close) - not triggered",
+   "evidence": "CONDITIONAL",
+   "truth": "avg +1.2% per trade if fills are 2% worse"
   },
   {
    "id": "SELL-80 #1",
@@ -72,7 +78,9 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "92%+ won \u00b7 win:loss 18 : 1",
-   "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03"
+   "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03",
+   "evidence": "CONDITIONAL",
+   "truth": "win 93.3% at the close price, 79.6% if you sell Rs 1 lower; crash stress about Rs 198,588/lot"
   },
   {
    "id": "SELL-80 #2",
@@ -89,7 +97,9 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "100%+ won \u00b7 win:loss no loss",
-   "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03"
+   "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03",
+   "evidence": "CONDITIONAL",
+   "truth": "win 100.0% at the close price, 92.1% if you sell Rs 1 lower; crash stress about Rs 198,588/lot"
   },
   {
    "id": "SELL-80 #3",
@@ -106,7 +116,9 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "83%+ won \u00b7 win:loss 29 : 1",
-   "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03"
+   "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03",
+   "evidence": "CONDITIONAL",
+   "truth": "win 90.8% at the close price, 78.9% if you sell Rs 1 lower; crash stress about Rs 181,943/lot"
   },
   {
    "id": "SELL-80 #4",
@@ -123,7 +135,9 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "92%+ won \u00b7 win:loss 4 : 1 to 28 : 1",
-   "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-04"
+   "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-04",
+   "evidence": "REJECTED",
+   "truth": "win 96.1% at the close price, 86.0% if you sell Rs 1 lower; crash stress about Rs 298,557/lot"
   },
   {
    "id": "I1",
@@ -140,7 +154,9 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "8/8 crash episodes profitable 2009-2022 (model-priced); paying 1.25x fair -> 6/8",
-   "today": "VIX 16.6 (needs 30)"
+   "today": "VIX 16.6 (needs 30)",
+   "evidence": "INSUFFICIENT",
+   "truth": ""
   }
  ]
 }

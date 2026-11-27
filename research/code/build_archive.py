@@ -283,6 +283,9 @@ add("H32-34-success95", "User request 2026-11-28 (H-2026-11-28-32..34)", "Own re
     "Touch targets: ~95% but average ~0 (rejected). Spreads/condors: max ~90% (rejected). PASSED: SELL NIFTY PUT 3% OTM, 7 sessions before weekly expiry, only when NIFTY > 50-DMA: dev 96.3% (135, +20.3 pts), test 95.8% (118, +15.0 pts), overall 96.0%, +Rs 1,159/lot/trade, worst -613 pts (-Rs 39,850/lot); 2022 and 2023 net slightly negative. 12 of the top 15 dev-selected cells also passed test.",
     "Many cells searched; short option tail", "5,044", "n/a", "NOT deployed (user instruction)", "No", "RESEARCH RESULT - not deployed", "results_h34.json, h34_best_nifty_trades.csv", "positive")
 
+add("H39-audit-truth", "External audits (ChatGPT, two parts) 2026-11-28", "Full-truth audit of every deployed rule: random-filter test, bid/ask slippage, crash stress, 3:20 PM timing, real-price check", "Deployed rules survive realistic fills and beat random weeks", "NIFTY/BANKNIFTY options, 30 stocks", "daily / weekly expiries", "2019-2026", "SELL-80 #1 225, #2-3 76, #4 130 trades", "permutation (2000 random same-size samples), slippage Rs 0.5/1/2, worst-fall stress since 2009",
+    "SELL-80 #1 93.3% -> 79.6% with Rs 1 worse fill; #2 100 -> 92.1%; #3 90.8 -> 78.9%; #4 not better than random (p_avg ~0.55-0.58) -> REJECTED; crash stress about -Rs 1.8 to -3.0 lakh/lot; 3:20 PM signal matches close 97-98%; BUY-80 and I1 never traded in NSE data -> INSUFFICIENT; none APPROVED", "Closes only, no bid/ask; selection used 2023-26", "4 rules x 2000 permutations", "n/a", "Truth box on every card, evidence label on every phone signal", "No", "IMPLEMENTED (transparency); no rule APPROVED", "results_h39_truth.json", "negative")
+
 # ---------------- PART 2 categories (A strong / B promising / C failed / D insufficient)
 CAT = {
  "A04": ("B", "F1 trend state: C5 sealed full-period pass but 2021-26 fail (inconclusive); use only inside risk overlay"),

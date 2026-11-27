@@ -1,0 +1,540 @@
+{
+ "timing_check": {
+  "green": {
+   "days": 1210,
+   "signal_at_320_still_true_at_close_pct": 98.2,
+   "missed_because_it_turned_true_after_320_pct": 3.1
+  },
+  "plus080": {
+   "days": 1210,
+   "signal_at_320_still_true_at_close_pct": 97.2,
+   "missed_because_it_turned_true_after_320_pct": 5.4
+  },
+  "note": "NIFTY level only. The option price at 3:20 PM vs the option close was NOT tested (no historical intraday option prices)."
+ },
+ "SELL-80 #1": {
+  "trades": 225,
+  "avg_premium_pts": 15.2,
+  "rule": {
+   "win_pct": 93.3,
+   "avg_rs": 743,
+   "avg_win_rs": 800,
+   "avg_loss_rs": -44,
+   "win_to_loss": 18.4
+  },
+  "all_weeks_baseline": {
+   "win_pct": 87.8,
+   "avg_rs": 392,
+   "avg_win_rs": 887,
+   "avg_loss_rs": -3164,
+   "win_to_loss": 0.3
+  },
+  "random_filter_p_win": 0.0,
+  "random_filter_p_avg": 0.032,
+  "slippage": {
+   "0.5": {
+    "win_pct": 86.2,
+    "avg_rs": 711,
+    "avg_win_rs": 832,
+    "avg_loss_rs": -47,
+    "win_to_loss": 17.6
+   },
+   "1.0": {
+    "win_pct": 79.6,
+    "avg_rs": 678,
+    "avg_win_rs": 868,
+    "avg_loss_rs": -59,
+    "win_to_loss": 14.6
+   },
+   "2.0": {
+    "win_pct": 69.3,
+    "avg_rs": 613,
+    "avg_win_rs": 927,
+    "avg_loss_rs": -96,
+    "win_to_loss": 9.6
+   }
+  },
+  "expected_shortfall_5pct_rs": -53,
+  "worst_trade_rs": -96,
+  "crash_stress_rs": -198588,
+  "crash_stress_basis": "worst 3-session NIFTY fall since 2009: -14.9%",
+  "margin_estimate_rs": 199736,
+  "losing_years": [],
+  "timing": {
+   "days": 1210,
+   "signal_at_320_still_true_at_close_pct": 98.2,
+   "missed_because_it_turned_true_after_320_pct": 3.1
+  },
+  "status": "CONDITIONAL",
+  "reasons": [
+   "with Rs 1 worse fills the win rate falls to 79.6%",
+   "one crash like the worst 3-session fall since 2009 (-14.9%) would lose about Rs 198,588 per lot",
+   "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
+  ],
+  "not_tested": [
+   "option bid/ask at entry (only closes are in the data)",
+   "option price at 3:20 PM vs close",
+   "margin calls during a crash",
+   "the 2016-2018 period (this trade file starts in 2019)"
+  ]
+ },
+ "SELL-80 #2": {
+  "trades": 76,
+  "avg_premium_pts": 22.6,
+  "rule": {
+   "win_pct": 100.0,
+   "avg_rs": 1271,
+   "avg_win_rs": 1271,
+   "avg_loss_rs": 0,
+   "win_to_loss": null
+  },
+  "all_weeks_baseline": {
+   "win_pct": 87.8,
+   "avg_rs": 392,
+   "avg_win_rs": 887,
+   "avg_loss_rs": -3164,
+   "win_to_loss": 0.3
+  },
+  "random_filter_p_win": 0.0,
+  "random_filter_p_avg": 0.001,
+  "slippage": {
+   "0.5": {
+    "win_pct": 96.1,
+    "avg_rs": 1238,
+    "avg_win_rs": 1290,
+    "avg_loss_rs": -21,
+    "win_to_loss": 60.7
+   },
+   "1.0": {
+    "win_pct": 92.1,
+    "avg_rs": 1206,
+    "avg_win_rs": 1312,
+    "avg_loss_rs": -35,
+    "win_to_loss": 37.7
+   },
+   "2.0": {
+    "win_pct": 85.5,
+    "avg_rs": 1141,
+    "avg_win_rs": 1346,
+    "avg_loss_rs": -72,
+    "win_to_loss": 18.7
+   }
+  },
+  "expected_shortfall_5pct_rs": 11,
+  "worst_trade_rs": 5,
+  "crash_stress_rs": -198588,
+  "crash_stress_basis": "worst 3-session NIFTY fall since 2009: -14.9%",
+  "margin_estimate_rs": 199736,
+  "losing_years": [],
+  "timing": {
+   "days": 1210,
+   "signal_at_320_still_true_at_close_pct": 97.2,
+   "missed_because_it_turned_true_after_320_pct": 5.4
+  },
+  "status": "CONDITIONAL",
+  "reasons": [
+   "one crash like the worst 3-session fall since 2009 (-14.9%) would lose about Rs 198,588 per lot",
+   "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
+  ],
+  "not_tested": [
+   "option bid/ask at entry (only closes are in the data)",
+   "option price at 3:20 PM vs close",
+   "margin calls during a crash",
+   "the 2016-2018 period (this trade file starts in 2019)"
+  ]
+ },
+ "SELL-80 #3": {
+  "trades": 76,
+  "avg_premium_pts": 15.2,
+  "rule": {
+   "win_pct": 90.8,
+   "avg_rs": 785,
+   "avg_win_rs": 868,
+   "avg_loss_rs": -35,
+   "win_to_loss": 24.7
+  },
+  "all_weeks_baseline": {
+   "win_pct": 68.0,
+   "avg_rs": 219,
+   "avg_win_rs": 692,
+   "avg_loss_rs": -784,
+   "win_to_loss": 0.9
+  },
+  "random_filter_p_win": 0.0,
+  "random_filter_p_avg": 0.012,
+  "slippage": {
+   "0.5": {
+    "win_pct": 82.9,
+    "avg_rs": 753,
+    "avg_win_rs": 918,
+    "avg_loss_rs": -46,
+    "win_to_loss": 19.9
+   },
+   "1.0": {
+    "win_pct": 78.9,
+    "avg_rs": 720,
+    "avg_win_rs": 930,
+    "avg_loss_rs": -66,
+    "win_to_loss": 14.1
+   },
+   "2.0": {
+    "win_pct": 69.7,
+    "avg_rs": 655,
+    "avg_win_rs": 981,
+    "avg_loss_rs": -96,
+    "win_to_loss": 10.2
+   }
+  },
+  "expected_shortfall_5pct_rs": -51,
+  "worst_trade_rs": -57,
+  "crash_stress_rs": -181943,
+  "crash_stress_basis": "worst 3-session NIFTY fall since 2009: -14.9%",
+  "margin_estimate_rs": 199736,
+  "losing_years": [],
+  "timing": {
+   "days": 1210,
+   "signal_at_320_still_true_at_close_pct": 97.2,
+   "missed_because_it_turned_true_after_320_pct": 5.4
+  },
+  "status": "CONDITIONAL",
+  "reasons": [
+   "with Rs 1 worse fills the win rate falls to 78.9%",
+   "one crash like the worst 3-session fall since 2009 (-14.9%) would lose about Rs 181,943 per lot",
+   "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
+  ],
+  "not_tested": [
+   "option bid/ask at entry (only closes are in the data)",
+   "option price at 3:20 PM vs close",
+   "margin calls during a crash",
+   "the 2016-2018 period (this trade file starts in 2019)"
+  ]
+ },
+ "SELL-80 #4": {
+  "trades": 129,
+  "avg_premium_pts": 8.4,
+  "rule": {
+   "win_pct": 96.1,
+   "avg_rs": 346,
+   "avg_win_rs": 362,
+   "avg_loss_rs": -54,
+   "win_to_loss": 6.7
+  },
+  "all_weeks_baseline": {
+   "win_pct": 93.6,
+   "avg_rs": 412,
+   "avg_win_rs": 1159,
+   "avg_loss_rs": -10554,
+   "win_to_loss": 0.1
+  },
+  "random_filter_p_win": 0.118,
+  "random_filter_p_avg": 0.577,
+  "slippage": {
+   "0.5": {
+    "win_pct": 92.2,
+    "avg_rs": 313,
+    "avg_win_rs": 344,
+    "avg_loss_rs": -51,
+    "win_to_loss": 6.8
+   },
+   "1.0": {
+    "win_pct": 86.0,
+    "avg_rs": 281,
+    "avg_win_rs": 335,
+    "avg_loss_rs": -52,
+    "win_to_loss": 6.4
+   },
+   "2.0": {
+    "win_pct": 71.3,
+    "avg_rs": 216,
+    "avg_win_rs": 332,
+    "avg_loss_rs": -73,
+    "win_to_loss": 4.5
+   }
+  },
+  "expected_shortfall_5pct_rs": -45,
+  "worst_trade_rs": -148,
+  "crash_stress_rs": -298557,
+  "crash_stress_basis": "worst 7-session NIFTY fall since 2009: -22.9%",
+  "margin_estimate_rs": 199736,
+  "losing_years": [],
+  "timing": {
+   "days": 1210,
+   "signal_at_320_still_true_at_close_pct": 98.2,
+   "missed_because_it_turned_true_after_320_pct": 3.1
+  },
+  "status": "REJECTED",
+  "reasons": [
+   "the filter is no better than random weeks (p=0.58); selling every week did as well",
+   "one crash like the worst 7-session fall since 2009 (-22.9%) would lose about Rs 298,557 per lot",
+   "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
+  ],
+  "not_tested": [
+   "option bid/ask at entry (only closes are in the data)",
+   "option price at 3:20 PM vs close",
+   "margin calls during a crash",
+   "the 2016-2018 period (this trade file starts in 2019)"
+  ]
+ },
+ "SELL-80 #9": {
+  "avg_premium_pct_of_share": 0.261,
+  "win_if_fill_worse_by_pct_of_premium": {
+   "5%": 90.7,
+   "10%": 89.9,
+   "20%": 87.9
+  },
+  "status": "CONDITIONAL",
+  "reasons": [
+   "stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
+   "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
+   "stock options are settled by delivery if in the money at expiry",
+   "results include only the 30 stocks most liquid in 2022-24, which favours stocks that survived"
+  ],
+  "not_tested": [
+   "real bid/ask",
+   "earnings and corporate events",
+   "delivery settlement cost"
+  ]
+ },
+ "SELL-80 #10": {
+  "avg_premium_pct_of_share": 0.218,
+  "win_if_fill_worse_by_pct_of_premium": {
+   "5%": 86.8,
+   "10%": 85.4,
+   "20%": 82.0
+  },
+  "status": "CONDITIONAL",
+  "reasons": [
+   "stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
+   "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
+   "stock options are settled by delivery if in the money at expiry",
+   "results include only the 30 stocks most liquid in 2022-24, which favours stocks that survived"
+  ],
+  "not_tested": [
+   "real bid/ask",
+   "earnings and corporate events",
+   "delivery settlement cost"
+  ]
+ },
+ "SELL-80 #11": {
+  "avg_premium_pct_of_share": 0.255,
+  "win_if_fill_worse_by_pct_of_premium": {
+   "5%": 90.3,
+   "10%": 89.4,
+   "20%": 86.9
+  },
+  "status": "CONDITIONAL",
+  "reasons": [
+   "stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
+   "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
+   "stock options are settled by delivery if in the money at expiry",
+   "results include only the 30 stocks most liquid in 2022-24, which favours stocks that survived"
+  ],
+  "not_tested": [
+   "real bid/ask",
+   "earnings and corporate events",
+   "delivery settlement cost"
+  ]
+ },
+ "I7": {
+  "trades": 165,
+  "win_if_fills_worse": {
+   "1%": {
+    "win_pct": 46.7,
+    "avg_pct": 6.0
+   },
+   "2%": {
+    "win_pct": 46.7,
+    "avg_pct": 4.0
+   },
+   "4%": {
+    "win_pct": 46.7,
+    "avg_pct": 0.0
+   }
+  },
+  "timing": {
+   "days": 1210,
+   "signal_at_320_still_true_at_close_pct": 97.2,
+   "missed_because_it_turned_true_after_320_pct": 5.4
+  },
+  "status": "CONDITIONAL",
+  "reasons": [
+   "2024-26 trades were looked at while building the rule; the forward record is the only clean test",
+   "same-day target+stop was counted as a loss (conservative)",
+   "costs (~1% of premium) are NOT included in the headline numbers"
+  ],
+  "not_tested": [
+   "option price at 3:20 PM vs close",
+   "gap risk beyond the stop (stop assumed filled at the stop price)"
+  ]
+ },
+ "I8": {
+  "trades": 233,
+  "win_if_fills_worse": {
+   "1%": {
+    "win_pct": 84.1,
+    "avg_pct": 6.06
+   },
+   "2%": {
+    "win_pct": 83.7,
+    "avg_pct": 4.06
+   },
+   "4%": {
+    "win_pct": 83.7,
+    "avg_pct": 0.06
+   }
+  },
+  "timing": {
+   "days": 1210,
+   "signal_at_320_still_true_at_close_pct": 97.2,
+   "missed_because_it_turned_true_after_320_pct": 5.4
+  },
+  "status": "CONDITIONAL",
+  "reasons": [
+   "2024-26 trades were looked at while building the rule; the forward record is the only clean test",
+   "same-day target+stop was counted as a loss (conservative)",
+   "costs (~1% of premium) are NOT included in the headline numbers"
+  ],
+  "not_tested": [
+   "option price at 3:20 PM vs close",
+   "gap risk beyond the stop (stop assumed filled at the stop price)"
+  ]
+ },
+ "I9": {
+  "trades": 266,
+  "win_if_fills_worse": {
+   "1%": {
+    "win_pct": 80.1,
+    "avg_pct": 3.24
+   },
+   "2%": {
+    "win_pct": 79.7,
+    "avg_pct": 1.24
+   },
+   "4%": {
+    "win_pct": 79.3,
+    "avg_pct": -2.76
+   }
+  },
+  "timing": {
+   "days": 1210,
+   "signal_at_320_still_true_at_close_pct": 97.2,
+   "missed_because_it_turned_true_after_320_pct": 5.4
+  },
+  "status": "CONDITIONAL",
+  "reasons": [
+   "2024-26 trades were looked at while building the rule; the forward record is the only clean test",
+   "same-day target+stop was counted as a loss (conservative)",
+   "costs (~1% of premium) are NOT included in the headline numbers"
+  ],
+  "not_tested": [
+   "option price at 3:20 PM vs close",
+   "gap risk beyond the stop (stop assumed filled at the stop price)"
+  ]
+ },
+ "BUY-80": {
+  "status": "INSUFFICIENT",
+  "real_trades_found": 0,
+  "reasons": [
+   "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+   "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+   "deep in-the-money long-dated options may have no seller at a fair price"
+  ],
+  "not_tested": [
+   "real fills",
+   "bid/ask",
+   "liquidity on the day VIX passes 25"
+  ]
+ },
+ "FOREX": {
+  "status": "INSUFFICIENT",
+  "reasons": [
+   "tested on Yahoo spot FX daily bars, not on a contract you can trade on NSE",
+   "no broker, spread, swap or lot size modelled"
+  ],
+  "not_tested": [
+   "NSE currency futures/options prices"
+  ]
+ },
+ "LOST-NIFTY": {
+  "status": "CONDITIONAL",
+  "reasons": [
+   "same structure as SELL-80: many small wins, one crash week lost -1,738 pts (about Rs 1.1 lakh per lot) in March 2020"
+  ],
+  "not_tested": [
+   "bid/ask"
+  ]
+ },
+ "I1": {
+  "status": "INSUFFICIENT",
+  "reasons": [
+   "only 8 crash episodes 2009-2022 - too few to trust a percentage",
+   "option prices are model values (Black-Scholes with India VIX), not traded prices; paying 1.25x fair price turns 8/8 into 6/8",
+   "on a VIX-30 day option spreads are very wide"
+  ],
+  "not_tested": [
+   "real fills on crash days",
+   "bid/ask"
+  ]
+ },
+ "I5": {
+  "status": "CONDITIONAL",
+  "reasons": [
+   "real NSE monthly option closes 2016-2024, but target and stop were checked on daily closes, not intraday",
+   "76.6% is target-before-stop, not profit after costs; the headline does not include costs or worse fills",
+   "rule shape was picked after looking at 2016-2024"
+  ],
+  "not_tested": [
+   "bid/ask at entry",
+   "intraday stop fills"
+  ]
+ },
+ "I6": {
+  "status": "CONDITIONAL",
+  "reasons": [
+   "wins only 46.5% of months - most months lose; the average is carried by a few big months",
+   "the holdout profit factor 4.3 comes from only 15 trades",
+   "a long straddle loses steadily in calm markets"
+  ],
+  "not_tested": [
+   "bid/ask on both legs",
+   "IV crush after events"
+  ]
+ },
+ "I11": {
+  "status": "CONDITIONAL",
+  "reasons": [
+   "stock option premiums 10% out of the money are tiny, so bid/ask gaps can wipe out much of the edge",
+   "stock options settle by delivery if in the money at expiry",
+   "results use the 30 stocks most liquid in 2022-24 (survivors)",
+   "same short-put crash risk as SELL-80: rare large losses"
+  ],
+  "not_tested": [
+   "real bid/ask",
+   "earnings and corporate events",
+   "delivery cost"
+  ]
+ },
+ "STOCK-1:2": {
+  "status": "CONDITIONAL",
+  "reasons": [
+   "each stock pattern was picked from a scan of many patterns, so some winners are luck (multiple testing)",
+   "needs at least 5 past wins and 30% win rate on both periods - small samples per stock",
+   "stock option bid/ask can be wide; the plan assumes buying at the last traded price"
+  ],
+  "not_tested": [
+   "real bid/ask",
+   "earnings days"
+  ]
+ },
+ "meta": {
+  "created": "2026-11-27 22:39:02.414923+00:00",
+  "labels": {
+   "APPROVED": "passed an untouched test and the forward record",
+   "CONDITIONAL": "worked in history but needs the forward record; trade small or paper",
+   "REJECTED": "failed a check; shown only for information",
+   "INSUFFICIENT": "cannot be checked with real prices"
+  },
+  "approved_count": 0,
+  "why_none_approved": "No strategy has a forward (after 28-Nov-2026) record yet. Every number is from history that was also used to pick the rule."
+ }
+}

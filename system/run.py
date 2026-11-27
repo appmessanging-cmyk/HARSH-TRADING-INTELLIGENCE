@@ -102,7 +102,12 @@ def main(live=False, asof=None, refresh=True, record=None):
     open(d + "report.md", "w").write(render(rep)); open(d + "DATA_QUALITY_REPORT.md", "w").write(data_quality.to_markdown(dq)); open(SYS + "output/DATA_QUALITY_REPORT.md", "w").write(data_quality.to_markdown(dq))
     import dashboard; html = dashboard.render(rep); open(d + "dashboard.html", "w").write(html); open(SYS + "output/DASHBOARD.html", "w").write(html)
     try:
-        import export_signals; export_signals.write(rep, SYS + "output/")
+        import export_signals; _sg = export_signals.write(rep, SYS + "output/")
+        if record:   # forward record for every deployed strategy (SYS-4.0): one hash-chained line per signal per day, outcomes resolved later
+            import ledger as _lg
+            for o in _sg["signals"]:
+                _lg.append("strategy_signals", dict(date=rep["as_of"], id=o["id"], family=o["family"], status=o["status"], evidence=o.get("evidence"), side=o["side"], symbol=o["symbol"],
+                                                    price=o["price"], target=o["target"], stop=o["stop"], lot=o["lot"]))
     except Exception as e_: print("signals export failed:", str(e_)[:150])
     open(d + "cards.html", "w").write(card_html.render(rep)); open(SYS + "output/latest_cards.html", "w").write(card_html.render(rep)); return rep
 

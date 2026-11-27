@@ -42,7 +42,7 @@ def forecast_html(rep):
         typ = (H.get("Daily") or {}).get("expected_abs_move_pts")
         o.append(f'<article class="card"><div class="top"><div class="prob"><b style="color:var(--fp)">{n0(price)}</b><span>{e(u)}<br>last price</span></div><span class="pill" style="background:var(--fp-bg);color:var(--fp)">RANGE, NOT DIRECTION</span></div>'
                  f'{_fan(u, price, H, last)}<div class="grid">{"".join(rows)}</div>'
-                 f'<div class="why">A typical day moves about <b>{n0(typ) if typ else "—"} points</b> either way. The 1-month range is the only one that passed the untouched (sealed) test; longer ones are experimental.</div></article>')
+                 f'<div class="why">An average day moves about <b>{n0(typ) if typ else "—"} points</b> either way (average size of the move; the Risk tab shows the larger 1-standard-deviation figure). The 1-month range is the only one that passed the untouched (sealed) test; longer ones are experimental.</div></article>')
     o.append("</div></div>")
     return "".join(o)
 
@@ -67,7 +67,8 @@ def futures_html(rep):
         verdict = (f"BUY {lots} lot(s)" if up and lots else ("Trend UP but risk budget allows 0 lots" if up else "NO TRADE - trend is not up"))
         o.append(f'<article class="card"><div class="top"><div class="prob"><b style="color:var({"--g" if up else "--r"})">{e(tv["f1_state"])}</b><span>{e(u)} trend<br>filter</span></div><span class="pill {"fires" if up and lots else "wait"}">{e(verdict)}</span></div>{_spark(c)}'
                  f'<div class="grid"><div><div class="k">Futures price</div><div class="v">{n0(br["near_price"])}</div></div><div><div class="k">Expiry</div><div class="v">{e(br["near_expiry"])} ({br["days_to_expiry"]} days)</div></div>'
-                 f'<div><div class="k">Stop if bought today</div><div class="v neg">{n0(tv["stop_level_if_long_today"])}</div></div><div><div class="k">Stop distance</div><div class="v">{n0(tv["stop_distance_pts"])} pts</div></div>'
+                 f'<div><div class="k">Stop if bought at {n0(br["near_price"])}</div><div class="v neg">{n0(br["near_price"] - tv["stop_distance_pts"])}</div></div><div><div class="k">Stop distance (2.5 x ATR)</div><div class="v">{n0(tv["stop_distance_pts"])} pts</div></div>'
+                 f'<div><div class="k">Risk per lot at the stop</div><div class="v neg">₹{n0(tv["stop_distance_pts"] * tv["lot_size"])}</div></div><div><div class="k">Risk budget per trade</div><div class="v">₹{n0(common.CFG.get("capital_rs", 2500000) * common.CFG.get("risk", {}).get("risk_per_trade_pct", 1) / 100)} → {tv["lots_by_risk_budget"]} lot(s)</div></div>'
                  f'<div><div class="k">Margin per lot (approx)</div><div class="v">₹{n0(tv["margin_per_lot_rs_est"])}</div></div><div><div class="k">Value per lot</div><div class="v">₹{n0(tv["notional_per_lot_rs"])}</div></div></div>'
                  f'<div class="why">Exit when: ' + "; ".join(e(x) for x in tv["exit_rules"]) + f'. Roll: {e(tv["roll_rule"])}</div></article>')
     o.append("</div></div>")
@@ -86,6 +87,12 @@ def _tbl(head, rows):
     return f'<div style="overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px"><table {TABLE}><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 # ------------------------------------------------------------------ RULEBOOK
+def _status(key):
+    import json as _j
+    try: s = _j.load(open(common.ROOT + "research/results/results_h39_truth.json")).get(key, {}).get("status")
+    except Exception: s = None
+    col = {"APPROVED": ("#fff", "var(--g)"), "CONDITIONAL": ("var(--a)", "var(--a-bg)"), "REJECTED": ("#fff", "var(--r)"), "INSUFFICIENT": ("var(--mut)", "var(--bg2)")}.get(s, ("var(--mut)", "var(--bg2)"))
+    return _chip(s or "NOT AUDITED", *col)
 def rulebook_html(rep):
     rb = (rep.get("rulebook") or {}).get("value") or {}; s8 = (rep.get("s80b80") or {}).get("value") or {}; R = {r["id"]: r for r in rb.get("rules", [])}
     def st(active, nt=False): return _chip("NOT TRADABLE", "var(--mut)", "var(--bg2)") if nt else (_chip("SIGNAL TODAY", "#fff", "var(--g)") if active else _chip("WAITING", "var(--a)", "var(--a-bg)"))
@@ -95,16 +102,16 @@ def rulebook_html(rep):
          ("+0.80 BankNifty Sell-Put", "SELL PUT", "NIFTY +0.80% or BankNifty +1.0-1.5%", 80, "1 : 3*", R.get("I9"))]
     groups.append(("+0.80 FAMILY", "--f80", "--g-bg", "Trades taken on a strong up-day close.", [(n, act(a), w, _bar(p), rr, st(bool(r and r["active"]))) for n, a, w, p, rr, r in g]))
     groups.append(("SELL-80", "--fs", "--fs-bg", "Option-selling rules: won 80%+ with the average win 3x+ the average loss.",
-                   [(x["id"], act(x["side"]), e(x["when"]), _bar(min(x["win_a"], x["win_b"]), "var(--fs)"), e(x["rr"]), st(x.get("status") == "FIRES", x.get("status") == "NOT TRADABLE")) for x in s8.get("sell80", [])]))
+                   [(x["id"], act(x["side"]), e(x["when"]), _bar(min(x["win_a"], x["win_b"]), "var(--fs)"), e(x["rr"]) + "<br>" + (_status(x["id"]) if x["und"] != "BANKNIFTY" else _chip("NOT TRADABLE", "var(--mut)", "var(--bg2)")), st(x.get("status") == "FIRES", x.get("status") == "NOT TRADABLE")) for x in s8.get("sell80", [])]))
     groups.append(("BUY-80", "--fb", "--fb-bg", "Long-dated calls bought when fear is high (VIX above 25).",
-                   [(x["id"] + f' · {x["und"]}', act("BUY CALL"), f'VIX above 25 → strike {int(x["strike"] * 100)}%, ~{x["days"]} days', _bar(min(x["win_a"], x["win_b"]), "var(--fb)"), e(x["rr"]), st(x.get("status") == "FIRES")) for x in s8.get("buy80", [])]))
+                   [(x["id"] + f' · {x["und"]}', act("BUY CALL"), f'VIX above 25 → strike {int(x["strike"] * 100)}%, ~{x["days"]} days', _bar(min(x["win_a"], x["win_b"]), "var(--fb)"), e(x["rr"]) + "<br>" + _status("BUY-80"), st(x.get("status") == "FIRES")) for x in s8.get("buy80", [])]))
     rare = [(r["name"], act("BUY CALL"), e(r["trigger"]), _bar({"I1": 100, "I2": 90, "I3": 92, "I4": 88, "I12": 96, "I13": 94}.get(r["id"], 0), "var(--fl)"), "big", st(r["active"], r.get("evidence_label") == "INSUFFICIENT DATA")) for r in rb.get("rules", []) if r.get("rare")]
     groups.append(("RARE EVENTS", "--fl", "--fl-bg", "Once-in-a-while setups. Wait for the trigger, then hold to expiry.", rare))
     lost = [(R[i]["name"], act("SELL PUT"), e(R[i]["trigger"]), _bar(R[i].get("prob_pct", 0), "var(--fl)"), "small wins, rare big loss", st(R[i]["active"])) for i in ("I10", "I11") if i in R]
     groups.append(("LOST STRATEGY", "--fl", "--fl-bg", "The opposite of a strategy that loses 95%+ of the time.", lost))
     other = [(R[i]["name"], act("BUY" if i == "I5" else "BUY CALL+PUT"), e(R[i]["trigger"]), _bar({"I5": 77, "I6": 47}[i], "var(--fx)"), "—", st(R[i]["active"])) for i in ("I5", "I6") if i in R]
     groups.append(("OTHER", "--fx", "--fx-bg", "Tested setups that are not rare and not 80-3X.", other))
-    o = ['<div class="td" style="display:grid;gap:18px">', _head("RULEBOOK", "--fs", "--fs-bg", "Every strategy in one place. <b>Win rate</b> = out of 100 past trades, how many made money. <b>Win : loss</b> = how big an average win was compared with an average loss (2 : 1 means wins were twice the size of losses). * the +0.80 sell-puts win small and lose big; the win rate is what carries them.")]
+    o = ['<div class="td" style="display:grid;gap:18px">', _head("RULEBOOK", "--fs", "--fs-bg", "Every strategy in one place. Status under the win : loss column: CONDITIONAL = worked in history only, REJECTED = failed a check, INSUFFICIENT = cannot be checked with real prices; none is APPROVED yet (see the full-truth panels on the Today page). <b>Win rate</b> = out of 100 past trades, how many made money. <b>Win : loss</b> = how big an average win was compared with an average loss (2 : 1 means wins were twice the size of losses). * the +0.80 sell-puts win small and lose big; the win rate is what carries them.")]
     for code, c, bg, sub, rows in groups:
         if not rows: continue
         o.append(f'<div style="display:grid;gap:10px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">{_chip(code, "#fff", f"var({c})")}<span style="color:var(--mut);font-size:.9rem">{sub}</span></div>' +
@@ -135,14 +142,14 @@ def options_html(rep):
         k = list(ex)[0]; x = ex[k]; spot = float(M1[u]["price"]); w = x.get("oi_walls") or {}
         rows = sorted(x.get("strike_probabilities") or [], key=lambda r: r["strike"])
         pcr = x.get("pcr_oi"); mood = "more call bets than put bets (traders lean cautious-to-bearish on writing)" if pcr and pcr < 0.8 else ("more put bets (traders expect support below)" if pcr and pcr > 1.2 else "balanced")
-        cheap = iv.get("iv_minus_forecast_pts"); price_note = ("Options look CHEAP vs our volatility forecast" if cheap is not None and cheap < -2 else "Options look EXPENSIVE vs our forecast" if cheap is not None and cheap > 2 else "Options fairly priced vs our forecast")
-        o.append(f'<article class="card"><div class="top"><div class="prob"><b style="color:var(--fp)">{n0(spot)}</b><span>{e(u)}<br>expiry {e(k)} ({x.get("dte_trading")} sessions)</span></div><span class="pill" style="background:var(--fp-bg);color:var(--fp)">{e(price_note.split(" vs")[0])}</span></div>'
+        cheap = iv.get("iv_minus_forecast_pts"); price_note = ("IV below our forecast" if cheap is not None and cheap < -2 else "IV above our forecast" if cheap is not None and cheap > 2 else "IV close to our forecast")
+        o.append(f'<article class="card"><div class="top"><div class="prob"><b style="color:var(--fp)">{n0(spot)}</b><span>{e(u)}<br>expiry {e(k)} ({x.get("dte_trading")} sessions)</span></div><span class="pill" style="background:var(--fp-bg);color:var(--fp)">{e(price_note)}</span></div>'
                  f'{_oi_chart(rows, spot)}'
                  '<div class="grid">'
                  f'<div><div class="k">Ceiling (most call bets)</div><div class="v neg">{n0(w["call_wall"]) if w.get("call_wall") else "—"}</div></div><div><div class="k">Floor (most put bets)</div><div class="v pos">{n0(w["put_wall"]) if w.get("put_wall") else "—"}</div></div>'
-                 f'<div><div class="k">Market expects a move of</div><div class="v">± {n0(x["expected_move_market_pts"])} pts</div></div><div><div class="k">Our forecast</div><div class="v">± {n0(x["expected_move_system_pts"])} pts</div></div>'
+                 f'<div><div class="k">Market expects by expiry (straddle price)</div><div class="v">± {n0(x["expected_move_market_pts"])} pts</div></div><div><div class="k">Our forecast to expiry (1 std dev)</div><div class="v">± {n0(x["expected_move_system_pts"])} pts</div></div>'
                  f'<div><div class="k">Put-call ratio</div><div class="v">{pcr}</div></div><div><div class="k">Time decay per day</div><div class="v">{x.get("decay_share_per_day_pct")}% of premium</div></div></div>'
-                 f'<div class="why">In words: {e(u)} is at {n0(spot)}. Most call bets sit at {n0(w.get("call_wall") or 0)} and most put bets at {n0(w.get("put_wall") or 0)}, so the market sees roughly that band. {e(mood).capitalize()}. {e(price_note)} ({iv.get("iv30_pct")}% implied vs {iv.get("system_forecast_20d_pct")}% forecast). An option buyer loses about {x.get("decay_share_per_day_pct")}% of the premium per day if the index does not move.</div></article>')
+                 f'<div class="why">In words: {e(u)} is at {n0(spot)}. Most call bets sit at {n0(w.get("call_wall") or 0)} and most put bets at {n0(w.get("put_wall") or 0)}, so the market sees roughly that band. {e(mood).capitalize()} (open interest does not show who bought and who sold, so ceiling/floor are rough guides, not guarantees). {e(price_note)}: {iv.get("iv30_pct")}% implied (30-day, at-the-money) vs {iv.get("system_forecast_20d_pct")}% our 20-session forecast. This comparison has not been tested as a trading signal, so do not read it as "cheap" or "expensive". An option buyer loses about {x.get("decay_share_per_day_pct")}% of the premium per day if the index does not move.</div></article>')
     o.append("</div></div>"); return "".join(o)
 
 # ------------------------------------------------------------------ RISK
@@ -165,8 +172,8 @@ def risk_html(rep):
         o.append(f'<article class="card"><div class="top"><div class="prob"><b style="color:{col}">{e(reg.upper())}</b><span>{e(u)}<br>market mood</span></div><span class="pill" style="background:var(--bg2);color:var(--ink)">{_f20(v)}% a year</span></div>'
                  + _gauge(_f20(v), 8, 40, [(2, "var(--g)"), (2, "var(--a)"), (4, "var(--r)")], f'Expected swing (volatility) {_f20(v)}% a year · last 20 days {v["realised_20d_pct"]}%')
                  + '<div class="grid">'
-                 f'<div><div class="k">Worst day (1 in 100)</div><div class="v neg">-{worst}% ≈ {n0(px * worst / 100)} pts</div></div><div><div class="k">Typical day</div><div class="v">± {n0(px * _f20(v) / 100 / 15.9)} pts</div></div>'
-                 f'<div><div class="k">Chance of a 5%+ dip in 20 days</div><div class="v">{rx.get("p_dd_worse_than_5pct", "—")}%</div></div><div><div class="k">Chance of a 10%+ dip</div><div class="v">{rx.get("p_dd_worse_than_10pct", "—")}%</div></div></div>'
+                 f'<div><div class="k">Bad day, 1 in 100 (EVT model, tested on history)</div><div class="v neg">-{worst}% ≈ {n0(px * worst / 100)} pts</div></div><div><div class="k">Typical day (1 standard deviation)</div><div class="v">± {n0(px * _f20(v) / 100 / 15.9)} pts</div></div>'
+                 f'<div><div class="k">Chance a buyer is down 5%+ at some point in 20 days (history)</div><div class="v">{rx.get("p_dd_worse_than_5pct", "—")}%</div></div><div><div class="k">… down 10%+ at some point</div><div class="v">{rx.get("p_dd_worse_than_10pct", "—")}%</div></div></div>'
                  f'<div class="why">Example: if you hold 1 lot of {e(u)} futures, a 1-in-100 bad day would move it about {n0(px * worst / 100)} points against you.</div></article>')
     o.append(f'<article class="card"><div class="top"><div class="prob"><b style="color:var(--fl)">₹{n0(cap * rp / 100)}</b><span>max risk<br>per trade</span></div><span class="pill" style="background:var(--bg2);color:var(--ink)">{rp}% of ₹{n0(cap)}</span></div>'
              + _gauge(vix, 8, 40, [(4, "var(--g)"), (2, "var(--a)"), (5, "var(--r)")], f"India VIX (fear gauge) {vix:.1f}: below 16 calm, 16-20 normal, above 25 fear")

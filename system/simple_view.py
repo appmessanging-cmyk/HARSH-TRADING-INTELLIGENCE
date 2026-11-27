@@ -38,7 +38,7 @@ CSS = """
 .td h2{font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.25rem;margin:0;display:flex;gap:10px;align-items:center}
 .td .sub{color:var(--mut);font-size:.88rem;margin:4px 0 0}
 .td .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
-.td .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px;min-width:0}
+.td .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px;min-width:0;align-content:start}
 .td .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .td .prob{display:flex;align-items:baseline;gap:6px}
 .td .prob b{font-size:2rem;font-weight:700;color:var(--g);font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -74,6 +74,38 @@ def _details(r, sell):
 <div><b>Average result per trade:</b> {s.get("avg_pct"):+.1f}% overall · {s.get("avg_2016_24"):+.1f}% in 2016-24 · {s.get("avg_2024_26"):+.1f}% in 2024-26 · worst trade {s.get("worst_pct"):+.0f}%</div>
 <div><b>Years profitable:</b> {s.get("years_positive")}</div>{tt}
 <div style="color:var(--mut)">Tested on real NSE option prices (daily high/low). If target and stop were both touched on the same day, it was counted as a loss. Costs not included (~1% of premium on NIFTY/BANKNIFTY).</div></div></details>'''
+import json as _json, os as _os2
+def _truth():
+    try: return _json.load(open(common.ROOT + "research/results/results_h39_truth.json"))
+    except Exception: return {}
+_TR = None
+_STC = {"APPROVED": ("var(--g)", "var(--g-bg)"), "CONDITIONAL": ("var(--a)", "var(--a-bg)"), "REJECTED": ("var(--r)", "var(--r-bg)"), "INSUFFICIENT": ("var(--mut)", "var(--bg2)")}
+def truth_box(key):
+    """Full-truth panel (SYS-4.0 audit): status, what can go wrong, what was never tested. Always visible."""
+    global _TR
+    if _TR is None: _TR = _truth()
+    t = _TR.get(key)
+    if not t: return ""
+    fg, bg = _STC.get(t.get("status"), _STC["CONDITIONAL"]); li = []
+    if t.get("rule") and t.get("slippage"):
+        r, s = t["rule"], t["slippage"]
+        li.append(f"Win rate {r['win_pct']}% assumes you sell at the closing price. If you get <b>₹0.5 less</b>: {s['0.5']['win_pct']}% · <b>₹1 less</b>: {s['1.0']['win_pct']}% · <b>₹2 less</b>: {s['2.0']['win_pct']}% (average premium only ₹{t['avg_premium_pts']}, so small gaps flip many wins).")
+        li.append(f"Compared with selling this put <b>every</b> week (win {t['all_weeks_baseline']['win_pct']}%, avg ₹{t['all_weeks_baseline']['avg_rs']}/lot): random weeks matched this rule's average {t['random_filter_p_avg'] * 100:.0f}% of the time.")
+        li.append(f"<b>Crash stress:</b> {e(t['crash_stress_basis'])} would cost about <b class='neg'>₹{-t['crash_stress_rs']:,} per lot</b>. Worst trade so far ₹{t['worst_trade_rs']:,}; it never happened in this sample, which is why losses look tiny. Margin needed ≈ ₹{t['margin_estimate_rs']:,}/lot (broker decides).")
+    if t.get("win_if_fill_worse_by_pct_of_premium"):
+        w = t["win_if_fill_worse_by_pct_of_premium"]
+        li.append(f"Premium is only about {t['avg_premium_pct_of_share']}% of the share price. Win rate if your fill is worse by 5% / 10% / 20% of the premium: {w['5%']}% / {w['10%']}% / {w['20%']}% (all entries of this structure).")
+    if t.get("win_if_fills_worse"):
+        w = t["win_if_fills_worse"]
+        li.append(f"Average per trade if entry and exit are each 1% / 2% / 4% worse than the close: {w['1%']['avg_pct']:+.1f}% / {w['2%']['avg_pct']:+.1f}% / {w['4%']['avg_pct']:+.1f}% (win rate stays about {w['1%']['win_pct']}%).")
+    if t.get("timing"):
+        tm = t["timing"]; li.append(f"Signal at 3:20 PM was still true at the close {tm['signal_at_320_still_true_at_close_pct']}% of days (2022-26); {tm['missed_because_it_turned_true_after_320_pct']}% of signals only appeared after 3:20 PM.")
+    li += [e(x) for x in t.get("reasons", []) if not x.startswith("one crash")]
+    nt = ", ".join(e(x) for x in t.get("not_tested", []))
+    return (f'<div style="border:1px solid {fg};background:{bg};border-radius:12px;padding:10px 12px;display:grid;gap:6px;font-size:.84rem">'
+            f'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="color:{fg}">{e(t.get("status"))}</b><span style="color:var(--mut)">Full truth - read before trading</span></div>'
+            + "".join(f"<div>• {x}</div>" for x in li) + (f'<div style="color:var(--mut)"><b>Never tested:</b> {nt}</div>' if nt else "") + "</div>")
+
 def _summary(rep, rb):
     s8 = ((rep.get("s80b80") or {}).get("value") or {}); fx = ((rep.get("forex") or {}).get("value") or {})
     rules = rb.get("rules", []); allc = [(r["id"], r["name"], r["active"]) for r in rules if r.get("scope") in ("INDEX", "STOCK") and not r["id"].startswith("S")]
@@ -108,7 +140,7 @@ def _s80b80(rep):
 <div class="grid"><div><div class="k">When</div><div class="v">{e(x["when"])}</div></div><div><div class="k">Do</div><div class="v">{e(x["side"])} {x["otm"]}% {"below" if "PUT" in x["side"] else "above"} price</div></div>
 <div><div class="k">Entry</div><div class="v">{x["sessions"]} sessions before {"weekly" if x["und"] != "STOCKS" else "monthly"} expiry, at the close</div></div><div><div class="k">Exit</div><div class="v">Hold to expiry</div></div>
 <div><div class="k">Avg win / avg loss</div><div class="v"><span class="pos">{e(x["avg_win"]) or "—"}</span> / <span class="neg">{e(x["avg_loss"]) or "—"}</span></div></div><div><div class="k">Worst trade</div><div class="v neg">{e(x["worst"])}</div></div></div>
-<div class="tags"><span class="tag">{x["per_a"]}: <b>{x["win_a"]:.1f}%</b></span><span class="tag">{x["per_b"]}: <b>{x["win_b"]:.1f}%</b></span><span class="tag">{x["trades"]} trades</span>{f'<span class="tag">{e(x["total"])}</span>' if x.get("total") else ""}</div>{cl}
+<div class="tags"><span class="tag">{x["per_a"]}: <b>{x["win_a"]:.1f}%</b></span><span class="tag">{x["per_b"]}: <b>{x["win_b"]:.1f}%</b></span><span class="tag">{x["trades"]} trades</span>{f'<span class="tag">{e(x["total"])}</span>' if x.get("total") else ""}</div>{cl}{truth_box(x["id"]) if x["und"] != "BANKNIFTY" else ""}
 <div class="why">Today: {e(x.get("today", ""))}</div></article>''')
     o.append(f'</div><p class="foot"><b class="neg">Risk:</b> {e(s8.get("warning", ""))}</p></div>')
     o.append(f'''<div class="fam" style="--fc:var(--fb);--fbg:var(--fb-bg)"><div class="famhead"><span class="famchip">BUY-80</span><p>Option-buying rules (long-dated calls bought when fear is high) that won at least 80% with the average win at least 3× the average loss, before and after 2016. Prices are modelled from India VIX; ~13 separate fear episodes 2009-2022.</p></div><div class="cards">''')
@@ -119,7 +151,7 @@ def _s80b80(rep):
 <div class="grid"><div><div class="k">When</div><div class="v">{e(x["when"])}</div></div><div><div class="k">Buy</div><div class="v">CALL, strike {int(x["strike"] * 100)}% of spot</div></div>
 <div><div class="k">Expiry</div><div class="v">≈ {x["days"]} days</div></div><div><div class="k">Exit</div><div class="v">Hold to expiry, no stop</div></div>
 <div><div class="k">Avg win / avg loss</div><div class="v"><span class="pos">{e(x["avg_win"])}</span> / <span class="neg">{e(x["avg_loss"])}</span></div></div><div><div class="k">Worst trade</div><div class="v neg">{e(x["worst"])}</div></div></div>
-<div class="tags"><span class="tag">before 2016: <b>{x["win_a"]:.1f}%</b></span><span class="tag">2016 on: <b>{x["win_b"]:.1f}%</b></span><span class="tag">{x["trades"]} entry days</span></div>
+<div class="tags"><span class="tag">before 2016: <b>{x["win_a"]:.1f}%</b></span><span class="tag">2016 on: <b>{x["win_b"]:.1f}%</b></span><span class="tag">{x["trades"]} entry days</span></div>{truth_box("BUY-80")}
 {f'<div class="why" style="border:0;padding:0">Buy <b>{e(c["contract"])}</b> at {p2(c["ask"])} · {rs(c["cost_per_lot"])}/lot</div>' if c else ""}
 <div class="why">Today: {e(x.get("today", ""))}</div></article>''')
     o.append("</div></div>")
@@ -133,6 +165,12 @@ def render(rep):
     nif, bnk = m1.get("NIFTY", {}), m1.get("BANKNIFTY", {})
     o.append('<div class="strip">' + f'<div class="chip">NIFTY <b>{nif.get("price", 0):,.2f}</b></div><div class="chip">BANK NIFTY <b>{bnk.get("price", 0):,.2f}</b></div>'
              + f'<div class="chip">India VIX <b>{e(cw.get("vix"))}</b></div><div class="chip">{"🟢 Market open" if session.startswith("LIVE") else "⚪ Market closed — prices from last close"}</div></div>')
+    o.append('''<div style="border:2px solid var(--a);background:var(--a-bg);border-radius:16px;padding:14px 16px;display:grid;gap:6px;font-size:.9rem"><b style="font-size:1rem">Full truth about every number on this page (SYS-4.0 audit)</b>
+<div>• <b>No strategy is APPROVED yet.</b> Every win rate below comes from history that was also used to choose the rule. Only the forward record that starts now is a clean test. Labels: <b>CONDITIONAL</b> = worked in history, trade small or paper · <b>REJECTED</b> = failed a check · <b>INSUFFICIENT</b> = cannot be checked with real prices.</div>
+<div>• <b>Option-selling win rates depend on your fill price.</b> Premiums are small (₹8-23), so selling just ₹1 below the closing price drops SELL-80 #1 from 93% to 80% wins. Each card shows this.</div>
+<div>• <b>Losses look tiny only because no crash happened after these signals in 2019-26.</b> One crash week could cost about ₹2-3 lakh per lot. Each card shows the stress loss.</div>
+<div>• <b>BUY-80 and the 3-year rare-event calls use model prices</b> - no such option traded in NSE data 2016-26, so they cannot be checked.</div>
+<div>• Signals use the closing price. Checking at 3:20 PM matched the close on 97-98% of days; the option price at 3:20 PM vs close was never tested.</div></div>''')
     o.append('<div><h2>Today at a glance</h2></div>' + _summary(rep, rb))
     # ---- +0.80 strategies (hero)
     import os as _os
@@ -164,7 +202,7 @@ def render(rep):
 <div><div class="k">Profit at target</div><div class="v pos">{rs(c["profit_rs_per_lot"]) + " / lot" if c else ("+20%" if sell else "+40%")}</div></div><div><div class="k">Loss at stop</div><div class="v neg">{rs(c["loss_rs_per_lot"]) + " / lot" if c else ("-60%" if sell else "-20%")}</div></div>
 <div><div class="k">Expiry</div><div class="v">{pd.Timestamp(c["expiry"]).strftime("%d %b %Y") if c else "monthly, 20+ days"}</div></div><div><div class="k">Lot size</div><div class="v">{int(c["lot"]) if c else "—"}</div></div></div>
 <div class="tags">{yrs}</div>
-{_details(r, sell)}
+{_details(r, sell)}{truth_box(rid)}
 <div class="why">Today: {e(r["today"])}{" · " + e(c["margin_note"]) if c and c.get("margin_note") else ""}{"" if r["active"] else " · prices above = example if it fires today"}</div>{tl}</article>''')
     o.append("</div>")
     o.append(_s80b80(rep))
@@ -184,7 +222,7 @@ def render(rep):
 <div><div class="k">Break-even NIFTY</div><div class="v">{f'{c["breakeven"]:,.0f}' if c else "—"}</div></div><div><div class="k">Stop-loss</div><div class="v neg">None tested</div></div>
 <div><div class="k">Avg result</div><div class="v pos">+{s.get("short_avg_pts", 10.3):.1f} pts / trade</div></div><div><div class="k">Worst week</div><div class="v neg">{s.get("short_worst_pts", -1738):,.0f} pts</div></div></div>
 <div class="tags"><span class="tag">2019-23: <b>{s.get("short_win_2019_23", 93.0)}%</b></span><span class="tag">2024-26: <b>{s.get("short_win_2024_26", 98.0)}%</b></span><span class="tag">{int(s.get("n", 408))} weeks</span></div>
-<div class="why"><b class="neg">Danger:</b> one bad week (March 2020) lost -1,738 pts ≈ -₹1.1 lakh per lot = about 60 weeks of average profit. Needs margin. Today: {e(r10["today"])}</div></article></div>''')
+{truth_box("LOST-NIFTY")}<div class="why"><b class="neg">Danger:</b> one bad week (March 2020) lost -1,738 pts ≈ -₹1.1 lakh per lot = about 60 weeks of average profit. Needs margin. Today: {e(r10["today"])}</div></article></div>''')
     r11 = next((x for x in rb["rules"] if x["id"] == "I11"), None)
     if r11:
         s3 = r11.get("stats31") or {}
@@ -194,7 +232,7 @@ def render(rep):
 <div><div class="k">When</div><div class="v">10 sessions before monthly expiry</div></div><div><div class="k">Hold</div><div class="v">to expiry</div></div>
 <div><div class="k">Avg result</div><div class="v pos">+{s3.get("short_avg_pct_spot", 0.16):.2f}% of share value</div></div><div><div class="k">Worst trade</div><div class="v neg">{s3.get("short_worst_pct_spot", -30.4):.0f}% of share value</div></div></div>
 <div class="tags"><span class="tag">2019-23: <b>{s3.get("short_win_2019_23", 95.4)}%</b></span><span class="tag">2024-26: <b>{s3.get("short_win_2024_26", 95.0)}%</b></span><span class="tag">{int(s3.get("stocks_positive", 28))}/30 stocks positive</span><span class="tag">{int(s3.get("n", 2337))} trades</span></div>
-<div class="why"><b class="neg">Danger:</b> stock options settle by delivery - if the put is in-the-money near expiry, buy it back before expiry day. Today: {e(r11["today"])}</div></article></div>''')
+{truth_box("I11")}<div class="why"><b class="neg">Danger:</b> stock options settle by delivery - if the put is in-the-money near expiry, buy it back before expiry day. Today: {e(r11["today"])}</div></article></div>''')
     pr = ((rep.get("predict95") or {}).get("value") or {}).get("predictions") or []
     if pr:
         o.append('<div><h2>95% predictions for the next sessions</h2><p class="sub">"Will NOT go beyond this level" — measured on the day\'s low/high, so the level is not even touched. Fitted 2019-22, checked 2023-26.</p></div><div class="cards">')
@@ -253,11 +291,12 @@ def render(rep):
 <div><div class="k">Stop-loss</div><div class="v">{e(r["stop"].split(" - ")[0])}</div></div><div><div class="k">Hold</div><div class="v">{e(r["hold"])}</div></div>
 <div><div class="k">Max profit</div><div class="v pos">{e(r["max_profit"].split(" (")[0])}</div></div><div><div class="k">Max loss</div><div class="v neg">{e(r["max_loss"].split(";")[0])}</div></div></div>
 {f'<div class="why">Contract if it fires: <b>{e(c.get("contract"))}</b> · ask {p2(c.get("ask"))} · {rs(c.get("cost_per_lot"))}/lot</div>' if c else ''}
-{f'<div class="tags"><span class="tag">How often: <b>{e(r["freq"])}</b></span><span class="tag">{e(r["probability"][:150])}</span></div>' if r.get("rare") else ''}
+{f'<div class="tags"><span class="tag">How often: <b>{e(r["freq"])}</b></span><span class="tag">{e(r["probability"][:150])}</span></div>' if r.get("rare") else ''}{truth_box("BUY-80") if r["id"] in ("I2", "I3", "I4", "I12", "I13") else truth_box(r["id"]) if r["id"] in ("I1", "I5", "I6") else ""}
 <div class="why">Today: {e(r["today"])}</div></article>''')
       o.append("</div></div>")
     # ---- forex
     fx = (rep.get("forex") or {}).get("value") or {}
+    o.append(truth_box("FOREX"))
     o.append('<div><h2>Forex (11 pairs)</h2><p class="sub">Tested on 22 years of daily data (2004-2026). Risk-reward 1:1 and 1:2. 99% was not found with RR 1:1 or better.</p></div><div class="cards">')
     if fx.get("firing"):
         for f in fx["firing"]:
