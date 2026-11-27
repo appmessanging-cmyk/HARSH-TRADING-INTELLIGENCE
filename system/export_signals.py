@@ -1,0 +1,57 @@
+"""Compact list of tradable signals for the phone order app (Cloudflare Worker). Written to system/output/signals.json by run.py
+and uploaded to the app's storage by cloud_run.sh. Each item carries the Upstox instrument key so the app can place the order."""
+import json, os, pandas as pd
+
+def _num(x):
+    try: return None if x is None or x != x else float(x)
+    except Exception: return None
+
+def build(rep):
+    out = []; rb = (rep.get("rulebook") or {}).get("value") or {}; s8 = (rep.get("s80b80") or {}).get("value") or {}
+    R = {r["id"]: r for r in rb.get("rules", [])}
+    def add(**k):
+        if k.get("instrument_key"): out.append(k)
+    # +0.80 family
+    for rid, side, tgt, stp, fam in [("I7", "BUY", 0.40, -0.20, "+0.80"), ("I8", "SELL", -0.20, 0.60, "+0.80"), ("I9", "SELL", -0.20, 0.60, "+0.80")]:
+        r = R.get(rid); c = (r or {}).get("contract") or {}
+        if not r or c.get("error"): continue
+        add(id=rid, name=r["name"], family=fam, status="FIRES" if r["active"] else "WAITING", side=side, symbol=c.get("contract"), instrument_key=c.get("instrument_key"), lot=c.get("lot"),
+            price=_num(c.get("entry")), target=_num(c.get("target_price")), stop=_num(c.get("stop_price")), hold_till=c.get("hold_till"), product="D",
+            prob=f"{r.get('prob_pct')}% · avg {r.get('avg_pct'):+.1f}%/trade", today=r.get("today"))
+    # SELL-80 (index and stock contracts) and BUY-80
+    for x in s8.get("sell80", []):
+        cs = [x["contract"]] if isinstance(x.get("contract"), dict) else []
+        cs += [k for k in x.get("contracts", []) or [] if isinstance(k, dict)]
+        for c in cs:
+            if c.get("error"): continue
+            add(id=x["id"], name=f'{x["id"]} · {x["when"]}', family="SELL-80", status=x.get("status"), side="SELL", symbol=c.get("contract"), instrument_key=c.get("instrument_key"), lot=c.get("lot"),
+                price=_num(c.get("sell_at")), target=0.0, stop=None, hold_till="expiry", product="D", prob=f'{min(x["win_a"], x["win_b"]):.0f}%+ won · win:loss {x["rr"]}', today=x.get("today"))
+    for x in s8.get("buy80", []):
+        c = x.get("contract") or {}
+        if isinstance(c, dict) and not c.get("error"):
+            add(id=x["id"], name=f'{x["id"]} · {x["when"]}', family="BUY-80", status=x.get("status"), side="BUY", symbol=c.get("contract"), instrument_key=c.get("instrument_key"), lot=c.get("lot"),
+                price=_num(c.get("ask")), target=None, stop=None, hold_till="expiry", product="D", prob=f'{min(x["win_a"], x["win_b"]):.0f}%+ won · win:loss {x["rr"]}', today=x.get("today"))
+    # rare events and lost strategy
+    for rid in ("I1", "I3", "I4", "I12", "I13", "I10"):
+        r = R.get(rid); c = (r or {}).get("contract") or {}
+        if not r or not isinstance(c, dict) or c.get("error"): continue
+        side = "SELL" if rid == "I10" else "BUY"
+        add(id=rid, name=r["name"], family="RARE" if r.get("rare") else "LOST", status="FIRES" if r["active"] else "WAITING", side=side, symbol=c.get("contract"), instrument_key=c.get("instrument_key"),
+            lot=c.get("lot"), price=_num(c.get("entry") if side == "SELL" else c.get("ask")), target=None, stop=None, hold_till="expiry", product="D", prob=(r.get("probability") or "")[:120], today=r.get("today"))
+    # stock 1:2 plans
+    for h in ((rep.get("pattern_scanner") or {}).get("value") or {}).get("firing", []):
+        p = h.get("rr_plan")
+        if not p or str(h.get("timing", "")).startswith("STALE"): continue
+        add(id=f'S-{h["stock"]}', name=f'{h["stock"]} 1:2 call · {h["pattern"]}', family="STOCK 1:2", status="FIRES", side="BUY", symbol=h.get("contract"), instrument_key=h.get("instrument_key"), lot=h.get("lot"),
+            price=_num(p["buy"]), target=_num(p["sell_at"]), stop=_num(p["stop_at"]), hold_till=p.get("hold_till"), product="D", prob=f'{min(p["win_dev"], p["win_rec"]):.0f}% · avg {p["ev_dev"]:+.1f}%', today=h.get("timing"))
+    seen, uniq = set(), []
+    for o in out:
+        k = (o["id"], o["instrument_key"])
+        if k not in seen: seen.add(k); uniq.append(o)
+    m1 = rep.get("module1_market", {})
+    return dict(generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"),
+                nifty=_num((m1.get("NIFTY") or {}).get("price")), banknifty=_num((m1.get("BANKNIFTY") or {}).get("price")), vix=_num(s8.get("vix")),
+                firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq)
+
+def write(rep, out_dir):
+    d = build(rep); json.dump(d, open(os.path.join(out_dir, "signals.json"), "w"), indent=1, default=str); return d

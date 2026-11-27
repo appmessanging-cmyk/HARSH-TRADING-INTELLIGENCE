@@ -51,7 +51,7 @@ def option_for(key, sym, bucket, live):
         if not ex: return None
         e = ex[0]; js = json.loads(curl(f"https://api.upstox.com/v2/option/chain?instrument_key={urllib.parse.quote(key, safe='')}&expiry_date={e}"))["data"]
         S = js[0]["underlying_spot_price"]; row = min(js, key=lambda r: abs(r["strike_price"] - S)); m = row["call_options"]["market_data"]
-        return dict(contract=f"{sym} {e} {row['strike_price']:.0f} CE", expiry=e, strike=row["strike_price"], spot=S, bid=m.get("bid_price"), ask=m.get("ask_price"), ltp=m.get("ltp"), oi=m.get("oi"), volume=m.get("volume"),
+        return dict(contract=f"{sym} {e} {row['strike_price']:.0f} CE", expiry=e, strike=row["strike_price"], spot=S, bid=m.get("bid_price"), ask=m.get("ask_price"), ltp=m.get("ltp"), oi=m.get("oi"), volume=m.get("volume"), instrument_key=row["call_options"].get("instrument_key"),
                     lot=int(json.loads(curl(f"https://api.upstox.com/v2/option/contract?instrument_key={urllib.parse.quote(key, safe='')}"))["data"][0]["lot_size"]))
     except Exception as e_: return dict(error=str(e_)[:120])
 _AG = pd.read_csv(common.ROOT + "research/results/h24_intraday_agreement.csv") if os.path.exists(common.ROOT + "research/results/h24_intraday_agreement.csv") else pd.DataFrame()
@@ -113,7 +113,7 @@ def scan(live=False, refresh=True):
             if oc and not oc.get("error") and oc.get("ask"):
                 hold_till = oc["expiry"] if str(r["hold"]) == "to expiry" else str(min(pd.Timestamp(oc["expiry"]), pd.Timestamp(r["date"]) + pd.offsets.BDay(int(r["hold"]))).date())
                 r.update(contract=oc["contract"], expiry=oc["expiry"], strike=oc["strike"], hold_till=hold_till, entry_ask=oc["ask"], target_price=round(oc["ask"] * (1 + r["target_pct"] / 100), 2), max_loss_rs_per_lot=round(oc["ask"] * oc["lot"]),
-                         target_profit_rs_per_lot=round(oc["ask"] * r["target_pct"] / 100 * oc["lot"]), lot=oc["lot"], oi=oc["oi"])
+                         target_profit_rs_per_lot=round(oc["ask"] * r["target_pct"] / 100 * oc["lot"]), lot=oc["lot"], oi=oc["oi"], instrument_key=oc.get("instrument_key"))
                 pl = RRPLAN.get(r["pattern"])
                 if pl and r["expiry_bucket"].startswith("FAR"):
                     a = oc["ask"]; r["rr_plan"] = dict(pl, buy=a, sell_at=round(a * (1 + pl["target_pct"] / 100), 2), stop_at=round(a * (1 - pl["stop_pct"] / 100), 2),

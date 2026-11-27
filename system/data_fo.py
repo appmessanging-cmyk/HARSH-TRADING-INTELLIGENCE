@@ -55,7 +55,7 @@ def live_chain(u, expiry):
             m = r[side]["market_data"]; bid, ask = m.get("bid_price") or np.nan, m.get("ask_price") or np.nan
             mid = (bid + ask) / 2 if bid and ask and bid > 0 and ask > 0 else m.get("ltp")
             rows.append(dict(date=t, sym=u, expiry=e, strike=r["strike_price"], type=typ, px=mid, ltp=m.get("ltp"), bid=bid, ask=ask,
-                             contracts=m.get("volume", 0), oi=m.get("oi", 0), chg_oi=(m.get("oi", 0) or 0) - (m.get("prev_oi", 0) or 0), S=r["underlying_spot_price"]))
+                             contracts=m.get("volume", 0), oi=m.get("oi", 0), chg_oi=(m.get("oi", 0) or 0) - (m.get("prev_oi", 0) or 0), S=r["underlying_spot_price"], instrument_key=r[side].get("instrument_key")))
     ch = pd.DataFrame(rows)
     if ch.empty: return ch
     T = max((e - t).days, 0.5) / 365; ch["T"] = T

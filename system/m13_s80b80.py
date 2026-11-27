@@ -49,7 +49,7 @@ def _index_contract(u, expiry, otm_pct, typ="PE"):
         K = S0 * (1 - otm_pct / 100) if typ == "PE" else S0 * (1 + otm_pct / 100); r = c.iloc[(c.strike - K).abs().argmin()]
         L = common.lot(u, pd.Timestamp.today()); b = float(r.bid)
         return dict(contract=f"{u} {pd.Timestamp(expiry).date()} {r.strike:.0f} {'PUT' if typ == 'PE' else 'CALL'}", expiry=str(pd.Timestamp(expiry).date()), strike=float(r.strike), spot=S0,
-                    sell_at=b, lot=int(L), receive_rs=round(b * L), breakeven=round(float(r.strike) - b, 1) if typ == "PE" else round(float(r.strike) + b, 1))
+                    sell_at=b, lot=int(L), receive_rs=round(b * L), instrument_key=r.get("instrument_key"), breakeven=round(float(r.strike) - b, 1) if typ == "PE" else round(float(r.strike) + b, 1))
     except Exception as e: return dict(error=str(e)[:100])
 
 def _stock_contract(sym, key, expiry, otm_pct, typ):
@@ -59,7 +59,7 @@ def _stock_contract(sym, key, expiry, otm_pct, typ):
         row = min(js, key=lambda r: abs(r["strike_price"] - K)); side = "put_options" if typ == "PE" else "call_options"; m = row[side]["market_data"]
         lot = int(json.loads(common.curl(f"https://api.upstox.com/v2/option/contract?instrument_key={urllib.parse.quote(key, safe='')}&expiry_date={expiry}"))["data"][0]["lot_size"])
         b = m.get("bid_price") or 0
-        return dict(contract=f"{sym} {expiry} {row['strike_price']:.0f} {'PUT' if typ == 'PE' else 'CALL'}", strike=row["strike_price"], spot=S0, sell_at=b, lot=lot, receive_rs=round(b * lot), oi=m.get("oi"))
+        return dict(contract=f"{sym} {expiry} {row['strike_price']:.0f} {'PUT' if typ == 'PE' else 'CALL'}", strike=row["strike_price"], spot=S0, sell_at=b, lot=lot, receive_rs=round(b * lot), oi=m.get("oi"), instrument_key=row[side].get("instrument_key"))
     except Exception as e: return dict(error=str(e)[:100])
 
 def build(spot, live):

@@ -1,0 +1,217 @@
+// Harsh_Trading_Intelligence phone app (Cloudflare Worker, no server, no laptop).
+// Signals: uploaded by the hourly cloud run into KV key "signals".
+// Orders: placed on the user's own Upstox account with a daily Upstox login (OAuth). Default mode is PAPER (nothing is sent).
+// Secrets (set by the owner in the Cloudflare dashboard, never in code): APP_PIN, UPSTOX_API_KEY, UPSTOX_API_SECRET.
+// KV binding: KV.
+
+const DASH = "https://claude.ai/artifact/YQkGPV1JjRnhMay622NsD6";
+const HFT = "https://api-hft.upstox.com", API = "https://api.upstox.com";
+
+const enc = new TextEncoder();
+async function hmac(key, msg) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const s = await crypto.subtle.sign("HMAC", k, enc.encode(msg));
+  return [...new Uint8Array(s)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function cookies(req) { const o = {}; (req.headers.get("Cookie") || "").split(";").forEach(c => { const i = c.indexOf("="); if (i > 0) o[c.slice(0, i).trim()] = c.slice(i + 1).trim(); }); return o; }
+async function authed(req, env) {
+  if (!env.APP_PIN) return false;
+  const c = cookies(req).hti; if (!c) return false;
+  const [exp, sig] = c.split("."); if (!exp || Date.now() > Number(exp)) return false;
+  return sig === await hmac(env.APP_PIN, "hti|" + exp);
+}
+const J = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+const istDate = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+
+async function getJSON(env, key, dflt) { try { const v = await env.KV.get(key); return v ? JSON.parse(v) : dflt; } catch { return dflt; } }
+async function settings(env) { return Object.assign({ mode: "PAPER", max_lots: 1, max_orders_per_day: 5 }, await getJSON(env, "settings", {})); }
+async function token(env) { const t = await getJSON(env, "upstox_token", null); return t && t.exp > Date.now() ? t : null; }
+async function upstox(env, method, url, body) {
+  const t = await token(env); if (!t) throw new Error("Upstox not logged in today. Tap 'Login with Upstox'.");
+  const r = await fetch(url, { method, headers: { Authorization: "Bearer " + t.access_token, Accept: "application/json", "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(() => ({})); if (!r.ok || d.status === "error") throw new Error((d.errors && d.errors[0] && (d.errors[0].message || d.errors[0].errorCode)) || ("Upstox HTTP " + r.status));
+  return d;
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url); const p = url.pathname;
+    if (p === "/manifest.json") return J({ name: "Harsh_Trading_Intelligence", short_name: "HTI", start_url: "/", display: "standalone", background_color: "#14213d", theme_color: "#14213d",
+      icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }] });
+    if (p === "/icon.svg") return new Response(ICON, { headers: { "content-type": "image/svg+xml" } });
+    if (!env.APP_PIN || !env.UPSTOX_API_KEY || !env.UPSTOX_API_SECRET) {
+      if (p === "/") return new Response(page(SETUP), { headers: { "content-type": "text/html; charset=utf-8" } });
+    }
+    if (p === "/pin" && req.method === "POST") {
+      const f = await req.formData(); if (String(f.get("pin") || "") !== String(env.APP_PIN || "\u0000")) return new Response(page(PINPAGE.replace("{{ERR}}", '<div class="err">Wrong PIN</div>')), { status: 401, headers: { "content-type": "text/html; charset=utf-8" } });
+      const exp = Date.now() + 30 * 864e5; const sig = await hmac(env.APP_PIN, "hti|" + exp);
+      return new Response(null, { status: 302, headers: { Location: "/", "Set-Cookie": `hti=${exp}.${sig}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax` } });
+    }
+    if (!(await authed(req, env))) {
+      if (p.startsWith("/api/")) return J({ error: "Enter your PIN again." }, 401);
+      return new Response(page(PINPAGE.replace("{{ERR}}", "")), { headers: { "content-type": "text/html; charset=utf-8" } });
+    }
+    const redirect = url.origin + "/upstox/callback";
+    if (p === "/upstox/login") {
+      const state = crypto.randomUUID(); await env.KV.put("oauth_state", state, { expirationTtl: 900 });
+      return Response.redirect(`${API}/v2/login/authorization/dialog?response_type=code&client_id=${encodeURIComponent(env.UPSTOX_API_KEY)}&redirect_uri=${encodeURIComponent(redirect)}&state=${state}`, 302);
+    }
+    if (p === "/upstox/callback") {
+      const st = await env.KV.get("oauth_state"); if (!st || st !== url.searchParams.get("state")) return new Response("Login link expired. Go back and tap Login with Upstox again.", { status: 400 });
+      const body = new URLSearchParams({ code: url.searchParams.get("code") || "", client_id: env.UPSTOX_API_KEY, client_secret: env.UPSTOX_API_SECRET, redirect_uri: redirect, grant_type: "authorization_code" });
+      const r = await fetch(`${API}/v2/login/authorization/token`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" }, body });
+      const d = await r.json().catch(() => ({}));
+      if (!d.access_token) return new Response("Upstox login failed: " + JSON.stringify(d.errors || d).slice(0, 300), { status: 400 });
+      // Upstox tokens expire at 3:30 AM IST the next day
+      const now = new Date(Date.now() + 5.5 * 3600e3); const exp = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + (now.getUTCHours() >= 3 ? 1 : 0), 3, 30) - 5.5 * 3600e3;
+      await env.KV.put("upstox_token", JSON.stringify({ access_token: d.access_token, user: d.user_name || d.user_id || "", exp }));
+      return Response.redirect(url.origin + "/#orders", 302);
+    }
+    if (p === "/upstox/logout" && req.method === "POST") { await env.KV.delete("upstox_token"); return J({ ok: true }); }
+    if (p === "/api/state") {
+      const t = await token(env); const s = await settings(env); const paper = (await getJSON(env, "paper_orders", [])).filter(o => o.date === istDate());
+      const sig = await getJSON(env, "signals", { signals: [] }); const today = await getJSON(env, "count_" + istDate(), 0);
+      return J({ signals: sig, settings: s, upstox: t ? { connected: true, user: t.user } : { connected: false }, paper_today: paper, live_orders_today: today, dashboard: DASH });
+    }
+    if (p === "/api/settings" && req.method === "POST") {
+      const b = await req.json(); const s = await settings(env);
+      if (b.mode === "LIVE") { if (b.confirm !== "LIVE" || String(b.pin) !== String(env.APP_PIN)) return J({ error: "To switch to LIVE type LIVE and your PIN." }, 400); s.mode = "LIVE"; }
+      if (b.mode === "PAPER") s.mode = "PAPER";
+      if (b.max_lots) s.max_lots = Math.max(1, Math.min(10, Number(b.max_lots) | 0));
+      if (b.max_orders_per_day) s.max_orders_per_day = Math.max(1, Math.min(20, Number(b.max_orders_per_day) | 0));
+      await env.KV.put("settings", JSON.stringify(s)); return J(s);
+    }
+    if (p === "/api/ltp") {
+      try { const d = await upstox(env, "GET", `${API}/v3/market-quote/ltp?instrument_key=${encodeURIComponent(url.searchParams.get("key"))}`); const v = Object.values(d.data || {})[0]; return J({ ltp: v ? v.last_price : null }); }
+      catch (e) { return J({ ltp: null, error: e.message }); }
+    }
+    if (p === "/api/order" && req.method === "POST") {
+      const b = await req.json(); const s = await settings(env);
+      const lots = Number(b.lots) | 0, lot = Number(b.lot) | 0, price = Math.round(Number(b.price) * 20) / 20;
+      if (!b.instrument_key || !lot || lots < 1 || !(price > 0) || !["BUY", "SELL"].includes(b.side)) return J({ error: "Order details are incomplete." }, 400);
+      if (lots > s.max_lots) return J({ error: `Limit is ${s.max_lots} lot(s) per order (change it in Settings).` }, 400);
+      const rec = { id: "P" + Date.now(), date: istDate(), time: new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(11, 19), symbol: b.symbol, side: b.side, lots, qty: lots * lot, price, strategy: b.strategy, target: b.target, stop: b.stop, instrument_key: b.instrument_key };
+      if (s.mode !== "LIVE") {
+        const all = await getJSON(env, "paper_orders", []); all.unshift(Object.assign(rec, { status: "PAPER - not sent" })); await env.KV.put("paper_orders", JSON.stringify(all.slice(0, 300)));
+        return J({ ok: true, paper: true, order: rec });
+      }
+      const cnt = await getJSON(env, "count_" + istDate(), 0); if (cnt >= s.max_orders_per_day) return J({ error: `Daily limit of ${s.max_orders_per_day} live orders reached.` }, 400);
+      try {
+        const d = await upstox(env, "POST", `${HFT}/v2/order/place`, { quantity: lots * lot, product: "D", validity: "DAY", price, tag: "HTI", instrument_token: b.instrument_key, order_type: "LIMIT", transaction_type: b.side, disclosed_quantity: 0, trigger_price: 0, is_amo: false });
+        await env.KV.put("count_" + istDate(), JSON.stringify(cnt + 1), { expirationTtl: 172800 });
+        const meta = await getJSON(env, "order_meta", {}); const oid = (d.data && (d.data.order_id || (d.data.order_ids || [])[0])) || "";
+        meta[oid] = { strategy: b.strategy, target: b.target, stop: b.stop }; await env.KV.put("order_meta", JSON.stringify(meta));
+        return J({ ok: true, paper: false, order_id: oid });
+      } catch (e) { return J({ error: e.message }, 400); }
+    }
+    if (p === "/api/orders") {
+      const paper = (await getJSON(env, "paper_orders", [])).slice(0, 50); let live = [], err = null;
+      try { const d = await upstox(env, "GET", `${API}/v2/order/retrieve-all`); live = (d.data || []).filter(o => o.tag === "HTI" || true).map(o => ({ order_id: o.order_id, symbol: o.trading_symbol, side: o.transaction_type, qty: o.quantity, filled: o.filled_quantity, price: o.price, avg: o.average_price, status: o.status, msg: o.status_message, time: o.order_timestamp, tag: o.tag })); }
+      catch (e) { err = e.message; }
+      return J({ live, paper, live_error: err, meta: await getJSON(env, "order_meta", {}) });
+    }
+    if (p === "/api/order/history") {
+      try { const d = await upstox(env, "GET", `${API}/v2/order/history?order_id=${encodeURIComponent(url.searchParams.get("id"))}`); return J({ steps: (d.data || []).map(o => ({ status: o.status, time: o.order_timestamp || o.exchange_timestamp, msg: o.status_message, filled: o.filled_quantity, avg: o.average_price })) }); }
+      catch (e) { return J({ error: e.message }, 400); }
+    }
+    if (p === "/api/order/cancel" && req.method === "POST") {
+      const b = await req.json();
+      try { await upstox(env, "DELETE", `${HFT}/v2/order/cancel?order_id=${encodeURIComponent(b.order_id)}`); return J({ ok: true }); } catch (e) { return J({ error: e.message }, 400); }
+    }
+    if (p === "/") return new Response(page(APP), { headers: { "content-type": "text/html; charset=utf-8" } });
+    return new Response("Not found", { status: 404 });
+  }
+};
+
+const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14213d"/><rect x="12" y="34" width="7" height="18" rx="2" fill="#ffb703"/><rect x="23" y="22" width="7" height="30" rx="2" fill="#2ec4b6"/><rect x="34" y="28" width="7" height="24" rx="2" fill="#ffb703"/><rect x="45" y="12" width="7" height="40" rx="2" fill="#2ec4b6"/></svg>`;
+
+function page(body) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Harsh_Trading_Intelligence</title><meta name="theme-color" content="#14213d"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#14213d;--mut:#5d6884;--line:#e2e6f0;--brand:#14213d;--g:#0a9b6b;--gbg:#e2f6ee;--r:#d8433a;--rbg:#fde9e7;--a:#b86e00;--abg:#fff1d6;--v:#5a46d8;--vbg:#ece9ff;--o:#e07b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0c111c;--card:#121a2b;--ink:#e8ecf8;--mut:#9aa5c2;--line:#26304a;--brand:#0b1428;--g:#3ddc9f;--gbg:#0f3327;--r:#ff7d74;--rbg:#3c1714;--a:#ffbe4d;--abg:#3a2a0b;--v:#a596ff;--vbg:#231d4d;--o:#ffad4a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+header{background:var(--brand);color:#f5f7ff;padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));position:sticky;top:0;z-index:5}
+header h1{font:700 1.2rem "Space Grotesk",sans-serif;margin:0}header small{opacity:.75}
+.mode{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font:700 .72rem Inter;letter-spacing:.05em}.PAPER{background:#ffd166;color:#3a2a0b}.LIVE{background:#ff5d5d;color:#fff}
+nav{display:flex;gap:6px;margin-top:10px}nav button{flex:1;border:0;border-radius:10px;padding:9px 4px;background:rgba(255,255,255,.1);color:#fff;font:600 .9rem Inter}nav button.on{background:#ffd166;color:#14213d}
+main{padding:14px max(16px,env(safe-area-inset-right,0px)) 90px max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{font:700 .72rem Inter;padding:4px 9px;border-radius:8px;letter-spacing:.03em}.FIRES{background:var(--gbg);color:var(--g)}.WAITING{background:var(--abg);color:var(--a)}
+.fam{font:700 .72rem Inter;color:#fff;background:var(--v);padding:3px 9px;border-radius:999px}
+.sym{font:700 1.02rem "Space Grotesk",sans-serif}.k{color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}.v{font-weight:600}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mut{color:var(--mut);font-size:.84rem}
+.btn{border:0;border-radius:12px;padding:12px;font:700 .95rem Inter;width:100%}.buy{background:var(--g);color:#fff}.sell{background:var(--r);color:#fff}.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.prim{background:var(--brand);color:#ffd166}
+.sheet{position:fixed;inset:auto 0 0 0;background:var(--card);border-radius:20px 20px 0 0;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -10px 40px rgba(0,0,0,.25);display:grid;gap:10px;z-index:9;max-height:88vh;overflow:auto}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:8}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 1rem Inter}
+.step{display:flex;gap:8px;align-items:center}.step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 1.2rem Inter}
+.ok{background:var(--gbg);color:var(--g);padding:10px;border-radius:10px}.err{background:var(--rbg);color:var(--r);padding:10px;border-radius:10px}
+.tl{border-left:3px solid var(--line);padding-left:12px;display:grid;gap:6px}
+a{color:var(--v)}[hidden]{display:none!important}
+</style></head><body>${body}</body></html>`;
+}
+
+const SETUP = `<header><h1>Harsh_Trading_Intelligence</h1><small>Setup needed</small></header><main><div class="card"><b>Almost ready.</b>
+<p class="mut">Add three secrets in Cloudflare: Workers &amp; Pages → <b>hti</b> → Settings → Variables and Secrets → Add (type: Secret):</p>
+<p><b>APP_PIN</b> – a 6-digit PIN you choose<br><b>UPSTOX_API_KEY</b> and <b>UPSTOX_API_SECRET</b> – from your Upstox developer app</p>
+<p class="mut">In the Upstox developer app set the Redirect URL to: <b>https://hti.harshti.workers.dev/upstox/callback</b></p></div></main>`;
+
+const PINPAGE = `<header><h1>Harsh_Trading_Intelligence</h1><small>Enter your PIN</small></header><main><form class="card" method="post" action="/pin">
+<label class="k" for="pin">PIN</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+{{ERR}}<button class="btn prim" type="submit">Open</button></form></main>`;
+
+const APP = `<header><div class="row"><h1>Harsh_Trading_Intelligence</h1><span id="mode" class="mode PAPER">PAPER</span></div><small id="sub">loading…</small>
+<nav><button data-t="signals" class="on">Signals</button><button data-t="orders">Orders</button><button data-t="settings">Settings</button></nav></header>
+<main id="m"></main><div id="dim" class="dim" hidden></div><div id="sheet" class="sheet" hidden></div>
+<script>
+let S=null, tab=(location.hash||"#signals").slice(1), timer=null;
+const $=s=>document.querySelector(s), esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])), rs=x=>x==null?"—":"₹"+Number(x).toLocaleString("en-IN",{maximumFractionDigits:2});
+async function api(p,b){const r=await fetch(p,b?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}:{});const d=await r.json().catch(()=>({error:"Network error"}));if(r.status===401)location.reload();return d}
+async function load(){S=await api("/api/state");$("#mode").textContent=S.settings.mode;$("#mode").className="mode "+S.settings.mode;
+ const g=S.signals||{};$("#sub").textContent=(g.generated_at?"Signals "+g.generated_at:"No signals uploaded yet")+" · NIFTY "+(g.nifty?Math.round(g.nifty).toLocaleString("en-IN"):"—")+" · VIX "+(g.vix??"—");render()}
+function setTab(t){tab=t;location.hash=t;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));clearInterval(timer);render();if(t==="orders")timer=setInterval(()=>tab==="orders"&&render(),15000)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+function up(){return S.upstox.connected?'<div class="ok">Upstox connected'+(S.upstox.user?" ("+esc(S.upstox.user)+")":"")+'</div>':'<a class="btn prim" style="display:block;text-align:center;text-decoration:none" href="/upstox/login">Login with Upstox (daily)</a>'}
+async function render(){const m=$("#m");
+ if(tab==="signals"){const L=(S.signals.signals||[]).slice().sort((a,b)=>(a.status==="FIRES"?0:1)-(b.status==="FIRES"?0:1));
+  m.innerHTML=up()+'<div class="card"><div class="row"><b>'+(S.signals.firing||0)+' firing now</b><a href="'+S.dashboard+'" target="_blank" rel="noopener">Full dashboard ↗</a></div><span class="mut">Waiting cards show the contract that would be traded. Order only what fires, at 3:15-3:25 PM for closing-data rules.</span></div>'+
+  (L.length?L.map((s,i)=>'<div class="card"><div class="row"><span class="fam">'+esc(s.family)+'</span><span class="pill '+esc(s.status)+'">'+(s.status==="FIRES"?"SIGNAL NOW":esc(s.status))+'</span></div>'+
+  '<div class="sym">'+esc(s.side)+' · '+esc(s.symbol)+'</div><div class="mut">'+esc(s.name)+'</div>'+
+  '<div class="g3"><div><div class="k">Price</div><div class="v">'+rs(s.price)+'</div></div><div><div class="k">Target</div><div class="v" style="color:var(--g)">'+(s.target==null?"expiry":s.target===0?"expire":rs(s.target))+'</div></div><div><div class="k">Stop</div><div class="v" style="color:var(--r)">'+(s.stop==null?"none":rs(s.stop))+'</div></div></div>'+
+  '<div class="mut">'+esc(s.prob)+' · lot '+esc(s.lot)+' · hold '+esc(s.hold_till)+'</div><div class="mut">'+esc(s.today||"")+'</div>'+
+  '<button class="btn '+(s.side==="BUY"?"buy":"sell")+'" onclick="ord('+i+')">'+(s.side==="BUY"?"Buy":"Sell")+' this '+(s.status==="FIRES"?"":"(not firing)")+'</button></div>').join(""):'<div class="card">No signals yet. The hourly cloud update uploads them on market days.</div>');
+  window._L=L}
+ if(tab==="orders"){m.innerHTML=up()+'<div class="card mut">Loading orders…</div>';const d=await api("/api/orders");
+  const live=(d.live||[]).map(o=>'<div class="card" onclick="track(\\''+esc(o.order_id)+'\\')"><div class="row"><span class="sym">'+esc(o.side)+' '+esc(o.symbol)+'</span><span class="pill '+(/complete/i.test(o.status)?"FIRES":"WAITING")+'">'+esc(o.status)+'</span></div><div class="mut">Qty '+o.qty+' · filled '+o.filled+' · price '+rs(o.price)+' · avg '+rs(o.avg)+' · '+esc(o.time)+'</div>'+(o.msg?'<div class="mut">'+esc(o.msg)+'</div>':"")+'<div class="mut">Tap to track</div></div>').join("");
+  const pap=(d.paper||[]).map(o=>'<div class="card"><div class="row"><span class="sym">'+esc(o.side)+' '+esc(o.symbol)+'</span><span class="pill WAITING">PAPER</span></div><div class="mut">'+esc(o.date)+' '+esc(o.time)+' · '+o.lots+' lot(s) = '+o.qty+' · '+rs(o.price)+' · '+esc(o.strategy)+'</div><div class="mut">Target '+(o.target==null?"expiry":rs(o.target))+' · stop '+(o.stop==null?"none":rs(o.stop))+'</div></div>').join("");
+  m.innerHTML=up()+'<div class="row"><b>Upstox orders today</b><button class="btn ghost" style="width:auto;padding:6px 12px" onclick="render()">Refresh</button></div>'+(d.live_error?'<div class="mut">'+esc(d.live_error)+'</div>':(live||'<div class="card mut">No Upstox orders today.</div>'))+'<b>Paper orders</b>'+(pap||'<div class="card mut">None yet.</div>')}
+ if(tab==="settings"){const s=S.settings;m.innerHTML=up()+'<div class="card"><b>Mode: '+s.mode+'</b><span class="mut">PAPER records orders here and sends nothing. LIVE sends real orders to your Upstox account.</span>'+
+  (s.mode==="PAPER"?'<label class="k" for="cf">Type LIVE</label><input id="cf" autocomplete="off"><label class="k" for="pn">PIN</label><input id="pn" type="password" inputmode="numeric"><button class="btn sell" onclick="setMode(\\'LIVE\\')">Switch to LIVE</button>':'<button class="btn prim" onclick="setMode(\\'PAPER\\')">Back to PAPER</button>')+'<div id="se"></div></div>'+
+  '<div class="card"><label class="k" for="ml">Max lots per order</label><input id="ml" type="number" min="1" max="10" value="'+s.max_lots+'"><label class="k" for="mo">Max live orders per day</label><input id="mo" type="number" min="1" max="20" value="'+s.max_orders_per_day+'"><button class="btn prim" onclick="saveLim()">Save limits</button></div>'+
+  (S.upstox.connected?'<button class="btn ghost" onclick="api(\\'/upstox/logout\\',{}).then(load)">Log out of Upstox</button>':"")+'<div class="card mut">Research results are history, not a promise. Selling options needs margin and can lose more than shown. Nothing here is personalised advice.</div>'}
+}
+async function setMode(md){const b={mode:md};if(md==="LIVE"){b.confirm=$("#cf").value.trim();b.pin=$("#pn").value}const d=await api("/api/settings",b);if(d.error){$("#se").innerHTML='<div class="err">'+esc(d.error)+'</div>';return}load()}
+async function saveLim(){await api("/api/settings",{max_lots:$("#ml").value,max_orders_per_day:$("#mo").value});load()}
+function close(){$("#sheet").hidden=true;$("#dim").hidden=true}$("#dim").onclick=close;
+async function ord(i){const s=window._L[i];let lots=1;const sh=$("#sheet");$("#dim").hidden=false;sh.hidden=false;
+ sh.innerHTML='<div class="row"><b>'+esc(s.side)+' · '+esc(s.symbol)+'</b><span class="mode '+S.settings.mode+'">'+S.settings.mode+'</span></div><div class="mut">'+esc(s.name)+'</div>'+
+ '<label class="k">Lots (lot = '+s.lot+')</label><div class="step"><button id="mi">−</button><input id="lt" value="1" inputmode="numeric" style="text-align:center"><button id="pl">+</button></div>'+
+ '<label class="k" for="px">Limit price</label><input id="px" inputmode="decimal" value="'+(s.price??"")+'"><div class="mut" id="lp">Live price: tap refresh</div><button class="btn ghost" id="rf">Refresh live price</button>'+
+ '<div class="card" id="sum"></div>'+(s.status!=="FIRES"?'<div class="err">This signal is NOT firing now.</div>':"")+
+ '<button class="btn '+(s.side==="BUY"?"buy":"sell")+'" id="go">Confirm '+(S.settings.mode==="LIVE"?"REAL ":"paper ")+esc(s.side)+'</button><button class="btn ghost" onclick="close()">Cancel</button><div id="res"></div>';
+ const upd=()=>{lots=Math.max(1,parseInt($("#lt").value)||1);$("#lt").value=lots;const q=lots*s.lot,px=parseFloat($("#px").value)||0;$("#sum").innerHTML='<div class="row"><span>Quantity</span><b>'+q+'</b></div><div class="row"><span>'+(s.side==="BUY"?"You pay":"You receive")+'</span><b>'+rs(q*px)+'</b></div><div class="row"><span>Target / stop</span><b>'+(s.target==null?"expiry":s.target===0?"expire":rs(s.target))+' / '+(s.stop==null?"none":rs(s.stop))+'</b></div>'};
+ $("#mi").onclick=()=>{$("#lt").value=Math.max(1,lots-1);upd()};$("#pl").onclick=()=>{$("#lt").value=lots+1;upd()};$("#lt").oninput=upd;$("#px").oninput=upd;upd();
+ $("#rf").onclick=async()=>{const d=await api("/api/ltp?key="+encodeURIComponent(s.instrument_key));$("#lp").textContent=d.ltp!=null?"Live price: ₹"+d.ltp:(d.error||"Live price unavailable")};
+ $("#go").onclick=async()=>{$("#go").disabled=true;const d=await api("/api/order",{instrument_key:s.instrument_key,symbol:s.symbol,side:s.side,lots,lot:s.lot,price:parseFloat($("#px").value),strategy:s.id,target:s.target,stop:s.stop});
+  $("#res").innerHTML=d.error?'<div class="err">'+esc(d.error)+'</div>':'<div class="ok">'+(d.paper?"Paper order saved (nothing sent).":"Sent to Upstox. Order id "+esc(d.order_id))+'</div>';$("#go").disabled=!!d.ok;if(d.ok)setTimeout(()=>{close();setTab("orders")},1200)}}
+async function track(id){const sh=$("#sheet");$("#dim").hidden=false;sh.hidden=false;sh.innerHTML='<b>Tracking '+esc(id)+'</b><div class="mut">Loading…</div>';
+ const d=await api("/api/order/history?id="+encodeURIComponent(id));const open=(d.steps||[]).length&&!/complete|cancel|reject/i.test(d.steps[d.steps.length-1].status);
+ sh.innerHTML='<b>Order '+esc(id)+'</b>'+(d.error?'<div class="err">'+esc(d.error)+'</div>':'<div class="tl">'+(d.steps||[]).map(x=>'<div><b>'+esc(x.status)+'</b> <span class="mut">'+esc(x.time)+(x.filled?' · filled '+x.filled+' @ '+rs(x.avg):'')+'</span>'+(x.msg?'<div class="mut">'+esc(x.msg)+'</div>':'')+'</div>').join("")+'</div>')+
+ (open?'<button class="btn sell" id="cx">Cancel this order</button>':'')+'<button class="btn ghost" onclick="track(\\''+esc(id)+'\\')">Refresh</button><button class="btn ghost" onclick="close()">Close</button><div id="cr"></div>';
+ if(open)$("#cx").onclick=async()=>{const r=await api("/api/order/cancel",{order_id:id});$("#cr").innerHTML=r.error?'<div class="err">'+esc(r.error)+'</div>':'<div class="ok">Cancel sent.</div>'}}
+load().then(()=>setTab(tab));
+</script>`;

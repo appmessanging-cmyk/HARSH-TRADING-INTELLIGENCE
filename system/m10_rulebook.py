@@ -25,7 +25,7 @@ def _contract(u, days_target, strike_pct, live, iv, allowed_months=None, kind="C
         e, ch, S, r = best; T = (pd.Timestamp(e) - t).days / 365
         fair = float(_bs(S, r.strike, T, iv)) if kind == "CE" else None; ask = float(r.ask) if r.ask == r.ask and r.ask > 0 else float(r.px)
         return dict(contract=f"{u} {e} {r.strike:.0f} {kind}", expiry=e, days_to_expiry=(pd.Timestamp(e) - t).days, strike=float(r.strike), spot=S, ask=ask, bid=float(r.bid) if r.bid == r.bid else None,
-                    fair_model=round(fair, 1) if fair else None, ask_over_fair=round(ask / fair, 3) if fair else None, lot=L, cost_per_lot=round(ask * L), oi=float(r.oi), spread_pct=round(float(r.spread_pct), 2) if r.spread_pct == r.spread_pct else None)
+                    fair_model=round(fair, 1) if fair else None, ask_over_fair=round(ask / fair, 3) if fair else None, lot=L, cost_per_lot=round(ask * L), oi=float(r.oi), instrument_key=r.get("instrument_key"), spread_pct=round(float(r.spread_pct), 2) if r.spread_pct == r.spread_pct else None)
     except Exception as e_: return dict(error=str(e_)[:100])
 def build(spot, m1s, crash, patterns, dec, live):
     import s2_common as S2
