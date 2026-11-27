@@ -1,0 +1,9 @@
+{"id": "H-2026-11-27-19", "registered_at": "before computing",
+ "question": "Which exact 'crash' definition, horizon and strike make buying a Nifty/BankNifty call reach >= 90% profit, counted per crash EPISODE (one trade per crash), and does it survive overpriced options (ratio model)?",
+ "crash_definitions": ["Nifty drawdown from 52-week high <= -10/-15/-20/-25/-30% (first day of the episode)", "India VIX close >= 20/25/30/35/40 (first day of the episode)", "Nifty -10% in 20 sessions", "drawdown <= -15% AND VIX >= 25", "drawdown <= -20% AND VIX >= 30"],
+ "episode_rule": "a new episode starts only after the condition has been off for 60 calendar days",
+ "trade": "buy CALL with strike 80/85/90/95/100% of spot, expiry 30/60/90/120/150/180/215/255/365/500 days, hold to expiry (model-priced Black-Scholes, IV = VIX (Nifty) or 1.25 x VIX (BankNifty), r 6.5%)",
+ "mispricing_ratio": "entry premium x 1.0 / 1.25 / 1.5 / 2.0 / 3.0 (user: illiquid long options can trade far above fair value)",
+ "data": "NIFTY 2005-2026 (VIX from 2009), BANKNIFTY; episodes whose expiry is beyond the data end are excluded",
+ "report": "episode win rate, number of episodes, average and worst return, every episode listed for the best rules",
+ "no_changes_allowed": true}

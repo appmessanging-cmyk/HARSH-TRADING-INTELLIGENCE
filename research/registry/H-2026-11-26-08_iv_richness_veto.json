@@ -1,0 +1,10 @@
+{
+ "id": "H-2026-11-26-08",
+ "registered_at": "2026-11-26, before any forward observation",
+ "type": "forward test of an intuitive veto that failed on historical data (user's design principle: big move likely + IV expensive -> long straddle may still be NO TRADE)",
+ "hypothesis": "On BANKNIFTY monthly straddle entry days, trades entered when IV30 > C2 forecast + 2 vol pts earn less (net of realistic costs) than trades entered when IV30 <= forecast + 2.",
+ "history": "Contradicted in 2016-2026 data (cheap-IV-only filter: +19,919 -> -2,548 pts), so NOT used for decisions now.",
+ "evaluation": "forward ledger only (guard.assert_forward_only), shadow P&L of every straddle candidate recorded daily; review after >= 24 monthly entry observations across NIFTY and BANKNIFTY",
+ "pass_rule": "rich-IV group mean net P&L < cheap/fair group by a bootstrap p < 0.05 -> the veto becomes an active decision rule; otherwise it stays display-only",
+ "no_changes_allowed": true
+}

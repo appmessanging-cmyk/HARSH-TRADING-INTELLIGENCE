@@ -1,0 +1,65 @@
+{
+ "id": "H-2026-11-26-03",
+ "registered_at": "2026-11-26, before computing",
+ "type": "validation of a system output (EV after costs and probability of profit shown on the decision card)",
+ "hypothesis": "For monthly ATM long straddles (NIFTY, BANKNIFTY), the system's predicted EV after costs (C2 vol forecast fitted only on data before entry x empirical |z| distribution - premium - realistic costs) ranks realised P&L: trades with predicted EV > 0 earn more than trades with predicted EV <= 0, and their mean realised P&L after costs is > 0.",
+ "secondary": "Predicted probability of profit is calibrated (Brier score better than constant base-rate forecast).",
+ "data": "Existing real-price trade list research/results/s3_trades.csv (rules unchanged). Forecast refit causally every year (training data ends 30 days before the year starts).",
+ "split": "development <= 2024-06-30; holdout >= 2024-07-01",
+ "pass_rule": "(1) mean P&L of predicted-EV>0 trades > 0 with block-bootstrap one-sided p < 0.05 pooled over both underlyings, AND (2) difference vs EV<=0 trades > 0, AND (3) holdout mean P&L of EV>0 trades > 0. If not passed: the card may display EV as an unvalidated model estimate only and may NOT use EV>0 as a reason to trade.",
+ "no_changes_allowed": true,
+ "status": "failed (evaluated 2026-11-26)",
+ "result": {
+  "full": {
+   "trades": 256,
+   "ev_pos_n": 212,
+   "ev_pos_mean_ret_pct": 5.5,
+   "ev_pos_ci95_pct": [
+    -4.8,
+    16.0
+   ],
+   "ev_pos_p": 0.1494,
+   "ev_neg_n": 44,
+   "ev_neg_mean_ret_pct": 40.0,
+   "rank_corr_pred_ev_vs_ret": -0.175,
+   "pred_pop_mean": 48.2,
+   "actual_win_rate": 45.3,
+   "brier": 0.2632,
+   "brier_constant": 0.2478
+  },
+  "development": {
+   "trades": 202,
+   "ev_pos_n": 165,
+   "ev_pos_mean_ret_pct": 1.5,
+   "ev_pos_ci95_pct": [
+    -8.5,
+    11.8
+   ],
+   "ev_pos_p": 0.398,
+   "ev_neg_n": 37,
+   "ev_neg_mean_ret_pct": 38.5,
+   "rank_corr_pred_ev_vs_ret": -0.253,
+   "pred_pop_mean": 47.4,
+   "actual_win_rate": 46.5,
+   "brier": 0.2672,
+   "brier_constant": 0.2488
+  },
+  "holdout": {
+   "trades": 54,
+   "ev_pos_n": 47,
+   "ev_pos_mean_ret_pct": 19.9,
+   "ev_pos_ci95_pct": [
+    -4.0,
+    46.2
+   ],
+   "ev_pos_p": 0.051,
+   "ev_neg_n": 7,
+   "ev_neg_mean_ret_pct": 47.7,
+   "rank_corr_pred_ev_vs_ret": 0.047,
+   "pred_pop_mean": 51.5,
+   "actual_win_rate": 40.7,
+   "brier": 0.2482,
+   "brier_constant": 0.2414
+  }
+ }
+}

@@ -1,0 +1,139 @@
+signal,h,n,months,win,avg_ret_on_premium,median_ret,n_recent,win_recent,passed
+VIX up > 20% in a day,20,59,2,55.9,43.7,14.8,30,60.0,False
+VIX > 25,10,2509,14,51.9,21.0,3.3,180,83.3,False
+Nifty below 200-DMA & stock RSI(2)<10,20,392,21,51.3,26.2,3.7,228,27.6,False
+VIX falling from > 25 (fear peaked),5,951,8,51.0,10.1,1.3,120,58.3,False
+Piercing line,20,52,31,48.1,13.0,-1.8,22,36.4,False
+Morning star,10,1365,102,48.0,10.7,-4.0,339,36.9,False
+MACD cross below zero,10,869,100,47.9,13.7,-4.9,334,39.2,False
+Bollinger lower band in uptrend,20,245,66,47.8,18.3,-3.5,54,25.9,False
+20/50 MA cross up,5,596,91,47.7,9.1,-1.8,182,40.1,False
+VIX > 25,5,3399,15,47.2,8.2,-3.2,180,75.0,False
+Bollinger lower band close,20,599,83,47.1,13.5,-6.4,159,25.8,False
+Uptrend + hammer,10,277,75,46.9,6.3,-6.9,92,33.7,False
+20/50 MA cross up,10,477,89,46.8,9.2,-5.5,133,33.8,False
+Williams %R < -90,20,1267,95,46.8,20.8,-10.2,468,27.6,False
+Bullish marubozu,10,237,85,46.8,4.8,-6.1,106,37.7,False
+5 down days,5,1208,98,46.8,8.0,-3.3,466,37.1,False
+5 down days,10,957,97,46.0,14.5,-8.0,341,40.5,False
+VIX first cross above 30,10,59,2,45.8,15.8,-2.7,0,,False
+VIX falling from > 25 (fear peaked),10,788,6,45.7,5.2,-7.0,30,43.3,False
+Uptrend + 3 down days + RSI(2)<10,5,1987,92,45.6,6.2,-4.6,565,31.9,False
+MACD cross below zero,5,1114,101,45.5,3.6,-4.7,406,42.1,False
+CCI < -100 turns up,10,1852,101,45.5,9.7,-10.4,654,42.2,False
+Gap down then close green,20,584,91,45.4,17.4,-10.9,189,42.9,False
+RSI(2) < 10 and above 200-DMA,5,3114,93,45.1,4.9,-5.2,880,34.2,False
+Bollinger lower band in uptrend,10,743,88,45.1,8.6,-9.3,203,28.6,False
+Fall > 2 ATR in a day,10,268,77,44.8,12.3,-10.3,101,21.8,False
+Close below 10-day low,5,3751,102,44.8,4.9,-5.1,1439,35.7,False
+Fall > 2 ATR in a day,20,87,42,44.8,15.4,-10.2,22,13.6,False
+Nifty below 200-DMA & stock RSI(2)<10,5,1794,36,44.7,4.6,-7.7,1117,33.9,False
+Uptrend + 3 down days + RSI(2)<10,10,1582,90,44.6,12.1,-9.8,455,34.3,False
+Three white soldiers,10,3137,102,44.6,8.6,-9.5,1035,37.3,False
+RSI(2) < 10,5,6374,102,44.5,4.4,-6.2,2266,35.3,False
+Doji after 3 down days,10,1102,101,44.5,9.2,-9.2,345,44.1,False
+VIX > 25,20,663,7,44.5,12.0,-14.2,0,,False
+Close below 10-day low,20,1094,97,44.5,18.2,-16.6,301,25.6,False
+NR7 breakout up,10,2050,102,44.4,6.0,-10.2,547,37.7,False
+CCI < -100 turns up,5,2286,101,44.4,2.8,-6.1,822,38.4,False
+Bullish engulfing,20,468,98,44.4,12.8,-21.9,216,36.6,False
+3 down days,5,5841,102,44.4,4.9,-6.0,1949,35.5,False
+3 down days,20,1687,101,44.4,15.5,-18.7,449,32.7,False
+RSI(14) crosses up 30,20,133,46,44.4,18.6,-21.4,55,43.6,False
+__ANY DAY__,5,11018,102,44.3,3.7,-6.3,3315,36.8,False
+"Oversold cluster (RSI2<5, BB lower, 3 down)",20,289,66,44.3,7.0,-12.7,66,19.7,False
+Morning star,20,446,100,44.2,16.9,-20.2,121,26.4,False
+Gap down then close green,10,1624,102,44.2,7.7,-9.6,683,37.5,False
+Close below 10-day low,10,2957,102,44.2,9.1,-8.6,1106,36.0,False
+__ANY DAY__,10,8525,102,44.1,7.8,-10.7,2553,34.8,False
+RSI(2) < 10 and above 200-DMA,20,910,82,44.1,18.3,-15.1,202,29.7,False
+RSI(2) < 10,20,1845,100,44.1,15.4,-16.8,488,29.9,False
+Uptrend + 3 down days + RSI(2)<10,20,587,79,44.1,17.6,-15.5,124,28.2,False
+3 down days,10,4540,102,44.0,9.7,-10.8,1484,37.1,False
+RSI(2) < 10 and above 200-DMA,10,2494,92,44.0,10.1,-10.3,698,35.4,False
+Doji after 3 down days,5,1392,102,44.0,4.8,-6.9,449,43.0,False
+NR7 breakout up,5,2690,102,44.0,2.7,-6.3,719,38.4,False
+MACD bullish cross,10,1712,102,43.9,8.8,-10.0,510,36.1,False
+Bollinger lower band in uptrend,5,919,89,43.9,0.5,-6.5,274,29.6,False
+Golden cross 50/200,20,41,30,43.9,2.3,-25.2,14,28.6,False
+Three white soldiers,5,4074,102,43.9,2.6,-7.0,1275,35.9,False
+Bollinger squeeze breakout up,10,452,86,43.8,5.2,-10.5,118,29.7,False
+RSI(14) crosses up 30,5,528,81,43.6,2.4,-8.7,272,39.0,False
+Williams %R < -90,5,4588,102,43.5,2.2,-6.9,1956,35.2,False
+Nifty below 200-DMA & stock RSI(2)<10,10,1268,35,43.4,4.9,-12.4,825,35.4,False
+Bullish marubozu,20,76,52,43.4,16.2,-11.6,33,42.4,False
+Morning star,5,1692,102,43.4,3.3,-6.8,441,41.0,False
+RSI(2) < 10,10,4988,102,43.3,7.7,-11.2,1728,36.9,False
+Bollinger squeeze breakout up,5,607,90,43.2,2.7,-6.1,162,34.0,False
+MACD cross below zero,20,236,75,43.2,12.6,-14.9,118,38.1,False
+"Oversold cluster (RSI2<5, BB lower, 3 down)",5,1024,95,43.1,0.9,-7.1,372,32.5,False
+Uptrend + hammer,5,355,82,43.1,3.0,-7.7,118,37.3,False
+RSI(14) < 30,20,467,57,43.0,6.6,-20.0,207,22.2,False
+Inside bar breakout up,5,2401,102,42.9,0.9,-7.3,633,42.2,False
+Bollinger squeeze breakout up,20,119,46,42.9,2.8,-21.9,48,33.3,False
+Donchian 20-day breakout,5,4002,101,42.9,1.9,-7.2,1012,35.2,False
+Bullish marubozu,5,303,93,42.9,3.9,-7.5,133,45.9,False
+Hammer,10,552,100,42.9,3.6,-12.0,219,38.8,False
+Doji after 3 down days,20,381,90,42.8,10.7,-22.7,106,37.7,False
+Williams %R < -90,10,3596,102,42.8,4.4,-11.6,1489,35.4,False
+10% below 20-day high in uptrend,10,1651,85,42.6,0.7,-13.7,304,35.5,False
+Bullish engulfing,5,1939,102,42.6,1.3,-8.0,692,40.5,False
+Hammer,5,718,102,42.6,1.3,-9.0,277,40.8,False
+Bullish engulfing,10,1504,102,42.5,6.8,-13.4,547,35.3,False
+__ANY DAY__,20,2693,100,42.5,12.3,-21.2,847,30.7,False
+MACD bullish cross,5,2196,102,42.5,2.7,-7.9,630,40.6,False
+Bollinger lower band close,10,1750,100,42.4,3.9,-12.6,656,30.2,False
+Pullback to 20-DMA in uptrend,5,2906,93,42.4,2.9,-9.1,714,38.7,False
+Bollinger lower band close,5,2265,100,42.3,-0.2,-8.2,894,29.8,False
+Donchian 20-day breakout,10,3098,101,42.2,4.4,-11.1,811,36.6,False
+Pullback to 20-DMA in uptrend,10,2274,93,42.2,7.4,-13.7,538,32.7,False
+Uptrend + bullish engulfing,10,1003,91,42.1,6.0,-15.4,304,29.9,False
+Inside bar breakout up,10,1882,102,42.1,4.6,-14.9,505,38.2,False
+VIX up > 20% in a day,10,319,11,42.0,-1.4,-16.2,179,29.1,False
+Gap down then close green,5,2228,102,41.9,-0.3,-8.7,939,39.3,False
+Volume spike down day (>2x),5,1279,101,41.9,0.4,-8.3,383,33.9,False
+RSI(14) crosses up 30,10,432,80,41.9,1.1,-14.8,213,47.9,False
+Piercing line,5,220,82,41.8,-1.7,-7.1,80,47.5,False
+10% below 20-day high in uptrend,5,2121,86,41.6,-2.6,-10.0,390,36.7,False
+Stochastic < 20 cross up,5,1593,101,41.5,2.5,-8.5,709,35.0,False
+Stochastic < 20 cross up,10,1256,100,41.5,0.7,-15.1,536,36.4,False
+MACD bullish cross,20,477,94,41.5,6.1,-17.6,187,38.0,False
+52-week high breakout,5,1478,88,41.4,3.3,-9.5,258,31.8,False
+CCI < -100 turns up,20,553,90,41.4,15.1,-23.1,225,34.2,False
+Up day on rising volume above 50-DMA,10,2263,100,41.4,4.0,-14.5,570,34.6,False
+Uptrend + bullish engulfing,5,1275,92,41.2,1.0,-9.2,390,37.2,False
+20/50 MA cross up,20,160,65,41.2,6.4,-19.5,40,25.0,False
+Volume spike down day (>2x),10,1048,101,41.0,5.2,-16.0,310,38.1,False
+Uptrend + bullish engulfing,20,312,81,41.0,11.5,-27.1,121,32.2,False
+NR7 breakout up,20,616,96,40.9,2.0,-26.8,227,41.0,False
+Up day on rising volume above 50-DMA,5,2813,100,40.7,-0.1,-10.1,708,36.2,False
+Volume spike up day (>2x),10,1356,101,40.6,2.5,-15.9,356,37.6,False
+Stochastic < 20 cross up,20,442,83,40.5,12.1,-21.8,187,23.0,False
+Pullback to 20-DMA in uptrend,20,718,85,40.5,1.5,-27.1,178,31.5,False
+"Oversold cluster (RSI2<5, BB lower, 3 down)",10,798,92,40.4,3.9,-13.6,261,36.4,False
+5 down days,20,355,73,40.3,7.5,-29.7,95,27.4,False
+Three white soldiers,20,842,99,40.3,6.6,-24.4,364,38.7,False
+Market uptrend + stock 52w breakout + volume,5,615,76,40.3,-0.1,-11.0,73,30.1,False
+Piercing line,10,152,74,40.1,-1.6,-14.8,60,45.0,False
+VIX first cross above 30,20,30,1,40.0,22.6,-25.1,0,,False
+Donchian 20-day breakout,20,916,95,40.0,3.3,-25.3,316,30.1,False
+10% below 20-day high in uptrend,20,513,65,39.8,2.1,-28.6,107,29.9,False
+Volume spike down day (>2x),20,307,84,39.7,5.6,-30.0,78,33.3,False
+Golden cross 50/200,5,139,54,39.6,-10.0,-13.9,50,18.0,False
+RSI(14) < 30,10,1377,79,39.6,-1.8,-19.2,668,35.3,False
+RSI(14) < 30,5,1824,80,39.6,-2.1,-13.0,867,32.9,False
+Volume spike up day (>2x),5,1661,101,39.2,-1.0,-11.5,438,36.5,False
+Inside bar breakout up,20,571,97,38.9,1.2,-32.5,182,36.8,False
+Uptrend + hammer,20,103,50,36.9,0.7,-29.9,35,22.9,False
+Up day on rising volume above 50-DMA,20,707,97,36.8,-5.3,-31.5,189,34.4,False
+52-week high breakout,10,1165,86,36.7,1.2,-19.5,215,30.7,False
+Fall > 2 ATR in a day,5,346,86,36.7,-6.6,-14.5,127,26.8,False
+Market uptrend + stock 52w breakout + volume,20,161,49,36.6,-10.3,-34.9,21,28.6,False
+52-week high breakout,20,347,72,36.3,-8.0,-34.6,84,19.0,False
+VIX up > 20% in a day,5,459,13,35.9,-14.8,-21.1,208,31.2,False
+Volume spike up day (>2x),20,416,90,34.9,-9.2,-33.2,123,33.3,False
+Hammer,20,202,74,34.7,-2.3,-39.4,75,32.0,False
+Market uptrend + stock 52w breakout + volume,10,514,74,33.5,-3.9,-25.9,58,29.3,False
+Golden cross 50/200,10,109,55,33.0,-13.8,-25.6,38,21.1,False
+VIX falling from > 25 (fear peaked),20,118,3,29.7,-23.9,-68.1,0,,False
+VIX first cross above 30,5,146,3,19.2,-30.7,-41.8,0,,False

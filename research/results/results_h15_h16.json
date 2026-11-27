@@ -1,0 +1,878 @@
+{
+ "H15": {
+  "VIX first > 30": {
+   "events": 3,
+   "per_year": 0.28,
+   "dates": [
+    "2020-03-09",
+    "2020-06-09",
+    "2022-02-24"
+   ],
+   "options": {
+    "NIFTY CE FAR >=20d W=exp": {
+     "n": 3,
+     "p2x": 33,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 67,
+     "avg_close": 43.7,
+     "best_max_up_x": 2.9
+    },
+    "NIFTY CE FAR >=20d W=10": {
+     "n": 3,
+     "p2x": 0,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 67,
+     "avg_close": -7.3,
+     "best_max_up_x": 1.9
+    },
+    "NIFTY CE NEAR <20d W=exp": {
+     "n": 3,
+     "p2x": 0,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 0,
+     "avg_close": -70.0,
+     "best_max_up_x": 1.8
+    },
+    "NIFTY CE NEAR <20d W=10": {
+     "n": 2,
+     "p2x": 0,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 50,
+     "avg_close": -10.2,
+     "best_max_up_x": 1.8
+    },
+    "NIFTY PE FAR >=20d W=exp": {
+     "n": 3,
+     "p2x": 33,
+     "p3x": 33,
+     "p5x": 33,
+     "close_profit": 33,
+     "avg_close": 888.8,
+     "best_max_up_x": 29.7
+    },
+    "NIFTY PE FAR >=20d W=10": {
+     "n": 3,
+     "p2x": 33,
+     "p3x": 33,
+     "p5x": 33,
+     "close_profit": 33,
+     "avg_close": 120.6,
+     "best_max_up_x": 7.8
+    },
+    "NIFTY PE NEAR <20d W=exp": {
+     "n": 3,
+     "p2x": 67,
+     "p3x": 33,
+     "p5x": 33,
+     "close_profit": 33,
+     "avg_close": 115.8,
+     "best_max_up_x": 7.2
+    },
+    "NIFTY PE NEAR <20d W=10": {
+     "n": 2,
+     "p2x": 100,
+     "p3x": 50,
+     "p5x": 50,
+     "close_profit": 50,
+     "avg_close": 190.0,
+     "best_max_up_x": 8.3
+    }
+   }
+  },
+  "VIX first > 25": {
+   "events": 10,
+   "per_year": 0.92,
+   "dates": [
+    "2016-02-11",
+    "2019-05-06",
+    "2020-03-02",
+    "2020-07-13",
+    "2020-11-02",
+    "2021-01-29",
+    "2022-02-22",
+    "2022-05-24",
+    "2024-06-04",
+    "2026-03-23"
+   ],
+   "options": {
+    "NIFTY CE FAR >=20d W=exp": {
+     "n": 10,
+     "p2x": 50,
+     "p3x": 40,
+     "p5x": 0,
+     "close_profit": 60,
+     "avg_close": 92.4,
+     "best_max_up_x": 5.0
+    },
+    "NIFTY CE FAR >=20d W=10": {
+     "n": 10,
+     "p2x": 40,
+     "p3x": 20,
+     "p5x": 0,
+     "close_profit": 70,
+     "avg_close": 65.4,
+     "best_max_up_x": 4.3
+    },
+    "NIFTY CE NEAR <20d W=exp": {
+     "n": 10,
+     "p2x": 50,
+     "p3x": 30,
+     "p5x": 10,
+     "close_profit": 40,
+     "avg_close": 46.9,
+     "best_max_up_x": 5.4
+    },
+    "NIFTY CE NEAR <20d W=10": {
+     "n": 7,
+     "p2x": 71,
+     "p3x": 29,
+     "p5x": 0,
+     "close_profit": 57,
+     "avg_close": 84.0,
+     "best_max_up_x": 5.0
+    },
+    "NIFTY PE FAR >=20d W=exp": {
+     "n": 10,
+     "p2x": 30,
+     "p3x": 20,
+     "p5x": 10,
+     "close_profit": 20,
+     "avg_close": 7.5,
+     "best_max_up_x": 9.2
+    },
+    "NIFTY PE FAR >=20d W=10": {
+     "n": 10,
+     "p2x": 20,
+     "p3x": 20,
+     "p5x": 10,
+     "close_profit": 20,
+     "avg_close": 9.7,
+     "best_max_up_x": 9.2
+    },
+    "NIFTY PE NEAR <20d W=exp": {
+     "n": 10,
+     "p2x": 30,
+     "p3x": 30,
+     "p5x": 10,
+     "close_profit": 20,
+     "avg_close": -5.2,
+     "best_max_up_x": 6.6
+    },
+    "NIFTY PE NEAR <20d W=10": {
+     "n": 7,
+     "p2x": 43,
+     "p3x": 43,
+     "p5x": 14,
+     "close_profit": 29,
+     "avg_close": 109.6,
+     "best_max_up_x": 11.7
+    }
+   }
+  },
+  "VIX 2-year low": {
+   "events": 13,
+   "per_year": 1.19,
+   "dates": [
+    "2017-02-03",
+    "2017-04-05",
+    "2017-06-07",
+    "2019-12-23",
+    "2021-07-16",
+    "2023-03-03",
+    "2023-05-03",
+    "2023-07-11",
+    "2023-09-22",
+    "2024-04-23",
+    "2025-07-23",
+    "2025-10-01",
+    "2025-12-12"
+   ],
+   "options": {
+    "NIFTY CE FAR >=20d W=exp": {
+     "n": 13,
+     "p2x": 31,
+     "p3x": 8,
+     "p5x": 0,
+     "close_profit": 31,
+     "avg_close": -15.1,
+     "best_max_up_x": 4.1
+    },
+    "NIFTY CE FAR >=20d W=10": {
+     "n": 13,
+     "p2x": 15,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 23,
+     "avg_close": -38.1,
+     "best_max_up_x": 2.7
+    },
+    "NIFTY CE NEAR <20d W=exp": {
+     "n": 10,
+     "p2x": 50,
+     "p3x": 20,
+     "p5x": 0,
+     "close_profit": 40,
+     "avg_close": 0.2,
+     "best_max_up_x": 4.3
+    },
+    "NIFTY CE NEAR <20d W=10": {
+     "n": 5,
+     "p2x": 40,
+     "p3x": 20,
+     "p5x": 0,
+     "close_profit": 40,
+     "avg_close": -7.8,
+     "best_max_up_x": 3.1
+    },
+    "NIFTY PE FAR >=20d W=exp": {
+     "n": 13,
+     "p2x": 62,
+     "p3x": 15,
+     "p5x": 8,
+     "close_profit": 23,
+     "avg_close": -31.4,
+     "best_max_up_x": 5.3
+    },
+    "NIFTY PE FAR >=20d W=10": {
+     "n": 13,
+     "p2x": 46,
+     "p3x": 15,
+     "p5x": 8,
+     "close_profit": 38,
+     "avg_close": 19.6,
+     "best_max_up_x": 5.3
+    },
+    "NIFTY PE NEAR <20d W=exp": {
+     "n": 10,
+     "p2x": 50,
+     "p3x": 30,
+     "p5x": 20,
+     "close_profit": 50,
+     "avg_close": 33.4,
+     "best_max_up_x": 5.5
+    },
+    "NIFTY PE NEAR <20d W=10": {
+     "n": 5,
+     "p2x": 40,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 20,
+     "avg_close": -33.5,
+     "best_max_up_x": 2.7
+    }
+   }
+  },
+  "Nifty vol compression (2-year low)": {
+   "events": 11,
+   "per_year": 1.01,
+   "dates": [
+    "2017-01-24",
+    "2017-04-12",
+    "2017-06-22",
+    "2018-01-15",
+    "2018-05-04",
+    "2021-06-18",
+    "2023-05-04",
+    "2023-08-31",
+    "2024-07-08",
+    "2025-09-25",
+    "2026-08-31"
+   ],
+   "options": {
+    "NIFTY CE FAR >=20d W=exp": {
+     "n": 11,
+     "p2x": 73,
+     "p3x": 27,
+     "p5x": 0,
+     "close_profit": 55,
+     "avg_close": 41.1,
+     "best_max_up_x": 4.0
+    },
+    "NIFTY CE FAR >=20d W=10": {
+     "n": 11,
+     "p2x": 36,
+     "p3x": 9,
+     "p5x": 0,
+     "close_profit": 45,
+     "avg_close": 19.1,
+     "best_max_up_x": 3.4
+    },
+    "NIFTY CE NEAR <20d W=exp": {
+     "n": 9,
+     "p2x": 33,
+     "p3x": 22,
+     "p5x": 11,
+     "close_profit": 33,
+     "avg_close": 18.5,
+     "best_max_up_x": 5.5
+    },
+    "NIFTY CE NEAR <20d W=10": {
+     "n": 2,
+     "p2x": 0,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 50,
+     "avg_close": 10.7,
+     "best_max_up_x": 1.9
+    },
+    "NIFTY PE FAR >=20d W=exp": {
+     "n": 11,
+     "p2x": 27,
+     "p3x": 18,
+     "p5x": 9,
+     "close_profit": 18,
+     "avg_close": -28.0,
+     "best_max_up_x": 5.5
+    },
+    "NIFTY PE FAR >=20d W=10": {
+     "n": 11,
+     "p2x": 18,
+     "p3x": 9,
+     "p5x": 9,
+     "close_profit": 9,
+     "avg_close": -10.0,
+     "best_max_up_x": 5.5
+    },
+    "NIFTY PE NEAR <20d W=exp": {
+     "n": 9,
+     "p2x": 67,
+     "p3x": 33,
+     "p5x": 0,
+     "close_profit": 33,
+     "avg_close": 21.8,
+     "best_max_up_x": 5.0
+    },
+    "NIFTY PE NEAR <20d W=10": {
+     "n": 2,
+     "p2x": 50,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 0,
+     "avg_close": -86.3,
+     "best_max_up_x": 2.1
+    }
+   }
+  },
+  "Nifty -3% day": {
+   "events": 11,
+   "per_year": 1.01,
+   "dates": [
+    "2016-02-11",
+    "2020-02-28",
+    "2020-03-30",
+    "2020-05-04",
+    "2020-12-21",
+    "2021-02-26",
+    "2021-04-12",
+    "2022-02-14",
+    "2024-06-04",
+    "2025-04-07",
+    "2026-03-19"
+   ],
+   "options": {
+    "NIFTY CE FAR >=20d W=exp": {
+     "n": 11,
+     "p2x": 45,
+     "p3x": 36,
+     "p5x": 0,
+     "close_profit": 55,
+     "avg_close": 63.9,
+     "best_max_up_x": 3.6
+    },
+    "NIFTY CE FAR >=20d W=10": {
+     "n": 11,
+     "p2x": 36,
+     "p3x": 9,
+     "p5x": 0,
+     "close_profit": 55,
+     "avg_close": 38.6,
+     "best_max_up_x": 3.6
+    },
+    "NIFTY CE NEAR <20d W=exp": {
+     "n": 11,
+     "p2x": 64,
+     "p3x": 45,
+     "p5x": 0,
+     "close_profit": 64,
+     "avg_close": 79.3,
+     "best_max_up_x": 3.8
+    },
+    "NIFTY CE NEAR <20d W=10": {
+     "n": 8,
+     "p2x": 38,
+     "p3x": 25,
+     "p5x": 0,
+     "close_profit": 62,
+     "avg_close": 69.7,
+     "best_max_up_x": 4.0
+    },
+    "NIFTY PE FAR >=20d W=exp": {
+     "n": 11,
+     "p2x": 18,
+     "p3x": 18,
+     "p5x": 9,
+     "close_profit": 9,
+     "avg_close": 11.9,
+     "best_max_up_x": 11.6
+    },
+    "NIFTY PE FAR >=20d W=10": {
+     "n": 11,
+     "p2x": 18,
+     "p3x": 9,
+     "p5x": 9,
+     "close_profit": 27,
+     "avg_close": 31.3,
+     "best_max_up_x": 11.2
+    },
+    "NIFTY PE NEAR <20d W=exp": {
+     "n": 11,
+     "p2x": 9,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 0,
+     "avg_close": -89.8,
+     "best_max_up_x": 2.3
+    },
+    "NIFTY PE NEAR <20d W=10": {
+     "n": 8,
+     "p2x": 12,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 12,
+     "avg_close": -76.5,
+     "best_max_up_x": 2.2
+    }
+   }
+  },
+  "Nifty -5% in 5 days": {
+   "events": 15,
+   "per_year": 1.38,
+   "dates": [
+    "2016-02-11",
+    "2016-11-16",
+    "2018-10-05",
+    "2020-02-28",
+    "2020-04-03",
+    "2020-05-08",
+    "2020-09-24",
+    "2021-01-28",
+    "2022-01-24",
+    "2022-02-24",
+    "2022-05-12",
+    "2022-06-16",
+    "2024-10-07",
+    "2025-04-07",
+    "2026-03-13"
+   ],
+   "options": {
+    "NIFTY CE FAR >=20d W=exp": {
+     "n": 15,
+     "p2x": 53,
+     "p3x": 33,
+     "p5x": 7,
+     "close_profit": 53,
+     "avg_close": 161.8,
+     "best_max_up_x": 17.2
+    },
+    "NIFTY CE FAR >=20d W=10": {
+     "n": 15,
+     "p2x": 27,
+     "p3x": 20,
+     "p5x": 0,
+     "close_profit": 53,
+     "avg_close": 33.5,
+     "best_max_up_x": 4.0
+    },
+    "NIFTY CE NEAR <20d W=exp": {
+     "n": 14,
+     "p2x": 57,
+     "p3x": 29,
+     "p5x": 7,
+     "close_profit": 36,
+     "avg_close": 65.0,
+     "best_max_up_x": 5.9
+    },
+    "NIFTY CE NEAR <20d W=10": {
+     "n": 4,
+     "p2x": 25,
+     "p3x": 25,
+     "p5x": 0,
+     "close_profit": 25,
+     "avg_close": 13.6,
+     "best_max_up_x": 4.0
+    },
+    "NIFTY PE FAR >=20d W=exp": {
+     "n": 15,
+     "p2x": 20,
+     "p3x": 13,
+     "p5x": 7,
+     "close_profit": 13,
+     "avg_close": -1.0,
+     "best_max_up_x": 11.6
+    },
+    "NIFTY PE FAR >=20d W=10": {
+     "n": 15,
+     "p2x": 13,
+     "p3x": 13,
+     "p5x": 7,
+     "close_profit": 13,
+     "avg_close": 22.2,
+     "best_max_up_x": 11.2
+    },
+    "NIFTY PE NEAR <20d W=exp": {
+     "n": 14,
+     "p2x": 7,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 7,
+     "avg_close": -82.6,
+     "best_max_up_x": 2.3
+    },
+    "NIFTY PE NEAR <20d W=10": {
+     "n": 4,
+     "p2x": 0,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 25,
+     "avg_close": -37.5,
+     "best_max_up_x": 1.8
+    }
+   }
+  },
+  "Nifty new 52w high after 60d": {
+   "events": 10,
+   "per_year": 0.92,
+   "dates": [
+    "2016-07-25",
+    "2017-03-06",
+    "2018-07-24",
+    "2019-04-16",
+    "2019-11-27",
+    "2020-11-09",
+    "2021-05-27",
+    "2022-11-11",
+    "2023-06-16",
+    "2025-10-17"
+   ],
+   "options": {
+    "NIFTY CE FAR >=20d W=exp": {
+     "n": 10,
+     "p2x": 30,
+     "p3x": 20,
+     "p5x": 0,
+     "close_profit": 50,
+     "avg_close": 34.4,
+     "best_max_up_x": 3.6
+    },
+    "NIFTY CE FAR >=20d W=10": {
+     "n": 10,
+     "p2x": 20,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 40,
+     "avg_close": 8.2,
+     "best_max_up_x": 2.5
+    },
+    "NIFTY CE NEAR <20d W=exp": {
+     "n": 8,
+     "p2x": 38,
+     "p3x": 12,
+     "p5x": 0,
+     "close_profit": 38,
+     "avg_close": -12.9,
+     "best_max_up_x": 3.6
+    },
+    "NIFTY CE NEAR <20d W=10": {
+     "n": 3,
+     "p2x": 33,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 33,
+     "avg_close": -1.5,
+     "best_max_up_x": 2.7
+    },
+    "NIFTY PE FAR >=20d W=exp": {
+     "n": 10,
+     "p2x": 10,
+     "p3x": 10,
+     "p5x": 0,
+     "close_profit": 10,
+     "avg_close": -55.6,
+     "best_max_up_x": 4.3
+    },
+    "NIFTY PE FAR >=20d W=10": {
+     "n": 10,
+     "p2x": 0,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 20,
+     "avg_close": -53.1,
+     "best_max_up_x": 2.0
+    },
+    "NIFTY PE NEAR <20d W=exp": {
+     "n": 8,
+     "p2x": 38,
+     "p3x": 12,
+     "p5x": 0,
+     "close_profit": 25,
+     "avg_close": -47.8,
+     "best_max_up_x": 3.3
+    },
+    "NIFTY PE NEAR <20d W=10": {
+     "n": 3,
+     "p2x": 33,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 0,
+     "avg_close": -69.4,
+     "best_max_up_x": 2.2
+    }
+   }
+  },
+  "Day before Budget/election result": {
+   "events": 15,
+   "per_year": 1.38,
+   "dates": [
+    "2016-02-26",
+    "2017-01-31",
+    "2018-01-31",
+    "2019-01-31",
+    "2019-07-04",
+    "2020-01-31",
+    "2021-01-29",
+    "2022-01-31",
+    "2023-01-31",
+    "2024-01-31",
+    "2024-07-22",
+    "2025-01-31",
+    "2026-01-30",
+    "2019-05-22",
+    "2024-06-03"
+   ],
+   "options": {
+    "NIFTY CE FAR >=20d W=exp": {
+     "n": 15,
+     "p2x": 27,
+     "p3x": 13,
+     "p5x": 0,
+     "close_profit": 33,
+     "avg_close": -1.4,
+     "best_max_up_x": 5.0
+    },
+    "NIFTY CE FAR >=20d W=10": {
+     "n": 15,
+     "p2x": 20,
+     "p3x": 13,
+     "p5x": 0,
+     "close_profit": 33,
+     "avg_close": 2.7,
+     "best_max_up_x": 4.3
+    },
+    "NIFTY CE NEAR <20d W=exp": {
+     "n": 11,
+     "p2x": 18,
+     "p3x": 18,
+     "p5x": 18,
+     "close_profit": 27,
+     "avg_close": 3.4,
+     "best_max_up_x": 5.5
+    },
+    "NIFTY CE NEAR <20d W=10": {
+     "n": 5,
+     "p2x": 20,
+     "p3x": 0,
+     "p5x": 0,
+     "close_profit": 20,
+     "avg_close": -37.2,
+     "best_max_up_x": 2.3
+    },
+    "NIFTY PE FAR >=20d W=exp": {
+     "n": 15,
+     "p2x": 53,
+     "p3x": 20,
+     "p5x": 7,
+     "close_profit": 33,
+     "avg_close": 4.9,
+     "best_max_up_x": 5.2
+    },
+    "NIFTY PE FAR >=20d W=10": {
+     "n": 15,
+     "p2x": 47,
+     "p3x": 20,
+     "p5x": 0,
+     "close_profit": 33,
+     "avg_close": -18.1,
+     "best_max_up_x": 4.9
+    },
+    "NIFTY PE NEAR <20d W=exp": {
+     "n": 11,
+     "p2x": 45,
+     "p3x": 27,
+     "p5x": 18,
+     "close_profit": 18,
+     "avg_close": -43.3,
+     "best_max_up_x": 6.7
+    },
+    "NIFTY PE NEAR <20d W=10": {
+     "n": 5,
+     "p2x": 60,
+     "p3x": 40,
+     "p5x": 20,
+     "close_profit": 40,
+     "avg_close": -36.1,
+     "best_max_up_x": 5.2
+    }
+   }
+  },
+  "__ANY DAY baseline__": {
+   "index CE FAR >=20d W=exp": {
+    "n": 2698,
+    "p2x": 38.9,
+    "p3x": 15.8,
+    "p5x": 2.3,
+    "avg_close": 13.0
+   },
+   "index CE FAR >=20d W=10": {
+    "n": 2698,
+    "p2x": 25.6,
+    "p3x": 6.7,
+    "p5x": 0.4,
+    "avg_close": 4.2
+   },
+   "index CE NEAR <20d W=exp": {
+    "n": 2311,
+    "p2x": 38.4,
+    "p3x": 16.4,
+    "p5x": 2.6,
+    "avg_close": 4.1
+   },
+   "index CE NEAR <20d W=10": {
+    "n": 850,
+    "p2x": 35.2,
+    "p3x": 12.2,
+    "p5x": 1.2,
+    "avg_close": 6.8
+   },
+   "index PE FAR >=20d W=exp": {
+    "n": 2698,
+    "p2x": 39.1,
+    "p3x": 21.2,
+    "p5x": 6.2,
+    "avg_close": -7.8
+   },
+   "index PE FAR >=20d W=10": {
+    "n": 2698,
+    "p2x": 29.7,
+    "p3x": 13.4,
+    "p5x": 3.4,
+    "avg_close": -10.1
+   },
+   "index PE NEAR <20d W=exp": {
+    "n": 2311,
+    "p2x": 41.2,
+    "p3x": 22.4,
+    "p5x": 7.2,
+    "avg_close": -5.2
+   },
+   "index PE NEAR <20d W=10": {
+    "n": 850,
+    "p2x": 38.1,
+    "p3x": 19.1,
+    "p5x": 4.9,
+    "avg_close": -9.3
+   }
+  }
+ },
+ "H16": {
+  "train_rows": 2988,
+  "test_rows": 2418,
+  "test_2021_2024": {
+   "auc": 0.547,
+   "stop_rate_all": 37.6,
+   "by_quintile": [
+    {
+     "q": 1,
+     "stop_rate": 30.0,
+     "target_first": 70.0,
+     "avg": -1.0,
+     "n": 484
+    },
+    {
+     "q": 2,
+     "stop_rate": 35.8,
+     "target_first": 64.2,
+     "avg": -4.8,
+     "n": 483
+    },
+    {
+     "q": 3,
+     "stop_rate": 42.8,
+     "target_first": 57.2,
+     "avg": -9.9,
+     "n": 484
+    },
+    {
+     "q": 4,
+     "stop_rate": 37.9,
+     "target_first": 62.1,
+     "avg": -6.5,
+     "n": 483
+    },
+    {
+     "q": 5,
+     "stop_rate": 41.3,
+     "target_first": 58.7,
+     "avg": -8.9,
+     "n": 484
+    }
+   ]
+  },
+  "recent_consumed": {
+   "auc": 0.489,
+   "stop_rate_all": 34.6,
+   "by_quintile": [
+    {
+     "q": 1,
+     "stop_rate": 36.7,
+     "target_first": 63.3,
+     "avg": -5.7,
+     "n": 338
+    },
+    {
+     "q": 2,
+     "stop_rate": 34.3,
+     "target_first": 65.7,
+     "avg": -4.0,
+     "n": 338
+    },
+    {
+     "q": 3,
+     "stop_rate": 35.5,
+     "target_first": 64.5,
+     "avg": -4.9,
+     "n": 338
+    },
+    {
+     "q": 4,
+     "stop_rate": 31.7,
+     "target_first": 68.3,
+     "avg": -2.2,
+     "n": 338
+    },
+    {
+     "q": 5,
+     "stop_rate": 34.9,
+     "target_first": 65.1,
+     "avg": -4.4,
+     "n": 338
+    }
+   ]
+  },
+  "pass": false
+ },
+ "source": "/tmp/claude-0/-home-user/1ea1f3a7-7438-562b-b063-609a6944bb9b/scratchpad/nifty_paths.parquet"
+}

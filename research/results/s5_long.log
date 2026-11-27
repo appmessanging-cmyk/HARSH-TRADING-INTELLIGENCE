@@ -1,0 +1,2 @@
+90 {'test_days': 506, 'dir': (0.476, (np.float64(0.4624), np.float64(0.4892))), 'big_move': (0.6998, (np.float64(0.6828), np.float64(0.7168))), 'tail_dd': (0.6184, (np.float64(0.5893), np.float64(0.6424)))}
+180 {'test_days': 416, 'dir': (0.4085, (np.float64(0.3939), np.float64(0.4263))), 'big_move': (0.5812, (np.float64(0.5622), np.float64(0.5965))), 'tail_dd': (0.6511, (np.float64(0.6256), np.float64(0.668)))}

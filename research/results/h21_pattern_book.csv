@@ -1,0 +1,106 @@
+pattern,on,option,expiry_bucket,hold_sessions,target_pct,dev_n,dev_prob,recent_n,recent_prob,worst_year_prob,years
+10% below 20-day high in uptrend,stock,CALL,NEAR <20d,10,5,220,92.3,41,82.9,88,9
+Bullish marubozu,stock,CALL,FAR >=20d,10,5,226,92.0,96,94.8,80,9
+Nifty below 200-DMA & stock RSI(2)<10,stock,CALL,FAR >=20d,20,5,514,92.0,297,88.6,90,6
+Bullish marubozu,stock,CALL,FAR >=20d,to expiry,5,233,91.8,97,94.8,84,9
+Hammer,stock,CALL,FAR >=20d,20,5,273,91.6,85,89.4,79,9
+Nifty below 200-DMA,stock,CALL,FAR >=20d,20,5,3363,91.5,2458,89.9,89,6
+after Nifty +1.5% day,stock,CALL,FAR >=20d,20,5,801,91.4,150,98.0,89,8
+after Nifty +1.5% day,stock,CALL,FAR >=20d,to expiry,5,2433,91.1,390,94.1,87,9
+after Nifty -1.5% day,stock,CALL,FAR >=20d,20,5,997,90.9,150,95.3,73,9
+VIX>20,stock,CALL,FAR >=20d,to expiry,5,8438,90.7,479,96.9,83,7
+20/50 MA cross up,stock,CALL,FAR >=20d,20,5,204,90.7,53,79.2,82,9
+MACD cross below zero,stock,CALL,FAR >=20d,20,5,311,90.7,121,87.6,74,9
+NR7 breakout up,stock,CALL,NEAR <20d,10,5,312,90.7,82,92.7,82,9
+Morning star,stock,CALL,FAR >=20d,20,5,528,90.5,147,91.2,81,9
+20/50 MA cross up,stock,CALL,FAR >=20d,to expiry,5,493,90.3,129,87.6,83,9
+CCI < -100 turns up,stock,CALL,FAR >=20d,20,5,761,90.3,244,86.9,85,9
+NR7 breakout up,stock,CALL,FAR >=20d,20,5,764,90.2,246,92.3,85,9
+5 down days,stock,CALL,FAR >=20d,20,5,410,90.0,114,96.5,80,9
+Inside bar breakout up,stock,CALL,NEAR <20d,10,5,260,90.0,72,93.1,80,9
+VIX>20,stock,CALL,FAR >=20d,20,5,3699,89.9,180,98.3,82,7
+Bollinger squeeze breakout up,stock,CALL,FAR >=20d,to expiry,5,487,89.9,109,90.8,81,9
+RSI(14) crosses up 30,stock,CALL,FAR >=20d,to expiry,5,398,89.7,196,87.2,85,9
+5 down days,stock,CALL,FAR >=20d,to expiry,5,948,89.6,309,89.3,81,9
+CCI < -100 turns up,stock,CALL,FAR >=20d,to expiry,5,1882,89.6,604,90.1,85,9
+RSI(14) < 30,stock,CALL,FAR >=20d,20,5,542,89.5,281,85.1,68,9
+Three white soldiers,stock,CALL,FAR >=20d,to expiry,5,3228,89.5,966,91.2,84,9
+VIX>20,index,CALL,NEAR <20d,10,5,349,89.4,20,80.0,0,7
+Doji after 3 down days,stock,CALL,FAR >=20d,20,5,492,89.4,120,90.8,81,9
+VIX>20,index,CALL,FAR >=20d,20,5,850,89.3,52,94.2,84,7
+Gap down then close green,stock,CALL,FAR >=20d,20,5,751,89.3,238,88.2,81,9
+Morning star,stock,CALL,FAR >=20d,to expiry,5,1349,89.3,320,91.6,83,9
+10% below 20-day high in uptrend,stock,CALL,FAR >=20d,to expiry,5,1711,89.2,286,90.6,77,9
+Doji after 3 down days,stock,CALL,FAR >=20d,to expiry,5,1117,89.2,319,90.9,82,9
+Donchian 20-day breakout,stock,CALL,FAR >=20d,to expiry,5,3120,89.2,745,91.7,80,9
+after Nifty +1.5% day,stock,CALL,FAR >=20d,10,5,2376,89.1,389,91.8,84,9
+Nifty below 200-DMA,index,CALL,FAR >=20d,to expiry,5,862,89.0,509,84.5,84,7
+Bollinger squeeze breakout up,stock,CALL,FAR >=20d,10,5,481,89.0,109,89.9,77,9
+Inside bar breakout up,stock,CALL,FAR >=20d,20,5,719,89.0,201,94.0,86,9
+"Oversold cluster (RSI2<5, BB lower, 3 down)",stock,CALL,FAR >=20d,to expiry,5,817,89.0,248,88.3,82,9
+Inside bar breakout up,stock,CALL,FAR >=20d,to expiry,5,1892,88.8,467,92.1,85,9
+MACD bullish cross,stock,CALL,FAR >=20d,to expiry,5,1700,88.8,470,92.1,81,9
+MACD bullish cross,stock,CALL,FAR >=20d,20,5,587,88.8,197,89.8,79,9
+NR7 breakout up,stock,CALL,FAR >=20d,to expiry,5,2047,88.8,491,92.7,84,9
+Stochastic < 20 cross up,stock,CALL,FAR >=20d,20,5,556,88.8,213,85.4,60,9
+10% below 20-day high in uptrend,stock,CALL,FAR >=20d,20,5,726,88.6,130,89.2,80,9
+Stochastic < 20 cross up,stock,CALL,FAR >=20d,to expiry,5,1258,88.6,493,86.0,85,9
+after Nifty +1.5% day,index,CALL,FAR >=20d,to expiry,5,218,88.5,52,96.2,75,9
+52-week high breakout,stock,CALL,FAR >=20d,20,5,419,88.5,93,89.2,79,9
+Nifty below 200-DMA,stock,CALL,FAR >=20d,to expiry,5,8705,88.4,5489,89.7,86,7
+52-week high breakout,stock,CALL,FAR >=20d,to expiry,5,1238,88.4,196,89.3,80,9
+Donchian 20-day breakout,stock,CALL,FAR >=20d,20,5,1053,88.4,373,91.4,78,9
+"Oversold cluster (RSI2<5, BB lower, 3 down)",stock,CALL,FAR >=20d,20,5,370,88.4,87,90.8,83,9
+Uptrend + 3 down days + RSI(2)<10,stock,CALL,FAR >=20d,20,5,768,88.4,150,92.0,79,9
+Nifty below 200-DMA,index,CALL,NEAR <20d,10,5,256,88.3,133,79.7,72,7
+Nifty below 200-DMA,index,CALL,FAR >=20d,20,5,862,88.3,509,83.5,84,7
+Uptrend + bullish engulfing,stock,CALL,FAR >=20d,to expiry,5,1099,88.3,292,93.2,83,9
+3 down days,stock,CALL,FAR >=20d,20,5,2068,88.2,572,91.6,84,9
+MACD cross below zero,stock,CALL,FAR >=20d,to expiry,5,857,88.2,308,91.6,76,9
+Pullback to 20-DMA in uptrend,stock,CALL,NEAR <20d,10,5,297,88.2,80,91.2,71,9
+RSI(14) crosses up 30,stock,CALL,FAR >=20d,10,5,391,88.2,196,86.2,81,9
+Up day on rising volume above 50-DMA,stock,CALL,NEAR <20d,10,5,212,88.2,64,93.8,77,9
+ALL,stock,CALL,FAR >=20d,to expiry,5,42764,88.1,12194,89.7,84,9
+VIX>20,stock,CALL,FAR >=20d,10,5,8278,88.1,478,95.4,78,7
+after Nifty -1.5% day,stock,CALL,FAR >=20d,to expiry,5,2016,88.1,479,95.2,75,9
+Bollinger squeeze breakout up,stock,CALL,NEAR <20d,to expiry,5,318,88.1,92,95.7,82,9
+Market uptrend + stock 52w breakout + volume,stock,CALL,NEAR <20d,to expiry,5,319,88.1,44,95.5,65,9
+Up day on rising volume above 50-DMA,stock,CALL,FAR >=20d,to expiry,5,2231,88.1,511,90.0,80,9
+VIX>20,index,CALL,FAR >=20d,to expiry,5,850,88.0,52,94.2,84,7
+Nifty above 200-DMA,stock,CALL,FAR >=20d,to expiry,5,34059,88.0,6705,89.7,82,9
+3 down days,stock,CALL,FAR >=20d,to expiry,5,4519,88.0,1393,89.2,85,9
+Bullish engulfing,stock,CALL,FAR >=20d,to expiry,5,1520,88.0,519,92.7,82,9
+Bullish engulfing,stock,CALL,FAR >=20d,20,5,593,88.0,228,90.8,83,9
+Hammer,stock,CALL,FAR >=20d,to expiry,5,548,88.0,213,88.7,82,9
+Nifty below 200-DMA & stock RSI(2)<10,stock,CALL,FAR >=20d,20,10,514,89.9,297,85.9,87,6
+Bullish marubozu,stock,CALL,FAR >=20d,10,10,226,89.8,96,87.5,75,9
+Nifty below 200-DMA,stock,CALL,FAR >=20d,20,10,3363,88.8,2458,85.2,86,6
+Bullish marubozu,stock,CALL,FAR >=20d,to expiry,10,233,88.8,97,88.7,81,9
+MACD cross below zero,stock,CALL,FAR >=20d,20,10,311,88.1,121,82.6,73,9
+Hammer,stock,CALL,FAR >=20d,20,10,273,87.9,85,83.5,79,9
+after Nifty -1.5% day,stock,CALL,FAR >=20d,20,10,997,87.6,150,90.7,69,9
+after Nifty +1.5% day,stock,CALL,FAR >=20d,to expiry,10,2433,87.6,390,91.8,81,9
+VIX>20,stock,CALL,FAR >=20d,to expiry,10,8438,87.3,479,94.6,79,7
+NR7 breakout up,stock,CALL,FAR >=20d,20,10,764,87.3,246,85.8,78,9
+after Nifty +1.5% day,stock,CALL,FAR >=20d,20,10,801,87.1,150,96.7,83,8
+Morning star,stock,CALL,FAR >=20d,20,10,528,86.9,147,85.0,77,9
+VIX>20,index,CALL,FAR >=20d,20,10,850,86.5,52,92.3,77,7
+VIX>20,stock,CALL,FAR >=20d,20,10,3699,86.5,180,97.2,80,7
+Bollinger squeeze breakout up,stock,CALL,FAR >=20d,to expiry,10,487,86.4,109,88.1,76,9
+5 down days,stock,CALL,FAR >=20d,20,10,410,86.3,114,95.6,70,9
+20/50 MA cross up,stock,CALL,FAR >=20d,to expiry,10,493,86.2,129,81.4,76,9
+Doji after 3 down days,stock,CALL,FAR >=20d,20,10,492,86.2,120,83.3,73,9
+Stochastic < 20 cross up,stock,CALL,FAR >=20d,20,10,556,86.2,213,80.8,40,9
+Nifty below 200-DMA,index,CALL,FAR >=20d,to expiry,10,862,86.0,509,80.6,78,7
+RSI(14) < 30,stock,CALL,FAR >=20d,20,10,542,86.0,281,79.7,55,9
+Nifty below 200-DMA & stock RSI(2)<10,stock,CALL,FAR >=20d,20,20,514,86.0,297,78.8,77,6
+Nifty below 200-DMA,stock,CALL,FAR >=20d,20,20,3363,83.1,2458,76.4,76,6
+Bullish marubozu,stock,CALL,FAR >=20d,to expiry,20,233,82.8,97,79.4,67,9
+MACD cross below zero,stock,CALL,FAR >=20d,20,20,311,82.6,121,71.1,67,9
+Nifty below 200-DMA,index,CALL,FAR >=20d,to expiry,20,862,81.8,509,73.1,76,7
+after Nifty +1.5% day,stock,CALL,FAR >=20d,to expiry,20,2433,81.3,390,84.1,72,9
+Bullish marubozu,stock,CALL,FAR >=20d,10,20,226,81.0,96,76.0,55,9
+VIX>20,index,CALL,FAR >=20d,to expiry,20,850,80.9,52,86.5,72,7
+after Nifty -1.5% day,stock,CALL,FAR >=20d,20,20,997,80.9,150,81.3,55,9
+after Nifty +1.5% day,stock,CALL,FAR >=20d,20,20,801,80.6,150,92.7,69,8
+VIX>20,stock,CALL,FAR >=20d,to expiry,20,8438,80.4,479,91.2,70,7

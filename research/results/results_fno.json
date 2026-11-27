@@ -1,0 +1,412 @@
+{
+ "pricing_check": {
+  "n": 55,
+  "median_abs_err_pct": 3.5,
+  "sample": [
+   [
+    22900.0,
+    "P",
+    16.15,
+    8.3,
+    -0.487
+   ],
+   [
+    23500.0,
+    "P",
+    23.45,
+    19.6,
+    -0.166
+   ],
+   [
+    24100.0,
+    "P",
+    45.0,
+    44.6,
+    -0.009
+   ],
+   [
+    24550.0,
+    "P",
+    80.15,
+    80.5,
+    0.005
+   ],
+   [
+    25100.0,
+    "P",
+    154.55,
+    159.5,
+    0.032
+   ],
+   [
+    25700.0,
+    "P",
+    316.75,
+    316.7,
+    -0.0
+   ],
+   [
+    26100.0,
+    "C",
+    423.4,
+    423.5,
+    0.0
+   ],
+   [
+    26700.0,
+    "C",
+    195.5,
+    203.5,
+    0.041
+   ],
+   [
+    27250.0,
+    "C",
+    88.5,
+    92.1,
+    0.04
+   ],
+   [
+    27800.0,
+    "C",
+    39.6,
+    45.8,
+    0.156
+   ]
+  ]
+ },
+ "options": {
+  "Short strangle 16-delta (naked), every month": {
+   "trades": 209,
+   "win": 74.2,
+   "avg_win": 5.22,
+   "avg_loss": -13.18,
+   "payoff": 0.4,
+   "avg_month": 0.47,
+   "worst_month": -67.9,
+   "CAGR": -3.39,
+   "maxDD": -83.6,
+   "stopped_pct": 0.0,
+   "IS_2009_14": {
+    "trades": 69,
+    "win": 76.8,
+    "avg_month": 1.63,
+    "maxDD": -59.1
+   },
+   "OOS_2015_26": {
+    "trades": 140,
+    "win": 72.9,
+    "avg_month": -0.11,
+    "maxDD": -83.2
+   },
+   "mar_2020": -100.0
+  },
+  "Short strangle 16-delta, calm-VIX filter + 2x-credit stop": {
+   "trades": 169,
+   "win": 63.3,
+   "avg_win": 4.57,
+   "avg_loss": -11.06,
+   "payoff": 0.41,
+   "avg_month": -1.17,
+   "worst_month": -34.7,
+   "CAGR": -13.86,
+   "maxDD": -93.3,
+   "stopped_pct": 27.8,
+   "IS_2009_14": {
+    "trades": 48,
+    "win": 60.4,
+    "avg_month": -1.59,
+    "maxDD": -63.1
+   },
+   "OOS_2015_26": {
+    "trades": 121,
+    "win": 64.5,
+    "avg_month": -1.0,
+    "maxDD": -80.7
+   },
+   "mar_2020": -26.9
+  },
+  "Iron condor 16-delta, 300-pt wings, every month": {
+   "trades": 209,
+   "win": 71.3,
+   "avg_win": 17.67,
+   "avg_loss": -60.24,
+   "payoff": 0.29,
+   "avg_month": -4.69,
+   "worst_month": -104.4,
+   "CAGR": -98.4,
+   "maxDD": -100.4,
+   "stopped_pct": 0.0,
+   "IS_2009_14": {
+    "trades": 69,
+    "win": 75.4,
+    "avg_month": -1.21,
+    "maxDD": -100.4
+   },
+   "OOS_2015_26": {
+    "trades": 140,
+    "win": 69.3,
+    "avg_month": -6.41,
+    "maxDD": -105.0
+   },
+   "mar_2020": -207.1
+  },
+  "Iron condor 16-delta, calm-VIX filter + 2x-credit stop": {
+   "trades": 169,
+   "win": 60.9,
+   "avg_win": 18.01,
+   "avg_loss": -52.85,
+   "payoff": 0.34,
+   "avg_month": -9.66,
+   "worst_month": -108.6,
+   "CAGR": -92.86,
+   "maxDD": -100.0,
+   "stopped_pct": 30.8,
+   "IS_2009_14": {
+    "trades": 48,
+    "win": 62.5,
+    "avg_month": -6.07,
+    "maxDD": -99.2
+   },
+   "OOS_2015_26": {
+    "trades": 121,
+    "win": 60.3,
+    "avg_month": -11.09,
+    "maxDD": -100.0
+   },
+   "mar_2020": -93.7
+  },
+  "Bull put spread 25-delta, every month": {
+   "trades": 209,
+   "win": 81.3,
+   "avg_win": 15.55,
+   "avg_loss": -76.04,
+   "payoff": 0.2,
+   "avg_month": -1.54,
+   "worst_month": -103.7,
+   "CAGR": -100.0,
+   "maxDD": -100.0,
+   "stopped_pct": 0.0,
+   "IS_2009_14": {
+    "trades": 69,
+    "win": 81.2,
+    "avg_month": -1.62,
+    "maxDD": -100.0
+   },
+   "OOS_2015_26": {
+    "trades": 140,
+    "win": 81.4,
+    "avg_month": -1.5,
+    "maxDD": -101.8
+   },
+   "mar_2020": -206.1
+  },
+  "Bull put spread 25-delta, only when Nifty F1 trend is ON": {
+   "trades": 112,
+   "win": 81.2,
+   "avg_win": 15.33,
+   "avg_loss": -72.4,
+   "payoff": 0.21,
+   "avg_month": -1.12,
+   "worst_month": -102.9,
+   "CAGR": -89.93,
+   "maxDD": -100.0,
+   "stopped_pct": 0.0,
+   "IS_2009_14": {
+    "trades": 37,
+    "win": 78.4,
+    "avg_month": -1.93,
+    "maxDD": -100.0
+   },
+   "OOS_2015_26": {
+    "trades": 75,
+    "win": 82.7,
+    "avg_month": -0.72,
+    "maxDD": -109.0
+   },
+   "mar_2020": 0.0
+  },
+  "Nifty futures long (1x), every month": {
+   "trades": 209,
+   "win": 63.2,
+   "avg_win": 4.03,
+   "avg_loss": -3.78,
+   "payoff": 1.06,
+   "avg_month": 1.15,
+   "worst_month": -14.0,
+   "CAGR": 12.71,
+   "maxDD": -27.1,
+   "stopped_pct": 0.0,
+   "IS_2009_14": {
+    "trades": 69,
+    "win": 63.8,
+    "avg_month": 1.81,
+    "maxDD": -27.1
+   },
+   "OOS_2015_26": {
+    "trades": 140,
+    "win": 62.9,
+    "avg_month": 0.82,
+    "maxDD": -26.5
+   },
+   "mar_2020": -27.9
+  },
+  "Nifty futures long, only when F1 trend is ON": {
+   "trades": 112,
+   "win": 64.3,
+   "avg_win": 3.07,
+   "avg_loss": -3.34,
+   "payoff": 0.92,
+   "avg_month": 0.78,
+   "worst_month": -10.6,
+   "CAGR": 4.56,
+   "maxDD": -24.3,
+   "stopped_pct": 0.0,
+   "IS_2009_14": {
+    "trades": 37,
+    "win": 64.9,
+    "avg_month": 0.5,
+    "maxDD": -24.3
+   },
+   "OOS_2015_26": {
+    "trades": 75,
+    "win": 64.0,
+    "avg_month": 0.92,
+    "maxDD": -19.9
+   },
+   "mar_2020": 0.0
+  },
+  "Covered call: long future + short 25-delta call": {
+   "trades": 209,
+   "win": 67.0,
+   "avg_win": 3.29,
+   "avg_loss": -3.6,
+   "payoff": 0.91,
+   "avg_month": 1.01,
+   "worst_month": -13.4,
+   "CAGR": 11.52,
+   "maxDD": -24.8,
+   "stopped_pct": 0.0,
+   "IS_2009_14": {
+    "trades": 69,
+    "win": 66.7,
+    "avg_month": 1.46,
+    "maxDD": -21.8
+   },
+   "OOS_2015_26": {
+    "trades": 140,
+    "win": 67.1,
+    "avg_month": 0.79,
+    "maxDD": -24.8
+   },
+   "mar_2020": -26.4
+  },
+  "Protective put: long future + long 25-delta put": {
+   "trades": 209,
+   "win": 57.4,
+   "avg_win": 3.59,
+   "avg_loss": -2.33,
+   "payoff": 1.54,
+   "avg_month": 1.07,
+   "worst_month": -8.5,
+   "CAGR": 12.36,
+   "maxDD": -19.2,
+   "stopped_pct": 0.0,
+   "IS_2009_14": {
+    "trades": 69,
+    "win": 58.0,
+    "avg_month": 1.58,
+    "maxDD": -19.2
+   },
+   "OOS_2015_26": {
+    "trades": 140,
+    "win": 57.1,
+    "avg_month": 0.82,
+    "maxDD": -12.9
+   },
+   "mar_2020": -8.7
+  },
+  "Long straddle ATM, only when VIX < 13": {
+   "trades": 34,
+   "win": 47.1,
+   "avg_win": 84.84,
+   "avg_loss": -56.81,
+   "payoff": 1.49,
+   "avg_month": 9.85,
+   "worst_month": -97.3,
+   "CAGR": -57.03,
+   "maxDD": -100.0,
+   "stopped_pct": 0.0,
+   "IS_2009_14": {
+    "trades": 1,
+    "win": 0.0,
+    "avg_month": -25.85,
+    "maxDD": 0.0
+   },
+   "OOS_2015_26": {
+    "trades": 33,
+    "win": 48.5,
+    "avg_month": 10.93,
+    "maxDD": -100.0
+   },
+   "mar_2020": 0.0
+  }
+ },
+ "vol_premium": {
+  "atm_iv_minus_realised_avg": 0.01,
+  "share_of_days_iv_above_realised": 59.0
+ },
+ "futures": {
+  "Nifty futures, F1 trend, 1x": {
+   "CAGR": 11.02,
+   "maxDD": -17.2,
+   "Sharpe": 1.02
+  },
+  "Nifty futures, F1 trend, 2x": {
+   "CAGR": 14.78,
+   "maxDD": -36.4,
+   "Sharpe": 0.75
+  },
+  "Nifty futures, F1 trend, 3x": {
+   "CAGR": 17.27,
+   "maxDD": -51.8,
+   "Sharpe": 0.66
+  },
+  "Nifty futures, always long, 1x": {
+   "CAGR": 13.18,
+   "maxDD": -59.6,
+   "Sharpe": 0.7
+  },
+  "Bank Nifty futures, F1 trend, 1x": {
+   "CAGR": 8.17,
+   "maxDD": -25.7,
+   "Sharpe": 0.62
+  },
+  "Bank Nifty futures, F1 trend, 2x": {
+   "CAGR": 8.0,
+   "maxDD": -51.3,
+   "Sharpe": 0.41
+  },
+  "Bank Nifty futures, F1 trend, 3x": {
+   "CAGR": 5.6,
+   "maxDD": -75.7,
+   "Sharpe": 0.34
+  },
+  "Bank Nifty futures, always long, 1x": {
+   "CAGR": 15.26,
+   "maxDD": -68.5,
+   "Sharpe": 0.66
+  },
+  "Stock futures, F1 trend 1x (median of stocks)": {
+   "CAGR": 8.94,
+   "maxDD": -36.4,
+   "Sharpe": 0.55
+  },
+  "Stock futures, always long 1x (median of stocks)": {
+   "CAGR": 16.43,
+   "maxDD": -70.65,
+   "Sharpe": 0.62
+  }
+ },
+ "futures_stock_count": 48
+}

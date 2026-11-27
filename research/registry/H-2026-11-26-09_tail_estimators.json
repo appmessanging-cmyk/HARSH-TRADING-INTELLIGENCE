@@ -1,0 +1,5 @@
+{"id": "H-2026-11-26-09", "registered_at": "2026-11-26, before computing", "type": "Part 2 backlog I5",
+ "question": "Which 1-day 99% VaR estimator is best calibrated: EVT-POT on EWMA-standardised returns (current), filtered historical simulation, EWMA-normal, Cornish-Fisher?",
+ "data": "development only: 15 indices, rolling daily forecasts 2010-01..2024-06 (1500-day window, refit monthly)",
+ "metric": "breach rate vs 1%, Kupiec p, Christoffersen independence p, average VaR level (smaller is better when calibrated)",
+ "decision_rule": "Keep EVT unless another estimator passes Kupiec AND Christoffersen on more indices; any change goes to the forward ledger as a challenger first.", "no_changes_allowed": true}

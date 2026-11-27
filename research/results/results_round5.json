@@ -1,0 +1,1352 @@
+{
+ "sensex_data": [
+  "2000-01-03",
+  "2026-11-23",
+  6687
+ ],
+ "sensex_hit": {
+  "20": {
+   "all": 60.1,
+   "above200": 61.2,
+   "below200": 59.2
+  },
+  "60": {
+   "all": 61.5,
+   "above200": 64.2,
+   "below200": 59.4
+  },
+  "90": {
+   "all": 64.1,
+   "above200": 67.0,
+   "below200": 61.7
+  },
+  "126": {
+   "all": 67.5,
+   "above200": 71.8,
+   "below200": 63.3
+  },
+  "252": {
+   "all": 74.5,
+   "above200": 78.2,
+   "below200": 73.3
+  }
+ },
+ "sensex": {
+  "Sensex buy & hold": {
+   "all": {
+    "CAGR": 10.83,
+    "MaxDD": -60.9,
+    "Sharpe": 0.58,
+    "TimeInMkt": 100
+   },
+   "IS": {
+    "CAGR": 11.62,
+    "MaxDD": -60.9,
+    "Sharpe": 0.56,
+    "TimeInMkt": 100
+   },
+   "OOS": {
+    "CAGR": 9.84,
+    "MaxDD": -38.1,
+    "Sharpe": 0.66,
+    "TimeInMkt": 100
+   }
+  },
+  "Sensex trend (200-DMA + 12m)": {
+   "all": {
+    "CAGR": 10.83,
+    "MaxDD": -27.7,
+    "Sharpe": 0.85,
+    "TimeInMkt": 60,
+    "Trades": 44,
+    "Win": 43.2,
+    "WinCI": "30-58%",
+    "Payoff": 7.23
+   },
+   "IS": {
+    "CAGR": 15.9,
+    "MaxDD": -27.7,
+    "Sharpe": 1.08,
+    "TimeInMkt": 55,
+    "Trades": 17,
+    "Win": 58.8,
+    "WinCI": "36-78%",
+    "Payoff": 9.77
+   },
+   "OOS": {
+    "CAGR": 4.7,
+    "MaxDD": -22.2,
+    "Sharpe": 0.48,
+    "TimeInMkt": 67,
+    "Trades": 28,
+    "Win": 32.1,
+    "WinCI": "18-51%",
+    "Payoff": 4.17
+   }
+  },
+  "Sensex trend + 50-DMA exit (F1)": {
+   "all": {
+    "CAGR": 11.66,
+    "MaxDD": -18.0,
+    "Sharpe": 1.11,
+    "TimeInMkt": 47,
+    "Trades": 72,
+    "Win": 47.2,
+    "WinCI": "36-59%",
+    "Payoff": 4.16
+   },
+   "IS": {
+    "CAGR": 15.98,
+    "MaxDD": -18.0,
+    "Sharpe": 1.32,
+    "TimeInMkt": 44,
+    "Trades": 34,
+    "Win": 50.0,
+    "WinCI": "34-66%",
+    "Payoff": 5.58
+   },
+   "OOS": {
+    "CAGR": 6.4,
+    "MaxDD": -17.4,
+    "Sharpe": 0.77,
+    "TimeInMkt": 51,
+    "Trades": 38,
+    "Win": 44.7,
+    "WinCI": "30-60%",
+    "Payoff": 2.41
+   }
+  }
+ },
+ "pitch": {
+  "20": {
+   "VIX <13 (calm) \u00b7 above 200-DMA": {
+    "up": 64.2,
+    "median": 0.86,
+    "days": 665,
+    "indep": 33.2
+   },
+   "VIX <13 (calm) \u00b7 below 200-DMA": {
+    "up": 30.5,
+    "median": -2.75,
+    "days": 59,
+    "indep": 3.0
+   },
+   "13-17 \u00b7 above 200-DMA": {
+    "up": 57.0,
+    "median": 0.69,
+    "days": 1300,
+    "indep": 65.0
+   },
+   "13-17 \u00b7 below 200-DMA": {
+    "up": 67.6,
+    "median": 2.05,
+    "days": 299,
+    "indep": 14.9
+   },
+   "17-22 \u00b7 above 200-DMA": {
+    "up": 53.6,
+    "median": 0.46,
+    "days": 757,
+    "indep": 37.9
+   },
+   "17-22 \u00b7 below 200-DMA": {
+    "up": 57.9,
+    "median": 0.9,
+    "days": 394,
+    "indep": 19.7
+   },
+   "22-30 \u00b7 above 200-DMA": {
+    "up": 64.3,
+    "median": 1.54,
+    "days": 359,
+    "indep": 17.9
+   },
+   "22-30 \u00b7 below 200-DMA": {
+    "up": 71.1,
+    "median": 4.15,
+    "days": 280,
+    "indep": 14.0
+   },
+   "VIX >30 (panic) \u00b7 above 200-DMA": {
+    "up": 80.1,
+    "median": 6.45,
+    "days": 136,
+    "indep": 6.8
+   },
+   "VIX >30 (panic) \u00b7 below 200-DMA": {
+    "up": 91.3,
+    "median": 8.38,
+    "days": 126,
+    "indep": 6.3
+   }
+  },
+  "60": {
+   "VIX <13 (calm) \u00b7 above 200-DMA": {
+    "up": 72.9,
+    "median": 3.79,
+    "days": 665,
+    "indep": 11.1
+   },
+   "VIX <13 (calm) \u00b7 below 200-DMA": {
+    "up": 45.0,
+    "median": -2.83,
+    "days": 40,
+    "indep": 0.7
+   },
+   "13-17 \u00b7 above 200-DMA": {
+    "up": 59.2,
+    "median": 1.88,
+    "days": 1300,
+    "indep": 21.7
+   },
+   "13-17 \u00b7 below 200-DMA": {
+    "up": 67.0,
+    "median": 5.81,
+    "days": 279,
+    "indep": 4.7
+   },
+   "17-22 \u00b7 above 200-DMA": {
+    "up": 64.6,
+    "median": 2.5,
+    "days": 757,
+    "indep": 12.6
+   },
+   "17-22 \u00b7 below 200-DMA": {
+    "up": 60.8,
+    "median": 2.65,
+    "days": 393,
+    "indep": 6.5
+   },
+   "22-30 \u00b7 above 200-DMA": {
+    "up": 63.5,
+    "median": 2.15,
+    "days": 359,
+    "indep": 6.0
+   },
+   "22-30 \u00b7 below 200-DMA": {
+    "up": 73.2,
+    "median": 5.48,
+    "days": 280,
+    "indep": 4.7
+   },
+   "VIX >30 (panic) \u00b7 above 200-DMA": {
+    "up": 94.9,
+    "median": 10.41,
+    "days": 136,
+    "indep": 2.3
+   },
+   "VIX >30 (panic) \u00b7 below 200-DMA": {
+    "up": 83.3,
+    "median": 19.67,
+    "days": 126,
+    "indep": 2.1
+   }
+  },
+  "126": {
+   "VIX <13 (calm) \u00b7 above 200-DMA": {
+    "up": 70.4,
+    "median": 5.77,
+    "days": 665,
+    "indep": 5.3
+   },
+   "VIX <13 (calm) \u00b7 below 200-DMA": {
+    "up": 100.0,
+    "median": 10.56,
+    "days": 6,
+    "indep": 0.0
+   },
+   "13-17 \u00b7 above 200-DMA": {
+    "up": 63.6,
+    "median": 2.4,
+    "days": 1300,
+    "indep": 10.3
+   },
+   "13-17 \u00b7 below 200-DMA": {
+    "up": 85.5,
+    "median": 7.75,
+    "days": 248,
+    "indep": 2.0
+   },
+   "17-22 \u00b7 above 200-DMA": {
+    "up": 66.2,
+    "median": 5.4,
+    "days": 757,
+    "indep": 6.0
+   },
+   "17-22 \u00b7 below 200-DMA": {
+    "up": 58.2,
+    "median": 4.5,
+    "days": 392,
+    "indep": 3.1
+   },
+   "22-30 \u00b7 above 200-DMA": {
+    "up": 79.1,
+    "median": 7.98,
+    "days": 359,
+    "indep": 2.8
+   },
+   "22-30 \u00b7 below 200-DMA": {
+    "up": 71.4,
+    "median": 7.09,
+    "days": 280,
+    "indep": 2.2
+   },
+   "VIX >30 (panic) \u00b7 above 200-DMA": {
+    "up": 100.0,
+    "median": 14.43,
+    "days": 136,
+    "indep": 1.1
+   },
+   "VIX >30 (panic) \u00b7 below 200-DMA": {
+    "up": 100.0,
+    "median": 32.79,
+    "days": 126,
+    "indep": 1.0
+   }
+  }
+ },
+ "excluded_bad_data": [
+  "BAJFINANCE"
+ ],
+ "stocks_n": 48,
+ "corporate_action_fixes": {
+  "ADANIENT": 2,
+  "INDUSINDBK": 1,
+  "JSWSTEEL": 1
+ },
+ "stocks_each": {
+  "ADANIENT": {
+   "bh": {
+    "CAGR": 38.42,
+    "MaxDD": -82.7,
+    "Sharpe": 0.9
+   },
+   "f1": {
+    "CAGR": 30.16,
+    "MaxDD": -49.3,
+    "Sharpe": 1.01,
+    "TimeInMkt": 38,
+    "Trades": 72,
+    "Win": 34.7,
+    "WinCI": "25-46%",
+    "Payoff": 10.97
+   },
+   "start": "2003-01-01"
+  },
+  "ADANIPORTS": {
+   "bh": {
+    "CAGR": 13.14,
+    "MaxDD": -80.3,
+    "Sharpe": 0.51
+   },
+   "f1": {
+    "CAGR": 4.86,
+    "MaxDD": -51.9,
+    "Sharpe": 0.33,
+    "TimeInMkt": 38,
+    "Trades": 78,
+    "Win": 28.2,
+    "WinCI": "19-39%",
+    "Payoff": 3.48
+   },
+   "start": "2007-11-27"
+  },
+  "APOLLOHOSP": {
+   "bh": {
+    "CAGR": 24.84,
+    "MaxDD": -39.7,
+    "Sharpe": 0.82
+   },
+   "f1": {
+    "CAGR": 4.83,
+    "MaxDD": -60.7,
+    "Sharpe": 0.32,
+    "TimeInMkt": 49,
+    "Trades": 118,
+    "Win": 28.8,
+    "WinCI": "21-38%",
+    "Payoff": 3.3
+   },
+   "start": "2003-01-27"
+  },
+  "ASIANPAINT": {
+   "bh": {
+    "CAGR": 22.65,
+    "MaxDD": -44.9,
+    "Sharpe": 0.91
+   },
+   "f1": {
+    "CAGR": 11.59,
+    "MaxDD": -33.8,
+    "Sharpe": 0.7,
+    "TimeInMkt": 53,
+    "Trades": 91,
+    "Win": 36.3,
+    "WinCI": "27-47%",
+    "Payoff": 4.11
+   },
+   "start": "2003-01-27"
+  },
+  "AXISBANK": {
+   "bh": {
+    "CAGR": 24.21,
+    "MaxDD": -77.8,
+    "Sharpe": 0.74
+   },
+   "f1": {
+    "CAGR": 8.53,
+    "MaxDD": -49.7,
+    "Sharpe": 0.48,
+    "TimeInMkt": 44,
+    "Trades": 110,
+    "Win": 27.3,
+    "WinCI": "20-36%",
+    "Payoff": 4.54
+   },
+   "start": "2003-01-01"
+  },
+  "BAJAJFINSV": {
+   "bh": {
+    "CAGR": 22.14,
+    "MaxDD": -86.8,
+    "Sharpe": 0.73
+   },
+   "f1": {
+    "CAGR": 12.46,
+    "MaxDD": -40.7,
+    "Sharpe": 0.65,
+    "TimeInMkt": 45,
+    "Trades": 78,
+    "Win": 30.8,
+    "WinCI": "22-42%",
+    "Payoff": 4.74
+   },
+   "start": "2008-05-26"
+  },
+  "BEL": {
+   "bh": {
+    "CAGR": 25.88,
+    "MaxDD": -73.8,
+    "Sharpe": 0.82
+   },
+   "f1": {
+    "CAGR": 18.13,
+    "MaxDD": -27.9,
+    "Sharpe": 0.86,
+    "TimeInMkt": 43,
+    "Trades": 75,
+    "Win": 42.7,
+    "WinCI": "32-54%",
+    "Payoff": 4.69
+   },
+   "start": "2003-01-27"
+  },
+  "BHARTIARTL": {
+   "bh": {
+    "CAGR": 25.2,
+    "MaxDD": -56.9,
+    "Sharpe": 0.81
+   },
+   "f1": {
+    "CAGR": 9.33,
+    "MaxDD": -70.4,
+    "Sharpe": 0.54,
+    "TimeInMkt": 42,
+    "Trades": 84,
+    "Win": 34.5,
+    "WinCI": "25-45%",
+    "Payoff": 3.54
+   },
+   "start": "2003-01-01"
+  },
+  "BPCL": {
+   "bh": {
+    "CAGR": 18.53,
+    "MaxDD": -78.9,
+    "Sharpe": 0.59
+   },
+   "f1": {
+    "CAGR": 0.86,
+    "MaxDD": -73.2,
+    "Sharpe": 0.15,
+    "TimeInMkt": 33,
+    "Trades": 105,
+    "Win": 28.6,
+    "WinCI": "21-38%",
+    "Payoff": 2.36
+   },
+   "start": "2003-01-27"
+  },
+  "BRITANNIA": {
+   "bh": {
+    "CAGR": 21.52,
+    "MaxDD": -45.6,
+    "Sharpe": 0.89
+   },
+   "f1": {
+    "CAGR": 16.22,
+    "MaxDD": -30.2,
+    "Sharpe": 0.97,
+    "TimeInMkt": 45,
+    "Trades": 81,
+    "Win": 33.3,
+    "WinCI": "24-44%",
+    "Payoff": 6.62
+   },
+   "start": "2003-01-27"
+  },
+  "CIPLA": {
+   "bh": {
+    "CAGR": 13.97,
+    "MaxDD": -49.3,
+    "Sharpe": 0.6
+   },
+   "f1": {
+    "CAGR": 5.42,
+    "MaxDD": -37.4,
+    "Sharpe": 0.39,
+    "TimeInMkt": 38,
+    "Trades": 92,
+    "Win": 28.3,
+    "WinCI": "20-38%",
+    "Payoff": 3.44
+   },
+   "start": "2003-01-27"
+  },
+  "COALINDIA": {
+   "bh": {
+    "CAGR": 0.98,
+    "MaxDD": -77.7,
+    "Sharpe": 0.19
+   },
+   "f1": {
+    "CAGR": 5.01,
+    "MaxDD": -36.2,
+    "Sharpe": 0.38,
+    "TimeInMkt": 24,
+    "Trades": 49,
+    "Win": 20.4,
+    "WinCI": "11-34%",
+    "Payoff": 5.25
+   },
+   "start": "2010-11-04"
+  },
+  "DIVISLAB": {
+   "bh": {
+    "CAGR": 36.1,
+    "MaxDD": -59.5,
+    "Sharpe": 1.04
+   },
+   "f1": {
+    "CAGR": 15.37,
+    "MaxDD": -35.0,
+    "Sharpe": 0.8,
+    "TimeInMkt": 46,
+    "Trades": 95,
+    "Win": 35.8,
+    "WinCI": "27-46%",
+    "Payoff": 4.54
+   },
+   "start": "2003-03-12"
+  },
+  "DRREDDY": {
+   "bh": {
+    "CAGR": 11.45,
+    "MaxDD": -56.5,
+    "Sharpe": 0.55
+   },
+   "f1": {
+    "CAGR": 5.27,
+    "MaxDD": -22.5,
+    "Sharpe": 0.4,
+    "TimeInMkt": 40,
+    "Trades": 52,
+    "Win": 36.5,
+    "WinCI": "25-50%",
+    "Payoff": 2.36
+   },
+   "start": "2010-01-04"
+  },
+  "EICHERMOT": {
+   "bh": {
+    "CAGR": 34.5,
+    "MaxDD": -72.7,
+    "Sharpe": 0.97
+   },
+   "f1": {
+    "CAGR": 17.62,
+    "MaxDD": -31.6,
+    "Sharpe": 0.81,
+    "TimeInMkt": 49,
+    "Trades": 94,
+    "Win": 37.2,
+    "WinCI": "28-47%",
+    "Payoff": 5.23
+   },
+   "start": "2003-01-27"
+  },
+  "GRASIM": {
+   "bh": {
+    "CAGR": 18.81,
+    "MaxDD": -77.1,
+    "Sharpe": 0.71
+   },
+   "f1": {
+    "CAGR": 3.48,
+    "MaxDD": -41.4,
+    "Sharpe": 0.28,
+    "TimeInMkt": 44,
+    "Trades": 114,
+    "Win": 24.6,
+    "WinCI": "18-33%",
+    "Payoff": 3.63
+   },
+   "start": "2003-01-27"
+  },
+  "HCLTECH": {
+   "bh": {
+    "CAGR": 20.16,
+    "MaxDD": -74.6,
+    "Sharpe": 0.69
+   },
+   "f1": {
+    "CAGR": 7.08,
+    "MaxDD": -49.7,
+    "Sharpe": 0.45,
+    "TimeInMkt": 46,
+    "Trades": 102,
+    "Win": 25.5,
+    "WinCI": "18-35%",
+    "Payoff": 4.51
+   },
+   "start": "2003-01-27"
+  },
+  "HDFCBANK": {
+   "bh": {
+    "CAGR": 20.32,
+    "MaxDD": -55.4,
+    "Sharpe": 0.78
+   },
+   "f1": {
+    "CAGR": 8.53,
+    "MaxDD": -39.0,
+    "Sharpe": 0.57,
+    "TimeInMkt": 52,
+    "Trades": 94,
+    "Win": 31.9,
+    "WinCI": "23-42%",
+    "Payoff": 3.93
+   },
+   "start": "2003-01-01"
+  },
+  "HDFCLIFE": {
+   "bh": {
+    "CAGR": 5.93,
+    "MaxDD": -46.2,
+    "Sharpe": 0.34
+   },
+   "f1": {
+    "CAGR": 4.24,
+    "MaxDD": -21.0,
+    "Sharpe": 0.38,
+    "TimeInMkt": 27,
+    "Trades": 24,
+    "Win": 37.5,
+    "WinCI": "21-57%",
+    "Payoff": 1.79
+   },
+   "start": "2017-11-17"
+  },
+  "HEROMOTOCO": {
+   "bh": {
+    "CAGR": 17.04,
+    "MaxDD": -63.2,
+    "Sharpe": 0.62
+   },
+   "f1": {
+    "CAGR": 6.83,
+    "MaxDD": -49.4,
+    "Sharpe": 0.43,
+    "TimeInMkt": 36,
+    "Trades": 90,
+    "Win": 24.4,
+    "WinCI": "17-34%",
+    "Payoff": 4.97
+   },
+   "start": "2003-01-27"
+  },
+  "HINDALCO": {
+   "bh": {
+    "CAGR": 13.02,
+    "MaxDD": -83.0,
+    "Sharpe": 0.5
+   },
+   "f1": {
+    "CAGR": 5.36,
+    "MaxDD": -61.4,
+    "Sharpe": 0.34,
+    "TimeInMkt": 36,
+    "Trades": 97,
+    "Win": 36.1,
+    "WinCI": "27-46%",
+    "Payoff": 2.31
+   },
+   "start": "2003-01-27"
+  },
+  "HINDUNILVR": {
+   "bh": {
+    "CAGR": 10.95,
+    "MaxDD": -50.7,
+    "Sharpe": 0.52
+   },
+   "f1": {
+    "CAGR": 7.33,
+    "MaxDD": -33.4,
+    "Sharpe": 0.52,
+    "TimeInMkt": 38,
+    "Trades": 79,
+    "Win": 36.7,
+    "WinCI": "27-48%",
+    "Payoff": 2.94
+   },
+   "start": "2003-01-27"
+  },
+  "ICICIBANK": {
+   "bh": {
+    "CAGR": 19.31,
+    "MaxDD": -81.7,
+    "Sharpe": 0.66
+   },
+   "f1": {
+    "CAGR": 7.54,
+    "MaxDD": -32.0,
+    "Sharpe": 0.47,
+    "TimeInMkt": 46,
+    "Trades": 97,
+    "Win": 38.1,
+    "WinCI": "29-48%",
+    "Payoff": 2.61
+   },
+   "start": "2003-01-01"
+  },
+  "INDUSINDBK": {
+   "bh": {
+    "CAGR": 17.47,
+    "MaxDD": -89.3,
+    "Sharpe": 0.58
+   },
+   "f1": {
+    "CAGR": 13.04,
+    "MaxDD": -40.4,
+    "Sharpe": 0.63,
+    "TimeInMkt": 42,
+    "Trades": 82,
+    "Win": 26.8,
+    "WinCI": "18-37%",
+    "Payoff": 6.56
+   },
+   "start": "2003-01-27"
+  },
+  "INFY": {
+   "bh": {
+    "CAGR": 12.18,
+    "MaxDD": -53.7,
+    "Sharpe": 0.53
+   },
+   "f1": {
+    "CAGR": 7.33,
+    "MaxDD": -34.2,
+    "Sharpe": 0.51,
+    "TimeInMkt": 40,
+    "Trades": 79,
+    "Win": 34.2,
+    "WinCI": "25-45%",
+    "Payoff": 3.24
+   },
+   "start": "2003-01-01"
+  },
+  "ITC": {
+   "bh": {
+    "CAGR": 13.82,
+    "MaxDD": -57.0,
+    "Sharpe": 0.61
+   },
+   "f1": {
+    "CAGR": 4.81,
+    "MaxDD": -42.4,
+    "Sharpe": 0.36,
+    "TimeInMkt": 42,
+    "Trades": 91,
+    "Win": 28.6,
+    "WinCI": "20-39%",
+    "Payoff": 3.25
+   },
+   "start": "2003-01-01"
+  },
+  "JSWSTEEL": {
+   "bh": {
+    "CAGR": 16.38,
+    "MaxDD": -90.9,
+    "Sharpe": 0.57
+   },
+   "f1": {
+    "CAGR": 11.16,
+    "MaxDD": -52.5,
+    "Sharpe": 0.6,
+    "TimeInMkt": 44,
+    "Trades": 98,
+    "Win": 33.7,
+    "WinCI": "25-43%",
+    "Payoff": 3.86
+   },
+   "start": "2005-03-23"
+  },
+  "KOTAKBANK": {
+   "bh": {
+    "CAGR": 27.54,
+    "MaxDD": -84.5,
+    "Sharpe": 0.83
+   },
+   "f1": {
+    "CAGR": 8.54,
+    "MaxDD": -51.8,
+    "Sharpe": 0.48,
+    "TimeInMkt": 50,
+    "Trades": 109,
+    "Win": 31.2,
+    "WinCI": "23-40%",
+    "Payoff": 3.72
+   },
+   "start": "2003-01-01"
+  },
+  "LT": {
+   "bh": {
+    "CAGR": 22.93,
+    "MaxDD": -75.1,
+    "Sharpe": 0.79
+   },
+   "f1": {
+    "CAGR": 10.47,
+    "MaxDD": -42.9,
+    "Sharpe": 0.62,
+    "TimeInMkt": 47,
+    "Trades": 90,
+    "Win": 32.2,
+    "WinCI": "23-42%",
+    "Payoff": 4.79
+   },
+   "start": "2003-01-01"
+  },
+  "M&M": {
+   "bh": {
+    "CAGR": 26.56,
+    "MaxDD": -75.3,
+    "Sharpe": 0.85
+   },
+   "f1": {
+    "CAGR": 8.56,
+    "MaxDD": -40.1,
+    "Sharpe": 0.5,
+    "TimeInMkt": 46,
+    "Trades": 98,
+    "Win": 30.6,
+    "WinCI": "22-40%",
+    "Payoff": 3.77
+   },
+   "start": "2003-01-01"
+  },
+  "MARUTI": {
+   "bh": {
+    "CAGR": 21.45,
+    "MaxDD": -61.3,
+    "Sharpe": 0.76
+   },
+   "f1": {
+    "CAGR": 12.46,
+    "MaxDD": -34.3,
+    "Sharpe": 0.75,
+    "TimeInMkt": 42,
+    "Trades": 74,
+    "Win": 32.4,
+    "WinCI": "23-44%",
+    "Payoff": 5.41
+   },
+   "start": "2003-07-09"
+  },
+  "NESTLEIND": {
+   "bh": {
+    "CAGR": 15.23,
+    "MaxDD": -32.4,
+    "Sharpe": 0.73
+   },
+   "f1": {
+    "CAGR": 5.1,
+    "MaxDD": -24.8,
+    "Sharpe": 0.41,
+    "TimeInMkt": 47,
+    "Trades": 59,
+    "Win": 33.9,
+    "WinCI": "23-47%",
+    "Payoff": 2.75
+   },
+   "start": "2010-01-08"
+  },
+  "NTPC": {
+   "bh": {
+    "CAGR": 8.15,
+    "MaxDD": -65.0,
+    "Sharpe": 0.42
+   },
+   "f1": {
+    "CAGR": 6.37,
+    "MaxDD": -43.0,
+    "Sharpe": 0.45,
+    "TimeInMkt": 34,
+    "Trades": 71,
+    "Win": 33.8,
+    "WinCI": "24-45%",
+    "Payoff": 3.18
+   },
+   "start": "2004-11-05"
+  },
+  "ONGC": {
+   "bh": {
+    "CAGR": 8.47,
+    "MaxDD": -82.2,
+    "Sharpe": 0.41
+   },
+   "f1": {
+    "CAGR": 1.55,
+    "MaxDD": -53.6,
+    "Sharpe": 0.18,
+    "TimeInMkt": 32,
+    "Trades": 89,
+    "Win": 28.1,
+    "WinCI": "20-38%",
+    "Payoff": 2.47
+   },
+   "start": "2003-01-01"
+  },
+  "POWERGRID": {
+   "bh": {
+    "CAGR": 8.94,
+    "MaxDD": -66.8,
+    "Sharpe": 0.44
+   },
+   "f1": {
+    "CAGR": -1.16,
+    "MaxDD": -56.0,
+    "Sharpe": 0.0,
+    "TimeInMkt": 35,
+    "Trades": 89,
+    "Win": 23.6,
+    "WinCI": "16-33%",
+    "Payoff": 2.11
+   },
+   "start": "2007-10-05"
+  },
+  "RELIANCE": {
+   "bh": {
+    "CAGR": 16.57,
+    "MaxDD": -68.3,
+    "Sharpe": 0.64
+   },
+   "f1": {
+    "CAGR": 9.15,
+    "MaxDD": -50.4,
+    "Sharpe": 0.59,
+    "TimeInMkt": 41,
+    "Trades": 113,
+    "Win": 29.2,
+    "WinCI": "22-38%",
+    "Payoff": 4.35
+   },
+   "start": "2000-01-03"
+  },
+  "SBILIFE": {
+   "bh": {
+    "CAGR": 10.87,
+    "MaxDD": -46.8,
+    "Sharpe": 0.52
+   },
+   "f1": {
+    "CAGR": 7.62,
+    "MaxDD": -20.7,
+    "Sharpe": 0.57,
+    "TimeInMkt": 38,
+    "Trades": 28,
+    "Win": 35.7,
+    "WinCI": "21-54%",
+    "Payoff": 3.05
+   },
+   "start": "2017-10-03"
+  },
+  "SBIN": {
+   "bh": {
+    "CAGR": 17.35,
+    "MaxDD": -61.5,
+    "Sharpe": 0.63
+   },
+   "f1": {
+    "CAGR": 8.27,
+    "MaxDD": -36.0,
+    "Sharpe": 0.51,
+    "TimeInMkt": 40,
+    "Trades": 84,
+    "Win": 35.7,
+    "WinCI": "26-46%",
+    "Payoff": 3.01
+   },
+   "start": "2003-01-01"
+  },
+  "SHRIRAMFIN": {
+   "bh": {
+    "CAGR": 29.64,
+    "MaxDD": -72.4,
+    "Sharpe": 0.82
+   },
+   "f1": {
+    "CAGR": 14.46,
+    "MaxDD": -52.6,
+    "Sharpe": 0.66,
+    "TimeInMkt": 42,
+    "Trades": 91,
+    "Win": 33.0,
+    "WinCI": "24-43%",
+    "Payoff": 4.94
+   },
+   "start": "2003-01-01"
+  },
+  "SUNPHARMA": {
+   "bh": {
+    "CAGR": 23.5,
+    "MaxDD": -72.2,
+    "Sharpe": 0.85
+   },
+   "f1": {
+    "CAGR": 8.32,
+    "MaxDD": -32.5,
+    "Sharpe": 0.5,
+    "TimeInMkt": 51,
+    "Trades": 107,
+    "Win": 36.4,
+    "WinCI": "28-46%",
+    "Payoff": 2.96
+   },
+   "start": "2003-01-01"
+  },
+  "TATACONSUM": {
+   "bh": {
+    "CAGR": 19.54,
+    "MaxDD": -55.1,
+    "Sharpe": 0.71
+   },
+   "f1": {
+    "CAGR": 7.21,
+    "MaxDD": -53.9,
+    "Sharpe": 0.46,
+    "TimeInMkt": 41,
+    "Trades": 95,
+    "Win": 30.5,
+    "WinCI": "22-40%",
+    "Payoff": 3.58
+   },
+   "start": "2003-01-01"
+  },
+  "TATASTEEL": {
+   "bh": {
+    "CAGR": 13.24,
+    "MaxDD": -84.1,
+    "Sharpe": 0.51
+   },
+   "f1": {
+    "CAGR": 10.56,
+    "MaxDD": -37.6,
+    "Sharpe": 0.6,
+    "TimeInMkt": 34,
+    "Trades": 80,
+    "Win": 27.5,
+    "WinCI": "19-38%",
+    "Payoff": 5.48
+   },
+   "start": "2003-01-01"
+  },
+  "TCS": {
+   "bh": {
+    "CAGR": 14.77,
+    "MaxDD": -66.4,
+    "Sharpe": 0.62
+   },
+   "f1": {
+    "CAGR": 5.81,
+    "MaxDD": -53.1,
+    "Sharpe": 0.43,
+    "TimeInMkt": 43,
+    "Trades": 92,
+    "Win": 30.4,
+    "WinCI": "22-40%",
+    "Payoff": 3.29
+   },
+   "start": "2004-08-25"
+  },
+  "TECHM": {
+   "bh": {
+    "CAGR": 13.67,
+    "MaxDD": -89.4,
+    "Sharpe": 0.53
+   },
+   "f1": {
+    "CAGR": 10.27,
+    "MaxDD": -29.9,
+    "Sharpe": 0.65,
+    "TimeInMkt": 36,
+    "Trades": 62,
+    "Win": 37.1,
+    "WinCI": "26-50%",
+    "Payoff": 3.48
+   },
+   "start": "2006-08-28"
+  },
+  "TITAN": {
+   "bh": {
+    "CAGR": 35.46,
+    "MaxDD": -60.1,
+    "Sharpe": 0.97
+   },
+   "f1": {
+    "CAGR": 15.64,
+    "MaxDD": -41.4,
+    "Sharpe": 0.71,
+    "TimeInMkt": 51,
+    "Trades": 110,
+    "Win": 31.8,
+    "WinCI": "24-41%",
+    "Payoff": 5.31
+   },
+   "start": "2003-01-01"
+  },
+  "TRENT": {
+   "bh": {
+    "CAGR": 27.77,
+    "MaxDD": -72.7,
+    "Sharpe": 0.85
+   },
+   "f1": {
+    "CAGR": 18.3,
+    "MaxDD": -32.9,
+    "Sharpe": 0.81,
+    "TimeInMkt": 45,
+    "Trades": 90,
+    "Win": 38.9,
+    "WinCI": "29-49%",
+    "Payoff": 5.79
+   },
+   "start": "2003-01-01"
+  },
+  "ULTRACEMCO": {
+   "bh": {
+    "CAGR": 19.47,
+    "MaxDD": -77.8,
+    "Sharpe": 0.73
+   },
+   "f1": {
+    "CAGR": 9.01,
+    "MaxDD": -36.1,
+    "Sharpe": 0.56,
+    "TimeInMkt": 44,
+    "Trades": 85,
+    "Win": 34.1,
+    "WinCI": "25-45%",
+    "Payoff": 3.38
+   },
+   "start": "2004-08-24"
+  },
+  "WIPRO": {
+   "bh": {
+    "CAGR": 8.55,
+    "MaxDD": -70.5,
+    "Sharpe": 0.42
+   },
+   "f1": {
+    "CAGR": 8.87,
+    "MaxDD": -33.6,
+    "Sharpe": 0.59,
+    "TimeInMkt": 35,
+    "Trades": 66,
+    "Win": 36.4,
+    "WinCI": "26-48%",
+    "Payoff": 3.39
+   },
+   "start": "2003-01-01"
+  }
+ },
+ "stocks_summary": {
+  "stocks": 48,
+  "median_CAGR_bh": 18.67,
+  "median_CAGR_f1": 8.43,
+  "f1_beats_bh_return": 2,
+  "median_DD_bh": -71.3,
+  "median_DD_f1": -40.2,
+  "f1_smaller_DD": 46
+ },
+ "stock_portfolios": {
+  "Equal-weight 49 large caps, buy & hold": {
+   "all": {
+    "CAGR": 25.14,
+    "MaxDD": -55.2,
+    "Sharpe": 1.22
+   },
+   "IS": {
+    "CAGR": 33.21,
+    "MaxDD": -55.2,
+    "Sharpe": 1.37
+   },
+   "OOS": {
+    "CAGR": 16.82,
+    "MaxDD": -38.1,
+    "Sharpe": 1.04
+   }
+  },
+  "Equal-weight, each with its own trend + 50-DMA exit": {
+   "all": {
+    "CAGR": 11.45,
+    "MaxDD": -11.3,
+    "Sharpe": 1.51
+   },
+   "IS": {
+    "CAGR": 13.92,
+    "MaxDD": -11.3,
+    "Sharpe": 1.62
+   },
+   "OOS": {
+    "CAGR": 8.8,
+    "MaxDD": -9.5,
+    "Sharpe": 1.38
+   }
+  },
+  "Top-10 momentum (12-1 m), monthly, only when Nifty F1 is on": {
+   "all": {
+    "CAGR": 16.01,
+    "MaxDD": -15.8,
+    "Sharpe": 1.21,
+    "TimeInMkt": 48,
+    "Trades": 67,
+    "Win": 59.7,
+    "WinCI": "48-71%",
+    "Payoff": 3.33
+   },
+   "IS": {
+    "CAGR": 20.95,
+    "MaxDD": -15.8,
+    "Sharpe": 1.47,
+    "TimeInMkt": 45,
+    "Trades": 31,
+    "Win": 64.5,
+    "WinCI": "47-79%",
+    "Payoff": 4.39
+   },
+   "OOS": {
+    "CAGR": 10.81,
+    "MaxDD": -15.8,
+    "Sharpe": 0.9,
+    "TimeInMkt": 51,
+    "Trades": 36,
+    "Win": 55.6,
+    "WinCI": "40-70%",
+    "Payoff": 2.36
+   }
+  }
+ },
+ "momentum_now": [
+  [
+   "DIVISLAB",
+   37.3
+  ],
+  [
+   "TECHM",
+   23.200000000000003
+  ],
+  [
+   "ADANIPORTS",
+   12.9
+  ],
+  [
+   "TITAN",
+   11.1
+  ],
+  [
+   "HINDALCO",
+   7.8
+  ],
+  [
+   "SHRIRAMFIN",
+   5.800000000000001
+  ],
+  [
+   "EICHERMOT",
+   3.9
+  ],
+  [
+   "GRASIM",
+   3.6999999999999997
+  ],
+  [
+   "APOLLOHOSP",
+   3.2
+  ],
+  [
+   "COALINDIA",
+   2.5
+  ]
+ ],
+ "stock_signals_now": {
+  "ADANIENT": 0,
+  "ADANIPORTS": 1,
+  "APOLLOHOSP": 1,
+  "ASIANPAINT": 0,
+  "AXISBANK": 1,
+  "BAJAJFINSV": 0,
+  "BEL": 0,
+  "BHARTIARTL": 1,
+  "BPCL": 0,
+  "BRITANNIA": 0,
+  "CIPLA": 0,
+  "COALINDIA": 0,
+  "DIVISLAB": 1,
+  "DRREDDY": 1,
+  "EICHERMOT": 1,
+  "GRASIM": 1,
+  "HCLTECH": 0,
+  "HDFCBANK": 0,
+  "HDFCLIFE": 0,
+  "HEROMOTOCO": 0,
+  "HINDALCO": 0,
+  "HINDUNILVR": 0,
+  "ICICIBANK": 1,
+  "INDUSINDBK": 1,
+  "INFY": 0,
+  "ITC": 0,
+  "JSWSTEEL": 1,
+  "KOTAKBANK": 1,
+  "LT": 1,
+  "M&M": 0,
+  "MARUTI": 0,
+  "NESTLEIND": 0,
+  "NTPC": 0,
+  "ONGC": 0,
+  "POWERGRID": 0,
+  "RELIANCE": 0,
+  "SBILIFE": 0,
+  "SBIN": 1,
+  "SHRIRAMFIN": 0,
+  "SUNPHARMA": 1,
+  "TATACONSUM": 0,
+  "TATASTEEL": 0,
+  "TCS": 0,
+  "TECHM": 1,
+  "TITAN": 0,
+  "TRENT": 1,
+  "ULTRACEMCO": 1,
+  "WIPRO": 0
+ }
+}

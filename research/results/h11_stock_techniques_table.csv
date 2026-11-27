@@ -1,0 +1,136 @@
+signal,h,n_conf,win_conf,base_win,avg_conf,lift_conf,net_conf,win_disc,lift_disc,BH,win_recent,avg_recent,verdict
+Bullish engulfing,5,2769,49.7,52.0,0.11,-0.15,-0.14,49.6,-0.2,False,47.5,0.02,FAILED
+Bullish engulfing,10,2769,51.8,54.1,0.56,-0.11,0.31,53.1,-0.13,False,51.1,0.19,FAILED
+Bullish engulfing,20,2769,55.8,56.5,1.61,0.09,1.36,55.4,-0.02,False,50.2,0.25,FAILED
+Hammer,5,1058,51.8,52.0,0.11,-0.15,-0.14,53.2,0.22,False,48.3,0.17,FAILED
+Hammer,10,1058,52.3,54.1,0.22,-0.46,-0.03,54.0,0.08,False,52.9,0.33,FAILED
+Hammer,20,1058,53.9,56.5,0.41,-1.11,0.16,53.2,-0.37,False,51.8,0.46,FAILED
+Morning star,5,2354,50.8,52.0,0.25,-0.01,-0.0,51.5,0.08,False,48.1,0.01,FAILED
+Morning star,10,2354,54.6,54.1,0.72,0.05,0.47,53.3,0.12,False,51.0,0.3,FAILED
+Morning star,20,2354,55.3,56.5,1.45,-0.07,1.2,54.8,0.05,False,49.0,0.11,FAILED
+Piercing line,5,290,50.7,52.0,-0.26,-0.52,-0.51,49.9,-0.47,False,51.5,0.16,FAILED
+Piercing line,10,290,51.7,54.1,-0.02,-0.69,-0.27,50.5,-0.52,False,51.1,0.53,FAILED
+Piercing line,20,290,56.6,56.5,1.94,0.42,1.69,52.3,-0.33,False,56.9,0.79,FAILED
+Three white soldiers,5,5762,52.8,52.0,0.34,0.08,0.09,49.1,-0.25,False,46.4,-0.15,FAILED
+Three white soldiers,10,5762,55.1,54.1,0.78,0.1,0.53,52.0,-0.2,False,49.2,0.06,FAILED
+Three white soldiers,20,5762,56.8,56.5,1.64,0.12,1.39,55.3,-0.03,False,49.6,-0.03,FAILED
+Doji after 3 down days,5,1937,52.7,52.0,0.43,0.17,0.18,55.3,0.3,False,49.8,0.11,FAILED
+Doji after 3 down days,10,1937,53.5,54.1,0.67,0.0,0.42,54.3,0.0,False,54.9,0.54,FAILED
+Doji after 3 down days,20,1937,56.0,56.5,1.39,-0.12,1.14,56.9,0.31,False,54.4,0.82,FAILED
+Inside bar breakout up,5,3297,50.4,52.0,0.18,-0.08,-0.07,49.5,-0.15,False,49.7,0.1,FAILED
+Inside bar breakout up,10,3297,53.8,54.1,0.6,-0.07,0.35,52.0,-0.18,False,51.1,0.34,FAILED
+Inside bar breakout up,20,3297,55.8,56.5,1.43,-0.09,1.18,53.8,-0.15,False,49.5,0.13,FAILED
+NR7 breakout up,5,3728,50.5,52.0,0.19,-0.07,-0.06,50.4,-0.05,False,49.1,0.15,FAILED
+NR7 breakout up,10,3728,52.7,54.1,0.51,-0.16,0.26,53.1,-0.0,False,50.1,0.17,FAILED
+NR7 breakout up,20,3728,55.7,56.5,1.29,-0.23,1.04,56.0,0.12,False,50.6,0.23,FAILED
+Gap down then close green,5,3011,50.3,52.0,-0.06,-0.32,-0.31,50.9,-0.17,False,51.5,0.29,FAILED
+Gap down then close green,10,3011,53.5,54.1,0.11,-0.57,-0.14,52.8,-0.21,False,52.8,0.48,FAILED
+Gap down then close green,20,3011,56.3,56.5,1.39,-0.13,1.14,55.7,-0.09,False,53.3,0.63,FAILED
+Bullish marubozu,5,418,57.2,52.0,0.76,0.5,0.51,49.4,-0.22,False,53.6,0.62,FAILED
+Bullish marubozu,10,418,57.2,54.1,0.94,0.27,0.69,51.9,-0.13,False,53.4,0.71,FAILED
+Bullish marubozu,20,418,57.2,56.5,1.97,0.45,1.72,55.6,0.11,False,51.9,0.62,FAILED
+RSI(2) < 10,5,9110,53.3,52.0,0.25,-0.01,0.0,53.2,0.15,False,51.2,0.14,FAILED
+RSI(2) < 10,10,9110,54.5,54.1,0.56,-0.11,0.31,54.9,0.12,True,51.3,0.29,FAILED
+RSI(2) < 10,20,9110,55.8,56.5,1.27,-0.24,1.02,55.7,0.04,True,52.5,0.64,FAILED
+RSI(2) < 10 and above 200-DMA,5,4657,53.7,52.0,0.35,0.09,0.1,54.2,0.31,False,51.1,0.03,FAILED
+RSI(2) < 10 and above 200-DMA,10,4657,54.3,54.1,0.72,0.04,0.47,55.7,0.32,False,50.7,0.01,FAILED
+RSI(2) < 10 and above 200-DMA,20,4657,53.8,56.5,1.08,-0.43,0.83,56.3,0.35,False,50.2,-0.01,FAILED
+RSI(14) < 30,5,2329,55.0,52.0,-0.17,-0.43,-0.42,54.6,0.4,False,50.3,0.19,FAILED
+RSI(14) < 30,10,2329,54.2,54.1,-0.17,-0.85,-0.42,58.1,0.55,True,49.6,0.45,FAILED
+RSI(14) < 30,20,2329,57.4,56.5,1.14,-0.38,0.89,57.8,0.38,False,53.0,1.12,FAILED
+RSI(14) crosses up 30,5,754,52.0,52.0,-0.05,-0.31,-0.3,54.0,0.15,False,48.1,-0.0,FAILED
+RSI(14) crosses up 30,10,754,55.2,54.1,0.25,-0.43,-0.0,54.8,-0.12,False,53.6,0.71,FAILED
+RSI(14) crosses up 30,20,754,55.4,56.5,1.05,-0.47,0.8,56.0,0.33,False,54.5,1.49,FAILED
+MACD bullish cross,5,3013,52.7,52.0,0.31,0.05,0.06,49.8,-0.27,False,48.9,0.0,FAILED
+MACD bullish cross,10,3013,55.1,54.1,0.77,0.1,0.52,52.5,-0.16,False,50.4,0.11,FAILED
+MACD bullish cross,20,3013,58.2,56.5,1.81,0.3,1.56,54.2,-0.24,False,49.1,0.13,FAILED
+MACD cross below zero,5,1584,52.7,52.0,0.36,0.1,0.11,48.9,-0.41,False,50.7,0.18,FAILED
+MACD cross below zero,10,1584,57.5,54.1,1.13,0.46,0.88,51.9,-0.3,False,53.3,0.5,FAILED
+MACD cross below zero,20,1584,61.2,56.5,2.32,0.8,2.07,54.1,-0.37,False,52.4,0.88,FAILED
+Golden cross 50/200,5,223,51.1,52.0,0.02,-0.24,-0.23,43.5,-0.74,False,40.7,0.06,FAILED
+Golden cross 50/200,10,223,47.1,54.1,0.03,-0.65,-0.22,47.0,-0.73,False,53.2,-0.31,FAILED
+Golden cross 50/200,20,223,47.5,56.5,-0.03,-1.55,-0.28,49.8,-1.02,False,51.9,0.55,FAILED
+20/50 MA cross up,5,858,53.6,52.0,0.59,0.33,0.34,50.2,-0.0,False,49.4,0.05,FAILED
+20/50 MA cross up,10,858,56.4,54.1,1.17,0.5,0.92,54.4,0.09,False,50.5,-0.08,FAILED
+20/50 MA cross up,20,858,54.8,56.5,1.36,-0.15,1.11,53.4,0.17,False,46.9,-0.24,FAILED
+Pullback to 20-DMA in uptrend,5,4429,51.3,52.0,0.24,-0.02,-0.01,51.2,0.13,False,48.8,-0.06,FAILED
+Pullback to 20-DMA in uptrend,10,4429,51.9,54.1,0.48,-0.2,0.23,54.8,0.3,True,48.0,-0.13,FAILED
+Pullback to 20-DMA in uptrend,20,4429,54.3,56.5,1.06,-0.46,0.81,56.3,0.31,False,49.0,-0.29,FAILED
+Bollinger lower band close,5,3398,53.1,52.0,-0.15,-0.41,-0.4,53.6,0.12,False,48.9,-0.04,FAILED
+Bollinger lower band close,10,3398,53.6,54.1,0.0,-0.67,-0.25,54.6,-0.02,False,47.4,-0.13,FAILED
+Bollinger lower band close,20,3398,54.9,56.5,1.06,-0.46,0.81,54.6,-0.44,False,51.9,0.43,FAILED
+Bollinger lower band in uptrend,5,1350,54.4,52.0,0.26,0.0,0.01,57.3,0.65,False,48.0,-0.23,FAILED
+Bollinger lower band in uptrend,10,1350,56.0,54.1,0.61,-0.06,0.36,58.0,0.83,False,44.0,-0.55,FAILED
+Bollinger lower band in uptrend,20,1350,52.7,56.5,1.01,-0.51,0.76,57.4,0.67,False,48.0,0.0,FAILED
+Bollinger squeeze breakout up,5,853,52.6,52.0,0.27,0.01,0.02,55.9,0.57,True,46.5,-0.36,PASSED (forward candidate)
+Bollinger squeeze breakout up,10,853,55.2,54.1,0.43,-0.24,0.18,58.3,0.73,False,44.4,-0.65,FAILED
+Bollinger squeeze breakout up,20,853,54.3,56.5,1.15,-0.37,0.9,58.9,0.94,False,37.3,-1.66,FAILED
+Stochastic < 20 cross up,5,2308,53.4,52.0,0.41,0.15,0.16,54.8,0.34,False,46.9,-0.12,FAILED
+Stochastic < 20 cross up,10,2308,53.7,54.1,0.55,-0.12,0.3,56.6,0.54,False,48.5,-0.1,FAILED
+Stochastic < 20 cross up,20,2308,55.2,56.5,1.18,-0.34,0.93,56.9,0.7,False,48.3,0.1,FAILED
+CCI < -100 turns up,5,3283,51.1,52.0,0.23,-0.03,-0.02,52.4,-0.03,False,50.3,0.22,FAILED
+CCI < -100 turns up,10,3283,53.0,54.1,0.63,-0.05,0.38,53.0,-0.15,False,52.1,0.57,FAILED
+CCI < -100 turns up,20,3283,57.1,56.5,1.68,0.17,1.43,54.6,-0.09,False,53.5,1.15,FAILED
+Williams %R < -90,5,6620,53.3,52.0,0.29,0.03,0.04,54.0,0.17,False,50.7,0.08,FAILED
+Williams %R < -90,10,6620,54.0,54.1,0.54,-0.13,0.29,56.0,0.39,False,49.5,0.1,FAILED
+Williams %R < -90,20,6620,55.2,56.5,1.2,-0.32,0.95,56.3,0.43,False,51.6,0.58,FAILED
+Donchian 20-day breakout,5,5533,50.6,52.0,0.23,-0.03,-0.02,48.1,-0.31,False,46.1,-0.19,FAILED
+Donchian 20-day breakout,10,5533,53.6,54.1,0.62,-0.06,0.37,51.4,-0.19,False,48.6,-0.15,FAILED
+Donchian 20-day breakout,20,5533,56.3,56.5,1.63,0.12,1.38,52.8,-0.33,False,46.7,-0.5,FAILED
+52-week high breakout,5,2160,49.2,52.0,0.15,-0.11,-0.1,48.5,-0.51,False,43.3,-0.41,FAILED
+52-week high breakout,10,2160,51.3,54.1,0.41,-0.26,0.16,48.3,-0.95,False,45.4,-0.47,FAILED
+52-week high breakout,20,2160,55.3,56.5,1.47,-0.05,1.22,51.1,-1.18,False,42.8,-1.0,FAILED
+3 down days,5,8395,53.0,52.0,0.32,0.06,0.07,53.4,0.19,False,50.6,0.08,FAILED
+3 down days,10,8395,54.0,54.1,0.63,-0.04,0.38,54.4,0.06,True,51.5,0.24,FAILED
+3 down days,20,8395,56.4,56.5,1.44,-0.08,1.19,55.6,0.01,True,52.2,0.44,FAILED
+5 down days,5,1848,55.1,52.0,0.55,0.29,0.3,52.6,0.15,False,52.8,0.21,FAILED
+5 down days,10,1848,55.7,54.1,0.88,0.21,0.63,55.1,0.21,True,52.3,0.44,PASSED (forward candidate)
+5 down days,20,1848,56.7,56.5,1.44,-0.08,1.19,56.3,0.36,True,52.9,0.86,FAILED
+Close below 10-day low,5,5305,54.8,52.0,0.35,0.09,0.1,54.0,0.3,False,51.3,0.27,FAILED
+Close below 10-day low,10,5305,55.9,54.1,0.62,-0.05,0.37,55.7,0.28,False,50.8,0.39,FAILED
+Close below 10-day low,20,5305,55.4,56.5,1.16,-0.35,0.91,56.0,0.22,False,53.0,0.8,FAILED
+Fall > 2 ATR in a day,5,451,51.0,52.0,-0.2,-0.46,-0.45,51.6,0.04,False,48.9,0.13,FAILED
+Fall > 2 ATR in a day,10,451,55.0,54.1,0.17,-0.5,-0.08,48.1,-0.19,False,48.1,0.4,FAILED
+Fall > 2 ATR in a day,20,451,54.5,56.5,0.42,-1.1,0.17,53.7,-0.02,False,46.4,0.31,FAILED
+10% below 20-day high in uptrend,5,3480,53.1,52.0,0.18,-0.08,-0.07,53.7,0.25,False,53.2,0.09,FAILED
+10% below 20-day high in uptrend,10,3480,52.2,54.1,0.24,-0.43,-0.01,55.7,0.45,False,52.9,0.19,FAILED
+10% below 20-day high in uptrend,20,3480,52.3,56.5,0.77,-0.75,0.52,57.3,0.7,False,49.7,-0.35,FAILED
+Volume spike up day (>2x),5,2592,50.7,52.0,0.29,0.03,0.04,50.1,-0.04,False,47.4,-0.17,FAILED
+Volume spike up day (>2x),10,2592,52.7,54.1,0.7,0.02,0.45,52.3,-0.08,False,48.2,0.12,FAILED
+Volume spike up day (>2x),20,2592,56.1,56.5,1.78,0.26,1.53,54.6,0.14,False,49.6,-0.03,FAILED
+Volume spike down day (>2x),5,1811,51.0,52.0,0.14,-0.12,-0.11,50.1,-0.11,False,47.1,0.09,FAILED
+Volume spike down day (>2x),10,1811,53.8,54.1,0.38,-0.3,0.13,52.6,-0.24,False,50.4,0.06,FAILED
+Volume spike down day (>2x),20,1811,55.4,56.5,1.19,-0.33,0.94,53.5,-0.3,False,51.5,0.47,FAILED
+Up day on rising volume above 50-DMA,5,4130,50.0,52.0,0.22,-0.04,-0.03,49.1,-0.14,False,45.3,-0.25,FAILED
+Up day on rising volume above 50-DMA,10,4130,51.8,54.1,0.64,-0.03,0.39,51.7,-0.16,False,47.7,0.04,FAILED
+Up day on rising volume above 50-DMA,20,4130,54.8,56.5,1.52,0.01,1.27,54.1,-0.17,False,47.7,-0.12,FAILED
+VIX > 25,5,6000,57.5,52.0,0.88,0.62,0.63,57.0,1.04,False,79.5,3.64,FAILED
+VIX > 25,10,6000,63.5,54.1,2.39,1.71,2.14,62.8,2.28,False,90.6,7.06,FAILED
+VIX > 25,20,6000,71.0,56.5,5.44,3.92,5.19,68.9,4.75,False,88.9,7.74,FAILED
+VIX first cross above 30,5,240,36.7,52.0,-2.99,-3.25,-3.24,70.2,2.27,False,,,FAILED
+VIX first cross above 30,10,240,58.3,54.1,-2.38,-3.05,-2.63,63.7,1.84,False,,,FAILED
+VIX first cross above 30,20,240,64.2,56.5,2.19,0.67,1.94,70.3,3.5,False,,,FAILED
+VIX up > 20% in a day,5,768,49.2,52.0,-1.44,-1.7,-1.69,59.0,0.72,False,46.4,-0.1,FAILED
+VIX up > 20% in a day,10,768,43.9,54.1,-3.62,-4.3,-3.87,44.1,-1.38,False,48.2,0.31,FAILED
+VIX up > 20% in a day,20,768,51.0,56.5,-2.58,-4.1,-2.83,59.3,0.99,False,54.5,0.98,FAILED
+VIX falling from > 25 (fear peaked),5,1584,61.7,52.0,2.29,2.03,2.04,59.4,1.42,False,78.6,2.66,FAILED
+VIX falling from > 25 (fear peaked),10,1584,59.5,54.1,2.45,1.78,2.2,70.4,3.03,False,60.9,2.17,FAILED
+VIX falling from > 25 (fear peaked),20,1584,61.9,56.5,3.62,2.1,3.37,61.4,1.57,False,59.4,2.11,FAILED
+Nifty below 200-DMA & stock RSI(2)<10,5,2325,56.9,52.0,0.12,-0.14,-0.13,52.7,0.09,False,52.1,0.31,FAILED
+Nifty below 200-DMA & stock RSI(2)<10,10,2325,55.9,54.1,-0.28,-0.95,-0.53,54.1,-0.15,True,49.7,0.47,FAILED
+Nifty below 200-DMA & stock RSI(2)<10,20,2325,64.5,56.5,2.4,0.89,2.15,55.9,-0.35,False,52.6,1.15,FAILED
+Uptrend + hammer,5,584,51.2,52.0,0.18,-0.08,-0.07,51.2,0.1,False,48.3,-0.06,FAILED
+Uptrend + hammer,10,584,53.8,54.1,0.53,-0.14,0.28,54.3,0.21,False,48.3,-0.49,FAILED
+Uptrend + hammer,20,584,56.0,56.5,0.54,-0.97,0.29,53.9,0.15,False,44.7,-0.98,FAILED
+Uptrend + bullish engulfing,5,1945,48.8,52.0,0.03,-0.23,-0.22,49.4,-0.19,False,46.1,-0.19,FAILED
+Uptrend + bullish engulfing,10,1945,50.0,54.1,0.37,-0.3,0.12,52.7,-0.1,False,48.3,-0.23,FAILED
+Uptrend + bullish engulfing,20,1945,53.9,56.5,1.19,-0.33,0.94,55.4,-0.04,False,45.9,-0.54,FAILED
+Uptrend + 3 down days + RSI(2)<10,5,2984,53.8,52.0,0.42,0.16,0.17,53.6,0.3,False,50.0,-0.02,FAILED
+Uptrend + 3 down days + RSI(2)<10,10,2984,54.4,54.1,0.79,0.11,0.54,55.4,0.28,False,49.7,-0.16,FAILED
+Uptrend + 3 down days + RSI(2)<10,20,2984,55.1,56.5,1.26,-0.26,1.01,56.8,0.43,False,49.3,-0.24,FAILED
+Market uptrend + stock 52w breakout + volume,5,948,48.5,52.0,0.18,-0.08,-0.07,47.0,-0.57,False,43.9,-0.25,FAILED
+Market uptrend + stock 52w breakout + volume,10,948,49.8,54.1,0.48,-0.19,0.23,46.1,-1.23,False,50.9,0.32,FAILED
+Market uptrend + stock 52w breakout + volume,20,948,55.8,56.5,1.76,0.24,1.51,49.4,-1.35,False,44.0,0.02,FAILED
+"Oversold cluster (RSI2<5, BB lower, 3 down)",5,1541,55.0,52.0,0.16,-0.1,-0.09,54.2,0.24,False,50.7,0.1,FAILED
+"Oversold cluster (RSI2<5, BB lower, 3 down)",10,1541,53.3,54.1,0.06,-0.62,-0.19,55.0,0.08,False,49.6,0.23,FAILED
+"Oversold cluster (RSI2<5, BB lower, 3 down)",20,1541,56.3,56.5,1.13,-0.38,0.88,55.8,-0.36,False,54.1,0.6,FAILED

@@ -1,0 +1,12 @@
+{
+ "id": "H-2026-11-26-02",
+ "registered_at": "2026-11-26",
+ "status": "registered - not yet evaluated",
+ "reopens": "weekly_long_straddle_unconditional",
+ "hypothesis": "Buying the Nifty weekly ATM straddle only when the forecast move is large relative to the straddle price produces positive expectancy after costs.",
+ "selection_rule_fixed_now": "Enter only when (C2 vol forecast for the option's days to expiry, converted to expected absolute move) / (straddle price) >= 1.10 AND CUSUM vol alarm or big-move probability (C3a) in its top tercile computed on development data only.",
+ "why_this_is_independent": "Rule uses only Category A/B components frozen before this date; thresholds fixed here, not tuned.",
+ "evaluation": "Primary: forward paper trades from 2026-11-27 for at least 6 months / 25 trades. Secondary (reported, not decisive): holdout Jul 2024-Nov 2026 computed once.",
+ "pass_rule": "Forward expectancy > 0 after realistic costs AND flat Rs200, with worst trade within 3x average premium; otherwise stays blocked.",
+ "no_changes_allowed": "Thresholds, cost model and evaluation window may not change after registration."
+}

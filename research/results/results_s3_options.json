@@ -1,0 +1,2413 @@
+{
+ "A_vol_NIFTY": {
+  "days": 2698,
+  "corr_iv30_vs_indiavix": 0.906,
+  "avg_iv30": 15.99,
+  "avg_rv_next21": 13.89,
+  "avg_vrp_pts": 2.1,
+  "share_days_iv_above_rv": 72.7,
+  "avg_skew25_pts": 1.56,
+  "share_days_contango": 66.2,
+  "corr_ivrank_vs_next_vrp": 0.156,
+  "vrp_by_iv_rank": {
+   "low <0.33": 1.64,
+   "mid": 2.64,
+   "high >0.66": 5.7
+  },
+  "iv_predicts_rv_corr": 0.544,
+  "past_rv_predicts_rv_corr": 0.504
+ },
+ "A_vol_BANKNIFTY": {
+  "days": 2698,
+  "corr_iv30_vs_indiavix": null,
+  "avg_iv30": 21.31,
+  "avg_rv_next21": 18.23,
+  "avg_vrp_pts": 3.14,
+  "share_days_iv_above_rv": 72.6,
+  "avg_skew25_pts": 0.58,
+  "share_days_contango": 60.9,
+  "corr_ivrank_vs_next_vrp": 0.27,
+  "vrp_by_iv_rank": {
+   "low <0.33": 1.84,
+   "mid": 5.67,
+   "high >0.66": 10.88
+  },
+  "iv_predicts_rv_corr": 0.613,
+  "past_rv_predicts_rv_corr": 0.586
+ },
+ "A_expiry_NIFTY": {
+  "calibration_expire_itm": {
+   "(0.0, 0.1]": {
+    "n": 2699,
+    "predicted": 5.9,
+    "actual": 3.9
+   },
+   "(0.1, 0.2]": {
+    "n": 1703,
+    "predicted": 14.5,
+    "actual": 12.6
+   },
+   "(0.2, 0.3]": {
+    "n": 1103,
+    "predicted": 24.8,
+    "actual": 24.8
+   },
+   "(0.3, 0.4]": {
+    "n": 906,
+    "predicted": 34.9,
+    "actual": 34.0
+   },
+   "(0.4, 0.5]": {
+    "n": 836,
+    "predicted": 45.0,
+    "actual": 44.3
+   },
+   "(0.5, 0.6]": {
+    "n": 831,
+    "predicted": 55.0,
+    "actual": 56.0
+   },
+   "(0.6, 0.7]": {
+    "n": 917,
+    "predicted": 65.1,
+    "actual": 65.5
+   },
+   "(0.7, 0.8]": {
+    "n": 1201,
+    "predicted": 75.3,
+    "actual": 77.1
+   },
+   "(0.8, 0.9]": {
+    "n": 2045,
+    "predicted": 85.7,
+    "actual": 90.3
+   },
+   "(0.9, 1.0]": {
+    "n": 2860,
+    "predicted": 93.9,
+    "actual": 97.2
+   }
+  },
+  "calibration_touch_otm": {
+   "(0.0, 0.2]": {
+    "n": 2699,
+    "predicted": 11.7,
+    "actual": 7.0
+   },
+   "(0.2, 0.4]": {
+    "n": 1703,
+    "predicted": 29.0,
+    "actual": 21.5
+   },
+   "(0.4, 0.6]": {
+    "n": 1103,
+    "predicted": 49.6,
+    "actual": 47.2
+   },
+   "(0.6, 0.8]": {
+    "n": 906,
+    "predicted": 69.8,
+    "actual": 67.1
+   },
+   "(0.8, 1.0]": {
+    "n": 834,
+    "predicted": 90.0,
+    "actual": 89.7
+   }
+  },
+  "expected_move": {
+   "expiries": 130,
+   "avg_straddle_pct": 3.24,
+   "avg_actual_move_pct": 3.5,
+   "share_move_below_straddle": 53.1
+  },
+  "oi_walls_5d_before_expiry": {
+   "expiries": 130,
+   "settled_inside": 60.8,
+   "options_implied": 63.3,
+   "avg_width_pct": 5.99
+  },
+  "pcr_vs_next_20d": {
+   "lowest PCR": {
+    "n": 26,
+    "avg_pcr": 0.61,
+    "up": 61.5,
+    "avg": -0.11
+   },
+   "2": {
+    "n": 26,
+    "avg_pcr": 0.82,
+    "up": 61.5,
+    "avg": 0.86
+   },
+   "3": {
+    "n": 25,
+    "avg_pcr": 0.97,
+    "up": 64.0,
+    "avg": 1.54
+   },
+   "4": {
+    "n": 26,
+    "avg_pcr": 1.13,
+    "up": 73.1,
+    "avg": 1.28
+   },
+   "highest PCR": {
+    "n": 26,
+    "avg_pcr": 1.4,
+    "up": 61.5,
+    "avg": 1.33
+   }
+  }
+ },
+ "A_expiry_BANKNIFTY": {
+  "calibration_expire_itm": {
+   "(0.0, 0.1]": {
+    "n": 3045,
+    "predicted": 6.1,
+    "actual": 5.9
+   },
+   "(0.1, 0.2]": {
+    "n": 2387,
+    "predicted": 14.6,
+    "actual": 13.2
+   },
+   "(0.2, 0.3]": {
+    "n": 1580,
+    "predicted": 24.8,
+    "actual": 24.3
+   },
+   "(0.3, 0.4]": {
+    "n": 1281,
+    "predicted": 34.9,
+    "actual": 35.1
+   },
+   "(0.4, 0.5]": {
+    "n": 1166,
+    "predicted": 45.0,
+    "actual": 45.3
+   },
+   "(0.5, 0.6]": {
+    "n": 1172,
+    "predicted": 55.0,
+    "actual": 54.4
+   },
+   "(0.6, 0.7]": {
+    "n": 1334,
+    "predicted": 65.2,
+    "actual": 66.4
+   },
+   "(0.7, 0.8]": {
+    "n": 1769,
+    "predicted": 75.2,
+    "actual": 77.4
+   },
+   "(0.8, 0.9]": {
+    "n": 2721,
+    "predicted": 85.4,
+    "actual": 88.8
+   },
+   "(0.9, 1.0]": {
+    "n": 2684,
+    "predicted": 93.7,
+    "actual": 95.2
+   }
+  },
+  "calibration_touch_otm": {
+   "(0.0, 0.2]": {
+    "n": 3045,
+    "predicted": 12.2,
+    "actual": 8.7
+   },
+   "(0.2, 0.4]": {
+    "n": 2387,
+    "predicted": 29.2,
+    "actual": 22.0
+   },
+   "(0.4, 0.6]": {
+    "n": 1580,
+    "predicted": 49.6,
+    "actual": 44.3
+   },
+   "(0.6, 0.8]": {
+    "n": 1281,
+    "predicted": 69.7,
+    "actual": 68.3
+   },
+   "(0.8, 1.0]": {
+    "n": 1165,
+    "predicted": 90.0,
+    "actual": 90.6
+   }
+  },
+  "expected_move": {
+   "expiries": 129,
+   "avg_straddle_pct": 4.18,
+   "avg_actual_move_pct": 4.91,
+   "share_move_below_straddle": 53.5
+  },
+  "oi_walls_5d_before_expiry": {
+   "expiries": 129,
+   "settled_inside": 45.0,
+   "options_implied": 48.6,
+   "avg_width_pct": 5.5
+  },
+  "pcr_vs_next_20d": {
+   "lowest PCR": {
+    "n": 26,
+    "avg_pcr": 0.59,
+    "up": 42.3,
+    "avg": -0.35
+   },
+   "2": {
+    "n": 25,
+    "avg_pcr": 0.76,
+    "up": 56.0,
+    "avg": 2.62
+   },
+   "3": {
+    "n": 26,
+    "avg_pcr": 0.9,
+    "up": 65.4,
+    "avg": 2.02
+   },
+   "4": {
+    "n": 25,
+    "avg_pcr": 1.03,
+    "up": 52.0,
+    "avg": -0.4
+   },
+   "highest PCR": {
+    "n": 26,
+    "avg_pcr": 1.31,
+    "up": 61.5,
+    "avg": 1.73
+   }
+  }
+ },
+ "A_premium_attribution_NIFTY": {
+  "delta": 97.4,
+  "gamma": 1.7,
+  "vega": 12.4,
+  "theta": 0.3,
+  "R2_greeks_explain": 0.995,
+  "days": 1833
+ },
+ "B_strategies": {
+  "NIFTY monthly | Long ATM call": {
+   "trades": 129,
+   "pop": 40.3,
+   "avg_pnl_pts": 33.2,
+   "median_pnl_pts": -133.1,
+   "avg_win": 428.7,
+   "avg_loss": -233.9,
+   "max_win": 2182.5,
+   "max_loss": -442.3,
+   "avg_capital_pts": 257.0,
+   "avg_ret_on_capital": 15.65,
+   "worst_ret": -101.1,
+   "sharpe_per_trade": 0.1,
+   "max_dd_pts": -3664.0,
+   "total_pts": 4281.0,
+   "top5_share_of_total": 149.0,
+   "pnl_vs_iv_change_corr": -0.16,
+   "years_positive": "8/11",
+   "OOS_2021_26_avg_ret": 3.81,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 40.0,
+     "avg_ret_on_capital": 18.2
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 35.0,
+     "avg_ret_on_capital": -2.8
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 62.0,
+     "avg_ret_on_capital": 31.9
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 37.0,
+     "avg_ret_on_capital": 3.78
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 52.0,
+     "avg_ret_on_capital": 53.18
+    }
+   }
+  },
+  "NIFTY monthly | Long ATM put": {
+   "trades": 129,
+   "pop": 28.7,
+   "avg_pnl_pts": -7.5,
+   "median_pnl_pts": -134.6,
+   "avg_win": 532.6,
+   "avg_loss": -224.7,
+   "max_win": 2949.9,
+   "max_loss": -683.8,
+   "avg_capital_pts": 258.0,
+   "avg_ret_on_capital": -0.86,
+   "worst_ret": -101.0,
+   "sharpe_per_trade": -0.0,
+   "max_dd_pts": -7377.0,
+   "total_pts": -968.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": 0.41,
+   "years_positive": "5/11",
+   "OOS_2021_26_avg_ret": -0.92,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 29.0,
+     "avg_ret_on_capital": -1.24
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 27.0,
+     "avg_ret_on_capital": -8.45
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 38.0,
+     "avg_ret_on_capital": 29.46
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 31.0,
+     "avg_ret_on_capital": -1.5
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 23.0,
+     "avg_ret_on_capital": 1.18
+    }
+   }
+  },
+  "NIFTY monthly | Long 25-delta call": {
+   "trades": 129,
+   "pop": 24.0,
+   "avg_pnl_pts": 15.6,
+   "median_pnl_pts": -63.4,
+   "avg_win": 347.6,
+   "avg_loss": -89.4,
+   "max_win": 1818.8,
+   "max_loss": -277.6,
+   "avg_capital_pts": 90.0,
+   "avg_ret_on_capital": 35.9,
+   "worst_ret": -102.1,
+   "sharpe_per_trade": 0.12,
+   "max_dd_pts": -2149.0,
+   "total_pts": 2009.0,
+   "top5_share_of_total": 239.0,
+   "pnl_vs_iv_change_corr": -0.06,
+   "years_positive": "8/11",
+   "OOS_2021_26_avg_ret": 22.09,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 23.0,
+     "avg_ret_on_capital": 45.15
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 27.0,
+     "avg_ret_on_capital": 13.25
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 25.0,
+     "avg_ret_on_capital": 0.28
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 20.0,
+     "avg_ret_on_capital": 17.79
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 35.0,
+     "avg_ret_on_capital": 93.15
+    }
+   }
+  },
+  "NIFTY monthly | Bull call spread (ATM / +gap)": {
+   "trades": 129,
+   "pop": 45.0,
+   "avg_pnl_pts": -1.5,
+   "median_pnl_pts": -92.7,
+   "avg_win": 146.8,
+   "avg_loss": -122.6,
+   "max_win": 204.3,
+   "max_loss": -152.6,
+   "avg_capital_pts": 1906.0,
+   "avg_ret_on_capital": 0.55,
+   "worst_ret": -12.2,
+   "sharpe_per_trade": 0.06,
+   "max_dd_pts": -2116.0,
+   "total_pts": -192.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.19,
+   "years_positive": "4/11",
+   "OOS_2021_26_avg_ret": -0.48,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 43.0,
+     "avg_ret_on_capital": 0.21
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 42.0,
+     "avg_ret_on_capital": 0.14
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 62.0,
+     "avg_ret_on_capital": 3.87
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 42.0,
+     "avg_ret_on_capital": -0.1
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 55.0,
+     "avg_ret_on_capital": 2.61
+    }
+   }
+  },
+  "NIFTY monthly | Bear put spread (ATM / -gap)": {
+   "trades": 129,
+   "pop": 41.1,
+   "avg_pnl_pts": -0.4,
+   "median_pnl_pts": -82.2,
+   "avg_win": 140.3,
+   "avg_loss": -98.6,
+   "max_win": 221.1,
+   "max_loss": -128.9,
+   "avg_capital_pts": 1906.0,
+   "avg_ret_on_capital": -0.45,
+   "worst_ret": -11.5,
+   "sharpe_per_trade": -0.06,
+   "max_dd_pts": -1566.0,
+   "total_pts": -56.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": 0.18,
+   "years_positive": "4/11",
+   "OOS_2021_26_avg_ret": 0.28,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 41.0,
+     "avg_ret_on_capital": -0.35
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 46.0,
+     "avg_ret_on_capital": -0.32
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 38.0,
+     "avg_ret_on_capital": -0.48
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 45.0,
+     "avg_ret_on_capital": 0.1
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 29.0,
+     "avg_ret_on_capital": -2.21
+    }
+   }
+  },
+  "NIFTY monthly | Bull put credit spread (25d / -gap)": {
+   "trades": 129,
+   "pop": 82.9,
+   "avg_pnl_pts": 1.7,
+   "median_pnl_pts": 42.3,
+   "avg_win": 44.9,
+   "avg_loss": -208.1,
+   "max_win": 164.3,
+   "max_loss": -263.7,
+   "avg_capital_pts": 252.0,
+   "avg_ret_on_capital": 1.18,
+   "worst_ret": -102.3,
+   "sharpe_per_trade": 0.03,
+   "max_dd_pts": -740.0,
+   "total_pts": 220.0,
+   "top5_share_of_total": 180.0,
+   "pnl_vs_iv_change_corr": -0.26,
+   "years_positive": "5/11",
+   "OOS_2021_26_avg_ret": 3.57,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 83.0,
+     "avg_ret_on_capital": 0.64
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 88.0,
+     "avg_ret_on_capital": 12.41
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 62.0,
+     "avg_ret_on_capital": -23.18
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 84.0,
+     "avg_ret_on_capital": 2.32
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 81.0,
+     "avg_ret_on_capital": -2.41
+    }
+   }
+  },
+  "NIFTY monthly | Bear call credit spread (25d / +gap)": {
+   "trades": 129,
+   "pop": 73.6,
+   "avg_pnl_pts": -15.0,
+   "median_pnl_pts": 43.8,
+   "avg_win": 48.6,
+   "avg_loss": -192.7,
+   "max_win": 175.7,
+   "max_loss": -391.6,
+   "avg_capital_pts": 249.0,
+   "avg_ret_on_capital": -4.75,
+   "worst_ret": -130.5,
+   "sharpe_per_trade": -0.1,
+   "max_dd_pts": -2604.0,
+   "total_pts": -1935.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": 0.12,
+   "years_positive": "3/11",
+   "OOS_2021_26_avg_ret": 2.71,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 73.0,
+     "avg_ret_on_capital": -4.11
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 73.0,
+     "avg_ret_on_capital": -7.49
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 75.0,
+     "avg_ret_on_capital": -1.04
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 78.0,
+     "avg_ret_on_capital": -0.49
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 61.0,
+     "avg_ret_on_capital": -18.23
+    }
+   }
+  },
+  "NIFTY monthly | Long straddle (ATM)": {
+   "trades": 129,
+   "pop": 44.2,
+   "avg_pnl_pts": 25.7,
+   "median_pnl_pts": -72.4,
+   "avg_win": 409.3,
+   "avg_loss": -278.0,
+   "max_win": 2606.9,
+   "max_loss": -689.5,
+   "avg_capital_pts": 514.0,
+   "avg_ret_on_capital": 7.52,
+   "worst_ret": -97.1,
+   "sharpe_per_trade": 0.08,
+   "max_dd_pts": -4605.0,
+   "total_pts": 3313.0,
+   "top5_share_of_total": 273.0,
+   "pnl_vs_iv_change_corr": 0.27,
+   "years_positive": "7/11",
+   "OOS_2021_26_avg_ret": 1.18,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 44.0,
+     "avg_ret_on_capital": 8.52
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 38.0,
+     "avg_ret_on_capital": -5.05
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 62.0,
+     "avg_ret_on_capital": 31.51
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 42.0,
+     "avg_ret_on_capital": 1.59
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 52.0,
+     "avg_ret_on_capital": 26.24
+    }
+   }
+  },
+  "NIFTY monthly | Short straddle (ATM)": {
+   "trades": 129,
+   "pop": 55.0,
+   "avg_pnl_pts": -34.3,
+   "median_pnl_pts": 63.1,
+   "avg_win": 273.4,
+   "avg_loss": -410.9,
+   "max_win": 679.9,
+   "max_loss": -2620.5,
+   "avg_capital_pts": 1394.0,
+   "avg_ret_on_capital": -2.19,
+   "worst_ret": -147.9,
+   "sharpe_per_trade": -0.09,
+   "max_dd_pts": -4684.0,
+   "total_pts": -4422.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.27,
+   "years_positive": "3/11",
+   "OOS_2021_26_avg_ret": 0.2,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 54.0,
+     "avg_ret_on_capital": -2.51
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 62.0,
+     "avg_ret_on_capital": 1.49
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 38.0,
+     "avg_ret_on_capital": 1891.58
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 58.0,
+     "avg_ret_on_capital": -0.03
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 45.0,
+     "avg_ret_on_capital": 480.14
+    }
+   }
+  },
+  "NIFTY monthly | Long strangle (25d)": {
+   "trades": 129,
+   "pop": 30.2,
+   "avg_pnl_pts": 9.0,
+   "median_pnl_pts": -107.2,
+   "avg_win": 444.8,
+   "avg_loss": -179.9,
+   "max_win": 2388.3,
+   "max_loss": -610.5,
+   "avg_capital_pts": 200.0,
+   "avg_ret_on_capital": 11.64,
+   "worst_ret": -101.9,
+   "sharpe_per_trade": 0.06,
+   "max_dd_pts": -4755.0,
+   "total_pts": 1161.0,
+   "top5_share_of_total": 695.0,
+   "pnl_vs_iv_change_corr": 0.35,
+   "years_positive": "6/11",
+   "OOS_2021_26_avg_ret": 0.21,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 30.0,
+     "avg_ret_on_capital": 14.68
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 27.0,
+     "avg_ret_on_capital": -6.0
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 38.0,
+     "avg_ret_on_capital": 21.9
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 27.0,
+     "avg_ret_on_capital": -2.39
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 42.0,
+     "avg_ret_on_capital": 56.0
+    }
+   }
+  },
+  "NIFTY monthly | Short strangle (16d)": {
+   "trades": 129,
+   "pop": 76.7,
+   "avg_pnl_pts": -8.2,
+   "median_pnl_pts": 87.1,
+   "avg_win": 119.5,
+   "avg_loss": -429.9,
+   "max_win": 376.5,
+   "max_loss": -2111.6,
+   "avg_capital_pts": 1788.0,
+   "avg_ret_on_capital": -0.41,
+   "worst_ret": -122.1,
+   "sharpe_per_trade": -0.02,
+   "max_dd_pts": -3659.0,
+   "total_pts": -1062.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.37,
+   "years_positive": "5/11",
+   "OOS_2021_26_avg_ret": 0.96,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 78.0,
+     "avg_ret_on_capital": -0.58
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 81.0,
+     "avg_ret_on_capital": -0.06
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 62.0,
+     "avg_ret_on_capital": 6.02
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 80.0,
+     "avg_ret_on_capital": 0.68
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 68.0,
+     "avg_ret_on_capital": -3.23
+    }
+   }
+  },
+  "NIFTY monthly | Iron condor (16d short / +-gap wings)": {
+   "trades": 129,
+   "pop": 75.2,
+   "avg_pnl_pts": -7.5,
+   "median_pnl_pts": 50.4,
+   "avg_win": 57.9,
+   "avg_loss": -205.6,
+   "max_win": 154.3,
+   "max_loss": -336.7,
+   "avg_capital_pts": 241.0,
+   "avg_ret_on_capital": -1.43,
+   "worst_ret": -112.2,
+   "sharpe_per_trade": -0.03,
+   "max_dd_pts": -1983.0,
+   "total_pts": -965.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.13,
+   "years_positive": "5/11",
+   "OOS_2021_26_avg_ret": 7.87,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 77.0,
+     "avg_ret_on_capital": -0.13
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 77.0,
+     "avg_ret_on_capital": 3.4
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 62.0,
+     "avg_ret_on_capital": -16.52
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 78.0,
+     "avg_ret_on_capital": 0.59
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 68.0,
+     "avg_ret_on_capital": -7.83
+    }
+   }
+  },
+  "NIFTY monthly | Iron butterfly (ATM short / +-gap wings)": {
+   "trades": 129,
+   "pop": 30.2,
+   "avg_pnl_pts": -12.6,
+   "median_pnl_pts": -53.5,
+   "avg_win": 111.6,
+   "avg_loss": -66.4,
+   "max_win": 223.5,
+   "max_loss": -133.3,
+   "avg_capital_pts": 68.0,
+   "avg_ret_on_capital": -23.48,
+   "worst_ret": -488.0,
+   "sharpe_per_trade": -0.15,
+   "max_dd_pts": -2487.0,
+   "total_pts": -1625.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": 0.02,
+   "years_positive": "4/11",
+   "OOS_2021_26_avg_ret": -21.37,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 30.0,
+     "avg_ret_on_capital": -17.93
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 35.0,
+     "avg_ret_on_capital": -3.66
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 0.0,
+     "avg_ret_on_capital": -156.82
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 32.0,
+     "avg_ret_on_capital": -18.62
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 26.0,
+     "avg_ret_on_capital": -38.87
+    }
+   },
+   "note": "return on capital unreliable (tiny net risk); use points"
+  },
+  "NIFTY monthly | Long call butterfly (ATM +-gap)": {
+   "trades": 129,
+   "pop": 30.2,
+   "avg_pnl_pts": -18.0,
+   "median_pnl_pts": -56.5,
+   "avg_win": 109.7,
+   "avg_loss": -73.3,
+   "max_win": 218.2,
+   "max_loss": -224.3,
+   "avg_capital_pts": 300.0,
+   "avg_ret_on_capital": -5.99,
+   "worst_ret": -74.8,
+   "sharpe_per_trade": -0.19,
+   "max_dd_pts": -3140.0,
+   "total_pts": -2319.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": 0.04,
+   "years_positive": "4/11",
+   "OOS_2021_26_avg_ret": -4.51,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 30.0,
+     "avg_ret_on_capital": -4.55
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 35.0,
+     "avg_ret_on_capital": -3.12
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 0.0,
+     "avg_ret_on_capital": -32.51
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 32.0,
+     "avg_ret_on_capital": -4.75
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 26.0,
+     "avg_ret_on_capital": -9.9
+    }
+   }
+  },
+  "NIFTY monthly | Calendar (sell near ATM call, buy next-month ATM call)": {
+   "trades": 127,
+   "pop": 35.4,
+   "avg_pnl_pts": -26.7,
+   "median_pnl_pts": -26.6,
+   "avg_win": 78.1,
+   "avg_loss": -84.2,
+   "max_win": 322.3,
+   "max_loss": -308.7,
+   "avg_capital_pts": 167.0,
+   "avg_ret_on_capital": -14.28,
+   "worst_ret": -147.5,
+   "sharpe_per_trade": -0.25,
+   "max_dd_pts": -3521.0,
+   "total_pts": -3389.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": 0.1,
+   "years_positive": "3/11",
+   "OOS_2021_26_avg_ret": -4.8,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 88,
+     "pop": 36.0,
+     "avg_ret_on_capital": -11.28
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 42.0,
+     "avg_ret_on_capital": -6.0
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 25.0,
+     "avg_ret_on_capital": -53.36
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 96,
+     "pop": 38.0,
+     "avg_ret_on_capital": -10.75
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 29.0,
+     "avg_ret_on_capital": -25.2
+    }
+   }
+  },
+  "NIFTY monthly | Diagonal (sell near 30d call, buy next-month ATM call)": {
+   "trades": 127,
+   "pop": 46.5,
+   "avg_pnl_pts": -18.5,
+   "median_pnl_pts": -24.0,
+   "avg_win": 140.0,
+   "avg_loss": -155.9,
+   "max_win": 612.1,
+   "max_loss": -442.1,
+   "avg_capital_pts": 309.0,
+   "avg_ret_on_capital": -6.8,
+   "worst_ret": -98.6,
+   "sharpe_per_trade": -0.12,
+   "max_dd_pts": -2930.0,
+   "total_pts": -2344.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.19,
+   "years_positive": "3/11",
+   "OOS_2021_26_avg_ret": -5.75,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 88,
+     "pop": 48.0,
+     "avg_ret_on_capital": -6.89
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 42.0,
+     "avg_ret_on_capital": -7.86
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 38.0,
+     "avg_ret_on_capital": -3.12
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 96,
+     "pop": 43.0,
+     "avg_ret_on_capital": -10.02
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 58.0,
+     "avg_ret_on_capital": 3.18
+    }
+   }
+  },
+  "NIFTY monthly | Short strangle (16d) + 50% target / 2x stop": {
+   "trades": 129,
+   "pop": 79.8,
+   "avg_pnl_pts": -2.8,
+   "median_pnl_pts": 50.0,
+   "avg_win": 69.2,
+   "avg_loss": -288.2,
+   "max_win": 218.5,
+   "max_loss": -821.3,
+   "avg_capital_pts": 1788.0,
+   "avg_ret_on_capital": -0.26,
+   "worst_ret": -67.4,
+   "sharpe_per_trade": -0.02,
+   "max_dd_pts": -1421.0,
+   "total_pts": -361.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.43,
+   "years_positive": "5/11",
+   "OOS_2021_26_avg_ret": 0.75,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 78.0,
+     "avg_ret_on_capital": -0.48
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 88.0,
+     "avg_ret_on_capital": 0.24
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 88.0,
+     "avg_ret_on_capital": 5.51
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 81.0,
+     "avg_ret_on_capital": 0.05
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 77.0,
+     "avg_ret_on_capital": -1.22
+    }
+   }
+  },
+  "NIFTY monthly | Iron condor (16d short / +-gap wings) + 50% target / 2x stop": {
+   "trades": 129,
+   "pop": 76.7,
+   "avg_pnl_pts": -9.8,
+   "median_pnl_pts": 25.5,
+   "avg_win": 33.1,
+   "avg_loss": -151.4,
+   "max_win": 126.0,
+   "max_loss": -336.7,
+   "avg_capital_pts": 241.0,
+   "avg_ret_on_capital": -3.14,
+   "worst_ret": -112.2,
+   "sharpe_per_trade": -0.09,
+   "max_dd_pts": -1517.0,
+   "total_pts": -1266.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.3,
+   "years_positive": "4/11",
+   "OOS_2021_26_avg_ret": 2.06,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 76.0,
+     "avg_ret_on_capital": -3.15
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 85.0,
+     "avg_ret_on_capital": 1.08
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 75.0,
+     "avg_ret_on_capital": -9.26
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 77.0,
+     "avg_ret_on_capital": -2.95
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 77.0,
+     "avg_ret_on_capital": -3.72
+    }
+   }
+  },
+  "NIFTY monthly | Bull put credit spread (25d / -gap) + 50% target / 2x stop": {
+   "trades": 129,
+   "pop": 83.7,
+   "avg_pnl_pts": 0.9,
+   "median_pnl_pts": 21.9,
+   "avg_win": 25.6,
+   "avg_loss": -126.0,
+   "max_win": 139.4,
+   "max_loss": -214.6,
+   "avg_capital_pts": 252.0,
+   "avg_ret_on_capital": 0.74,
+   "worst_ret": -86.6,
+   "sharpe_per_trade": 0.03,
+   "max_dd_pts": -873.0,
+   "total_pts": 114.0,
+   "top5_share_of_total": 278.0,
+   "pnl_vs_iv_change_corr": -0.41,
+   "years_positive": "7/11",
+   "OOS_2021_26_avg_ret": 1.29,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 87.0,
+     "avg_ret_on_capital": 1.88
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 81.0,
+     "avg_ret_on_capital": 0.48
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 62.0,
+     "avg_ret_on_capital": -10.48
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 88.0,
+     "avg_ret_on_capital": 3.84
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 71.0,
+     "avg_ret_on_capital": -9.06
+    }
+   }
+  },
+  "NIFTY monthly | Short straddle (ATM) + 50% target / 2x stop": {
+   "trades": 129,
+   "pop": 56.6,
+   "avg_pnl_pts": -26.5,
+   "median_pnl_pts": 101.1,
+   "avg_win": 251.4,
+   "avg_loss": -388.7,
+   "max_win": 768.9,
+   "max_loss": -1768.5,
+   "avg_capital_pts": 1394.0,
+   "avg_ret_on_capital": -1.47,
+   "worst_ret": -98.2,
+   "sharpe_per_trade": 0.09,
+   "max_dd_pts": -3912.0,
+   "total_pts": -3415.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.35,
+   "years_positive": "4/11",
+   "OOS_2021_26_avg_ret": 1.26,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 56.0,
+     "avg_ret_on_capital": -2.88
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 62.0,
+     "avg_ret_on_capital": -0.49
+    },
+    "IV rank high >0.66": {
+     "n": 8,
+     "pop": 50.0,
+     "avg_ret_on_capital": 9602.27
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 98,
+     "pop": 60.0,
+     "avg_ret_on_capital": -0.04
+    },
+    "downtrend": {
+     "n": 31,
+     "pop": 45.0,
+     "avg_ret_on_capital": 2467.85
+    }
+   },
+   "note": "capital approx 12% of average index level"
+  },
+  "BANKNIFTY monthly | Long ATM call": {
+   "trades": 127,
+   "pop": 39.4,
+   "avg_pnl_pts": 144.2,
+   "median_pnl_pts": -393.7,
+   "avg_win": 1397.7,
+   "avg_loss": -669.8,
+   "max_win": 7126.5,
+   "max_loss": -1290.9,
+   "avg_capital_pts": 718.0,
+   "avg_ret_on_capital": 25.34,
+   "worst_ret": -101.3,
+   "sharpe_per_trade": 0.14,
+   "max_dd_pts": -6269.0,
+   "total_pts": 18308.0,
+   "top5_share_of_total": 121.0,
+   "pnl_vs_iv_change_corr": -0.1,
+   "years_positive": "9/11",
+   "OOS_2021_26_avg_ret": 8.78,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 37.0,
+     "avg_ret_on_capital": 28.81
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 38.0,
+     "avg_ret_on_capital": 5.42
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 36.0,
+     "avg_ret_on_capital": 11.86
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 52.0,
+     "avg_ret_on_capital": 75.24
+    }
+   }
+  },
+  "BANKNIFTY monthly | Long ATM put": {
+   "trades": 127,
+   "pop": 30.7,
+   "avg_pnl_pts": 12.7,
+   "median_pnl_pts": -412.2,
+   "avg_win": 1485.2,
+   "avg_loss": -639.9,
+   "max_win": 10249.8,
+   "max_loss": -1627.7,
+   "avg_capital_pts": 714.0,
+   "avg_ret_on_capital": 5.73,
+   "worst_ret": -101.4,
+   "sharpe_per_trade": 0.03,
+   "max_dd_pts": -14508.0,
+   "total_pts": 1611.0,
+   "top5_share_of_total": 1762.0,
+   "pnl_vs_iv_change_corr": 0.59,
+   "years_positive": "5/11",
+   "OOS_2021_26_avg_ret": 2.31,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 33.0,
+     "avg_ret_on_capital": 18.87
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 27.0,
+     "avg_ret_on_capital": -20.19
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 33.0,
+     "avg_ret_on_capital": 5.09
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 22.0,
+     "avg_ret_on_capital": 8.11
+    }
+   }
+  },
+  "BANKNIFTY monthly | Long 25-delta call": {
+   "trades": 127,
+   "pop": 28.3,
+   "avg_pnl_pts": 109.4,
+   "median_pnl_pts": -182.5,
+   "avg_win": 1092.4,
+   "avg_loss": -279.5,
+   "max_win": 6167.0,
+   "max_loss": -731.8,
+   "avg_capital_pts": 266.0,
+   "avg_ret_on_capital": 66.23,
+   "worst_ret": -102.4,
+   "sharpe_per_trade": 0.18,
+   "max_dd_pts": -3594.0,
+   "total_pts": 13890.0,
+   "top5_share_of_total": 129.0,
+   "pnl_vs_iv_change_corr": 0.0,
+   "years_positive": "9/11",
+   "OOS_2021_26_avg_ret": 42.72,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 30.0,
+     "avg_ret_on_capital": 88.71
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 23.0,
+     "avg_ret_on_capital": 3.85
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 25.0,
+     "avg_ret_on_capital": 42.96
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 41.0,
+     "avg_ret_on_capital": 152.42
+    }
+   }
+  },
+  "BANKNIFTY monthly | Bull call spread (ATM / +gap)": {
+   "trades": 127,
+   "pop": 44.9,
+   "avg_pnl_pts": -10.7,
+   "median_pnl_pts": -178.0,
+   "avg_win": 340.2,
+   "avg_loss": -296.4,
+   "max_win": 464.1,
+   "max_loss": -393.1,
+   "avg_capital_pts": 4307.0,
+   "avg_ret_on_capital": 0.46,
+   "worst_ret": -15.1,
+   "sharpe_per_trade": 0.05,
+   "max_dd_pts": -5002.0,
+   "total_pts": -1357.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.2,
+   "years_positive": "3/11",
+   "OOS_2021_26_avg_ret": -0.88,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 41.0,
+     "avg_ret_on_capital": 0.11
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 46.0,
+     "avg_ret_on_capital": -0.08
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 42.0,
+     "avg_ret_on_capital": 0.0
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 56.0,
+     "avg_ret_on_capital": 2.14
+    }
+   }
+  },
+  "BANKNIFTY monthly | Bear put spread (ATM / -gap)": {
+   "trades": 127,
+   "pop": 41.7,
+   "avg_pnl_pts": -5.8,
+   "median_pnl_pts": -222.9,
+   "avg_win": 356.1,
+   "avg_loss": -265.0,
+   "max_win": 476.5,
+   "max_loss": -349.3,
+   "avg_capital_pts": 4307.0,
+   "avg_ret_on_capital": -0.67,
+   "worst_ret": -14.5,
+   "sharpe_per_trade": -0.08,
+   "max_dd_pts": -3555.0,
+   "total_pts": -738.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": 0.22,
+   "years_positive": "7/11",
+   "OOS_2021_26_avg_ret": 0.42,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 43.0,
+     "avg_ret_on_capital": -0.58
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 42.0,
+     "avg_ret_on_capital": -0.14
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 43.0,
+     "avg_ret_on_capital": -0.43
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 37.0,
+     "avg_ret_on_capital": -1.55
+    }
+   }
+  },
+  "BANKNIFTY monthly | Bull put credit spread (25d / -gap)": {
+   "trades": 127,
+   "pop": 80.3,
+   "avg_pnl_pts": 1.4,
+   "median_pnl_pts": 105.9,
+   "avg_win": 119.7,
+   "avg_loss": -481.0,
+   "max_win": 618.5,
+   "max_loss": -614.6,
+   "avg_capital_pts": 572.0,
+   "avg_ret_on_capital": 6.9,
+   "worst_ret": -103.5,
+   "sharpe_per_trade": 0.08,
+   "max_dd_pts": -1801.0,
+   "total_pts": 180.0,
+   "top5_share_of_total": 850.0,
+   "pnl_vs_iv_change_corr": -0.31,
+   "years_positive": "6/11",
+   "OOS_2021_26_avg_ret": 12.25,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 80.0,
+     "avg_ret_on_capital": -1.3
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 81.0,
+     "avg_ret_on_capital": 1.14
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 79.0,
+     "avg_ret_on_capital": -1.67
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 85.0,
+     "avg_ret_on_capital": 38.64
+    }
+   }
+  },
+  "BANKNIFTY monthly | Bear call credit spread (25d / +gap)": {
+   "trades": 127,
+   "pop": 68.5,
+   "avg_pnl_pts": -54.5,
+   "median_pnl_pts": 107.8,
+   "avg_win": 127.4,
+   "avg_loss": -450.2,
+   "max_win": 455.2,
+   "max_loss": -905.0,
+   "avg_capital_pts": 562.0,
+   "avg_ret_on_capital": 15.03,
+   "worst_ret": -129.3,
+   "sharpe_per_trade": 0.06,
+   "max_dd_pts": -7154.0,
+   "total_pts": -6921.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": 0.04,
+   "years_positive": "0/11",
+   "OOS_2021_26_avg_ret": -2.54,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 67.0,
+     "avg_ret_on_capital": 23.93
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 73.0,
+     "avg_ret_on_capital": -3.07
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 71.0,
+     "avg_ret_on_capital": -3.06
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 59.0,
+     "avg_ret_on_capital": 82.01
+    }
+   }
+  },
+  "BANKNIFTY monthly | Long straddle (ATM)": {
+   "trades": 127,
+   "pop": 46.5,
+   "avg_pnl_pts": 156.8,
+   "median_pnl_pts": -173.5,
+   "avg_win": 1333.8,
+   "avg_loss": -864.3,
+   "max_win": 9410.5,
+   "max_loss": -2455.7,
+   "avg_capital_pts": 1432.0,
+   "avg_ret_on_capital": 15.46,
+   "worst_ret": -100.9,
+   "sharpe_per_trade": 0.14,
+   "max_dd_pts": -12634.0,
+   "total_pts": 19919.0,
+   "top5_share_of_total": 155.0,
+   "pnl_vs_iv_change_corr": 0.46,
+   "years_positive": "7/11",
+   "OOS_2021_26_avg_ret": 5.67,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 48.0,
+     "avg_ret_on_capital": 23.44
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 46.0,
+     "avg_ret_on_capital": -6.59
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 43.0,
+     "avg_ret_on_capital": 8.0
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 59.0,
+     "avg_ret_on_capital": 43.11
+    }
+   }
+  },
+  "BANKNIFTY monthly | Short straddle (ATM)": {
+   "trades": 127,
+   "pop": 53.5,
+   "avg_pnl_pts": -190.3,
+   "median_pnl_pts": 156.9,
+   "avg_win": 831.2,
+   "avg_loss": -1367.6,
+   "max_win": 2406.6,
+   "max_loss": -9460.0,
+   "avg_capital_pts": 2884.0,
+   "avg_ret_on_capital": -4.98,
+   "worst_ret": -229.0,
+   "sharpe_per_trade": -0.12,
+   "max_dd_pts": -24002.0,
+   "total_pts": -24164.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.46,
+   "years_positive": "4/11",
+   "OOS_2021_26_avg_ret": -1.13,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 52.0,
+     "avg_ret_on_capital": -8.07
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 54.0,
+     "avg_ret_on_capital": 59.27
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 57.0,
+     "avg_ret_on_capital": -4.3
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 41.0,
+     "avg_ret_on_capital": 5711.63
+    }
+   }
+  },
+  "BANKNIFTY monthly | Long strangle (25d)": {
+   "trades": 127,
+   "pop": 35.4,
+   "avg_pnl_pts": 137.9,
+   "median_pnl_pts": -317.5,
+   "avg_win": 1376.6,
+   "avg_loss": -541.8,
+   "max_win": 8949.2,
+   "max_loss": -1738.1,
+   "avg_capital_pts": 573.0,
+   "avg_ret_on_capital": 38.37,
+   "worst_ret": -102.3,
+   "sharpe_per_trade": 0.15,
+   "max_dd_pts": -12213.0,
+   "total_pts": 17517.0,
+   "top5_share_of_total": 164.0,
+   "pnl_vs_iv_change_corr": 0.52,
+   "years_positive": "7/11",
+   "OOS_2021_26_avg_ret": 13.23,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 38.0,
+     "avg_ret_on_capital": 58.62
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 31.0,
+     "avg_ret_on_capital": -16.91
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 35.0,
+     "avg_ret_on_capital": 20.31
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 37.0,
+     "avg_ret_on_capital": 105.24
+    }
+   }
+  },
+  "BANKNIFTY monthly | Short strangle (16d)": {
+   "trades": 127,
+   "pop": 74.8,
+   "avg_pnl_pts": -129.6,
+   "median_pnl_pts": 247.3,
+   "avg_win": 325.5,
+   "avg_loss": -1480.5,
+   "max_win": 782.9,
+   "max_loss": -8345.5,
+   "avg_capital_pts": 3977.0,
+   "avg_ret_on_capital": -3.44,
+   "worst_ret": -202.1,
+   "sharpe_per_trade": -0.12,
+   "max_dd_pts": -16067.0,
+   "total_pts": -16458.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.52,
+   "years_positive": "4/11",
+   "OOS_2021_26_avg_ret": 0.0,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 71.0,
+     "avg_ret_on_capital": -7.02
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 85.0,
+     "avg_ret_on_capital": 6.27
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 77.0,
+     "avg_ret_on_capital": -1.14
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 67.0,
+     "avg_ret_on_capital": -12.48
+    }
+   }
+  },
+  "BANKNIFTY monthly | Iron condor (16d short / +-gap wings)": {
+   "trades": 127,
+   "pop": 62.2,
+   "avg_pnl_pts": -74.1,
+   "median_pnl_pts": 87.4,
+   "avg_win": 129.8,
+   "avg_loss": -409.8,
+   "max_win": 438.5,
+   "max_loss": -920.4,
+   "avg_capital_pts": 665.0,
+   "avg_ret_on_capital": -9.46,
+   "worst_ret": -131.5,
+   "sharpe_per_trade": -0.17,
+   "max_dd_pts": -8790.0,
+   "total_pts": -9415.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.12,
+   "years_positive": "1/11",
+   "OOS_2021_26_avg_ret": -0.68,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 60.0,
+     "avg_ret_on_capital": -13.07
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 69.0,
+     "avg_ret_on_capital": 1.63
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 64.0,
+     "avg_ret_on_capital": -8.89
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 56.0,
+     "avg_ret_on_capital": -11.58
+    }
+   }
+  },
+  "BANKNIFTY monthly | Iron butterfly (ATM short / +-gap wings)": {
+   "trades": 127,
+   "pop": 26.8,
+   "avg_pnl_pts": -39.9,
+   "median_pnl_pts": -125.5,
+   "avg_win": 289.2,
+   "avg_loss": -160.2,
+   "max_win": 553.4,
+   "max_loss": -709.0,
+   "avg_capital_pts": 145.0,
+   "avg_ret_on_capital": 11.65,
+   "worst_ret": -222.6,
+   "sharpe_per_trade": 0.02,
+   "max_dd_pts": -5423.0,
+   "total_pts": -5064.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.02,
+   "years_positive": "1/11",
+   "OOS_2021_26_avg_ret": -40.46,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 27.0,
+     "avg_ret_on_capital": 29.2
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 23.0,
+     "avg_ret_on_capital": -34.76
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 27.0,
+     "avg_ret_on_capital": -27.21
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 26.0,
+     "avg_ret_on_capital": 155.59
+    }
+   },
+   "note": "return on capital unreliable (tiny net risk); use points"
+  },
+  "BANKNIFTY monthly | Long call butterfly (ATM +-gap)": {
+   "trades": 127,
+   "pop": 25.2,
+   "avg_pnl_pts": -69.8,
+   "median_pnl_pts": -152.7,
+   "avg_win": 267.6,
+   "avg_loss": -183.4,
+   "max_win": 534.3,
+   "max_loss": -727.9,
+   "avg_capital_pts": 699.0,
+   "avg_ret_on_capital": -9.96,
+   "worst_ret": -104.0,
+   "sharpe_per_trade": -0.3,
+   "max_dd_pts": -9056.0,
+   "total_pts": -8862.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.02,
+   "years_positive": "1/11",
+   "OOS_2021_26_avg_ret": -10.07,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 24.0,
+     "avg_ret_on_capital": -8.51
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 27.0,
+     "avg_ret_on_capital": -9.03
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 25.0,
+     "avg_ret_on_capital": -9.05
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 26.0,
+     "avg_ret_on_capital": -13.33
+    }
+   }
+  },
+  "BANKNIFTY monthly | Calendar (sell near ATM call, buy next-month ATM call)": {
+   "trades": 121,
+   "pop": 30.6,
+   "avg_pnl_pts": -152.9,
+   "median_pnl_pts": -202.7,
+   "avg_win": 211.9,
+   "avg_loss": -313.6,
+   "max_win": 1057.7,
+   "max_loss": -1022.2,
+   "avg_capital_pts": 506.0,
+   "avg_ret_on_capital": -26.48,
+   "worst_ret": -143.7,
+   "sharpe_per_trade": -0.4,
+   "max_dd_pts": -18273.0,
+   "total_pts": -18500.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": 0.11,
+   "years_positive": "2/11",
+   "OOS_2021_26_avg_ret": -9.49,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 86,
+     "pop": 35.0,
+     "avg_ret_on_capital": -21.69
+    },
+    "IV rank mid": {
+     "n": 24,
+     "pop": 25.0,
+     "avg_ret_on_capital": -29.22
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 94,
+     "pop": 33.0,
+     "avg_ret_on_capital": -24.77
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 22.0,
+     "avg_ret_on_capital": -32.4
+    }
+   }
+  },
+  "BANKNIFTY monthly | Diagonal (sell near 30d call, buy next-month ATM call)": {
+   "trades": 121,
+   "pop": 41.3,
+   "avg_pnl_pts": -111.3,
+   "median_pnl_pts": -76.9,
+   "avg_win": 381.8,
+   "avg_loss": -458.5,
+   "max_win": 1379.9,
+   "max_loss": -1378.0,
+   "avg_capital_pts": 886.0,
+   "avg_ret_on_capital": -11.11,
+   "worst_ret": -101.8,
+   "sharpe_per_trade": -0.19,
+   "max_dd_pts": -13977.0,
+   "total_pts": -13462.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.16,
+   "years_positive": "1/11",
+   "OOS_2021_26_avg_ret": -4.67,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 86,
+     "pop": 41.0,
+     "avg_ret_on_capital": -12.49
+    },
+    "IV rank mid": {
+     "n": 24,
+     "pop": 29.0,
+     "avg_ret_on_capital": -10.57
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 94,
+     "pop": 40.0,
+     "avg_ret_on_capital": -12.92
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 44.0,
+     "avg_ret_on_capital": -4.81
+    }
+   }
+  },
+  "BANKNIFTY monthly | Short strangle (16d) + 50% target / 2x stop": {
+   "trades": 127,
+   "pop": 81.9,
+   "avg_pnl_pts": 17.8,
+   "median_pnl_pts": 164.5,
+   "avg_win": 189.4,
+   "avg_loss": -758.2,
+   "max_win": 424.5,
+   "max_loss": -1347.7,
+   "avg_capital_pts": 3977.0,
+   "avg_ret_on_capital": 0.25,
+   "worst_ret": -40.7,
+   "sharpe_per_trade": 0.02,
+   "max_dd_pts": -3452.0,
+   "total_pts": 2259.0,
+   "top5_share_of_total": 82.0,
+   "pnl_vs_iv_change_corr": -0.1,
+   "years_positive": "6/11",
+   "OOS_2021_26_avg_ret": 1.46,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 80.0,
+     "avg_ret_on_capital": -0.64
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 92.0,
+     "avg_ret_on_capital": 3.74
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 86.0,
+     "avg_ret_on_capital": 1.42
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 67.0,
+     "avg_ret_on_capital": -4.09
+    }
+   }
+  },
+  "BANKNIFTY monthly | Iron condor (16d short / +-gap wings) + 50% target / 2x stop": {
+   "trades": 127,
+   "pop": 66.9,
+   "avg_pnl_pts": -58.1,
+   "median_pnl_pts": 50.8,
+   "avg_win": 81.4,
+   "avg_loss": -340.4,
+   "max_win": 438.5,
+   "max_loss": -920.4,
+   "avg_capital_pts": 665.0,
+   "avg_ret_on_capital": -6.74,
+   "worst_ret": -169.3,
+   "sharpe_per_trade": -0.15,
+   "max_dd_pts": -7068.0,
+   "total_pts": -7377.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.09,
+   "years_positive": "3/11",
+   "OOS_2021_26_avg_ret": -1.6,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 66.0,
+     "avg_ret_on_capital": -10.26
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 69.0,
+     "avg_ret_on_capital": -0.41
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 70.0,
+     "avg_ret_on_capital": -5.94
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 56.0,
+     "avg_ret_on_capital": -9.72
+    }
+   }
+  },
+  "BANKNIFTY monthly | Bull put credit spread (25d / -gap) + 50% target / 2x stop": {
+   "trades": 127,
+   "pop": 82.7,
+   "avg_pnl_pts": 7.5,
+   "median_pnl_pts": 55.8,
+   "avg_win": 73.9,
+   "avg_loss": -309.5,
+   "max_win": 453.4,
+   "max_loss": -573.1,
+   "avg_capital_pts": 572.0,
+   "avg_ret_on_capital": 6.27,
+   "worst_ret": -101.7,
+   "sharpe_per_trade": 0.1,
+   "max_dd_pts": -1804.0,
+   "total_pts": 948.0,
+   "top5_share_of_total": 143.0,
+   "pnl_vs_iv_change_corr": -0.23,
+   "years_positive": "7/11",
+   "OOS_2021_26_avg_ret": 7.6,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 82.0,
+     "avg_ret_on_capital": -0.32
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 85.0,
+     "avg_ret_on_capital": 2.72
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 83.0,
+     "avg_ret_on_capital": 0.96
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 81.0,
+     "avg_ret_on_capital": 25.92
+    }
+   }
+  },
+  "BANKNIFTY monthly | Short straddle (ATM) + 50% target / 2x stop": {
+   "trades": 127,
+   "pop": 59.8,
+   "avg_pnl_pts": -79.8,
+   "median_pnl_pts": 380.2,
+   "avg_win": 747.9,
+   "avg_loss": -1313.3,
+   "max_win": 1764.6,
+   "max_loss": -4598.3,
+   "avg_capital_pts": 2884.0,
+   "avg_ret_on_capital": -1.9,
+   "worst_ret": -109.5,
+   "sharpe_per_trade": 0.09,
+   "max_dd_pts": -15577.0,
+   "total_pts": -10140.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.19,
+   "years_positive": "5/11",
+   "OOS_2021_26_avg_ret": 1.46,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 90,
+     "pop": 60.0,
+     "avg_ret_on_capital": -4.95
+    },
+    "IV rank mid": {
+     "n": 26,
+     "pop": 58.0,
+     "avg_ret_on_capital": 44.01
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 100,
+     "pop": 64.0,
+     "avg_ret_on_capital": -1.61
+    },
+    "downtrend": {
+     "n": 27,
+     "pop": 44.0,
+     "avg_ret_on_capital": 6549.09
+    }
+   },
+   "note": "capital approx 12% of average index level"
+  },
+  "NIFTY weekly | Short strangle (16d)": {
+   "trades": 404,
+   "pop": 75.5,
+   "avg_pnl_pts": 0.8,
+   "median_pnl_pts": 54.9,
+   "avg_win": 67.5,
+   "avg_loss": -205.0,
+   "max_win": 202.8,
+   "max_loss": -1438.8,
+   "avg_capital_pts": 2142.0,
+   "avg_ret_on_capital": 0.04,
+   "worst_ret": -68.5,
+   "sharpe_per_trade": -0.01,
+   "max_dd_pts": -2783.0,
+   "total_pts": 306.0,
+   "top5_share_of_total": 300.0,
+   "pnl_vs_iv_change_corr": -0.2,
+   "years_positive": "6/8",
+   "OOS_2021_26_avg_ret": 0.28,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 276,
+     "pop": 75.0,
+     "avg_ret_on_capital": 0.14
+    },
+    "IV rank mid": {
+     "n": 99,
+     "pop": 78.0,
+     "avg_ret_on_capital": -1.25
+    },
+    "IV rank high >0.66": {
+     "n": 29,
+     "pop": 69.0,
+     "avg_ret_on_capital": 2.06
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 297,
+     "pop": 78.0,
+     "avg_ret_on_capital": 0.56
+    },
+    "downtrend": {
+     "n": 107,
+     "pop": 67.0,
+     "avg_ret_on_capital": -1.79
+    }
+   },
+   "note": "capital approx 12% of ~17,500 notional"
+  },
+  "NIFTY weekly | Iron condor (16d short / +-gap wings)": {
+   "trades": 404,
+   "pop": 73.3,
+   "avg_pnl_pts": -12.0,
+   "median_pnl_pts": 36.9,
+   "avg_win": 42.0,
+   "avg_loss": -160.0,
+   "max_win": 128.2,
+   "max_loss": -269.7,
+   "avg_capital_pts": 255.0,
+   "avg_ret_on_capital": -4.35,
+   "worst_ret": -102.2,
+   "sharpe_per_trade": -0.11,
+   "max_dd_pts": -5268.0,
+   "total_pts": -4854.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.06,
+   "years_positive": "1/8",
+   "OOS_2021_26_avg_ret": -4.67,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 276,
+     "pop": 74.0,
+     "avg_ret_on_capital": -5.2
+    },
+    "IV rank mid": {
+     "n": 99,
+     "pop": 74.0,
+     "avg_ret_on_capital": -2.59
+    },
+    "IV rank high >0.66": {
+     "n": 29,
+     "pop": 69.0,
+     "avg_ret_on_capital": -2.33
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 297,
+     "pop": 76.0,
+     "avg_ret_on_capital": -2.54
+    },
+    "downtrend": {
+     "n": 107,
+     "pop": 64.0,
+     "avg_ret_on_capital": -9.37
+    }
+   }
+  },
+  "NIFTY weekly | Long straddle (ATM)": {
+   "trades": 404,
+   "pop": 42.1,
+   "avg_pnl_pts": -4.1,
+   "median_pnl_pts": -57.9,
+   "avg_win": 241.1,
+   "avg_loss": -182.2,
+   "max_win": 1750.5,
+   "max_loss": -846.7,
+   "avg_capital_pts": 326.0,
+   "avg_ret_on_capital": 1.81,
+   "worst_ret": -100.4,
+   "sharpe_per_trade": 0.02,
+   "max_dd_pts": -6378.0,
+   "total_pts": -1657.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": 0.13,
+   "years_positive": "3/8",
+   "OOS_2021_26_avg_ret": 0.76,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 276,
+     "pop": 41.0,
+     "avg_ret_on_capital": 2.19
+    },
+    "IV rank mid": {
+     "n": 99,
+     "pop": 43.0,
+     "avg_ret_on_capital": 3.64
+    },
+    "IV rank high >0.66": {
+     "n": 29,
+     "pop": 48.0,
+     "avg_ret_on_capital": -8.13
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 297,
+     "pop": 40.0,
+     "avg_ret_on_capital": -2.36
+    },
+    "downtrend": {
+     "n": 107,
+     "pop": 49.0,
+     "avg_ret_on_capital": 13.38
+    }
+   }
+  },
+  "NIFTY weekly | Short straddle (ATM)": {
+   "trades": 404,
+   "pop": 57.2,
+   "avg_pnl_pts": -2.6,
+   "median_pnl_pts": 51.7,
+   "avg_win": 178.0,
+   "avg_loss": -243.9,
+   "max_win": 833.6,
+   "max_loss": -1759.8,
+   "avg_capital_pts": 1888.0,
+   "avg_ret_on_capital": -0.12,
+   "worst_ret": -83.8,
+   "sharpe_per_trade": 0.05,
+   "max_dd_pts": -4019.0,
+   "total_pts": -1069.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.13,
+   "years_positive": "3/8",
+   "OOS_2021_26_avg_ret": 0.18,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 276,
+     "pop": 58.0,
+     "avg_ret_on_capital": -0.03
+    },
+    "IV rank mid": {
+     "n": 99,
+     "pop": 56.0,
+     "avg_ret_on_capital": -1.91
+    },
+    "IV rank high >0.66": {
+     "n": 29,
+     "pop": 52.0,
+     "avg_ret_on_capital": 2888.49
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 297,
+     "pop": 60.0,
+     "avg_ret_on_capital": 0.72
+    },
+    "downtrend": {
+     "n": 107,
+     "pop": 50.0,
+     "avg_ret_on_capital": 779.01
+    }
+   },
+   "note": "capital approx 12% of ~17,500 notional"
+  },
+  "NIFTY weekly | Long ATM call": {
+   "trades": 404,
+   "pop": 36.9,
+   "avg_pnl_pts": 6.6,
+   "median_pnl_pts": -88.9,
+   "avg_win": 258.4,
+   "avg_loss": -140.6,
+   "max_win": 1453.7,
+   "max_loss": -434.0,
+   "avg_capital_pts": 161.0,
+   "avg_ret_on_capital": 5.65,
+   "worst_ret": -103.3,
+   "sharpe_per_trade": 0.04,
+   "max_dd_pts": -4835.0,
+   "total_pts": 2650.0,
+   "top5_share_of_total": 173.0,
+   "pnl_vs_iv_change_corr": -0.18,
+   "years_positive": "5/8",
+   "OOS_2021_26_avg_ret": 4.57,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 276,
+     "pop": 37.0,
+     "avg_ret_on_capital": 4.45
+    },
+    "IV rank mid": {
+     "n": 99,
+     "pop": 33.0,
+     "avg_ret_on_capital": -7.75
+    },
+    "IV rank high >0.66": {
+     "n": 29,
+     "pop": 48.0,
+     "avg_ret_on_capital": 62.77
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 297,
+     "pop": 37.0,
+     "avg_ret_on_capital": -0.41
+    },
+    "downtrend": {
+     "n": 107,
+     "pop": 36.0,
+     "avg_ret_on_capital": 22.44
+    }
+   }
+  },
+  "NIFTY weekly | Long ATM put": {
+   "trades": 404,
+   "pop": 31.2,
+   "avg_pnl_pts": -10.7,
+   "median_pnl_pts": -105.7,
+   "avg_win": 289.2,
+   "avg_loss": -146.6,
+   "max_win": 1968.1,
+   "max_loss": -647.0,
+   "avg_capital_pts": 165.0,
+   "avg_ret_on_capital": -1.02,
+   "worst_ret": -102.0,
+   "sharpe_per_trade": -0.01,
+   "max_dd_pts": -10369.0,
+   "total_pts": -4308.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": 0.3,
+   "years_positive": "2/8",
+   "OOS_2021_26_avg_ret": -0.61,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 276,
+     "pop": 32.0,
+     "avg_ret_on_capital": 0.7
+    },
+    "IV rank mid": {
+     "n": 99,
+     "pop": 31.0,
+     "avg_ret_on_capital": 11.97
+    },
+    "IV rank high >0.66": {
+     "n": 29,
+     "pop": 21.0,
+     "avg_ret_on_capital": -61.78
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 297,
+     "pop": 32.0,
+     "avg_ret_on_capital": -3.03
+    },
+    "downtrend": {
+     "n": 107,
+     "pop": 30.0,
+     "avg_ret_on_capital": 4.54
+    }
+   }
+  },
+  "NIFTY weekly | Bull put credit spread (25d / -gap)": {
+   "trades": 404,
+   "pop": 81.7,
+   "avg_pnl_pts": -2.1,
+   "median_pnl_pts": 34.7,
+   "avg_win": 38.6,
+   "avg_loss": -183.8,
+   "max_win": 286.2,
+   "max_loss": -282.3,
+   "avg_capital_pts": 259.0,
+   "avg_ret_on_capital": 5.87,
+   "worst_ret": -101.6,
+   "sharpe_per_trade": 0.04,
+   "max_dd_pts": -2596.0,
+   "total_pts": -864.0,
+   "top5_share_of_total": null,
+   "pnl_vs_iv_change_corr": -0.21,
+   "years_positive": "3/8",
+   "OOS_2021_26_avg_ret": -1.39,
+   "regimes": {
+    "IV rank low <0.33": {
+     "n": 276,
+     "pop": 82.0,
+     "avg_ret_on_capital": -1.47
+    },
+    "IV rank mid": {
+     "n": 99,
+     "pop": 78.0,
+     "avg_ret_on_capital": -2.51
+    },
+    "IV rank high >0.66": {
+     "n": 29,
+     "pop": 90.0,
+     "avg_ret_on_capital": 104.27
+    },
+    "uptrend (above 200-DMA)": {
+     "n": 297,
+     "pop": 83.0,
+     "avg_ret_on_capital": -0.73
+    },
+    "downtrend": {
+     "n": 107,
+     "pop": 79.0,
+     "avg_ret_on_capital": 24.18
+    }
+   }
+  }
+ }
+}

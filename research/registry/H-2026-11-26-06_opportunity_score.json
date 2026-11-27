@@ -1,0 +1,15 @@
+{
+ "id": "H-2026-11-26-06",
+ "registered_at": "2026-11-26, before computing (Part 7)",
+ "type": "validation of an opportunity score before it may be displayed as one number",
+ "universe": "all historical option trades with real NSE prices: 32 monthly strategy/underlying lists (2016-2026) + 13 NIFTY weekly lists (2019-2026), realistic costs",
+ "target": "realised P&L as % of underlying notional (robust to the capital-floor defect) and return on floored capital",
+ "candidate_scores": {
+  "S1_learned": "HistGradientBoosting regressor (depth 2, lr 0.05, 200 iter, min leaf 100) on entry-time components only: IV30 - C2 forecast, IV rank, forecast percentile, regime flags R1-R7, cycle (weekly/monthly), structure family dummies (long-vol, short-vol, debit, credit, directional long, butterfly), net premium sign. Trained on development trades only.",
+  "S2_history": "no weights: each structure's development-period mean P&L (% notional) used as its score for every holdout trade"
+ },
+ "split": "development <= 2024-06-30; holdout >= 2024-07-01",
+ "pass_rule": "A score may be displayed as a combined number only if on the HOLDOUT: (1) Spearman(score, realised) > 0 with day-clustered bootstrap p < 0.05, (2) top-quintile mean realised > 0 after costs and > bottom-quintile mean, (3) for S1 also Spearman above S2's. If neither passes: dashboard shows individual components and ranks within each category by evidence status first and holdout record second, stated explicitly as a sort order, not a score.",
+ "no_changes_allowed": true,
+ "status": "evaluated 2026-11-26: S1 passed the registered rule (Spearman 0.065, p 0.029) but raw scale uncalibrated; S2 failed. Part 8 ruling: the holdout used was already consumed by H-01..H-05 and P6, so S1 is PROVISIONAL until confirmed on the forward ledger."
+}

@@ -1,0 +1,37 @@
+{
+ "registered_before_any_result": "2026-11-26",
+ "data": "Upstox 1-minute OHLCV, 2022-01-03 to 2026-11-25: NIFTY, BANKNIFTY (no volume), 10 large stocks (RELIANCE HDFCBANK ICICIBANK INFY TCS SBIN AXISBANK LT ITC BHARTIARTL). Daily data 2000-2026 for daily/30/60-session engines.",
+ "split": {
+  "train": "2022-01-03 .. 2024-06-30",
+  "test": "2024-07-01 .. 2026-11-25 (never used for any choice)"
+ },
+ "bars": "Resampled within each session only (09:15-15:30 IST); no bar spans two sessions; features use bars up to and including t; targets start at t+1.",
+ "costs": "User rule: flat Rs 200 per round trip. In basis points of one futures lot: NIFTY ~1.1 bp, BANKNIFTY ~1.2 bp, stock futures ~3 bp (median lot notional). Reported as gross and net edge.",
+ "metrics": {
+  "direction": "AUC of P(next return > 0) on the test period, with a day-block bootstrap 95% interval",
+  "magnitude": "AUC of P(|next return| above its training median)",
+  "economics": "mean net return per trade in bp when trading only the top 10% most confident predictions"
+ },
+ "pass_rule": "A horizon engine 'has a direction edge' only if test AUC 95% interval excludes 0.5 AND top-decile net edge > 0 after costs. A transfer relationship is retained only if its p-value < 0.05 / 8 (Bonferroni over the 8 transfer hypotheses) on the test period AND the sign matches the training period.",
+ "engines": {
+  "1-minute": "Microstructure / short-term reversal: last 1,3,5,15-bar returns, bar range vs 30-bar avg, close location in bar, minute-of-day, distance from session VWAP (stocks) or session mean (indices), volume vs 30-bar avg (stocks). Logistic regression (L2) and gradient boosting.",
+  "5-minute": "Same family on 5-minute bars plus position inside the opening range (first 15 minutes).",
+  "30-minute": "Intraday momentum: return so far today, first-30-minute return, overnight gap, bar-of-day, previous-day return; targets next 30-minute bar and rest-of-day.",
+  "60-minute": "Same as 30-minute on hourly bars; pre-registered test of 'first hour predicts last hour'.",
+  "daily": "Daily engine from earlier sections (trend, volatility, price-action) evaluated on next-day direction and next-day big move.",
+  "30 sessions": "Section 2/4 engine: volatility, range, tail and touch probabilities; direction only as a tilt.",
+  "60 sessions": "Same as 30 sessions with 60-session targets.",
+  "90 sessions": "Same daily-feature gradient-boosting family as 30/60 sessions, 90-session targets (dir, big_move, tail_dd); same split. Added 2026-11-26 at user request, before any result for this horizon.",
+  "180 sessions": "Same as 90 sessions with 180-session targets. Test window is shorter because outcomes need 180 future sessions."
+ },
+ "transfer_hypotheses": {
+  "T1": "Daily trend state (close above 50-day average) raises 5-minute and 30-minute direction AUC (interaction), test period.",
+  "T2": "Short-horizon (1-min, 5-min) direction predictability is higher on high daily-volatility days (AUC by daily vol tercile).",
+  "T3": "Last-30-minute return predicts the next day's return (open-to-close and close-to-close).",
+  "T4": "Overnight gap continues or fades in the first 30 minutes and over the rest of the day.",
+  "T5": "Intraday realised volatility (from 5-minute returns) improves the next-20-session volatility forecast over close-to-close volatility (HAR regression).",
+  "T6": "Daily close location within the day's range and last-hour return predict the next 30-session return.",
+  "T7": "First-30-minute return predicts the last-30-minute return (Gao et al. intraday momentum).",
+  "T8": "Intraday realised volatility predicts the next 20-session large-drawdown probability beyond daily volatility."
+ }
+}

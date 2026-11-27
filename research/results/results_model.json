@@ -1,0 +1,627 @@
+{
+ "features": [
+  "dist50",
+  "dist200",
+  "mom21",
+  "mom63",
+  "mom126",
+  "mom252",
+  "rv20",
+  "rv60",
+  "dd252",
+  "vix",
+  "vix_chg5",
+  "vix_rel",
+  "breadth200",
+  "breadth_mom",
+  "gold_inr_m63",
+  "crude_inr_m63",
+  "usdinr_m63",
+  "spx_m63",
+  "spx_dist200",
+  "mon_sin",
+  "mon_cos"
+ ],
+ "test_years": "2008-2026",
+ "results": {
+  "20d | Logistic regression": {
+   "n_days": 4660,
+   "independent_obs": 233,
+   "accuracy": 54.5,
+   "always_up": 59.4,
+   "edge_vs_always_up": -5.0,
+   "brier": 0.2887,
+   "brier_climatology": 0.2411,
+   "skill": -19.7,
+   "top10pct_confident_accuracy": 41.6,
+   "down_call_share": 8.8,
+   "down_call_right": 21.6,
+   "buckets": {
+    "0.8-1.0 \u2192 call up": {
+     "days": 654,
+     "share": 14.0,
+     "right": 53.8,
+     "indep_obs": 32.7
+    },
+    "0.7-0.8 \u2192 call up": {
+     "days": 1147,
+     "share": 24.6,
+     "right": 55.0,
+     "indep_obs": 57.4
+    },
+    "0.6-0.7 \u2192 call up": {
+     "days": 1603,
+     "share": 34.4,
+     "right": 60.8,
+     "indep_obs": 80.2
+    },
+    "0.5-0.6 \u2192 call up": {
+     "days": 848,
+     "share": 18.2,
+     "right": 58.0,
+     "indep_obs": 42.4
+    },
+    "0.4-0.5 \u2192 call down": {
+     "days": 209,
+     "share": 4.5,
+     "right": 20.6,
+     "indep_obs": 10.4
+    },
+    "0.3-0.4 \u2192 call down": {
+     "days": 63,
+     "share": 1.4,
+     "right": 20.6,
+     "indep_obs": 3.2
+    },
+    "0.0-0.3 \u2192 call down": {
+     "days": 136,
+     "share": 2.9,
+     "right": 23.5,
+     "indep_obs": 6.8
+    }
+   }
+  },
+  "20d | Gradient boosting": {
+   "n_days": 4660,
+   "independent_obs": 233,
+   "accuracy": 50.3,
+   "always_up": 59.4,
+   "edge_vs_always_up": -9.1,
+   "brier": 0.2975,
+   "brier_climatology": 0.2411,
+   "skill": -23.4,
+   "top10pct_confident_accuracy": 52.9,
+   "down_call_share": 32.9,
+   "down_call_right": 36.1,
+   "buckets": {
+    "0.8-1.0 \u2192 call up": {
+     "days": 810,
+     "share": 17.4,
+     "right": 56.0,
+     "indep_obs": 40.5
+    },
+    "0.7-0.8 \u2192 call up": {
+     "days": 769,
+     "share": 16.5,
+     "right": 54.2,
+     "indep_obs": 38.4
+    },
+    "0.6-0.7 \u2192 call up": {
+     "days": 788,
+     "share": 16.9,
+     "right": 57.2,
+     "indep_obs": 39.4
+    },
+    "0.5-0.6 \u2192 call up": {
+     "days": 760,
+     "share": 16.3,
+     "right": 61.7,
+     "indep_obs": 38.0
+    },
+    "0.4-0.5 \u2192 call down": {
+     "days": 655,
+     "share": 14.1,
+     "right": 39.1,
+     "indep_obs": 32.8
+    },
+    "0.3-0.4 \u2192 call down": {
+     "days": 488,
+     "share": 10.5,
+     "right": 39.5,
+     "indep_obs": 24.4
+    },
+    "0.0-0.3 \u2192 call down": {
+     "days": 390,
+     "share": 8.4,
+     "right": 26.9,
+     "indep_obs": 19.5
+    }
+   }
+  },
+  "60d | Logistic regression": {
+   "n_days": 4620,
+   "independent_obs": 77,
+   "accuracy": 55.4,
+   "always_up": 63.3,
+   "edge_vs_always_up": -7.9,
+   "brier": 0.3252,
+   "brier_climatology": 0.2323,
+   "skill": -40.0,
+   "top10pct_confident_accuracy": 19.5,
+   "down_call_share": 11.5,
+   "down_call_right": 15.5,
+   "buckets": {
+    "0.8-1.0 \u2192 call up": {
+     "days": 1453,
+     "share": 31.5,
+     "right": 50.9,
+     "indep_obs": 24.2
+    },
+    "0.7-0.8 \u2192 call up": {
+     "days": 1103,
+     "share": 23.9,
+     "right": 67.6,
+     "indep_obs": 18.4
+    },
+    "0.6-0.7 \u2192 call up": {
+     "days": 1009,
+     "share": 21.8,
+     "right": 61.9,
+     "indep_obs": 16.8
+    },
+    "0.5-0.6 \u2192 call up": {
+     "days": 526,
+     "share": 11.4,
+     "right": 69.6,
+     "indep_obs": 8.8
+    },
+    "0.4-0.5 \u2192 call down": {
+     "days": 204,
+     "share": 4.4,
+     "right": 26.5,
+     "indep_obs": 3.4
+    },
+    "0.3-0.4 \u2192 call down": {
+     "days": 64,
+     "share": 1.4,
+     "right": 15.6,
+     "indep_obs": 1.1
+    },
+    "0.0-0.3 \u2192 call down": {
+     "days": 261,
+     "share": 5.6,
+     "right": 6.9,
+     "indep_obs": 4.4
+    }
+   }
+  },
+  "60d | Gradient boosting": {
+   "n_days": 4620,
+   "independent_obs": 77,
+   "accuracy": 50.2,
+   "always_up": 63.3,
+   "edge_vs_always_up": -13.1,
+   "brier": 0.3405,
+   "brier_climatology": 0.2323,
+   "skill": -46.6,
+   "top10pct_confident_accuracy": 26.6,
+   "down_call_share": 23.7,
+   "down_call_right": 22.4,
+   "buckets": {
+    "0.8-1.0 \u2192 call up": {
+     "days": 1465,
+     "share": 31.7,
+     "right": 51.3,
+     "indep_obs": 24.4
+    },
+    "0.7-0.8 \u2192 call up": {
+     "days": 773,
+     "share": 16.7,
+     "right": 56.1,
+     "indep_obs": 12.9
+    },
+    "0.6-0.7 \u2192 call up": {
+     "days": 692,
+     "share": 15.0,
+     "right": 68.6,
+     "indep_obs": 11.5
+    },
+    "0.5-0.6 \u2192 call up": {
+     "days": 593,
+     "share": 12.8,
+     "right": 69.5,
+     "indep_obs": 9.9
+    },
+    "0.4-0.5 \u2192 call down": {
+     "days": 421,
+     "share": 9.1,
+     "right": 29.5,
+     "indep_obs": 7.0
+    },
+    "0.3-0.4 \u2192 call down": {
+     "days": 322,
+     "share": 7.0,
+     "right": 20.2,
+     "indep_obs": 5.4
+    },
+    "0.0-0.3 \u2192 call down": {
+     "days": 354,
+     "share": 7.7,
+     "right": 16.1,
+     "indep_obs": 5.9
+    }
+   }
+  },
+  "90d | Logistic regression": {
+   "n_days": 4590,
+   "independent_obs": 51,
+   "accuracy": 55.6,
+   "always_up": 65.6,
+   "edge_vs_always_up": -10.0,
+   "brier": 0.3194,
+   "brier_climatology": 0.2256,
+   "skill": -41.6,
+   "top10pct_confident_accuracy": 22.9,
+   "down_call_share": 13.9,
+   "down_call_right": 14.1,
+   "buckets": {
+    "0.8-1.0 \u2192 call up": {
+     "days": 1624,
+     "share": 35.4,
+     "right": 57.1,
+     "indep_obs": 18.0
+    },
+    "0.7-0.8 \u2192 call up": {
+     "days": 1229,
+     "share": 26.8,
+     "right": 65.6,
+     "indep_obs": 13.7
+    },
+    "0.6-0.7 \u2192 call up": {
+     "days": 671,
+     "share": 14.6,
+     "right": 63.5,
+     "indep_obs": 7.5
+    },
+    "0.5-0.6 \u2192 call up": {
+     "days": 427,
+     "share": 9.3,
+     "right": 71.0,
+     "indep_obs": 4.7
+    },
+    "0.4-0.5 \u2192 call down": {
+     "days": 246,
+     "share": 5.4,
+     "right": 18.7,
+     "indep_obs": 2.7
+    },
+    "0.3-0.4 \u2192 call down": {
+     "days": 144,
+     "share": 3.1,
+     "right": 14.6,
+     "indep_obs": 1.6
+    },
+    "0.0-0.3 \u2192 call down": {
+     "days": 249,
+     "share": 5.4,
+     "right": 9.2,
+     "indep_obs": 2.8
+    }
+   }
+  },
+  "90d | Gradient boosting": {
+   "n_days": 4590,
+   "independent_obs": 51,
+   "accuracy": 49.0,
+   "always_up": 65.6,
+   "edge_vs_always_up": -16.6,
+   "brier": 0.3418,
+   "brier_climatology": 0.2256,
+   "skill": -51.5,
+   "top10pct_confident_accuracy": 21.4,
+   "down_call_share": 25.3,
+   "down_call_right": 17.1,
+   "buckets": {
+    "0.8-1.0 \u2192 call up": {
+     "days": 1590,
+     "share": 34.6,
+     "right": 55.6,
+     "indep_obs": 17.7
+    },
+    "0.7-0.8 \u2192 call up": {
+     "days": 712,
+     "share": 15.5,
+     "right": 61.7,
+     "indep_obs": 7.9
+    },
+    "0.6-0.7 \u2192 call up": {
+     "days": 627,
+     "share": 13.7,
+     "right": 69.2,
+     "indep_obs": 7.0
+    },
+    "0.5-0.6 \u2192 call up": {
+     "days": 502,
+     "share": 10.9,
+     "right": 58.6,
+     "indep_obs": 5.6
+    },
+    "0.4-0.5 \u2192 call down": {
+     "days": 441,
+     "share": 9.6,
+     "right": 24.9,
+     "indep_obs": 4.9
+    },
+    "0.3-0.4 \u2192 call down": {
+     "days": 296,
+     "share": 6.4,
+     "right": 18.2,
+     "indep_obs": 3.3
+    },
+    "0.0-0.3 \u2192 call down": {
+     "days": 422,
+     "share": 9.2,
+     "right": 8.1,
+     "indep_obs": 4.7
+    }
+   }
+  },
+  "126d | Logistic regression": {
+   "n_days": 4554,
+   "independent_obs": 36,
+   "accuracy": 59.2,
+   "always_up": 67.6,
+   "edge_vs_always_up": -8.5,
+   "brier": 0.3168,
+   "brier_climatology": 0.219,
+   "skill": -44.7,
+   "top10pct_confident_accuracy": 24.1,
+   "down_call_share": 10.4,
+   "down_call_right": 9.3,
+   "buckets": {
+    "0.8-1.0 \u2192 call up": {
+     "days": 2096,
+     "share": 46.0,
+     "right": 61.7,
+     "indep_obs": 16.6
+    },
+    "0.7-0.8 \u2192 call up": {
+     "days": 926,
+     "share": 20.3,
+     "right": 56.5,
+     "indep_obs": 7.3
+    },
+    "0.6-0.7 \u2192 call up": {
+     "days": 634,
+     "share": 13.9,
+     "right": 71.1,
+     "indep_obs": 5.0
+    },
+    "0.5-0.6 \u2192 call up": {
+     "days": 425,
+     "share": 9.3,
+     "right": 89.9,
+     "indep_obs": 3.4
+    },
+    "0.4-0.5 \u2192 call down": {
+     "days": 231,
+     "share": 5.1,
+     "right": 16.0,
+     "indep_obs": 1.8
+    },
+    "0.3-0.4 \u2192 call down": {
+     "days": 65,
+     "share": 1.4,
+     "right": 10.8,
+     "indep_obs": 0.5
+    },
+    "0.0-0.3 \u2192 call down": {
+     "days": 177,
+     "share": 3.9,
+     "right": 0.0,
+     "indep_obs": 1.4
+    }
+   }
+  },
+  "126d | Gradient boosting": {
+   "n_days": 4554,
+   "independent_obs": 36,
+   "accuracy": 50.3,
+   "always_up": 67.6,
+   "edge_vs_always_up": -17.3,
+   "brier": 0.3609,
+   "brier_climatology": 0.219,
+   "skill": -64.8,
+   "top10pct_confident_accuracy": 31.4,
+   "down_call_share": 19.3,
+   "down_call_right": 5.1,
+   "buckets": {
+    "0.8-1.0 \u2192 call up": {
+     "days": 1967,
+     "share": 43.2,
+     "right": 54.2,
+     "indep_obs": 15.6
+    },
+    "0.7-0.8 \u2192 call up": {
+     "days": 726,
+     "share": 15.9,
+     "right": 64.9,
+     "indep_obs": 5.8
+    },
+    "0.6-0.7 \u2192 call up": {
+     "days": 483,
+     "share": 10.6,
+     "right": 63.1,
+     "indep_obs": 3.8
+    },
+    "0.5-0.6 \u2192 call up": {
+     "days": 500,
+     "share": 11.0,
+     "right": 80.8,
+     "indep_obs": 4.0
+    },
+    "0.4-0.5 \u2192 call down": {
+     "days": 260,
+     "share": 5.7,
+     "right": 11.9,
+     "indep_obs": 2.1
+    },
+    "0.3-0.4 \u2192 call down": {
+     "days": 230,
+     "share": 5.1,
+     "right": 4.3,
+     "indep_obs": 1.8
+    },
+    "0.0-0.3 \u2192 call down": {
+     "days": 388,
+     "share": 8.5,
+     "right": 1.0,
+     "indep_obs": 3.1
+    }
+   }
+  }
+ },
+ "as_strategy_2008_26": {
+  "Model 60d logistic, long if p>0.55": {
+   "CAGR": 2.35,
+   "MaxDD": -59.3,
+   "Sharpe": 0.22,
+   "switches": 195,
+   "time_in": 84
+  },
+  "Model 60d boosting, long if p>0.55": {
+   "CAGR": -1.79,
+   "MaxDD": -60.8,
+   "Sharpe": -0.02,
+   "switches": 339,
+   "time_in": 71
+  },
+  "Model 126d logistic, long if p>0.55": {
+   "CAGR": 2.54,
+   "MaxDD": -59.9,
+   "Sharpe": 0.23,
+   "switches": 147,
+   "time_in": 86
+  },
+  "Nifty buy & hold 2008-26": {
+   "CAGR": 7.94,
+   "MaxDD": -59.9,
+   "Sharpe": 0.48
+  }
+ },
+ "logit60_top_features": {
+  "breadth200": 0.382,
+  "mon_cos": -0.332,
+  "mom252": -0.327,
+  "rv60": 0.309,
+  "rv20": -0.279,
+  "vix": -0.268,
+  "dist200": 0.248,
+  "dd252": -0.245
+ },
+ "latest_prob_up": {
+  "20d": 58.7,
+  "60d": 72.3,
+  "90d": 79.0,
+  "126d": 83.2
+ },
+ "as_of": "2026-11-23",
+ "by_period": {
+  "20|Logistic regression 2008-2014": {
+   "acc": 48.0,
+   "always_up": 56.2,
+   "conf_share": 40.9,
+   "conf_acc": 46.0
+  },
+  "20|Logistic regression 2015-2026": {
+   "acc": 58.3,
+   "always_up": 61.4,
+   "conf_share": 1.9,
+   "conf_acc": 93.0
+  },
+  "20|Gradient boosting 2008-2014": {
+   "acc": 49.7,
+   "always_up": 56.2,
+   "conf_share": 31.6,
+   "conf_acc": 53.8
+  },
+  "20|Gradient boosting 2015-2026": {
+   "acc": 50.7,
+   "always_up": 61.4,
+   "conf_share": 10.7,
+   "conf_acc": 53.2
+  },
+  "60|Logistic regression 2008-2014": {
+   "acc": 49.7,
+   "always_up": 62.1,
+   "conf_share": 61.7,
+   "conf_acc": 37.8
+  },
+  "60|Logistic regression 2015-2026": {
+   "acc": 58.8,
+   "always_up": 64.0,
+   "conf_share": 20.2,
+   "conf_acc": 60.4
+  },
+  "60|Gradient boosting 2008-2014": {
+   "acc": 46.6,
+   "always_up": 62.1,
+   "conf_share": 54.3,
+   "conf_acc": 37.2
+  },
+  "60|Gradient boosting 2015-2026": {
+   "acc": 52.4,
+   "always_up": 64.0,
+   "conf_share": 25.5,
+   "conf_acc": 58.6
+  },
+  "90|Logistic regression 2008-2014": {
+   "acc": 52.4,
+   "always_up": 65.7,
+   "conf_share": 62.1,
+   "conf_acc": 45.2
+  },
+  "90|Logistic regression 2015-2026": {
+   "acc": 57.6,
+   "always_up": 65.6,
+   "conf_share": 25.7,
+   "conf_acc": 62.3
+  },
+  "90|Gradient boosting 2008-2014": {
+   "acc": 46.2,
+   "always_up": 65.7,
+   "conf_share": 54.5,
+   "conf_acc": 38.6
+  },
+  "90|Gradient boosting 2015-2026": {
+   "acc": 50.7,
+   "always_up": 65.6,
+   "conf_share": 30.9,
+   "conf_acc": 59.0
+  },
+  "126|Logistic regression 2008-2014": {
+   "acc": 51.6,
+   "always_up": 64.7,
+   "conf_share": 74.3,
+   "conf_acc": 47.0
+  },
+  "126|Logistic regression 2015-2026": {
+   "acc": 63.8,
+   "always_up": 69.4,
+   "conf_share": 33.9,
+   "conf_acc": 72.0
+  },
+  "126|Gradient boosting 2008-2014": {
+   "acc": 42.7,
+   "always_up": 64.7,
+   "conf_share": 66.1,
+   "conf_acc": 42.1
+  },
+  "126|Gradient boosting 2015-2026": {
+   "acc": 55.0,
+   "always_up": 69.4,
+   "conf_share": 35.6,
+   "conf_acc": 58.1
+  }
+ }
+}

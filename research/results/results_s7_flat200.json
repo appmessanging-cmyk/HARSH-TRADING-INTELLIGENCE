@@ -1,0 +1,1099 @@
+{
+ "mode": "flat200",
+ "capital_rs": 2500000,
+ "options": {
+  "NIFTY | Bull put spread 25d (target/stop) | filter: none": {
+   "development": {
+    "net_pnl_rs": 99989,
+    "CAGR": 0.46,
+    "Sharpe": 0.26,
+    "Sortino": 0.18,
+    "maxDD": -4.8,
+    "worst_day": -1.18,
+    "worst_1pct_day": -0.45,
+    "trades": 99,
+    "win_rate": 85.9,
+    "avg_win_rs": 6227,
+    "avg_loss_rs": -30668,
+    "profit_factor": 1.23,
+    "expectancy_rs": 1010,
+    "worst_trade_rs": -52005,
+    "turnover_trades_per_year": 11.9,
+    "capital_utilisation_pct": 0.9
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -77463,
+    "CAGR": -1.33,
+    "Sharpe": -0.52,
+    "Sortino": -0.39,
+    "maxDD": -5.1,
+    "worst_day": -1.14,
+    "worst_1pct_day": -0.54,
+    "trades": 28,
+    "win_rate": 75.0,
+    "avg_win_rs": 8069,
+    "avg_loss_rs": -35273,
+    "profit_factor": 0.69,
+    "expectancy_rs": -2767,
+    "worst_trade_rs": -55190,
+    "turnover_trades_per_year": 11.8,
+    "capital_utilisation_pct": 1.0
+   }
+  },
+  "NIFTY | Bull put spread 25d (target/stop) | filter: IV rank < 0.33 (chosen on dev)": {
+   "development": {
+    "net_pnl_rs": 172544,
+    "CAGR": 0.82,
+    "Sharpe": 0.65,
+    "Sortino": 0.37,
+    "maxDD": -2.4,
+    "worst_day": -0.95,
+    "worst_1pct_day": -0.25,
+    "trades": 63,
+    "win_rate": 90.5,
+    "avg_win_rs": 5877,
+    "avg_loss_rs": -27076,
+    "profit_factor": 2.06,
+    "expectancy_rs": 2739,
+    "worst_trade_rs": -31825,
+    "turnover_trades_per_year": 7.5,
+    "capital_utilisation_pct": 0.6
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -104903,
+    "CAGR": -1.79,
+    "Sharpe": -0.74,
+    "Sortino": -0.53,
+    "maxDD": -5.7,
+    "worst_day": -1.14,
+    "worst_1pct_day": -0.47,
+    "trades": 25,
+    "win_rate": 72.0,
+    "avg_win_rs": 7889,
+    "avg_loss_rs": -35273,
+    "profit_factor": 0.58,
+    "expectancy_rs": -4196,
+    "worst_trade_rs": -55190,
+    "turnover_trades_per_year": 10.6,
+    "capital_utilisation_pct": 1.0
+   }
+  },
+  "NIFTY | Short strangle 16d (target/stop) | filter: none": {
+   "development": {
+    "net_pnl_rs": -116226,
+    "CAGR": -0.62,
+    "Sharpe": -0.15,
+    "Sortino": -0.1,
+    "maxDD": -8.4,
+    "worst_day": -5.71,
+    "worst_1pct_day": -0.65,
+    "trades": 99,
+    "win_rate": 78.8,
+    "avg_win_rs": 11572,
+    "avg_loss_rs": -48518,
+    "profit_factor": 0.89,
+    "expectancy_rs": -1174,
+    "worst_trade_rs": -166346,
+    "turnover_trades_per_year": 11.9,
+    "capital_utilisation_pct": 6.8
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -65686,
+    "CAGR": -1.13,
+    "Sharpe": -0.48,
+    "Sortino": -0.3,
+    "maxDD": -3.8,
+    "worst_day": -1.44,
+    "worst_1pct_day": -0.49,
+    "trades": 28,
+    "win_rate": 75.0,
+    "avg_win_rs": 7147,
+    "avg_loss_rs": -30826,
+    "profit_factor": 0.7,
+    "expectancy_rs": -2346,
+    "worst_trade_rs": -50615,
+    "turnover_trades_per_year": 11.8,
+    "capital_utilisation_pct": 4.4
+   }
+  },
+  "NIFTY | Short strangle 16d (target/stop) | filter: IV rank < 0.33 (chosen on dev)": {
+   "development": {
+    "net_pnl_rs": 112175,
+    "CAGR": 0.52,
+    "Sharpe": 0.25,
+    "Sortino": 0.17,
+    "maxDD": -4.8,
+    "worst_day": -1.36,
+    "worst_1pct_day": -0.46,
+    "trades": 63,
+    "win_rate": 82.5,
+    "avg_win_rs": 10293,
+    "avg_loss_rs": -38462,
+    "profit_factor": 1.27,
+    "expectancy_rs": 1781,
+    "worst_trade_rs": -58357,
+    "turnover_trades_per_year": 7.5,
+    "capital_utilisation_pct": 4.7
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -88208,
+    "CAGR": -1.51,
+    "Sharpe": -0.66,
+    "Sortino": -0.39,
+    "maxDD": -4.7,
+    "worst_day": -1.44,
+    "worst_1pct_day": -0.49,
+    "trades": 25,
+    "win_rate": 72.0,
+    "avg_win_rs": 7087,
+    "avg_loss_rs": -30826,
+    "profit_factor": 0.59,
+    "expectancy_rs": -3528,
+    "worst_trade_rs": -50615,
+    "turnover_trades_per_year": 10.6,
+    "capital_utilisation_pct": 4.1
+   }
+  },
+  "NIFTY | Iron condor 16d (target/stop) | filter: none": {
+   "development": {
+    "net_pnl_rs": 23078,
+    "CAGR": 0.07,
+    "Sharpe": 0.04,
+    "Sortino": 0.04,
+    "maxDD": -8.3,
+    "worst_day": -1.68,
+    "worst_1pct_day": -0.58,
+    "trades": 99,
+    "win_rate": 80.8,
+    "avg_win_rs": 8475,
+    "avg_loss_rs": -34469,
+    "profit_factor": 1.04,
+    "expectancy_rs": 233,
+    "worst_trade_rs": -54770,
+    "turnover_trades_per_year": 11.9,
+    "capital_utilisation_pct": 1.5
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -130508,
+    "CAGR": -2.23,
+    "Sharpe": -0.68,
+    "Sortino": -0.54,
+    "maxDD": -6.6,
+    "worst_day": -1.55,
+    "worst_1pct_day": -0.77,
+    "trades": 28,
+    "win_rate": 71.4,
+    "avg_win_rs": 11279,
+    "avg_loss_rs": -44511,
+    "profit_factor": 0.63,
+    "expectancy_rs": -4661,
+    "worst_trade_rs": -56645,
+    "turnover_trades_per_year": 11.8,
+    "capital_utilisation_pct": 1.6
+   }
+  },
+  "NIFTY | Iron condor 16d (target/stop) | filter: premium cheap (IV30 < past 21d RV) (chosen on dev)": {
+   "development": {
+    "net_pnl_rs": 93385,
+    "CAGR": 0.43,
+    "Sharpe": 0.26,
+    "Sortino": 0.13,
+    "maxDD": -2.7,
+    "worst_day": -1.21,
+    "worst_1pct_day": -0.31,
+    "trades": 23,
+    "win_rate": 87.0,
+    "avg_win_rs": 9817,
+    "avg_loss_rs": -34315,
+    "profit_factor": 1.91,
+    "expectancy_rs": 4060,
+    "worst_trade_rs": -37770,
+    "turnover_trades_per_year": 2.8,
+    "capital_utilisation_pct": 0.4
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 1685,
+    "CAGR": 0.01,
+    "Sharpe": 0.01,
+    "Sortino": 0.01,
+    "maxDD": -4.9,
+    "worst_day": -1.04,
+    "worst_1pct_day": -0.52,
+    "trades": 10,
+    "win_rate": 80.0,
+    "avg_win_rs": 12388,
+    "avg_loss_rs": -48710,
+    "profit_factor": 1.02,
+    "expectancy_rs": 168,
+    "worst_trade_rs": -50420,
+    "turnover_trades_per_year": 4.2,
+    "capital_utilisation_pct": 0.6
+   }
+  },
+  "NIFTY | Long ATM call | filter: none (chosen on dev)": {
+   "development": {
+    "net_pnl_rs": 593107,
+    "CAGR": 2.58,
+    "Sharpe": 0.37,
+    "Sortino": 0.53,
+    "maxDD": -20.3,
+    "worst_day": -2.33,
+    "worst_1pct_day": -1.37,
+    "trades": 98,
+    "win_rate": 37.8,
+    "avg_win_rs": 79035,
+    "avg_loss_rs": -38216,
+    "profit_factor": 1.25,
+    "expectancy_rs": 6052,
+    "worst_trade_rs": -50450,
+    "turnover_trades_per_year": 11.7,
+    "capital_utilisation_pct": 1.6
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -39339,
+    "CAGR": -0.88,
+    "Sharpe": -0.1,
+    "Sortino": -0.16,
+    "maxDD": -14.4,
+    "worst_day": -1.35,
+    "worst_1pct_day": -1.09,
+    "trades": 28,
+    "win_rate": 25.0,
+    "avg_win_rs": 93090,
+    "avg_loss_rs": -32903,
+    "profit_factor": 0.94,
+    "expectancy_rs": -1405,
+    "worst_trade_rs": -50005,
+    "turnover_trades_per_year": 11.8,
+    "capital_utilisation_pct": 1.4
+   }
+  },
+  "NIFTY | Long straddle ATM | filter: none": {
+   "development": {
+    "net_pnl_rs": 245914,
+    "CAGR": 1.1,
+    "Sharpe": 0.29,
+    "Sortino": 0.43,
+    "maxDD": -6.1,
+    "worst_day": -1.44,
+    "worst_1pct_day": -0.7,
+    "trades": 94,
+    "win_rate": 47.9,
+    "avg_win_rs": 26354,
+    "avg_loss_rs": -19184,
+    "profit_factor": 1.26,
+    "expectancy_rs": 2616,
+    "worst_trade_rs": -47155,
+    "turnover_trades_per_year": 11.3,
+    "capital_utilisation_pct": 1.3
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 72630,
+    "CAGR": 1.18,
+    "Sharpe": 0.36,
+    "Sortino": 0.46,
+    "maxDD": -3.1,
+    "worst_day": -0.87,
+    "worst_1pct_day": -0.63,
+    "trades": 17,
+    "win_rate": 47.1,
+    "avg_win_rs": 39098,
+    "avg_loss_rs": -26683,
+    "profit_factor": 1.3,
+    "expectancy_rs": 4272,
+    "worst_trade_rs": -42729,
+    "turnover_trades_per_year": 7.2,
+    "capital_utilisation_pct": 0.9
+   }
+  },
+  "NIFTY | Long straddle ATM | filter: IV rank >= 0.33 (chosen on dev)": {
+   "development": {
+    "net_pnl_rs": 222847,
+    "CAGR": 1.04,
+    "Sharpe": 0.44,
+    "Sortino": 0.38,
+    "maxDD": -4.1,
+    "worst_day": -1.44,
+    "worst_1pct_day": -0.43,
+    "trades": 28,
+    "win_rate": 57.1,
+    "avg_win_rs": 27522,
+    "avg_loss_rs": -18125,
+    "profit_factor": 2.02,
+    "expectancy_rs": 7959,
+    "worst_trade_rs": -40803,
+    "turnover_trades_per_year": 3.4,
+    "capital_utilisation_pct": 0.4
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -29928,
+    "CAGR": -0.51,
+    "Sharpe": -0.86,
+    "Sortino": -0.17,
+    "maxDD": -1.2,
+    "worst_day": -0.71,
+    "worst_1pct_day": -0.1,
+    "trades": 1,
+    "win_rate": 0.0,
+    "avg_win_rs": 0,
+    "avg_loss_rs": -29928,
+    "profit_factor": 0.0,
+    "expectancy_rs": -29928,
+    "worst_trade_rs": -29928,
+    "turnover_trades_per_year": 0.4,
+    "capital_utilisation_pct": 0.0
+   }
+  },
+  "BANKNIFTY | Bull put spread 25d (target/stop) | filter: none": {
+   "development": {
+    "net_pnl_rs": 107297,
+    "CAGR": 0.49,
+    "Sharpe": 0.21,
+    "Sortino": 0.15,
+    "maxDD": -4.7,
+    "worst_day": -1.98,
+    "worst_1pct_day": -0.49,
+    "trades": 100,
+    "win_rate": 82.0,
+    "avg_win_rs": 9360,
+    "avg_loss_rs": -36062,
+    "profit_factor": 1.18,
+    "expectancy_rs": 1184,
+    "worst_trade_rs": -53388,
+    "turnover_trades_per_year": 12.0,
+    "capital_utilisation_pct": 1.0
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 22236,
+    "CAGR": 0.33,
+    "Sharpe": 0.12,
+    "Sortino": 0.08,
+    "maxDD": -3.9,
+    "worst_day": -2.58,
+    "worst_1pct_day": -0.62,
+    "trades": 25,
+    "win_rate": 84.0,
+    "avg_win_rs": 9075,
+    "avg_loss_rs": -44872,
+    "profit_factor": 1.06,
+    "expectancy_rs": 444,
+    "worst_trade_rs": -68666,
+    "turnover_trades_per_year": 10.6,
+    "capital_utilisation_pct": 1.3
+   }
+  },
+  "BANKNIFTY | Bull put spread 25d (target/stop) | filter: IV rank >= 0.33 (chosen on dev)": {
+   "development": {
+    "net_pnl_rs": 165836,
+    "CAGR": 0.79,
+    "Sharpe": 0.5,
+    "Sortino": 0.23,
+    "maxDD": -4.0,
+    "worst_day": -1.53,
+    "worst_1pct_day": -0.25,
+    "trades": 30,
+    "win_rate": 86.7,
+    "avg_win_rs": 12116,
+    "avg_loss_rs": -37295,
+    "profit_factor": 2.11,
+    "expectancy_rs": 5528,
+    "worst_trade_rs": -53388,
+    "turnover_trades_per_year": 3.6,
+    "capital_utilisation_pct": 0.3
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 28764,
+    "CAGR": 0.49,
+    "Sharpe": 1.05,
+    "Sortino": null,
+    "maxDD": -0.1,
+    "worst_day": -0.09,
+    "worst_1pct_day": 0.0,
+    "trades": 2,
+    "win_rate": 100.0,
+    "avg_win_rs": 14382,
+    "avg_loss_rs": 0,
+    "profit_factor": null,
+    "expectancy_rs": 14382,
+    "worst_trade_rs": 10534,
+    "turnover_trades_per_year": 0.8,
+    "capital_utilisation_pct": 0.0
+   }
+  },
+  "BANKNIFTY | Short strangle 16d (target/stop) | filter: none": {
+   "development": {
+    "net_pnl_rs": 198265,
+    "CAGR": 0.86,
+    "Sharpe": 0.23,
+    "Sortino": 0.15,
+    "maxDD": -10.9,
+    "worst_day": -3.71,
+    "worst_1pct_day": -0.82,
+    "trades": 100,
+    "win_rate": 83.0,
+    "avg_win_rs": 15308,
+    "avg_loss_rs": -62491,
+    "profit_factor": 1.2,
+    "expectancy_rs": 2082,
+    "worst_trade_rs": -134981,
+    "turnover_trades_per_year": 12.0,
+    "capital_utilisation_pct": 6.2
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -105865,
+    "CAGR": -1.82,
+    "Sharpe": -0.58,
+    "Sortino": -0.32,
+    "maxDD": -6.4,
+    "worst_day": -1.9,
+    "worst_1pct_day": -0.9,
+    "trades": 25,
+    "win_rate": 76.0,
+    "avg_win_rs": 7685,
+    "avg_loss_rs": -43637,
+    "profit_factor": 0.56,
+    "expectancy_rs": -4632,
+    "worst_trade_rs": -79336,
+    "turnover_trades_per_year": 10.6,
+    "capital_utilisation_pct": 4.7
+   }
+  },
+  "BANKNIFTY | Short strangle 16d (target/stop) | filter: IV rank >= 0.33 (chosen on dev)": {
+   "development": {
+    "net_pnl_rs": 425040,
+    "CAGR": 2.04,
+    "Sharpe": 0.98,
+    "Sortino": 0.5,
+    "maxDD": -3.9,
+    "worst_day": -1.53,
+    "worst_1pct_day": -0.33,
+    "trades": 30,
+    "win_rate": 90.0,
+    "avg_win_rs": 20194,
+    "avg_loss_rs": -40064,
+    "profit_factor": 4.54,
+    "expectancy_rs": 14168,
+    "worst_trade_rs": -51036,
+    "turnover_trades_per_year": 3.6,
+    "capital_utilisation_pct": 1.8
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -71732,
+    "CAGR": -1.22,
+    "Sharpe": -0.7,
+    "Sortino": -0.13,
+    "maxDD": -3.2,
+    "worst_day": -1.56,
+    "worst_1pct_day": -0.15,
+    "trades": 2,
+    "win_rate": 50.0,
+    "avg_win_rs": 7605,
+    "avg_loss_rs": -79336,
+    "profit_factor": 0.1,
+    "expectancy_rs": -35866,
+    "worst_trade_rs": -79336,
+    "turnover_trades_per_year": 0.8,
+    "capital_utilisation_pct": 0.4
+   }
+  },
+  "BANKNIFTY | Iron condor 16d (target/stop) | filter: none": {
+   "development": {
+    "net_pnl_rs": -63320,
+    "CAGR": -0.35,
+    "Sharpe": -0.1,
+    "Sortino": -0.08,
+    "maxDD": -9.1,
+    "worst_day": -2.0,
+    "worst_1pct_day": -0.69,
+    "trades": 100,
+    "win_rate": 80.0,
+    "avg_win_rs": 9106,
+    "avg_loss_rs": -38948,
+    "profit_factor": 0.94,
+    "expectancy_rs": -504,
+    "worst_trade_rs": -68006,
+    "turnover_trades_per_year": 12.0,
+    "capital_utilisation_pct": 1.5
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -55822,
+    "CAGR": -0.98,
+    "Sharpe": -0.34,
+    "Sortino": -0.24,
+    "maxDD": -5.3,
+    "worst_day": -1.24,
+    "worst_1pct_day": -0.63,
+    "trades": 25,
+    "win_rate": 72.0,
+    "avg_win_rs": 9851,
+    "avg_loss_rs": -35144,
+    "profit_factor": 0.72,
+    "expectancy_rs": -2748,
+    "worst_trade_rs": -48764,
+    "turnover_trades_per_year": 10.6,
+    "capital_utilisation_pct": 1.3
+   }
+  },
+  "BANKNIFTY | Iron condor 16d (target/stop) | filter: IV rank >= 0.33 (chosen on dev)": {
+   "development": {
+    "net_pnl_rs": 58947,
+    "CAGR": 0.27,
+    "Sharpe": 0.18,
+    "Sortino": 0.08,
+    "maxDD": -4.3,
+    "worst_day": -1.42,
+    "worst_1pct_day": -0.28,
+    "trades": 30,
+    "win_rate": 83.3,
+    "avg_win_rs": 9667,
+    "avg_loss_rs": -36546,
+    "profit_factor": 1.32,
+    "expectancy_rs": 1965,
+    "worst_trade_rs": -51684,
+    "turnover_trades_per_year": 3.6,
+    "capital_utilisation_pct": 0.4
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -3820,
+    "CAGR": -0.07,
+    "Sharpe": -0.13,
+    "Sortino": -0.02,
+    "maxDD": -0.7,
+    "worst_day": -0.61,
+    "worst_1pct_day": -0.02,
+    "trades": 2,
+    "win_rate": 50.0,
+    "avg_win_rs": 12112,
+    "avg_loss_rs": -15932,
+    "profit_factor": 0.76,
+    "expectancy_rs": -1910,
+    "worst_trade_rs": -15932,
+    "turnover_trades_per_year": 0.8,
+    "capital_utilisation_pct": 0.1
+   }
+  },
+  "BANKNIFTY | Long ATM call | filter: none": {
+   "development": {
+    "net_pnl_rs": 913129,
+    "CAGR": 4.11,
+    "Sharpe": 0.52,
+    "Sortino": 0.79,
+    "maxDD": -15.6,
+    "worst_day": -2.91,
+    "worst_1pct_day": -1.41,
+    "trades": 99,
+    "win_rate": 40.4,
+    "avg_win_rs": 75442,
+    "avg_loss_rs": -36417,
+    "profit_factor": 1.4,
+    "expectancy_rs": 8779,
+    "worst_trade_rs": -50351,
+    "turnover_trades_per_year": 11.9,
+    "capital_utilisation_pct": 1.5
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 198024,
+    "CAGR": 3.06,
+    "Sharpe": 0.41,
+    "Sortino": 0.6,
+    "maxDD": -11.4,
+    "worst_day": -4.79,
+    "worst_1pct_day": -0.91,
+    "trades": 24,
+    "win_rate": 25.0,
+    "avg_win_rs": 140891,
+    "avg_loss_rs": -33515,
+    "profit_factor": 1.4,
+    "expectancy_rs": 10086,
+    "worst_trade_rs": -49349,
+    "turnover_trades_per_year": 10.1,
+    "capital_utilisation_pct": 1.3
+   }
+  },
+  "BANKNIFTY | Long ATM call | filter: downtrend (chosen on dev)": {
+   "development": {
+    "net_pnl_rs": 522486,
+    "CAGR": 2.44,
+    "Sharpe": 0.57,
+    "Sortino": 0.47,
+    "maxDD": -6.9,
+    "worst_day": -1.9,
+    "worst_1pct_day": -0.7,
+    "trades": 20,
+    "win_rate": 50.0,
+    "avg_win_rs": 85843,
+    "avg_loss_rs": -33595,
+    "profit_factor": 2.56,
+    "expectancy_rs": 26124,
+    "worst_trade_rs": -46510,
+    "turnover_trades_per_year": 2.4,
+    "capital_utilisation_pct": 0.3
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 345571,
+    "CAGR": 5.79,
+    "Sharpe": 0.89,
+    "Sortino": 0.54,
+    "maxDD": -4.8,
+    "worst_day": -4.79,
+    "worst_1pct_day": -0.6,
+    "trades": 5,
+    "win_rate": 40.0,
+    "avg_win_rs": 221408,
+    "avg_loss_rs": -32415,
+    "profit_factor": 4.55,
+    "expectancy_rs": 69114,
+    "worst_trade_rs": -35495,
+    "turnover_trades_per_year": 2.1,
+    "capital_utilisation_pct": 0.2
+   }
+  },
+  "BANKNIFTY | Long straddle ATM | filter: none": {
+   "development": {
+    "net_pnl_rs": 415518,
+    "CAGR": 1.93,
+    "Sharpe": 0.5,
+    "Sortino": 0.77,
+    "maxDD": -6.6,
+    "worst_day": -1.46,
+    "worst_1pct_day": -0.63,
+    "trades": 86,
+    "win_rate": 47.7,
+    "avg_win_rs": 31036,
+    "avg_loss_rs": -19366,
+    "profit_factor": 1.46,
+    "expectancy_rs": 4663,
+    "worst_trade_rs": -39728,
+    "turnover_trades_per_year": 10.3,
+    "capital_utilisation_pct": 1.2
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 530446,
+    "CAGR": 9.18,
+    "Sharpe": 1.48,
+    "Sortino": 1.92,
+    "maxDD": -3.1,
+    "worst_day": -2.4,
+    "worst_1pct_day": -0.97,
+    "trades": 15,
+    "win_rate": 53.3,
+    "avg_win_rs": 88552,
+    "avg_loss_rs": -23348,
+    "profit_factor": 4.33,
+    "expectancy_rs": 36332,
+    "worst_trade_rs": -42236,
+    "turnover_trades_per_year": 6.3,
+    "capital_utilisation_pct": 0.8
+   }
+  },
+  "BANKNIFTY | Long straddle ATM | filter: IV rank < 0.33 (chosen on dev)": {
+   "development": {
+    "net_pnl_rs": 303003,
+    "CAGR": 1.41,
+    "Sharpe": 0.44,
+    "Sortino": 0.53,
+    "maxDD": -5.0,
+    "worst_day": -1.46,
+    "worst_1pct_day": -0.56,
+    "trades": 58,
+    "win_rate": 51.7,
+    "avg_win_rs": 28780,
+    "avg_loss_rs": -20533,
+    "profit_factor": 1.5,
+    "expectancy_rs": 4974,
+    "worst_trade_rs": -39728,
+    "turnover_trades_per_year": 7.0,
+    "capital_utilisation_pct": 0.8
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 530446,
+    "CAGR": 9.18,
+    "Sharpe": 1.48,
+    "Sortino": 1.92,
+    "maxDD": -3.1,
+    "worst_day": -2.4,
+    "worst_1pct_day": -0.97,
+    "trades": 15,
+    "win_rate": 53.3,
+    "avg_win_rs": 88552,
+    "avg_loss_rs": -23348,
+    "profit_factor": 4.33,
+    "expectancy_rs": 36332,
+    "worst_trade_rs": -42236,
+    "turnover_trades_per_year": 6.3,
+    "capital_utilisation_pct": 0.8
+   }
+  }
+ },
+ "chosen_filters_on_dev": {
+  "NIFTY | Bull put spread 25d (target/stop)": "IV rank < 0.33",
+  "NIFTY | Short strangle 16d (target/stop)": "IV rank < 0.33",
+  "NIFTY | Iron condor 16d (target/stop)": "premium cheap (IV30 < past 21d RV)",
+  "NIFTY | Long ATM call": "none",
+  "NIFTY | Long straddle ATM": "IV rank >= 0.33",
+  "BANKNIFTY | Bull put spread 25d (target/stop)": "IV rank >= 0.33",
+  "BANKNIFTY | Short strangle 16d (target/stop)": "IV rank >= 0.33",
+  "BANKNIFTY | Iron condor 16d (target/stop)": "IV rank >= 0.33",
+  "BANKNIFTY | Long ATM call": "downtrend",
+  "BANKNIFTY | Long straddle ATM": "IV rank < 0.33"
+ },
+ "options_in_portfolio": [
+  "NIFTY Bull put spread 25d (target/stop) [IV rank < 0.33]",
+  "NIFTY Short strangle 16d (target/stop) [IV rank < 0.33]",
+  "NIFTY Iron condor 16d (target/stop) [premium cheap (IV30 < past 21d RV)]",
+  "NIFTY Long ATM call [none]",
+  "NIFTY Long straddle ATM [IV rank >= 0.33]",
+  "BANKNIFTY Bull put spread 25d (target/stop) [IV rank >= 0.33]",
+  "BANKNIFTY Short strangle 16d (target/stop) [IV rank >= 0.33]",
+  "BANKNIFTY Iron condor 16d (target/stop) [IV rank >= 0.33]",
+  "BANKNIFTY Long ATM call [downtrend]",
+  "BANKNIFTY Long straddle ATM [IV rank < 0.33]"
+ ],
+ "sleeves": {
+  "Nifty futures: trend + 3xATR stop + vol sizing": {
+   "development": {
+    "net_pnl_rs": 2022771,
+    "CAGR": 9.85,
+    "Sharpe": 1.26,
+    "Sortino": 1.16,
+    "maxDD": -12.4,
+    "worst_day": -5.2,
+    "worst_1pct_day": -1.5
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 263343,
+    "CAGR": 4.41,
+    "Sharpe": 0.85,
+    "Sortino": 0.62,
+    "maxDD": -5.8,
+    "worst_day": -2.68,
+    "worst_1pct_day": -1.08
+   },
+   "full_2016_26": {
+    "net_pnl_rs": 2286115,
+    "CAGR": 8.63,
+    "Sharpe": 1.18,
+    "Sortino": 1.05,
+    "maxDD": -12.4,
+    "worst_day": -5.2,
+    "worst_1pct_day": -1.41
+   }
+  },
+  "Bank Nifty futures: volatility-sized long": {
+   "development": {
+    "net_pnl_rs": 2696351,
+    "CAGR": 12.66,
+    "Sharpe": 0.91,
+    "Sortino": 1.29,
+    "maxDD": -25.8,
+    "worst_day": -5.67,
+    "worst_1pct_day": -2.5
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 432695,
+    "CAGR": 6.7,
+    "Sharpe": 0.57,
+    "Sortino": 0.84,
+    "maxDD": -14.1,
+    "worst_day": -3.19,
+    "worst_1pct_day": -2.22
+   },
+   "full_2016_26": {
+    "net_pnl_rs": 3129046,
+    "CAGR": 11.32,
+    "Sharpe": 0.84,
+    "Sortino": 1.2,
+    "maxDD": -25.8,
+    "worst_day": -5.67,
+    "worst_1pct_day": -2.32
+   }
+  },
+  "Stock momentum top-10 (Nifty trend filter)": {
+   "development": {
+    "net_pnl_rs": 2375835,
+    "CAGR": 11.07,
+    "Sharpe": 0.86,
+    "Sortino": 0.81,
+    "maxDD": -17.2,
+    "worst_day": -12.19,
+    "worst_1pct_day": -2.4
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 362789,
+    "CAGR": 5.96,
+    "Sharpe": 0.74,
+    "Sortino": 0.72,
+    "maxDD": -8.2,
+    "worst_day": -3.05,
+    "worst_1pct_day": -1.69
+   },
+   "full_2016_26": {
+    "net_pnl_rs": 2738625,
+    "CAGR": 9.92,
+    "Sharpe": 0.83,
+    "Sortino": 0.77,
+    "maxDD": -17.2,
+    "worst_day": -12.19,
+    "worst_1pct_day": -2.36
+   }
+  }
+ },
+ "PORTFOLIO (35% Nifty fut, 20% momentum, 15% BankNifty fut, 30% options)": {
+  "development": {
+   "net_pnl_rs": 2043207,
+   "CAGR": 10.06,
+   "Sharpe": 1.52,
+   "Sortino": 1.76,
+   "maxDD": -7.8,
+   "worst_day": -5.14,
+   "worst_1pct_day": -1.15
+  },
+  "HOLDOUT": {
+   "net_pnl_rs": 353117,
+   "CAGR": 6.05,
+   "Sharpe": 1.33,
+   "Sortino": 1.63,
+   "maxDD": -4.9,
+   "worst_day": -1.94,
+   "worst_1pct_day": -0.84
+  },
+  "full_2016_26": {
+   "net_pnl_rs": 2396324,
+   "CAGR": 9.16,
+   "Sharpe": 1.48,
+   "Sortino": 1.72,
+   "maxDD": -7.8,
+   "worst_day": -5.14,
+   "worst_1pct_day": -1.08
+  }
+ },
+ "baselines": {
+  "Passive: Nifty index ETF buy & hold": {
+   "development": {
+    "net_pnl_rs": 3063480,
+    "CAGR": 14.17,
+    "Sharpe": 0.87,
+    "Sortino": 1.04,
+    "maxDD": -38.4,
+    "worst_day": -12.98,
+    "worst_1pct_day": -2.67
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 187758,
+    "CAGR": 2.32,
+    "Sharpe": 0.24,
+    "Sortino": 0.36,
+    "maxDD": -15.8,
+    "worst_day": -3.26,
+    "worst_1pct_day": -2.12
+   },
+   "full_2016_26": {
+    "net_pnl_rs": 3251238,
+    "CAGR": 11.44,
+    "Sharpe": 0.75,
+    "Sortino": 0.93,
+    "maxDD": -38.4,
+    "worst_day": -12.98,
+    "worst_1pct_day": -2.64
+   }
+  },
+  "Passive: 50% Nifty / 50% cash": {
+   "development": {
+    "net_pnl_rs": 2157633,
+    "CAGR": 10.5,
+    "Sharpe": 1.23,
+    "Sortino": 1.46,
+    "maxDD": -20.6,
+    "worst_day": -6.48,
+    "worst_1pct_day": -1.32
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 271260,
+    "CAGR": 4.46,
+    "Sharpe": 0.69,
+    "Sortino": 1.03,
+    "maxDD": -7.2,
+    "worst_day": -1.62,
+    "worst_1pct_day": -1.05
+   },
+   "full_2016_26": {
+    "net_pnl_rs": 2428893,
+    "CAGR": 9.14,
+    "Sharpe": 1.13,
+    "Sortino": 1.38,
+    "maxDD": -20.6,
+    "worst_day": -6.48,
+    "worst_1pct_day": -1.31
+   }
+  },
+  "Directional: always-long Nifty futures 1x": {
+   "development": {
+    "net_pnl_rs": 3230385,
+    "CAGR": 15.08,
+    "Sharpe": 0.92,
+    "Sortino": 1.1,
+    "maxDD": -38.3,
+    "worst_day": -12.98,
+    "worst_1pct_day": -2.66
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 235060,
+    "CAGR": 3.14,
+    "Sharpe": 0.3,
+    "Sortino": 0.45,
+    "maxDD": -15.5,
+    "worst_day": -3.26,
+    "worst_1pct_day": -2.11
+   },
+   "full_2016_26": {
+    "net_pnl_rs": 3465445,
+    "CAGR": 12.33,
+    "Sharpe": 0.8,
+    "Sortino": 0.99,
+    "maxDD": -38.3,
+    "worst_day": -12.98,
+    "worst_1pct_day": -2.64
+   }
+  },
+  "Volatility: unconditional Nifty short strangle (target/stop)": {
+   "development": {
+    "net_pnl_rs": -116226,
+    "CAGR": -0.62,
+    "Sharpe": -0.15,
+    "Sortino": -0.1,
+    "maxDD": -8.4,
+    "worst_day": -5.71,
+    "worst_1pct_day": -0.65
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -65686,
+    "CAGR": -1.13,
+    "Sharpe": -0.48,
+    "Sortino": -0.3,
+    "maxDD": -3.8,
+    "worst_day": -1.44,
+    "worst_1pct_day": -0.49
+   },
+   "full_2016_26": {
+    "net_pnl_rs": -181912,
+    "CAGR": -0.73,
+    "Sharpe": -0.2,
+    "Sortino": -0.13,
+    "maxDD": -8.4,
+    "worst_day": -5.71,
+    "worst_1pct_day": -0.65
+   }
+  },
+  "Volatility: unconditional Nifty long straddle": {
+   "development": {
+    "net_pnl_rs": 245914,
+    "CAGR": 1.1,
+    "Sharpe": 0.29,
+    "Sortino": 0.43,
+    "maxDD": -6.1,
+    "worst_day": -1.44,
+    "worst_1pct_day": -0.7
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": 72630,
+    "CAGR": 1.18,
+    "Sharpe": 0.36,
+    "Sortino": 0.46,
+    "maxDD": -3.1,
+    "worst_day": -0.87,
+    "worst_1pct_day": -0.63
+   },
+   "full_2016_26": {
+    "net_pnl_rs": 318544,
+    "CAGR": 1.12,
+    "Sharpe": 0.31,
+    "Sortino": 0.43,
+    "maxDD": -7.5,
+    "worst_day": -1.44,
+    "worst_1pct_day": -0.7
+   }
+  },
+  "Directional options: unconditional Nifty long ATM call": {
+   "development": {
+    "net_pnl_rs": 593107,
+    "CAGR": 2.58,
+    "Sharpe": 0.37,
+    "Sortino": 0.53,
+    "maxDD": -20.3,
+    "worst_day": -2.33,
+    "worst_1pct_day": -1.37
+   },
+   "HOLDOUT": {
+    "net_pnl_rs": -39339,
+    "CAGR": -0.88,
+    "Sharpe": -0.1,
+    "Sortino": -0.16,
+    "maxDD": -14.4,
+    "worst_day": -1.35,
+    "worst_1pct_day": -1.09
+   },
+   "full_2016_26": {
+    "net_pnl_rs": 553769,
+    "CAGR": 1.8,
+    "Sharpe": 0.28,
+    "Sortino": 0.4,
+    "maxDD": -23.1,
+    "worst_day": -2.33,
+    "worst_1pct_day": -1.29
+   }
+  }
+ },
+ "portfolio_by_regime": {
+  "Nifty uptrend": {
+   "days": 2013,
+   "ann_ret": 11.84,
+   "ann_vol": 6.82
+  },
+  "Nifty downtrend": {
+   "days": 686,
+   "ann_ret": 0.47,
+   "ann_vol": 2.75
+  },
+  "India VIX < 13": {
+   "days": 691,
+   "ann_ret": 21.67,
+   "ann_vol": 5.33
+  },
+  "VIX 13-20": {
+   "days": 1555,
+   "ann_ret": 7.62,
+   "ann_vol": 5.69
+  },
+  "VIX >= 20": {
+   "days": 453,
+   "ann_ret": -5.88,
+   "ann_vol": 7.91
+  }
+ },
+ "portfolio_by_year": {
+  "2016": 4.7,
+  "2017": 20.3,
+  "2018": 6.3,
+  "2019": 8.1,
+  "2020": 11.4,
+  "2021": 14.6,
+  "2022": -0.6,
+  "2023": 17.1,
+  "2024": 4.3,
+  "2025": 8.3,
+  "2026": 5.1
+ },
+ "nifty_by_year": {
+  "2016": 3.0,
+  "2017": 28.6,
+  "2018": 3.2,
+  "2019": 12.0,
+  "2020": 14.9,
+  "2021": 24.1,
+  "2022": 4.3,
+  "2023": 20.0,
+  "2024": 8.8,
+  "2025": 10.5,
+  "2026": -3.0
+ }
+}

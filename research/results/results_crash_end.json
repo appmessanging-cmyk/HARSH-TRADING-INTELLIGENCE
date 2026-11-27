@@ -1,0 +1,2087 @@
+{
+ "part1_signals": {
+  "IDX | S1 Fear peaked (volatility 30% off its spike)": {
+   "events": 84,
+   "up60": 66.7,
+   "ci60": "56-76%",
+   "med60": 7.1,
+   "up126": 70.2,
+   "ci126": "60-79%",
+   "med126": 21.4,
+   "up252": 74.7,
+   "ci252": "64-83%",
+   "med252": 45.7,
+   "before_bottom_pct": 45.8,
+   "median_days_after_bottom": 17,
+   "median_gain_missed": 26.9,
+   "median_further_fall": -8.8
+  },
+  "IDX | S2 Back above a rising 50-DMA": {
+   "events": 232,
+   "up60": 64.9,
+   "ci60": "59-71%",
+   "med60": 6.2,
+   "up126": 65.0,
+   "ci126": "59-71%",
+   "med126": 9.6,
+   "up252": 67.4,
+   "ci252": "61-73%",
+   "med252": 18.2,
+   "before_bottom_pct": 32.8,
+   "median_days_after_bottom": 42,
+   "median_gain_missed": 47.1,
+   "median_further_fall": -8.7
+  },
+  "IDX | S3 Thrust: +12% off the 20-day low": {
+   "events": 208,
+   "up60": 58.9,
+   "ci60": "52-65%",
+   "med60": 5.4,
+   "up126": 67.5,
+   "ci126": "61-74%",
+   "med126": 11.2,
+   "up252": 67.3,
+   "ci252": "61-73%",
+   "med252": 22.9,
+   "before_bottom_pct": 39.4,
+   "median_days_after_bottom": 6,
+   "median_gain_missed": 46.9,
+   "median_further_fall": -11.2
+  },
+  "IDX | S4 Higher low + above 50-DMA": {
+   "events": 251,
+   "up60": 60.2,
+   "ci60": "54-66%",
+   "med60": 3.0,
+   "up126": 65.1,
+   "ci126": "59-71%",
+   "med126": 8.8,
+   "up252": 63.8,
+   "ci252": "58-70%",
+   "med252": 13.7,
+   "before_bottom_pct": 37.5,
+   "median_days_after_bottom": 26,
+   "median_gain_missed": 50.2,
+   "median_further_fall": -11.3
+  },
+  "IDX | S5 Back above the 200-DMA": {
+   "events": 178,
+   "up60": 63.3,
+   "ci60": "56-70%",
+   "med60": 4.5,
+   "up126": 63.4,
+   "ci126": "56-70%",
+   "med126": 8.4,
+   "up252": 68.2,
+   "ci252": "61-75%",
+   "med252": 16.5,
+   "before_bottom_pct": 31.1,
+   "median_days_after_bottom": 42,
+   "median_gain_missed": 52.8,
+   "median_further_fall": -9.3
+  },
+  "IDX | S6 Any two of S1, S2, S3": {
+   "events": 167,
+   "up60": 63.3,
+   "ci60": "56-70%",
+   "med60": 6.9,
+   "up126": 68.9,
+   "ci126": "61-75%",
+   "med126": 14.7,
+   "up252": 68.1,
+   "ci252": "61-75%",
+   "med252": 23.0,
+   "before_bottom_pct": 32.9,
+   "median_days_after_bottom": 28,
+   "median_gain_missed": 44.8,
+   "median_further_fall": -10.6
+  },
+  "IDX | S7 Blind buy at 30% below the high": {
+   "events": 149,
+   "up60": 63.8,
+   "ci60": "56-71%",
+   "med60": 7.0,
+   "up126": 61.1,
+   "ci126": "53-69%",
+   "med126": 14.3,
+   "up252": 68.5,
+   "ci252": "61-75%",
+   "med252": 20.5,
+   "before_bottom_pct": 65.8,
+   "median_days_after_bottom": -15,
+   "median_gain_missed": 66.7,
+   "median_further_fall": -14.7
+  },
+  "INDEX | S1 Fear peaked (volatility 30% off its spike)": {
+   "events": 12,
+   "up60": 66.7,
+   "ci60": "39-86%",
+   "med60": 10.8,
+   "up126": 83.3,
+   "ci126": "55-95%",
+   "med126": 27.7,
+   "up252": 66.7,
+   "ci252": "39-86%",
+   "med252": 43.7,
+   "before_bottom_pct": 25.0,
+   "median_days_after_bottom": 20,
+   "median_gain_missed": 17.6,
+   "median_further_fall": -5.0
+  },
+  "INDEX | S2 Back above a rising 50-DMA": {
+   "events": 24,
+   "up60": 66.7,
+   "ci60": "47-82%",
+   "med60": 5.7,
+   "up126": 50.0,
+   "ci126": "31-69%",
+   "med126": 3.2,
+   "up252": 66.7,
+   "ci252": "47-82%",
+   "med252": 19.3,
+   "before_bottom_pct": 37.5,
+   "median_days_after_bottom": 40,
+   "median_gain_missed": 25.3,
+   "median_further_fall": -11.1
+  },
+  "INDEX | S3 Thrust: +12% off the 20-day low": {
+   "events": 23,
+   "up60": 56.5,
+   "ci60": "37-74%",
+   "med60": 2.6,
+   "up126": 47.8,
+   "ci126": "29-67%",
+   "med126": -1.4,
+   "up252": 65.2,
+   "ci252": "45-81%",
+   "med252": 14.4,
+   "before_bottom_pct": 43.5,
+   "median_days_after_bottom": 3,
+   "median_gain_missed": 21.3,
+   "median_further_fall": -11.5
+  },
+  "INDEX | S4 Higher low + above 50-DMA": {
+   "events": 24,
+   "up60": 58.3,
+   "ci60": "39-76%",
+   "med60": 3.2,
+   "up126": 58.3,
+   "ci126": "39-76%",
+   "med126": 11.1,
+   "up252": 66.7,
+   "ci252": "47-82%",
+   "med252": 19.6,
+   "before_bottom_pct": 37.5,
+   "median_days_after_bottom": 22,
+   "median_gain_missed": 22.7,
+   "median_further_fall": -10.7
+  },
+  "INDEX | S5 Back above the 200-DMA": {
+   "events": 20,
+   "up60": 60.0,
+   "ci60": "39-78%",
+   "med60": 6.0,
+   "up126": 50.0,
+   "ci126": "30-70%",
+   "med126": -0.2,
+   "up252": 70.0,
+   "ci252": "48-85%",
+   "med252": 29.4,
+   "before_bottom_pct": 30.0,
+   "median_days_after_bottom": 51,
+   "median_gain_missed": 28.7,
+   "median_further_fall": -10.5
+  },
+  "INDEX | S6 Any two of S1, S2, S3": {
+   "events": 13,
+   "up60": 61.5,
+   "ci60": "36-82%",
+   "med60": 11.9,
+   "up126": 76.9,
+   "ci126": "50-92%",
+   "med126": 11.9,
+   "up252": 84.6,
+   "ci252": "58-96%",
+   "med252": 43.4,
+   "before_bottom_pct": 7.7,
+   "median_days_after_bottom": 28,
+   "median_gain_missed": 20.3,
+   "median_further_fall": -6.7
+  },
+  "INDEX | S7 Blind buy at 30% below the high": {
+   "events": 13,
+   "up60": 53.8,
+   "ci60": "29-77%",
+   "med60": 1.9,
+   "up126": 46.2,
+   "ci126": "23-71%",
+   "med126": -2.1,
+   "up252": 30.8,
+   "ci252": "13-58%",
+   "med252": -2.8,
+   "before_bottom_pct": 84.6,
+   "median_days_after_bottom": -87,
+   "median_gain_missed": 31.6,
+   "median_further_fall": -19.9
+  },
+  "INDEX | S8 India VIX >30 then back below 25": {
+   "events": 2,
+   "up60": 50.0,
+   "ci60": "9-91%",
+   "med60": 1.1,
+   "up126": 100.0,
+   "ci126": "34-100%",
+   "med126": 19.0,
+   "up252": 100.0,
+   "ci252": "34-100%",
+   "med252": 25.1,
+   "before_bottom_pct": 50.0,
+   "median_days_after_bottom": 0,
+   "median_gain_missed": 26.1,
+   "median_further_fall": -5.5
+  },
+  "INDEX | S9 Breadth thrust: sectors above 50-DMA from <20% to >70% in 30 days": {
+   "events": 11,
+   "up60": 63.6,
+   "ci60": "35-85%",
+   "med60": 3.8,
+   "up126": 45.5,
+   "ci126": "21-72%",
+   "med126": -2.1,
+   "up252": 63.6,
+   "ci252": "35-85%",
+   "med252": 21.6,
+   "before_bottom_pct": 45.5,
+   "median_days_after_bottom": 8,
+   "median_gain_missed": 19.4,
+   "median_further_fall": -15.2
+  },
+  "STK | S1 Fear peaked (volatility 30% off its spike)": {
+   "events": 300,
+   "up60": 63.9,
+   "ci60": "58-69%",
+   "med60": 5.6,
+   "up126": 68.7,
+   "ci126": "63-74%",
+   "med126": 14.0,
+   "up252": 75.5,
+   "ci252": "70-80%",
+   "med252": 32.6,
+   "before_bottom_pct": 43.8,
+   "median_days_after_bottom": 16,
+   "median_gain_missed": 26.4,
+   "median_further_fall": -11.9
+  },
+  "STK | S2 Back above a rising 50-DMA": {
+   "events": 959,
+   "up60": 62.6,
+   "ci60": "59-66%",
+   "med60": 5.3,
+   "up126": 63.5,
+   "ci126": "60-67%",
+   "med126": 8.8,
+   "up252": 70.9,
+   "ci252": "68-74%",
+   "med252": 17.9,
+   "before_bottom_pct": 34.5,
+   "median_days_after_bottom": 32,
+   "median_gain_missed": 35.9,
+   "median_further_fall": -11.2
+  },
+  "STK | S3 Thrust: +12% off the 20-day low": {
+   "events": 957,
+   "up60": 62.2,
+   "ci60": "59-65%",
+   "med60": 5.3,
+   "up126": 64.3,
+   "ci126": "61-67%",
+   "med126": 9.6,
+   "up252": 72.1,
+   "ci252": "69-75%",
+   "med252": 21.8,
+   "before_bottom_pct": 36.7,
+   "median_days_after_bottom": 9,
+   "median_gain_missed": 34.8,
+   "median_further_fall": -11.9
+  },
+  "STK | S4 Higher low + above 50-DMA": {
+   "events": 998,
+   "up60": 61.1,
+   "ci60": "58-64%",
+   "med60": 4.7,
+   "up126": 64.1,
+   "ci126": "61-67%",
+   "med126": 9.2,
+   "up252": 72.2,
+   "ci252": "69-75%",
+   "med252": 18.9,
+   "before_bottom_pct": 35.8,
+   "median_days_after_bottom": 23,
+   "median_gain_missed": 35.6,
+   "median_further_fall": -11.6
+  },
+  "STK | S5 Back above the 200-DMA": {
+   "events": 844,
+   "up60": 61.5,
+   "ci60": "58-65%",
+   "med60": 4.5,
+   "up126": 66.1,
+   "ci126": "63-69%",
+   "med126": 9.0,
+   "up252": 72.2,
+   "ci252": "69-75%",
+   "med252": 18.7,
+   "before_bottom_pct": 35.9,
+   "median_days_after_bottom": 25,
+   "median_gain_missed": 38.3,
+   "median_further_fall": -11.1
+  },
+  "STK | S6 Any two of S1, S2, S3": {
+   "events": 795,
+   "up60": 62.0,
+   "ci60": "59-65%",
+   "med60": 5.4,
+   "up126": 66.1,
+   "ci126": "63-69%",
+   "med126": 9.8,
+   "up252": 72.5,
+   "ci252": "69-76%",
+   "med252": 20.3,
+   "before_bottom_pct": 27.9,
+   "median_days_after_bottom": 29,
+   "median_gain_missed": 35.5,
+   "median_further_fall": -12.1
+  },
+  "STK | S7 Blind buy at 30% below the high": {
+   "events": 525,
+   "up60": 64.3,
+   "ci60": "60-68%",
+   "med60": 6.3,
+   "up126": 64.8,
+   "ci126": "61-69%",
+   "med126": 11.0,
+   "up252": 72.0,
+   "ci252": "68-76%",
+   "med252": 25.1,
+   "before_bottom_pct": 70.3,
+   "median_days_after_bottom": -32,
+   "median_gain_missed": 33.7,
+   "median_further_fall": -15.3
+  }
+ },
+ "baseline_any_day": {
+  "INDEX": {
+   "up60": 58.1,
+   "up126": 65.1,
+   "up252": 69.2
+  },
+  "IDX": {
+   "up60": 59.7,
+   "up126": 60.8,
+   "up252": 64.7
+  },
+  "STK": {
+   "up60": 62.1,
+   "up126": 65.9,
+   "up252": 70.2
+  }
+ },
+ "n_crashes": {
+  "NIFTY": 7,
+  "SENSEX": 7,
+  "IDX_BANK": 11,
+  "IDX_IT": 1,
+  "IDX_PHARMA": 8,
+  "IDX_FMCG": 5,
+  "IDX_AUTO": 8,
+  "IDX_METAL": 8,
+  "IDX_ENERGY": 7,
+  "IDX_REALTY": 2,
+  "IDX_MEDIA": 4,
+  "IDX_PSUBANK": 8,
+  "IDX_INFRA": 4,
+  "IDX_MID100": 8,
+  "IDX_NEXT50": 8,
+  "STK_ADANIENT": 14,
+  "STK_ADANIPORTS": 8,
+  "STK_APOLLOHOSP": 12,
+  "STK_ASIANPAINT": 12,
+  "STK_AXISBANK": 11,
+  "STK_BAJAJFINSV": 10,
+  "STK_BEL": 12,
+  "STK_BHARTIARTL": 5,
+  "STK_BPCL": 13,
+  "STK_BRITANNIA": 8,
+  "STK_CIPLA": 10,
+  "STK_COALINDIA": 4,
+  "STK_DIVISLAB": 9,
+  "STK_DRREDDY": 6,
+  "STK_EICHERMOT": 13,
+  "STK_GRASIM": 10,
+  "STK_HCLTECH": 13,
+  "STK_HDFCBANK": 9,
+  "STK_HDFCLIFE": 4,
+  "STK_HEROMOTOCO": 13,
+  "STK_HINDALCO": 9,
+  "STK_HINDUNILVR": 10,
+  "STK_ICICIBANK": 9,
+  "STK_INDUSINDBK": 10,
+  "STK_INFY": 10,
+  "STK_ITC": 7,
+  "STK_JSWSTEEL": 6,
+  "STK_KOTAKBANK": 12,
+  "STK_LT": 9,
+  "STK_M&M": 12,
+  "STK_MARUTI": 10,
+  "STK_NESTLEIND": 7,
+  "STK_NTPC": 3,
+  "STK_ONGC": 7,
+  "STK_POWERGRID": 3,
+  "STK_RELIANCE": 12,
+  "STK_SBILIFE": 6,
+  "STK_SBIN": 11,
+  "STK_SHRIRAMFIN": 11,
+  "STK_SUNPHARMA": 7,
+  "STK_TATACONSUM": 9,
+  "STK_TATASTEEL": 9,
+  "STK_TCS": 9,
+  "STK_TECHM": 5,
+  "STK_TITAN": 17,
+  "STK_TRENT": 17,
+  "STK_ULTRACEMCO": 10,
+  "STK_WIPRO": 10
+ },
+ "nifty_events": [
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S1 Fear peaked (volatility 30% off its spike)",
+   "date": "2001-10-23",
+   "r20": 0.0697,
+   "r60": 0.1003,
+   "r126": 0.1049,
+   "r252": -0.071,
+   "days_after_bottom": 21.0,
+   "gain_missed_from_bottom": 0.1627,
+   "fell_further": -0.071
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S1 Fear peaked (volatility 30% off its spike)",
+   "date": "2004-06-14",
+   "r20": 0.051,
+   "r60": 0.1098,
+   "r126": 0.3292,
+   "r252": 0.4198,
+   "days_after_bottom": 20.0,
+   "gain_missed_from_bottom": 0.0667,
+   "fell_further": -0.0238
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S1 Fear peaked (volatility 30% off its spike)",
+   "date": "2006-07-10",
+   "r20": 0.0029,
+   "r60": 0.1188,
+   "r126": 0.2449,
+   "r252": 0.4337,
+   "days_after_bottom": 19.0,
+   "gain_missed_from_bottom": 0.1934,
+   "fell_further": -0.0666
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S1 Fear peaked (volatility 30% off its spike)",
+   "date": "2008-02-22",
+   "r20": -0.0552,
+   "r60": -0.0491,
+   "r126": -0.1755,
+   "r252": -0.4965,
+   "days_after_bottom": -165.0,
+   "gain_missed_from_bottom": 1.0247,
+   "fell_further": -0.5061
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S1 Fear peaked (volatility 30% off its spike)",
+   "date": "2008-12-02",
+   "r20": 0.1413,
+   "r60": -0.0133,
+   "r126": 0.6871,
+   "r252": 0.8937,
+   "days_after_bottom": 23.0,
+   "gain_missed_from_bottom": 0.0529,
+   "fell_further": -0.0318
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S1 Fear peaked (volatility 30% off its spike)",
+   "date": "2020-04-24",
+   "r20": -0.0137,
+   "r60": 0.2193,
+   "r126": 0.2995,
+   "r252": 0.6238,
+   "days_after_bottom": 20.0,
+   "gain_missed_from_bottom": 0.2029,
+   "fell_further": -0.0362
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S2 Back above a rising 50-DMA",
+   "date": "2000-07-05",
+   "r20": -0.1272,
+   "r60": -0.1667,
+   "r126": -0.1539,
+   "r252": -0.299,
+   "days_after_bottom": -306.0,
+   "gain_missed_from_bottom": 0.7865,
+   "fell_further": -0.3284
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S2 Back above a rising 50-DMA",
+   "date": "2000-12-28",
+   "r20": 0.097,
+   "r60": -0.07,
+   "r126": -0.1129,
+   "r252": -0.1415,
+   "days_after_bottom": -184.0,
+   "gain_missed_from_bottom": 0.4621,
+   "fell_further": -0.3161
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S2 Back above a rising 50-DMA",
+   "date": "2001-11-26",
+   "r20": -0.0561,
+   "r60": 0.0641,
+   "r126": -0.036,
+   "r252": -0.0282,
+   "days_after_bottom": 43.0,
+   "gain_missed_from_bottom": 0.265,
+   "fell_further": -0.1461
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S2 Back above a rising 50-DMA",
+   "date": "2002-11-27",
+   "r20": 0.0618,
+   "r60": 0.0339,
+   "r126": -0.0236,
+   "r252": 0.4973,
+   "days_after_bottom": 293.0,
+   "gain_missed_from_bottom": 0.2071,
+   "fell_further": -0.1036
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S2 Back above a rising 50-DMA",
+   "date": "2004-08-02",
+   "r20": -0.0065,
+   "r60": 0.0866,
+   "r126": 0.2567,
+   "r252": 0.4108,
+   "days_after_bottom": 55.0,
+   "gain_missed_from_bottom": 0.1802,
+   "fell_further": -0.0371
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S2 Back above a rising 50-DMA",
+   "date": "2006-08-09",
+   "r20": 0.0614,
+   "r60": 0.1704,
+   "r126": 0.2469,
+   "r252": 0.3428,
+   "days_after_bottom": 41.0,
+   "gain_missed_from_bottom": 0.2362,
+   "fell_further": 0.0
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S2 Back above a rising 50-DMA",
+   "date": "2008-05-07",
+   "r20": -0.0893,
+   "r60": -0.1563,
+   "r126": -0.4211,
+   "r252": -0.1749,
+   "days_after_bottom": -118.0,
+   "gain_missed_from_bottom": 1.0345,
+   "fell_further": -0.5085
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S2 Back above a rising 50-DMA",
+   "date": "2009-02-09",
+   "r20": -0.1036,
+   "r60": 0.2575,
+   "r126": 0.5028,
+   "r252": 0.6632,
+   "days_after_bottom": 68.0,
+   "gain_missed_from_bottom": 0.1568,
+   "fell_further": -0.1188
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S2 Back above a rising 50-DMA",
+   "date": "2009-08-10",
+   "r20": 0.0778,
+   "r60": 0.1038,
+   "r126": 0.0821,
+   "r252": 0.221,
+   "days_after_bottom": 189.0,
+   "gain_missed_from_bottom": 0.758,
+   "fell_further": -0.0112
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S2 Back above a rising 50-DMA",
+   "date": "2011-11-01",
+   "r20": -0.0611,
+   "r60": -0.0101,
+   "r126": -0.0132,
+   "r252": 0.0736,
+   "days_after_bottom": -32.0,
+   "gain_missed_from_bottom": 0.1571,
+   "fell_further": -0.1357
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S2 Back above a rising 50-DMA",
+   "date": "2016-03-31",
+   "r20": 0.0011,
+   "r60": 0.0503,
+   "r126": 0.1332,
+   "r252": 0.1887,
+   "days_after_bottom": 22.0,
+   "gain_missed_from_bottom": 0.1101,
+   "fell_further": -0.0248
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S2 Back above a rising 50-DMA",
+   "date": "2020-06-08",
+   "r20": 0.0586,
+   "r60": 0.12,
+   "r126": 0.2918,
+   "r252": 0.5378,
+   "days_after_bottom": 49.0,
+   "gain_missed_from_bottom": 0.336,
+   "fell_further": -0.0348
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S3 Thrust: +12% off the 20-day low",
+   "date": "2000-05-31",
+   "r20": 0.0649,
+   "r60": 0.0047,
+   "r126": -0.078,
+   "r252": -0.154,
+   "days_after_bottom": -331.0,
+   "gain_missed_from_bottom": 0.6161,
+   "fell_further": -0.2576
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S3 Thrust: +12% off the 20-day low",
+   "date": "2001-04-23",
+   "r20": 0.016,
+   "r60": -0.0406,
+   "r126": -0.1508,
+   "r252": -0.0482,
+   "days_after_bottom": -106.0,
+   "gain_missed_from_bottom": 0.346,
+   "fell_further": -0.2571
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S3 Thrust: +12% off the 20-day low",
+   "date": "2001-10-15",
+   "r20": 0.0436,
+   "r60": 0.152,
+   "r126": 0.1719,
+   "r252": 0.0086,
+   "days_after_bottom": 15.0,
+   "gain_missed_from_bottom": 0.1278,
+   "fell_further": -0.0158
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S3 Thrust: +12% off the 20-day low",
+   "date": "2002-11-26",
+   "r20": 0.0471,
+   "r60": 0.0284,
+   "r126": -0.0324,
+   "r252": 0.4869,
+   "days_after_bottom": 292.0,
+   "gain_missed_from_bottom": 0.213,
+   "fell_further": -0.1079
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S3 Thrust: +12% off the 20-day low",
+   "date": "2004-05-19",
+   "r20": -0.0466,
+   "r60": 0.0343,
+   "r126": 0.1946,
+   "r252": 0.2698,
+   "days_after_bottom": 2.0,
+   "gain_missed_from_bottom": 0.129,
+   "fell_further": -0.0777
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S3 Thrust: +12% off the 20-day low",
+   "date": "2006-06-22",
+   "r20": -0.0207,
+   "r60": 0.1592,
+   "r126": 0.2796,
+   "r252": 0.4311,
+   "days_after_bottom": 6.0,
+   "gain_missed_from_bottom": 0.1375,
+   "fell_further": -0.0207
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S3 Thrust: +12% off the 20-day low",
+   "date": "2008-05-02",
+   "r20": -0.0935,
+   "r60": -0.1714,
+   "r126": -0.399,
+   "r252": -0.1832,
+   "days_after_bottom": -121.0,
+   "gain_missed_from_bottom": 1.0712,
+   "fell_further": -0.5172
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S3 Thrust: +12% off the 20-day low",
+   "date": "2008-10-31",
+   "r20": -0.0789,
+   "r60": -0.0412,
+   "r126": 0.4982,
+   "r252": 0.7543,
+   "days_after_bottom": 3.0,
+   "gain_missed_from_bottom": 0.1432,
+   "fell_further": -0.1152
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S3 Thrust: +12% off the 20-day low",
+   "date": "2009-05-18",
+   "r20": 0.0372,
+   "r60": 0.0265,
+   "r126": 0.171,
+   "r252": 0.1436,
+   "days_after_bottom": 129.0,
+   "gain_missed_from_bottom": 0.7127,
+   "fell_further": -0.0807
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S3 Thrust: +12% off the 20-day low",
+   "date": "2011-10-28",
+   "r20": -0.1036,
+   "r60": -0.0435,
+   "r126": -0.021,
+   "r252": 0.0442,
+   "days_after_bottom": -34.0,
+   "gain_missed_from_bottom": 0.1797,
+   "fell_further": -0.1523
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S3 Thrust: +12% off the 20-day low",
+   "date": "2020-03-26",
+   "r20": 0.1055,
+   "r60": 0.2015,
+   "r126": 0.2993,
+   "r252": 0.7,
+   "days_after_bottom": 3.0,
+   "gain_missed_from_bottom": 0.1355,
+   "fell_further": -0.0645
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S4 Higher low + above 50-DMA",
+   "date": "2000-06-22",
+   "r20": -0.043,
+   "r60": -0.09,
+   "r126": -0.1297,
+   "r252": -0.2692,
+   "days_after_bottom": -315.0,
+   "gain_missed_from_bottom": 0.7423,
+   "fell_further": -0.3113
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S4 Higher low + above 50-DMA",
+   "date": "2000-12-13",
+   "r20": -0.0546,
+   "r60": -0.1154,
+   "r126": -0.1968,
+   "r252": -0.2168,
+   "days_after_bottom": -194.0,
+   "gain_missed_from_bottom": 0.5855,
+   "fell_further": -0.3693
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S4 Higher low + above 50-DMA",
+   "date": "2001-10-25",
+   "r20": 0.0991,
+   "r60": 0.1038,
+   "r126": 0.103,
+   "r252": -0.0462,
+   "days_after_bottom": 23.0,
+   "gain_missed_from_bottom": 0.151,
+   "fell_further": -0.0615
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S4 Higher low + above 50-DMA",
+   "date": "2002-11-29",
+   "r20": 0.0398,
+   "r60": 0.0051,
+   "r126": -0.0376,
+   "r252": 0.522,
+   "days_after_bottom": 295.0,
+   "gain_missed_from_bottom": 0.2294,
+   "fell_further": -0.1198
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S4 Higher low + above 50-DMA",
+   "date": "2004-07-16",
+   "r20": 0.0253,
+   "r60": 0.1677,
+   "r126": 0.2539,
+   "r252": 0.4139,
+   "days_after_bottom": 44.0,
+   "gain_missed_from_bottom": 0.1224,
+   "fell_further": 0.0
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S4 Higher low + above 50-DMA",
+   "date": "2006-07-12",
+   "r20": 0.0184,
+   "r60": 0.117,
+   "r126": 0.2335,
+   "r252": 0.407,
+   "days_after_bottom": 21.0,
+   "gain_missed_from_bottom": 0.2139,
+   "fell_further": -0.0823
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S4 Higher low + above 50-DMA",
+   "date": "2008-04-23",
+   "r20": -0.0152,
+   "r60": -0.1853,
+   "r126": -0.4855,
+   "r252": -0.2671,
+   "days_after_bottom": -127.0,
+   "gain_missed_from_bottom": 0.9899,
+   "fell_further": -0.4975
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S4 Higher low + above 50-DMA",
+   "date": "2008-12-22",
+   "r20": -0.1096,
+   "r60": -0.0331,
+   "r126": 0.4309,
+   "r252": 0.7378,
+   "days_after_bottom": 36.0,
+   "gain_missed_from_bottom": 0.2041,
+   "fell_further": -0.1534
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S4 Higher low + above 50-DMA",
+   "date": "2009-06-25",
+   "r20": 0.0665,
+   "r60": 0.1706,
+   "r126": 0.223,
+   "r252": 0.238,
+   "days_after_bottom": 157.0,
+   "gain_missed_from_bottom": 0.6805,
+   "fell_further": -0.0631
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S4 Higher low + above 50-DMA",
+   "date": "2011-11-08",
+   "r20": -0.0654,
+   "r60": -0.0037,
+   "r126": -0.0595,
+   "r252": 0.089,
+   "days_after_bottom": -28.0,
+   "gain_missed_from_bottom": 0.164,
+   "fell_further": -0.1409
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S4 Higher low + above 50-DMA",
+   "date": "2016-03-31",
+   "r20": 0.0011,
+   "r60": 0.0503,
+   "r126": 0.1332,
+   "r252": 0.1887,
+   "days_after_bottom": 22.0,
+   "gain_missed_from_bottom": 0.1101,
+   "fell_further": -0.0248
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S4 Higher low + above 50-DMA",
+   "date": "2020-04-30",
+   "r20": -0.0034,
+   "r60": 0.129,
+   "r126": 0.1896,
+   "r252": 0.4702,
+   "days_after_bottom": 24.0,
+   "gain_missed_from_bottom": 0.2956,
+   "fell_further": -0.1051
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S5 Back above the 200-DMA",
+   "date": "2001-01-24",
+   "r20": -0.0079,
+   "r60": -0.1608,
+   "r126": -0.2288,
+   "r252": -0.2185,
+   "days_after_bottom": -165.0,
+   "gain_missed_from_bottom": 0.5991,
+   "fell_further": -0.3746
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S5 Back above the 200-DMA",
+   "date": "2001-12-07",
+   "r20": -0.0022,
+   "r60": 0.0595,
+   "r126": -0.0381,
+   "r252": -0.0383,
+   "days_after_bottom": 51.0,
+   "gain_missed_from_bottom": 0.3022,
+   "fell_further": -0.1705
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S5 Back above the 200-DMA",
+   "date": "2002-12-06",
+   "r20": 0.0136,
+   "r60": -0.0217,
+   "r126": -0.0299,
+   "r252": 0.5659,
+   "days_after_bottom": 300.0,
+   "gain_missed_from_bottom": 0.2524,
+   "fell_further": -0.136
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S5 Back above the 200-DMA",
+   "date": "2004-09-21",
+   "r20": 0.0333,
+   "r60": 0.1496,
+   "r126": 0.1578,
+   "r252": 0.4669,
+   "days_after_bottom": 91.0,
+   "gain_missed_from_bottom": 0.2603,
+   "fell_further": -0.0285
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S5 Back above the 200-DMA",
+   "date": "2006-06-01",
+   "r20": 0.0064,
+   "r60": 0.1378,
+   "r126": 0.3239,
+   "r252": 0.4464,
+   "days_after_bottom": -9.0,
+   "gain_missed_from_bottom": 0.1251,
+   "fell_further": -0.1112
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S5 Back above the 200-DMA",
+   "date": "2008-01-23",
+   "r20": -0.0094,
+   "r60": -0.0347,
+   "r126": -0.1674,
+   "r252": -0.4613,
+   "days_after_bottom": -187.0,
+   "gain_missed_from_bottom": 1.0614,
+   "fell_further": -0.5149
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S5 Back above the 200-DMA",
+   "date": "2009-04-24",
+   "r20": 0.1827,
+   "r60": 0.2839,
+   "r126": 0.3924,
+   "r252": 0.4791,
+   "days_after_bottom": 115.0,
+   "gain_missed_from_bottom": 0.379,
+   "fell_further": -0.034
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S5 Back above the 200-DMA",
+   "date": "2012-02-03",
+   "r20": 0.0063,
+   "r60": -0.0163,
+   "r126": -0.0184,
+   "r252": 0.1185,
+   "days_after_bottom": 33.0,
+   "gain_missed_from_bottom": 0.172,
+   "fell_further": -0.092
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S5 Back above the 200-DMA",
+   "date": "2016-05-26",
+   "r20": 0.0249,
+   "r60": 0.0693,
+   "r126": 0.009,
+   "r252": 0.1916,
+   "days_after_bottom": 59.0,
+   "gain_missed_from_bottom": 0.1577,
+   "fell_further": -0.02
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S5 Back above the 200-DMA",
+   "date": "2020-07-21",
+   "r20": 0.02,
+   "r60": 0.0725,
+   "r126": 0.2794,
+   "r252": 0.4205,
+   "days_after_bottom": 80.0,
+   "gain_missed_from_bottom": 0.4667,
+   "fell_further": -0.032
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S6 Any two of S1, S2, S3",
+   "date": "2001-10-23",
+   "r20": 0.0697,
+   "r60": 0.1003,
+   "r126": 0.1049,
+   "r252": -0.071,
+   "days_after_bottom": 21.0,
+   "gain_missed_from_bottom": 0.1627,
+   "fell_further": -0.071
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S6 Any two of S1, S2, S3",
+   "date": "2002-12-02",
+   "r20": 0.024,
+   "r60": -0.0171,
+   "r126": -0.0439,
+   "r252": 0.5125,
+   "days_after_bottom": 296.0,
+   "gain_missed_from_bottom": 0.2502,
+   "fell_further": -0.1345
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S6 Any two of S1, S2, S3",
+   "date": "2006-07-10",
+   "r20": 0.0029,
+   "r60": 0.1188,
+   "r126": 0.2449,
+   "r252": 0.4337,
+   "days_after_bottom": 19.0,
+   "gain_missed_from_bottom": 0.1934,
+   "fell_further": -0.0666
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S6 Any two of S1, S2, S3",
+   "date": "2008-12-10",
+   "r20": -0.0189,
+   "r60": -0.1061,
+   "r126": 0.4463,
+   "r252": 0.7027,
+   "days_after_bottom": 28.0,
+   "gain_missed_from_bottom": 0.1601,
+   "fell_further": -0.1213
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S6 Any two of S1, S2, S3",
+   "date": "2009-07-20",
+   "r20": -0.0254,
+   "r60": 0.1421,
+   "r126": 0.1186,
+   "r252": 0.2035,
+   "days_after_bottom": 174.0,
+   "gain_missed_from_bottom": 0.7836,
+   "fell_further": -0.0254
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S6 Any two of S1, S2, S3",
+   "date": "2012-02-03",
+   "r20": 0.0063,
+   "r60": -0.0163,
+   "r126": -0.0184,
+   "r252": 0.1185,
+   "days_after_bottom": 33.0,
+   "gain_missed_from_bottom": 0.172,
+   "fell_further": -0.092
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S6 Any two of S1, S2, S3",
+   "date": "2020-04-24",
+   "r20": -0.0137,
+   "r60": 0.2193,
+   "r126": 0.2995,
+   "r252": 0.6238,
+   "days_after_bottom": 20.0,
+   "gain_missed_from_bottom": 0.2029,
+   "fell_further": -0.0362
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S7 Blind buy at 30% below the high",
+   "date": "2000-05-23",
+   "r20": 0.2309,
+   "r60": 0.1038,
+   "r126": 0.0108,
+   "r252": -0.037,
+   "days_after_bottom": -337.0,
+   "gain_missed_from_bottom": 0.4334,
+   "fell_further": -0.1629
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S7 Blind buy at 30% below the high",
+   "date": "2000-11-13",
+   "r20": 0.1027,
+   "r60": 0.1347,
+   "r126": -0.0471,
+   "r252": -0.1591,
+   "days_after_bottom": -216.0,
+   "gain_missed_from_bottom": 0.4142,
+   "fell_further": -0.2929
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S7 Blind buy at 30% below the high",
+   "date": "2001-06-25",
+   "r20": 0.0034,
+   "r60": -0.1451,
+   "r126": -0.0311,
+   "r252": -0.0173,
+   "days_after_bottom": -62.0,
+   "gain_missed_from_bottom": 0.2491,
+   "fell_further": -0.1994
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S7 Blind buy at 30% below the high",
+   "date": "2008-06-20",
+   "r20": -0.0587,
+   "r60": -0.0627,
+   "r126": -0.3428,
+   "r252": -0.0334,
+   "days_after_bottom": -87.0,
+   "gain_missed_from_bottom": 0.7224,
+   "fell_further": -0.4194
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S7 Blind buy at 30% below the high",
+   "date": "2008-12-18",
+   "r20": -0.0701,
+   "r60": -0.0829,
+   "r126": 0.402,
+   "r252": 0.7095,
+   "days_after_bottom": 34.0,
+   "gain_missed_from_bottom": 0.2126,
+   "fell_further": -0.1593
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S7 Blind buy at 30% below the high",
+   "date": "2020-03-18",
+   "r20": 0.0605,
+   "r60": 0.1916,
+   "r126": 0.3585,
+   "r252": 0.7401,
+   "days_after_bottom": -3.0,
+   "gain_missed_from_bottom": 0.1128,
+   "fell_further": -0.1014
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S8 India VIX >30 then back below 25",
+   "date": "2011-08-30",
+   "r20": 0.0029,
+   "r60": -0.0338,
+   "r126": 0.0717,
+   "r252": 0.0505,
+   "days_after_bottom": -73.0,
+   "gain_missed_from_bottom": 0.1005,
+   "fell_further": -0.0913
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S8 India VIX >30 then back below 25",
+   "date": "2020-07-09",
+   "r20": 0.0358,
+   "r60": 0.0558,
+   "r126": 0.3082,
+   "r252": 0.4512,
+   "days_after_bottom": 72.0,
+   "gain_missed_from_bottom": 0.4209,
+   "fell_further": -0.0191
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S9 Breadth thrust: sectors above 50-DMA from <20% to >70% in 30 days",
+   "date": "2000-06-14",
+   "r20": 0.0682,
+   "r60": 0.0101,
+   "r126": -0.0712,
+   "r252": -0.2248,
+   "days_after_bottom": -321.0,
+   "gain_missed_from_bottom": 0.6805,
+   "fell_further": -0.286
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S9 Breadth thrust: sectors above 50-DMA from <20% to >70% in 30 days",
+   "date": "2000-12-05",
+   "r20": 0.0051,
+   "r60": 0.0571,
+   "r126": -0.1341,
+   "r252": -0.1319,
+   "days_after_bottom": -200.0,
+   "gain_missed_from_bottom": 0.5039,
+   "fell_further": -0.3351
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S9 Breadth thrust: sectors above 50-DMA from <20% to >70% in 30 days",
+   "date": "2001-05-31",
+   "r20": -0.0633,
+   "r60": -0.0816,
+   "r126": -0.0878,
+   "r252": -0.1049,
+   "days_after_bottom": -79.0,
+   "gain_missed_from_bottom": 0.3672,
+   "fell_further": -0.2686
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S9 Breadth thrust: sectors above 50-DMA from <20% to >70% in 30 days",
+   "date": "2002-11-22",
+   "r20": 0.058,
+   "r60": 0.0384,
+   "r126": -0.0424,
+   "r252": 0.5102,
+   "days_after_bottom": 290.0,
+   "gain_missed_from_bottom": 0.1943,
+   "fell_further": -0.094
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S9 Breadth thrust: sectors above 50-DMA from <20% to >70% in 30 days",
+   "date": "2004-07-22",
+   "r20": 0.0069,
+   "r60": 0.1231,
+   "r126": 0.2056,
+   "r252": 0.4,
+   "days_after_bottom": 48.0,
+   "gain_missed_from_bottom": 0.1507,
+   "fell_further": -0.0125
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S9 Breadth thrust: sectors above 50-DMA from <20% to >70% in 30 days",
+   "date": "2006-07-28",
+   "r20": 0.0863,
+   "r60": 0.1682,
+   "r126": 0.304,
+   "r252": 0.3914,
+   "days_after_bottom": 33.0,
+   "gain_missed_from_bottom": 0.1892,
+   "fell_further": 0.0
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S9 Breadth thrust: sectors above 50-DMA from <20% to >70% in 30 days",
+   "date": "2008-04-25",
+   "r20": -0.0493,
+   "r60": -0.1705,
+   "r126": -0.4748,
+   "r252": -0.297,
+   "days_after_bottom": -125.0,
+   "gain_missed_from_bottom": 1.0251,
+   "fell_further": -0.5062
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S9 Breadth thrust: sectors above 50-DMA from <20% to >70% in 30 days",
+   "date": "2008-12-19",
+   "r20": -0.0913,
+   "r60": -0.0447,
+   "r126": 0.4105,
+   "r252": 0.715,
+   "days_after_bottom": 35.0,
+   "gain_missed_from_bottom": 0.2192,
+   "fell_further": -0.1639
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S9 Breadth thrust: sectors above 50-DMA from <20% to >70% in 30 days",
+   "date": "2011-10-28",
+   "r20": -0.1036,
+   "r60": -0.0435,
+   "r126": -0.021,
+   "r252": 0.0442,
+   "days_after_bottom": -34.0,
+   "gain_missed_from_bottom": 0.1797,
+   "fell_further": -0.1523
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S9 Breadth thrust: sectors above 50-DMA from <20% to >70% in 30 days",
+   "date": "2016-03-09",
+   "r20": 0.0031,
+   "r60": 0.0984,
+   "r126": 0.1586,
+   "r252": 0.2162,
+   "days_after_bottom": 8.0,
+   "gain_missed_from_bottom": 0.0805,
+   "fell_further": -0.0095
+  },
+  {
+   "asset": "NIFTY",
+   "group": "INDEX",
+   "signal": "S9 Breadth thrust: sectors above 50-DMA from <20% to >70% in 30 days",
+   "date": "2020-05-26",
+   "r20": 0.1597,
+   "r60": 0.261,
+   "r126": 0.4145,
+   "r252": 0.6987,
+   "days_after_bottom": 40.0,
+   "gain_missed_from_bottom": 0.1864,
+   "fell_further": 0.0
+  }
+ ],
+ "part2": {
+  "NIFTY": {
+   "Hindsight-normal (big crashes & recoveries removed)": {
+    "share_of_days": 48.2,
+    "Any day": {
+     "20": {
+      "up": 64.9,
+      "med": 1.48,
+      "indep": 160.0
+     },
+     "60": {
+      "up": 68.0,
+      "med": 3.67,
+      "indep": 52.7
+     },
+     "126": {
+      "up": 75.0,
+      "med": 6.86,
+      "indep": 24.6
+     }
+    },
+    "Above 200-DMA and 12-m return > 0": {
+     "20": {
+      "up": 64.0,
+      "med": 1.36,
+      "indep": 131.4
+     },
+     "60": {
+      "up": 66.7,
+      "med": 3.49,
+      "indep": 43.8
+     },
+     "126": {
+      "up": 74.7,
+      "med": 6.75,
+      "indep": 20.9
+     }
+    },
+    "Below 200-DMA": {
+     "20": {
+      "up": 65.2,
+      "med": 1.61,
+      "indep": 23.3
+     },
+     "60": {
+      "up": 76.5,
+      "med": 5.11,
+      "indep": 7.1
+     },
+     "126": {
+      "up": 85.0,
+      "med": 8.04,
+      "indep": 2.9
+     }
+    },
+    "Dip: 5%+ below 20-day high, while above 200-DMA": {
+     "20": {
+      "up": 64.4,
+      "med": 2.94,
+      "indep": 8.7
+     },
+     "60": {
+      "up": 73.6,
+      "med": 4.91,
+      "indep": 2.9
+     },
+     "126": {
+      "up": 81.6,
+      "med": 13.27,
+      "indep": 1.4
+     }
+    },
+    "Dip: 5%+ below 20-day high, below 200-DMA": {
+     "20": {
+      "up": 73.0,
+      "med": 2.92,
+      "indep": 6.1
+     },
+     "60": {
+      "up": 79.3,
+      "med": 6.03,
+      "indep": 1.9
+     },
+     "126": {
+      "up": 85.3,
+      "med": 10.24,
+      "indep": 0.9
+     }
+    },
+    "Strong 3-month run (> +10%)": {
+     "20": {
+      "up": 67.8,
+      "med": 2.11,
+      "indep": 39.8
+     },
+     "60": {
+      "up": 62.9,
+      "med": 2.98,
+      "indep": 13.3
+     },
+     "126": {
+      "up": 76.6,
+      "med": 9.0,
+      "indep": 6.3
+     }
+    },
+    "Flat/negative 3 months, above 200-DMA": {
+     "20": {
+      "up": 61.9,
+      "med": 1.61,
+      "indep": 19.7
+     },
+     "60": {
+      "up": 73.9,
+      "med": 5.34,
+      "indep": 6.6
+     },
+     "126": {
+      "up": 72.1,
+      "med": 7.26,
+      "indep": 3.1
+     }
+    },
+    "Nov-Dec": {
+     "20": {
+      "up": 65.2,
+      "med": 1.17,
+      "indep": 30.0
+     },
+     "60": {
+      "up": 52.5,
+      "med": 0.33,
+      "indep": 10.0
+     },
+     "126": {
+      "up": 64.5,
+      "med": 3.35,
+      "indep": 4.8
+     }
+    },
+    "Jan": {
+     "20": {
+      "up": 50.5,
+      "med": 0.13,
+      "indep": 15.8
+     },
+     "60": {
+      "up": 48.3,
+      "med": -0.41,
+      "indep": 5.3
+     },
+     "126": {
+      "up": 71.9,
+      "med": 6.32,
+      "indep": 2.5
+     }
+    }
+   },
+   "Live-normal (within 10% of 1-yr high)": {
+    "share_of_days": 67.7,
+    "Any day": {
+     "20": {
+      "up": 61.0,
+      "med": 1.17,
+      "indep": 225.7
+     },
+     "60": {
+      "up": 64.2,
+      "med": 3.23,
+      "indep": 75.1
+     },
+     "126": {
+      "up": 70.0,
+      "med": 5.67,
+      "indep": 35.3
+     }
+    },
+    "Above 200-DMA and 12-m return > 0": {
+     "20": {
+      "up": 61.6,
+      "med": 1.23,
+      "indep": 193.5
+     },
+     "60": {
+      "up": 64.5,
+      "med": 3.14,
+      "indep": 64.5
+     },
+     "126": {
+      "up": 70.5,
+      "med": 5.85,
+      "indep": 30.7
+     }
+    },
+    "Below 200-DMA": {
+     "20": {
+      "up": 58.7,
+      "med": 0.83,
+      "indep": 18.6
+     },
+     "60": {
+      "up": 61.6,
+      "med": 3.44,
+      "indep": 6.1
+     },
+     "126": {
+      "up": 69.7,
+      "med": 5.47,
+      "indep": 2.5
+     }
+    },
+    "Dip: 5%+ below 20-day high, while above 200-DMA": {
+     "20": {
+      "up": 59.5,
+      "med": 2.06,
+      "indep": 13.2
+     },
+     "60": {
+      "up": 64.4,
+      "med": 2.23,
+      "indep": 4.4
+     },
+     "126": {
+      "up": 64.8,
+      "med": 7.49,
+      "indep": 2.1
+     }
+    },
+    "Dip: 5%+ below 20-day high, below 200-DMA": {
+     "20": {
+      "up": 57.5,
+      "med": 0.96,
+      "indep": 4.3
+     },
+     "60": {
+      "up": 74.7,
+      "med": 5.48,
+      "indep": 1.4
+     },
+     "126": {
+      "up": 83.9,
+      "med": 7.74,
+      "indep": 0.7
+     }
+    },
+    "Strong 3-month run (> +10%)": {
+     "20": {
+      "up": 68.4,
+      "med": 2.21,
+      "indep": 66.3
+     },
+     "60": {
+      "up": 65.5,
+      "med": 4.39,
+      "indep": 22.1
+     },
+     "126": {
+      "up": 74.5,
+      "med": 8.1,
+      "indep": 10.5
+     }
+    },
+    "Flat/negative 3 months, above 200-DMA": {
+     "20": {
+      "up": 54.1,
+      "med": 0.33,
+      "indep": 28.9
+     },
+     "60": {
+      "up": 66.6,
+      "med": 3.33,
+      "indep": 9.6
+     },
+     "126": {
+      "up": 63.6,
+      "med": 4.32,
+      "indep": 4.6
+     }
+    },
+    "Nov-Dec": {
+     "20": {
+      "up": 66.8,
+      "med": 1.47,
+      "indep": 40.9
+     },
+     "60": {
+      "up": 53.6,
+      "med": 0.8,
+      "indep": 13.6
+     },
+     "126": {
+      "up": 62.1,
+      "med": 2.82,
+      "indep": 6.5
+     }
+    },
+    "Jan": {
+     "20": {
+      "up": 41.2,
+      "med": -0.9,
+      "indep": 20.4
+     },
+     "60": {
+      "up": 46.6,
+      "med": -0.64,
+      "indep": 6.8
+     },
+     "126": {
+      "up": 65.9,
+      "med": 3.77,
+      "indep": 3.2
+     }
+    }
+   }
+  },
+  "SENSEX": {
+   "Hindsight-normal (big crashes & recoveries removed)": {
+    "share_of_days": 47.7,
+    "Any day": {
+     "20": {
+      "up": 65.2,
+      "med": 1.45,
+      "indep": 158.4
+     },
+     "60": {
+      "up": 68.1,
+      "med": 3.77,
+      "indep": 52.1
+     },
+     "126": {
+      "up": 76.9,
+      "med": 7.1,
+      "indep": 24.3
+     }
+    },
+    "Above 200-DMA and 12-m return > 0": {
+     "20": {
+      "up": 64.6,
+      "med": 1.4,
+      "indep": 132.0
+     },
+     "60": {
+      "up": 67.5,
+      "med": 3.58,
+      "indep": 44.0
+     },
+     "126": {
+      "up": 77.6,
+      "med": 7.38,
+      "indep": 21.0
+     }
+    },
+    "Below 200-DMA": {
+     "20": {
+      "up": 64.3,
+      "med": 1.56,
+      "indep": 21.4
+     },
+     "60": {
+      "up": 72.9,
+      "med": 4.85,
+      "indep": 6.5
+     },
+     "126": {
+      "up": 80.4,
+      "med": 7.49,
+      "indep": 2.6
+     }
+    },
+    "Dip: 5%+ below 20-day high, while above 200-DMA": {
+     "20": {
+      "up": 63.2,
+      "med": 2.63,
+      "indep": 8.6
+     },
+     "60": {
+      "up": 73.7,
+      "med": 5.39,
+      "indep": 2.9
+     },
+     "126": {
+      "up": 83.0,
+      "med": 13.75,
+      "indep": 1.4
+     }
+    },
+    "Dip: 5%+ below 20-day high, below 200-DMA": {
+     "20": {
+      "up": 73.3,
+      "med": 2.73,
+      "indep": 6.5
+     },
+     "60": {
+      "up": 78.6,
+      "med": 5.74,
+      "indep": 2.1
+     },
+     "126": {
+      "up": 83.3,
+      "med": 10.02,
+      "indep": 1.0
+     }
+    },
+    "Strong 3-month run (> +10%)": {
+     "20": {
+      "up": 68.8,
+      "med": 2.29,
+      "indep": 38.8
+     },
+     "60": {
+      "up": 61.7,
+      "med": 3.02,
+      "indep": 12.9
+     },
+     "126": {
+      "up": 77.4,
+      "med": 8.77,
+      "indep": 6.2
+     }
+    },
+    "Flat/negative 3 months, above 200-DMA": {
+     "20": {
+      "up": 66.0,
+      "med": 1.65,
+      "indep": 21.8
+     },
+     "60": {
+      "up": 76.1,
+      "med": 6.14,
+      "indep": 7.2
+     },
+     "126": {
+      "up": 75.6,
+      "med": 8.28,
+      "indep": 3.5
+     }
+    },
+    "Nov-Dec": {
+     "20": {
+      "up": 65.3,
+      "med": 1.21,
+      "indep": 29.8
+     },
+     "60": {
+      "up": 53.5,
+      "med": 0.5,
+      "indep": 9.9
+     },
+     "126": {
+      "up": 64.9,
+      "med": 4.78,
+      "indep": 4.7
+     }
+    },
+    "Jan": {
+     "20": {
+      "up": 52.4,
+      "med": 0.25,
+      "indep": 15.7
+     },
+     "60": {
+      "up": 47.9,
+      "med": -0.61,
+      "indep": 5.2
+     },
+     "126": {
+      "up": 72.8,
+      "med": 6.72,
+      "indep": 2.5
+     }
+    }
+   },
+   "Live-normal (within 10% of 1-yr high)": {
+    "share_of_days": 67.4,
+    "Any day": {
+     "20": {
+      "up": 61.7,
+      "med": 1.24,
+      "indep": 224.6
+     },
+     "60": {
+      "up": 64.9,
+      "med": 3.41,
+      "indep": 74.8
+     },
+     "126": {
+      "up": 71.7,
+      "med": 6.35,
+      "indep": 35.4
+     }
+    },
+    "Above 200-DMA and 12-m return > 0": {
+     "20": {
+      "up": 62.0,
+      "med": 1.29,
+      "indep": 194.9
+     },
+     "60": {
+      "up": 65.1,
+      "med": 3.2,
+      "indep": 65.0
+     },
+     "126": {
+      "up": 73.2,
+      "med": 6.62,
+      "indep": 30.9
+     }
+    },
+    "Below 200-DMA": {
+     "20": {
+      "up": 58.4,
+      "med": 1.07,
+      "indep": 17.1
+     },
+     "60": {
+      "up": 62.4,
+      "med": 4.11,
+      "indep": 5.7
+     },
+     "126": {
+      "up": 64.4,
+      "med": 5.01,
+      "indep": 2.5
+     }
+    },
+    "Dip: 5%+ below 20-day high, while above 200-DMA": {
+     "20": {
+      "up": 59.8,
+      "med": 2.17,
+      "indep": 12.8
+     },
+     "60": {
+      "up": 64.8,
+      "med": 2.98,
+      "indep": 4.3
+     },
+     "126": {
+      "up": 68.0,
+      "med": 7.58,
+      "indep": 2.0
+     }
+    },
+    "Dip: 5%+ below 20-day high, below 200-DMA": {
+     "20": {
+      "up": 62.2,
+      "med": 1.16,
+      "indep": 4.9
+     },
+     "60": {
+      "up": 73.5,
+      "med": 5.78,
+      "indep": 1.6
+     },
+     "126": {
+      "up": 79.6,
+      "med": 8.58,
+      "indep": 0.8
+     }
+    },
+    "Strong 3-month run (> +10%)": {
+     "20": {
+      "up": 68.9,
+      "med": 2.24,
+      "indep": 65.0
+     },
+     "60": {
+      "up": 65.5,
+      "med": 4.85,
+      "indep": 21.7
+     },
+     "126": {
+      "up": 74.7,
+      "med": 8.21,
+      "indep": 10.3
+     }
+    },
+    "Flat/negative 3 months, above 200-DMA": {
+     "20": {
+      "up": 57.7,
+      "med": 0.76,
+      "indep": 30.6
+     },
+     "60": {
+      "up": 68.8,
+      "med": 4.48,
+      "indep": 10.2
+     },
+     "126": {
+      "up": 69.5,
+      "med": 6.66,
+      "indep": 4.9
+     }
+    },
+    "Nov-Dec": {
+     "20": {
+      "up": 67.6,
+      "med": 1.62,
+      "indep": 41.1
+     },
+     "60": {
+      "up": 54.7,
+      "med": 0.67,
+      "indep": 13.7
+     },
+     "126": {
+      "up": 62.4,
+      "med": 3.89,
+      "indep": 6.5
+     }
+    },
+    "Jan": {
+     "20": {
+      "up": 43.1,
+      "med": -0.57,
+      "indep": 20.4
+     },
+     "60": {
+      "up": 45.3,
+      "med": -0.95,
+      "indep": 6.8
+     },
+     "126": {
+      "up": 66.9,
+      "med": 5.57,
+      "indep": 3.2
+     }
+    }
+   }
+  }
+ }
+}

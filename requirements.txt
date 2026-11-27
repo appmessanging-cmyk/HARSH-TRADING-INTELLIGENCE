@@ -1,0 +1,10 @@
+# Tested with Python 3.13 (3.11+ should work). Exact versions keep cached models loadable; if pip cannot find one, relax the pin - caches rebuild automatically.
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+statsmodels==0.15.0
+scikit-learn==1.9.1
+pyarrow==26.0.1
+pytest==9.1.1
+tzdata
+# arch (GARCH) is only needed for research/code/i1_vol_challengers.py, not for the daily system

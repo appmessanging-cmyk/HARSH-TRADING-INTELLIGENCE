@@ -1,0 +1,1943 @@
+{
+ "verdict_outcomes_2015_26": {
+  "Bearish with high confidence": {
+   "share_of_days": 1.8,
+   "n": 3279,
+   "up": 58.3,
+   "avg_fwd": 2.25,
+   "avg_abs_move": 7.68,
+   "next_vol_vs_now": 1.04,
+   "big_move_rate": 32.9,
+   "tail_rate": 11.5,
+   "avg_range": 14.39,
+   "sharpe_fwd": 0.221
+  },
+  "Breakout probability increasing": {
+   "share_of_days": 0.8,
+   "n": 1473,
+   "up": 59.2,
+   "avg_fwd": 2.53,
+   "avg_abs_move": 7.03,
+   "next_vol_vs_now": 0.87,
+   "big_move_rate": 24.2,
+   "tail_rate": 6.4,
+   "avg_range": 13.86,
+   "sharpe_fwd": 0.275
+  },
+  "Bullish but poor risk/reward: no trade": {
+   "share_of_days": 0.0,
+   "n": 11,
+   "up": 36.4,
+   "avg_fwd": -0.04,
+   "avg_abs_move": 2.83,
+   "next_vol_vs_now": 0.55,
+   "big_move_rate": 9.1,
+   "tail_rate": 0.0,
+   "avg_range": 8.56,
+   "sharpe_fwd": -0.009
+  },
+  "Bullish with high confidence": {
+   "share_of_days": 1.6,
+   "n": 2837,
+   "up": 59.2,
+   "avg_fwd": 1.57,
+   "avg_abs_move": 5.14,
+   "next_vol_vs_now": 0.91,
+   "big_move_rate": 28.1,
+   "tail_rate": 9.8,
+   "avg_range": 10.89,
+   "sharpe_fwd": 0.234
+  },
+  "Direction uncertain, range-bound likely": {
+   "share_of_days": 14.3,
+   "n": 25985,
+   "up": 59.0,
+   "avg_fwd": 1.8,
+   "avg_abs_move": 6.3,
+   "next_vol_vs_now": 0.77,
+   "big_move_rate": 22.3,
+   "tail_rate": 6.9,
+   "avg_range": 13.01,
+   "sharpe_fwd": 0.219
+  },
+  "Direction uncertain, volatility likely to expand": {
+   "share_of_days": 29.6,
+   "n": 54029,
+   "up": 57.4,
+   "avg_fwd": 1.26,
+   "avg_abs_move": 5.34,
+   "next_vol_vs_now": 1.17,
+   "big_move_rate": 33.4,
+   "tail_rate": 12.2,
+   "avg_range": 10.47,
+   "sharpe_fwd": 0.173
+  },
+  "No trade: high risk of a large adverse move": {
+   "share_of_days": 12.4,
+   "n": 22598,
+   "up": 57.1,
+   "avg_fwd": 1.46,
+   "avg_abs_move": 5.95,
+   "next_vol_vs_now": 1.05,
+   "big_move_rate": 36.9,
+   "tail_rate": 14.3,
+   "avg_range": 11.89,
+   "sharpe_fwd": 0.176
+  },
+  "No trade: no edge": {
+   "share_of_days": 39.4,
+   "n": 71881,
+   "up": 54.0,
+   "avg_fwd": 0.83,
+   "avg_abs_move": 6.16,
+   "next_vol_vs_now": 0.94,
+   "big_move_rate": 32.4,
+   "tail_rate": 14.3,
+   "avg_range": 12.64,
+   "sharpe_fwd": 0.098
+  },
+  "Premiums expensive vs expected volatility (sell defined-risk premium)": {
+   "share_of_days": 0.1,
+   "n": 144,
+   "up": 72.2,
+   "avg_fwd": 2.6,
+   "avg_abs_move": 6.73,
+   "next_vol_vs_now": 0.91,
+   "big_move_rate": 43.8,
+   "tail_rate": 16.7,
+   "avg_range": 13.06,
+   "sharpe_fwd": 0.284
+  }
+ },
+ "all_days": {
+  "up": 56.3,
+  "avg_fwd": 1.22,
+  "avg_abs_move": 5.93,
+  "big_move_rate": 31.7,
+  "tail_rate": 12.4,
+  "avg_range": 11.97,
+  "next_vol_vs_now": 1.0,
+  "sharpe_fwd": 0.152
+ },
+ "component_skill": {
+  "p_up": {
+   "auc": 0.492,
+   "avg_pred": 57.3,
+   "actual": 56.3,
+   "brier_skill_vs_base": -0.006
+  },
+  "p_tail": {
+   "auc": 0.587,
+   "avg_pred": 12.2,
+   "actual": 12.4,
+   "brier_skill_vs_base": -0.0
+  },
+  "p_touch": {
+   "auc": 0.57,
+   "avg_pred": 37.5,
+   "actual": 36.4,
+   "brier_skill_vs_base": 0.013
+  },
+  "p_big": {
+   "auc": 0.584,
+   "avg_pred": 32.7,
+   "actual": 31.7,
+   "brier_skill_vs_base": 0.019
+  }
+ },
+ "quantile_coverage": {
+  "q5": 3.9,
+  "q25": 24.0,
+  "q50": 52.4,
+  "q75": 79.6,
+  "q95": 96.9
+ },
+ "vol_forecast": {
+  "corr_forecast_vs_realised": 0.545,
+  "corr_naive": 0.503,
+  "mean_abs_err_forecast": 7.24,
+  "mean_abs_err_naive": 8.29
+ },
+ "range_check": {
+  "range_up_median_hit": 57.2,
+  "range_dn_median_hit": 52.8
+ },
+ "economics_nifty": {
+  "Always long Nifty 2015-26": {
+   "CAGR": 10.04,
+   "maxDD": -38.4,
+   "Sharpe": 0.67
+  },
+  "Exposure from verdicts (cut to 0 on bearish/adverse, 0.5 on vol expansion)": {
+   "CAGR": 6.93,
+   "maxDD": -37.9,
+   "Sharpe": 0.58
+  }
+ },
+ "today": {
+  "NEXT50": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -8.4,
+    -2.9,
+    0.8,
+    4.5,
+    10.1
+   ],
+   "typical range (median max up / max down)": [
+    4.0,
+    -3.2
+   ],
+   "vol forecast (annual %)": 19.6,
+   "current vol": 15.8,
+   "P(touch +1 sigma)": 33.9,
+   "P(big adverse move)": 11.8,
+   "P(big move either way)": 36.1,
+   "reliability (Brier skill in this condition)": -0.003,
+   "risk/reward (95%/5%)": 1.21,
+   "quality (median/5% loss)": 0.09,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "APOLLOHOSP": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 58.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.6,
+    -4.1,
+    1.0,
+    6.2,
+    14.7
+   ],
+   "typical range (median max up / max down)": [
+    6.1,
+    -4.7
+   ],
+   "vol forecast (annual %)": 31.3,
+   "current vol": 30.0,
+   "P(touch +1 sigma)": 22.2,
+   "P(big adverse move)": 5.3,
+   "P(big move either way)": 11.8,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.26,
+   "quality (median/5% loss)": 0.09,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "BEL": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), downtrend",
+   "P(up 20d)": 57.8,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.0,
+    -3.8,
+    1.0,
+    6.1,
+    14.2
+   ],
+   "typical range (median max up / max down)": [
+    5.4,
+    -4.0
+   ],
+   "vol forecast (annual %)": 24.5,
+   "current vol": 23.6,
+   "P(touch +1 sigma)": 33.9,
+   "P(big adverse move)": 8.7,
+   "P(big move either way)": 28.7,
+   "reliability (Brier skill in this condition)": -0.003,
+   "risk/reward (95%/5%)": 1.29,
+   "quality (median/5% loss)": 0.09,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "HEROMOTOCO": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), uptrend",
+   "P(up 20d)": 57.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -13.5,
+    -4.8,
+    0.9,
+    7.0,
+    16.8
+   ],
+   "typical range (median max up / max down)": [
+    6.5,
+    -5.1
+   ],
+   "vol forecast (annual %)": 30.6,
+   "current vol": 30.8,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 8.7,
+   "P(big move either way)": 22.8,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.24,
+   "quality (median/5% loss)": 0.07,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "HDFCLIFE": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), downtrend",
+   "P(up 20d)": 57.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -15.9,
+    -5.6,
+    1.2,
+    8.4,
+    21.0
+   ],
+   "typical range (median max up / max down)": [
+    7.4,
+    -5.7
+   ],
+   "vol forecast (annual %)": 31.1,
+   "current vol": 30.1,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 8.5,
+   "P(big move either way)": 25.3,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.33,
+   "quality (median/5% loss)": 0.08,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "BHARTIARTL": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 58.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -9.5,
+    -3.0,
+    1.4,
+    5.9,
+    13.3
+   ],
+   "typical range (median max up / max down)": [
+    5.4,
+    -3.8
+   ],
+   "vol forecast (annual %)": 24.8,
+   "current vol": 23.9,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 8.5,
+   "P(big move either way)": 19.8,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.39,
+   "quality (median/5% loss)": 0.15,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "ADANIENT": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), uptrend",
+   "P(up 20d)": 58.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -14.0,
+    -4.4,
+    1.8,
+    8.3,
+    19.1
+   ],
+   "typical range (median max up / max down)": [
+    7.6,
+    -5.3
+   ],
+   "vol forecast (annual %)": 33.5,
+   "current vol": 30.9,
+   "P(touch +1 sigma)": 31.5,
+   "P(big adverse move)": 8.5,
+   "P(big move either way)": 13.4,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.37,
+   "quality (median/5% loss)": 0.13,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "AXISBANK": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 58.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -12.4,
+    -4.0,
+    1.2,
+    6.6,
+    15.2
+   ],
+   "typical range (median max up / max down)": [
+    6.4,
+    -5.0
+   ],
+   "vol forecast (annual %)": 31.6,
+   "current vol": 31.5,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 17.4,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.22,
+   "quality (median/5% loss)": 0.1,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "HCLTECH": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), uptrend",
+   "P(up 20d)": 57.8,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -14.4,
+    -4.8,
+    1.3,
+    7.9,
+    18.5
+   ],
+   "typical range (median max up / max down)": [
+    6.7,
+    -5.3
+   ],
+   "vol forecast (annual %)": 27.6,
+   "current vol": 20.2,
+   "P(touch +1 sigma)": 35.0,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 36.1,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.29,
+   "quality (median/5% loss)": 0.09,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, volatility likely to expand",
+   "suggested instrument/strategy": "Smaller size; long straddle/strangle only if premiums are cheap"
+  },
+  "BPCL": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), downtrend",
+   "P(up 20d)": 57.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -13.6,
+    -4.6,
+    1.2,
+    7.3,
+    17.7
+   ],
+   "typical range (median max up / max down)": [
+    6.5,
+    -4.9
+   ],
+   "vol forecast (annual %)": 28.1,
+   "current vol": 30.9,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 11.4,
+   "P(big move either way)": 26.7,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.31,
+   "quality (median/5% loss)": 0.09,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "GRASIM": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 57.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -10.2,
+    -3.3,
+    1.2,
+    5.8,
+    13.1
+   ],
+   "typical range (median max up / max down)": [
+    5.2,
+    -3.8
+   ],
+   "vol forecast (annual %)": 23.6,
+   "current vol": 23.4,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 11.4,
+   "P(big move either way)": 31.9,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.29,
+   "quality (median/5% loss)": 0.12,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "EICHERMOT": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 58.7,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.6,
+    -4.2,
+    0.6,
+    5.5,
+    13.3
+   ],
+   "typical range (median max up / max down)": [
+    5.3,
+    -4.6
+   ],
+   "vol forecast (annual %)": 28.6,
+   "current vol": 27.3,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 22.8,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.14,
+   "quality (median/5% loss)": 0.06,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "BRITANNIA": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), downtrend",
+   "P(up 20d)": 72.4,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -12.7,
+    -3.9,
+    1.6,
+    7.3,
+    16.9
+   ],
+   "typical range (median max up / max down)": [
+    6.6,
+    -4.7
+   ],
+   "vol forecast (annual %)": 28.1,
+   "current vol": 32.5,
+   "P(touch +1 sigma)": 39.7,
+   "P(big adverse move)": 8.5,
+   "P(big move either way)": 27.2,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.33,
+   "quality (median/5% loss)": 0.13,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "ASIANPAINT": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), uptrend",
+   "P(up 20d)": 57.8,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.8,
+    -4.2,
+    0.8,
+    6.0,
+    14.7
+   ],
+   "typical range (median max up / max down)": [
+    5.4,
+    -4.4
+   ],
+   "vol forecast (annual %)": 25.1,
+   "current vol": 25.6,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 8.5,
+   "P(big move either way)": 19.8,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.25,
+   "quality (median/5% loss)": 0.07,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "ADANIPORTS": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 59.4,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -10.4,
+    -3.3,
+    1.5,
+    6.4,
+    14.5
+   ],
+   "typical range (median max up / max down)": [
+    5.9,
+    -4.2
+   ],
+   "vol forecast (annual %)": 28.0,
+   "current vol": 28.2,
+   "P(touch +1 sigma)": 26.7,
+   "P(big adverse move)": 3.1,
+   "P(big move either way)": 13.1,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.39,
+   "quality (median/5% loss)": 0.14,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "DRREDDY": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -7.8,
+    -2.2,
+    1.7,
+    5.8,
+    12.1
+   ],
+   "typical range (median max up / max down)": [
+    5.1,
+    -3.2
+   ],
+   "vol forecast (annual %)": 21.8,
+   "current vol": 13.0,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 8.5,
+   "P(big move either way)": 17.4,
+   "reliability (Brier skill in this condition)": 0.002,
+   "risk/reward (95%/5%)": 1.54,
+   "quality (median/5% loss)": 0.22,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, volatility likely to expand",
+   "suggested instrument/strategy": "Smaller size; long straddle/strangle only if premiums are cheap"
+  },
+  "CIPLA": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 57.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -8.6,
+    -3.1,
+    0.6,
+    4.4,
+    10.1
+   ],
+   "typical range (median max up / max down)": [
+    3.8,
+    -3.2
+   ],
+   "vol forecast (annual %)": 17.9,
+   "current vol": 13.7,
+   "P(touch +1 sigma)": 35.0,
+   "P(big adverse move)": 11.8,
+   "P(big move either way)": 37.2,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.17,
+   "quality (median/5% loss)": 0.07,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, volatility likely to expand",
+   "suggested instrument/strategy": "Smaller size; long straddle/strangle only if premiums are cheap"
+  },
+  "COALINDIA": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), downtrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -12.0,
+    -3.8,
+    1.2,
+    6.4,
+    14.5
+   ],
+   "typical range (median max up / max down)": [
+    5.5,
+    -4.3
+   ],
+   "vol forecast (annual %)": 24.5,
+   "current vol": 25.3,
+   "P(touch +1 sigma)": 42.3,
+   "P(big adverse move)": 11.4,
+   "P(big move either way)": 31.9,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.21,
+   "quality (median/5% loss)": 0.1,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "HDFCBANK": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -13.7,
+    -4.6,
+    1.4,
+    7.7,
+    19.0
+   ],
+   "typical range (median max up / max down)": [
+    6.9,
+    -5.2
+   ],
+   "vol forecast (annual %)": 28.9,
+   "current vol": 28.2,
+   "P(touch +1 sigma)": 35.0,
+   "P(big adverse move)": 7.3,
+   "P(big move either way)": 25.3,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.38,
+   "quality (median/5% loss)": 0.1,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "DIVISLAB": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 58.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -12.4,
+    -3.8,
+    2.2,
+    8.6,
+    21.8
+   ],
+   "typical range (median max up / max down)": [
+    7.9,
+    -5.2
+   ],
+   "vol forecast (annual %)": 29.8,
+   "current vol": 36.3,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 8.5,
+   "P(big move either way)": 25.3,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.75,
+   "quality (median/5% loss)": 0.17,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "ULTRACEMCO": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 57.8,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -10.7,
+    -3.5,
+    1.1,
+    6.0,
+    13.7
+   ],
+   "typical range (median max up / max down)": [
+    5.6,
+    -4.2
+   ],
+   "vol forecast (annual %)": 26.9,
+   "current vol": 26.7,
+   "P(touch +1 sigma)": 31.5,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 22.8,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.28,
+   "quality (median/5% loss)": 0.11,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "HINDALCO": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), downtrend",
+   "P(up 20d)": 58.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -12.8,
+    -3.8,
+    1.8,
+    7.8,
+    17.3
+   ],
+   "typical range (median max up / max down)": [
+    6.9,
+    -4.8
+   ],
+   "vol forecast (annual %)": 28.4,
+   "current vol": 27.0,
+   "P(touch +1 sigma)": 44.6,
+   "P(big adverse move)": 11.8,
+   "P(big move either way)": 36.1,
+   "reliability (Brier skill in this condition)": -0.002,
+   "risk/reward (95%/5%)": 1.35,
+   "quality (median/5% loss)": 0.14,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "RELIANCE": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), uptrend",
+   "P(up 20d)": 72.4,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -14.7,
+    -4.9,
+    0.9,
+    6.8,
+    17.8
+   ],
+   "typical range (median max up / max down)": [
+    6.4,
+    -5.5
+   ],
+   "vol forecast (annual %)": 30.7,
+   "current vol": 42.2,
+   "P(touch +1 sigma)": 31.5,
+   "P(big adverse move)": 3.2,
+   "P(big move either way)": 18.2,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.22,
+   "quality (median/5% loss)": 0.06,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "FMCG": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), uptrend",
+   "P(up 20d)": 58.7,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -9.7,
+    -3.5,
+    0.8,
+    5.3,
+    12.6
+   ],
+   "typical range (median max up / max down)": [
+    4.6,
+    -3.6
+   ],
+   "vol forecast (annual %)": 20.9,
+   "current vol": 18.4,
+   "P(touch +1 sigma)": 22.2,
+   "P(big adverse move)": 8.5,
+   "P(big move either way)": 25.3,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.29,
+   "quality (median/5% loss)": 0.08,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "SBILIFE": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), downtrend",
+   "P(up 20d)": 57.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.4,
+    -4.0,
+    0.9,
+    6.1,
+    14.5
+   ],
+   "typical range (median max up / max down)": [
+    5.4,
+    -4.2
+   ],
+   "vol forecast (annual %)": 24.7,
+   "current vol": 23.2,
+   "P(touch +1 sigma)": 25.8,
+   "P(big adverse move)": 8.7,
+   "P(big move either way)": 22.8,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.27,
+   "quality (median/5% loss)": 0.08,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "SBIN": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 57.8,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -12.2,
+    -4.2,
+    0.9,
+    6.1,
+    15.0
+   ],
+   "typical range (median max up / max down)": [
+    5.6,
+    -4.7
+   ],
+   "vol forecast (annual %)": 26.4,
+   "current vol": 25.9,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 25.3,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.23,
+   "quality (median/5% loss)": 0.07,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "PHARMA": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 58.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -6.8,
+    -2.2,
+    1.0,
+    4.4,
+    9.7
+   ],
+   "typical range (median max up / max down)": [
+    3.8,
+    -2.6
+   ],
+   "vol forecast (annual %)": 16.5,
+   "current vol": 14.1,
+   "P(touch +1 sigma)": 31.5,
+   "P(big adverse move)": 11.4,
+   "P(big move either way)": 29.3,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.44,
+   "quality (median/5% loss)": 0.15,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "SHRIRAMFIN": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), downtrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -13.6,
+    -4.4,
+    1.6,
+    7.7,
+    18.3
+   ],
+   "typical range (median max up / max down)": [
+    7.2,
+    -5.2
+   ],
+   "vol forecast (annual %)": 34.0,
+   "current vol": 35.2,
+   "P(touch +1 sigma)": 25.8,
+   "P(big adverse move)": 3.2,
+   "P(big move either way)": 13.1,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.35,
+   "quality (median/5% loss)": 0.12,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "SUNPHARMA": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 57.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -9.3,
+    -3.2,
+    0.8,
+    4.9,
+    11.2
+   ],
+   "typical range (median max up / max down)": [
+    4.3,
+    -3.5
+   ],
+   "vol forecast (annual %)": 20.9,
+   "current vol": 18.8,
+   "P(touch +1 sigma)": 31.5,
+   "P(big adverse move)": 11.0,
+   "P(big move either way)": 27.2,
+   "reliability (Brier skill in this condition)": -0.003,
+   "risk/reward (95%/5%)": 1.21,
+   "quality (median/5% loss)": 0.09,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "IT": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), uptrend",
+   "P(up 20d)": 57.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -13.0,
+    -4.4,
+    1.1,
+    7.1,
+    16.7
+   ],
+   "typical range (median max up / max down)": [
+    6.0,
+    -4.8
+   ],
+   "vol forecast (annual %)": 24.8,
+   "current vol": 19.8,
+   "P(touch +1 sigma)": 39.7,
+   "P(big adverse move)": 11.8,
+   "P(big move either way)": 36.1,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.29,
+   "quality (median/5% loss)": 0.09,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, volatility likely to expand",
+   "suggested instrument/strategy": "Smaller size; long straddle/strangle only if premiums are cheap"
+  },
+  "TATACONSUM": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.8,
+    -3.9,
+    1.2,
+    6.5,
+    15.8
+   ],
+   "typical range (median max up / max down)": [
+    6.0,
+    -4.5
+   ],
+   "vol forecast (annual %)": 27.5,
+   "current vol": 31.0,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 7.3,
+   "P(big move either way)": 13.1,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.34,
+   "quality (median/5% loss)": 0.11,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "TATASTEEL": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), downtrend",
+   "P(up 20d)": 72.4,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -16.7,
+    -4.8,
+    2.0,
+    9.0,
+    20.3
+   ],
+   "typical range (median max up / max down)": [
+    8.5,
+    -6.1
+   ],
+   "vol forecast (annual %)": 37.1,
+   "current vol": 45.1,
+   "P(touch +1 sigma)": 35.0,
+   "P(big adverse move)": 15.3,
+   "P(big move either way)": 31.9,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.22,
+   "quality (median/5% loss)": 0.12,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "BANK": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -10.5,
+    -3.4,
+    1.0,
+    5.5,
+    12.8
+   ],
+   "typical range (median max up / max down)": [
+    5.0,
+    -4.1
+   ],
+   "vol forecast (annual %)": 23.7,
+   "current vol": 22.7,
+   "P(touch +1 sigma)": 42.3,
+   "P(big adverse move)": 11.8,
+   "P(big move either way)": 28.7,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.22,
+   "quality (median/5% loss)": 0.09,
+   "IV30 vs vol forecast (pts)": -5.7,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "TCS": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), uptrend",
+   "P(up 20d)": 58.4,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -15.6,
+    -5.1,
+    1.5,
+    8.7,
+    20.8
+   ],
+   "typical range (median max up / max down)": [
+    7.5,
+    -5.7
+   ],
+   "vol forecast (annual %)": 29.3,
+   "current vol": 23.1,
+   "P(touch +1 sigma)": 42.3,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 31.9,
+   "reliability (Brier skill in this condition)": -0.001,
+   "risk/reward (95%/5%)": 1.33,
+   "quality (median/5% loss)": 0.1,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, volatility likely to expand",
+   "suggested instrument/strategy": "Smaller size; long straddle/strangle only if premiums are cheap"
+  },
+  "TECHM": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.9,
+    -3.6,
+    1.6,
+    7.1,
+    15.4
+   ],
+   "typical range (median max up / max down)": [
+    6.3,
+    -4.7
+   ],
+   "vol forecast (annual %)": 28.0,
+   "current vol": 17.9,
+   "P(touch +1 sigma)": 42.3,
+   "P(big adverse move)": 8.5,
+   "P(big move either way)": 31.9,
+   "reliability (Brier skill in this condition)": -0.001,
+   "risk/reward (95%/5%)": 1.29,
+   "quality (median/5% loss)": 0.13,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, volatility likely to expand",
+   "suggested instrument/strategy": "Smaller size; long straddle/strangle only if premiums are cheap"
+  },
+  "SENSEX": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 57.8,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -8.5,
+    -2.8,
+    0.9,
+    4.7,
+    10.7
+   ],
+   "typical range (median max up / max down)": [
+    4.2,
+    -3.3
+   ],
+   "vol forecast (annual %)": 19.2,
+   "current vol": 16.3,
+   "P(touch +1 sigma)": 33.9,
+   "P(big adverse move)": 11.8,
+   "P(big move either way)": 31.9,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.26,
+   "quality (median/5% loss)": 0.11,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "TITAN": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 58.7,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -12.4,
+    -4.0,
+    1.3,
+    6.7,
+    15.5
+   ],
+   "typical range (median max up / max down)": [
+    6.3,
+    -4.8
+   ],
+   "vol forecast (annual %)": 29.6,
+   "current vol": 32.6,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 25.3,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.25,
+   "quality (median/5% loss)": 0.1,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "TRENT": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 57.8,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -12.7,
+    -4.2,
+    1.2,
+    6.8,
+    16.5
+   ],
+   "typical range (median max up / max down)": [
+    6.3,
+    -5.0
+   ],
+   "vol forecast (annual %)": 30.5,
+   "current vol": 28.7,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 6.3,
+   "P(big move either way)": 25.3,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.3,
+   "quality (median/5% loss)": 0.1,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "NIFTY": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 58.4,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -8.3,
+    -2.8,
+    0.8,
+    4.5,
+    10.2
+   ],
+   "typical range (median max up / max down)": [
+    4.0,
+    -3.2
+   ],
+   "vol forecast (annual %)": 18.7,
+   "current vol": 15.7,
+   "P(touch +1 sigma)": 33.9,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 27.2,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.23,
+   "quality (median/5% loss)": 0.09,
+   "IV30 vs vol forecast (pts)": -1.9,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "POWERGRID": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), downtrend",
+   "P(up 20d)": 57.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -12.4,
+    -4.4,
+    0.7,
+    6.0,
+    14.6
+   ],
+   "typical range (median max up / max down)": [
+    5.4,
+    -4.5
+   ],
+   "vol forecast (annual %)": 25.4,
+   "current vol": 26.7,
+   "P(touch +1 sigma)": 31.5,
+   "P(big adverse move)": 11.4,
+   "P(big move either way)": 22.8,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.18,
+   "quality (median/5% loss)": 0.06,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "AUTO": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 57.8,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.2,
+    -4.0,
+    0.7,
+    5.4,
+    13.0
+   ],
+   "typical range (median max up / max down)": [
+    5.1,
+    -4.3
+   ],
+   "vol forecast (annual %)": 26.2,
+   "current vol": 25.8,
+   "P(touch +1 sigma)": 26.7,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 19.8,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.16,
+   "quality (median/5% loss)": 0.06,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "ONGC": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), downtrend",
+   "P(up 20d)": 58.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.5,
+    -3.7,
+    1.3,
+    6.6,
+    15.2
+   ],
+   "typical range (median max up / max down)": [
+    5.6,
+    -4.1
+   ],
+   "vol forecast (annual %)": 23.2,
+   "current vol": 27.3,
+   "P(touch +1 sigma)": 35.0,
+   "P(big adverse move)": 11.8,
+   "P(big move either way)": 36.1,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.32,
+   "quality (median/5% loss)": 0.11,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "NTPC": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), downtrend",
+   "P(up 20d)": 58.4,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -10.5,
+    -3.5,
+    1.2,
+    6.1,
+    14.0
+   ],
+   "typical range (median max up / max down)": [
+    5.2,
+    -3.7
+   ],
+   "vol forecast (annual %)": 21.7,
+   "current vol": 21.2,
+   "P(touch +1 sigma)": 33.9,
+   "P(big adverse move)": 11.8,
+   "P(big move either way)": 36.1,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.34,
+   "quality (median/5% loss)": 0.12,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "HINDUNILVR": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), downtrend",
+   "P(up 20d)": 57.8,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -12.8,
+    -4.7,
+    0.7,
+    6.3,
+    15.5
+   ],
+   "typical range (median max up / max down)": [
+    5.6,
+    -4.6
+   ],
+   "vol forecast (annual %)": 26.2,
+   "current vol": 24.7,
+   "P(touch +1 sigma)": 35.0,
+   "P(big adverse move)": 11.0,
+   "P(big move either way)": 31.9,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.21,
+   "quality (median/5% loss)": 0.05,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "INFRA": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 57.8,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -8.0,
+    -2.8,
+    0.7,
+    4.3,
+    9.6
+   ],
+   "typical range (median max up / max down)": [
+    3.8,
+    -3.0
+   ],
+   "vol forecast (annual %)": 18.8,
+   "current vol": 16.3,
+   "P(touch +1 sigma)": 31.3,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 27.2,
+   "reliability (Brier skill in this condition)": -0.003,
+   "risk/reward (95%/5%)": 1.21,
+   "quality (median/5% loss)": 0.09,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "ICICIBANK": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.6,
+    -3.6,
+    1.3,
+    6.5,
+    15.3
+   ],
+   "typical range (median max up / max down)": [
+    6.1,
+    -4.6
+   ],
+   "vol forecast (annual %)": 27.9,
+   "current vol": 31.1,
+   "P(touch +1 sigma)": 35.0,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 27.2,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.32,
+   "quality (median/5% loss)": 0.12,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "INDUSINDBK": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -15.6,
+    -5.4,
+    0.8,
+    7.1,
+    17.8
+   ],
+   "typical range (median max up / max down)": [
+    7.5,
+    -6.1
+   ],
+   "vol forecast (annual %)": 39.2,
+   "current vol": 45.7,
+   "P(touch +1 sigma)": 31.3,
+   "P(big adverse move)": 4.5,
+   "P(big move either way)": 13.1,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.14,
+   "quality (median/5% loss)": 0.05,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "PSUBANK": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.3,
+    -3.7,
+    1.1,
+    6.1,
+    14.4
+   ],
+   "typical range (median max up / max down)": [
+    5.7,
+    -4.5
+   ],
+   "vol forecast (annual %)": 26.9,
+   "current vol": 26.3,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 11.4,
+   "P(big move either way)": 27.2,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.27,
+   "quality (median/5% loss)": 0.1,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "INFY": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), downtrend",
+   "P(up 20d)": 57.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -16.9,
+    -5.8,
+    1.2,
+    8.7,
+    21.6
+   ],
+   "typical range (median max up / max down)": [
+    7.3,
+    -5.9
+   ],
+   "vol forecast (annual %)": 28.9,
+   "current vol": 28.1,
+   "P(touch +1 sigma)": 26.7,
+   "P(big adverse move)": 11.8,
+   "P(big move either way)": 37.9,
+   "reliability (Brier skill in this condition)": -0.003,
+   "risk/reward (95%/5%)": 1.28,
+   "quality (median/5% loss)": 0.07,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "ITC": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -13.4,
+    -4.5,
+    1.5,
+    8.0,
+    19.8
+   ],
+   "typical range (median max up / max down)": [
+    6.8,
+    -4.9
+   ],
+   "vol forecast (annual %)": 26.0,
+   "current vol": 21.2,
+   "P(touch +1 sigma)": 39.4,
+   "P(big adverse move)": 3.2,
+   "P(big move either way)": 27.2,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.48,
+   "quality (median/5% loss)": 0.11,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "MEDIA": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 58.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -10.6,
+    -3.5,
+    1.2,
+    6.1,
+    14.2
+   ],
+   "typical range (median max up / max down)": [
+    5.5,
+    -4.2
+   ],
+   "vol forecast (annual %)": 25.6,
+   "current vol": 26.7,
+   "P(touch +1 sigma)": 33.9,
+   "P(big adverse move)": 8.7,
+   "P(big move either way)": 22.8,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.34,
+   "quality (median/5% loss)": 0.11,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "MID100": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -7.8,
+    -2.6,
+    0.9,
+    4.5,
+    9.9
+   ],
+   "typical range (median max up / max down)": [
+    3.9,
+    -3.0
+   ],
+   "vol forecast (annual %)": 18.5,
+   "current vol": 13.6,
+   "P(touch +1 sigma)": 33.9,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 31.9,
+   "reliability (Brier skill in this condition)": -0.003,
+   "risk/reward (95%/5%)": 1.26,
+   "quality (median/5% loss)": 0.11,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, volatility likely to expand",
+   "suggested instrument/strategy": "Smaller size; long straddle/strangle only if premiums are cheap"
+  },
+  "JSWSTEEL": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 57.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.5,
+    -4.0,
+    0.8,
+    5.6,
+    13.2
+   ],
+   "typical range (median max up / max down)": [
+    5.2,
+    -4.4
+   ],
+   "vol forecast (annual %)": 27.1,
+   "current vol": 23.3,
+   "P(touch +1 sigma)": 31.5,
+   "P(big adverse move)": 11.4,
+   "P(big move either way)": 27.2,
+   "reliability (Brier skill in this condition)": -0.003,
+   "risk/reward (95%/5%)": 1.14,
+   "quality (median/5% loss)": 0.07,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "KOTAKBANK": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -10.3,
+    -3.0,
+    1.8,
+    6.9,
+    15.7
+   ],
+   "typical range (median max up / max down)": [
+    6.3,
+    -4.3
+   ],
+   "vol forecast (annual %)": 25.7,
+   "current vol": 24.3,
+   "P(touch +1 sigma)": 42.3,
+   "P(big adverse move)": 11.4,
+   "P(big move either way)": 27.2,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.53,
+   "quality (median/5% loss)": 0.18,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "REALTY": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.0,
+    -3.9,
+    0.8,
+    5.6,
+    13.8
+   ],
+   "typical range (median max up / max down)": [
+    5.3,
+    -4.3
+   ],
+   "vol forecast (annual %)": 27.1,
+   "current vol": 27.1,
+   "P(touch +1 sigma)": 31.5,
+   "P(big adverse move)": 7.3,
+   "P(big move either way)": 25.3,
+   "reliability (Brier skill in this condition)": -0.003,
+   "risk/reward (95%/5%)": 1.26,
+   "quality (median/5% loss)": 0.07,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "LT": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 58.7,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -10.5,
+    -3.7,
+    0.7,
+    5.2,
+    12.5
+   ],
+   "typical range (median max up / max down)": [
+    4.7,
+    -3.9
+   ],
+   "vol forecast (annual %)": 23.1,
+   "current vol": 21.9,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 9.7,
+   "P(big move either way)": 27.2,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.2,
+   "quality (median/5% loss)": 0.07,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "M&M": {
+   "date": "2026-11-23",
+   "regime": "Normal, uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -14.8,
+    -5.3,
+    0.6,
+    6.6,
+    17.5
+   ],
+   "typical range (median max up / max down)": [
+    6.4,
+    -5.7
+   ],
+   "vol forecast (annual %)": 32.7,
+   "current vol": 37.6,
+   "P(touch +1 sigma)": 31.3,
+   "P(big adverse move)": 6.3,
+   "P(big move either way)": 13.1,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.18,
+   "quality (median/5% loss)": 0.04,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "ENERGY": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), downtrend",
+   "P(up 20d)": 58.7,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -8.9,
+    -3.0,
+    1.0,
+    5.0,
+    11.3
+   ],
+   "typical range (median max up / max down)": [
+    4.4,
+    -3.3
+   ],
+   "vol forecast (annual %)": 19.8,
+   "current vol": 19.5,
+   "P(touch +1 sigma)": 32.5,
+   "P(big adverse move)": 11.8,
+   "P(big move either way)": 36.1,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.27,
+   "quality (median/5% loss)": 0.11,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "MARUTI": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), uptrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -16.8,
+    -6.1,
+    0.7,
+    7.8,
+    21.2
+   ],
+   "typical range (median max up / max down)": [
+    7.4,
+    -6.3
+   ],
+   "vol forecast (annual %)": 34.0,
+   "current vol": 35.9,
+   "P(touch +1 sigma)": 35.0,
+   "P(big adverse move)": 6.3,
+   "P(big move either way)": 13.1,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.26,
+   "quality (median/5% loss)": 0.04,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "NESTLEIND": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), downtrend",
+   "P(up 20d)": 59.4,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -12.1,
+    -3.9,
+    1.6,
+    7.4,
+    16.8
+   ],
+   "typical range (median max up / max down)": [
+    6.7,
+    -4.5
+   ],
+   "vol forecast (annual %)": 29.7,
+   "current vol": 27.2,
+   "P(touch +1 sigma)": 31.5,
+   "P(big adverse move)": 6.3,
+   "P(big move either way)": 13.1,
+   "reliability (Brier skill in this condition)": -0.008,
+   "risk/reward (95%/5%)": 1.38,
+   "quality (median/5% loss)": 0.13,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "METAL": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), downtrend",
+   "P(up 20d)": 60.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -11.3,
+    -3.3,
+    1.6,
+    6.7,
+    14.6
+   ],
+   "typical range (median max up / max down)": [
+    6.0,
+    -4.3
+   ],
+   "vol forecast (annual %)": 26.4,
+   "current vol": 24.6,
+   "P(touch +1 sigma)": 42.3,
+   "P(big adverse move)": 11.4,
+   "P(big move either way)": 28.7,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.29,
+   "quality (median/5% loss)": 0.14,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  },
+  "BAJAJFINSV": {
+   "date": "2026-11-23",
+   "regime": "Correction (10-20% off high), uptrend",
+   "P(up 20d)": 59.4,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -10.5,
+    -3.5,
+    1.1,
+    5.9,
+    13.9
+   ],
+   "typical range (median max up / max down)": [
+    5.3,
+    -4.0
+   ],
+   "vol forecast (annual %)": 24.1,
+   "current vol": 23.3,
+   "P(touch +1 sigma)": 35.0,
+   "P(big adverse move)": 8.5,
+   "P(big move either way)": 27.2,
+   "reliability (Brier skill in this condition)": 0.001,
+   "risk/reward (95%/5%)": 1.32,
+   "quality (median/5% loss)": 0.11,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "Direction uncertain, range-bound likely",
+   "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"
+  },
+  "WIPRO": {
+   "date": "2026-11-23",
+   "regime": "Crash (20%+ off high), downtrend",
+   "P(up 20d)": 57.1,
+   "base rate": 57.6,
+   "return 5/25/50/75/95% (20d)": [
+    -16.0,
+    -5.4,
+    1.3,
+    8.5,
+    21.0
+   ],
+   "typical range (median max up / max down)": [
+    7.2,
+    -5.7
+   ],
+   "vol forecast (annual %)": 28.1,
+   "current vol": 26.6,
+   "P(touch +1 sigma)": 33.9,
+   "P(big adverse move)": 11.8,
+   "P(big move either way)": 36.1,
+   "reliability (Brier skill in this condition)": -0.02,
+   "risk/reward (95%/5%)": 1.31,
+   "quality (median/5% loss)": 0.08,
+   "IV30 vs vol forecast (pts)": null,
+   "VERDICT": "No trade: no edge",
+   "suggested instrument/strategy": "Stay flat / hold existing hedged positions"
+  }
+ }
+}

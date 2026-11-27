@@ -1,0 +1,7 @@
+{"id": "H-2026-11-27-17", "registered_at": "before computing", "question": "User: any holding period (90 days ... 3.5 years); is there an option-BUYING setup with >= 85-90% profit probability?",
+ "pricing": "MODEL-PRICED (Black-Scholes, IV = India VIX for NIFTY or 1.15 x 60-day realised vol for stocks / before 2009; r = 6.5%, dividend 1.2%); payoff from the actual index/stock level at expiry. Real long-dated option prices are not in our data (panel has <= 70 days).",
+ "grid": "expiry 90, 120, 150, 180, 190, 195, 215, 255, 365, 500, 750, 1000, 1250 calendar days; strikes 80%, 90%, 100%, 105% of spot (calls) and 100%, 95% (puts); entry every 5th trading day 2006-2024; conditions: all days, VIX>25, Nifty below 200-DMA, Nifty -10% from 52w high",
+ "universe": "NIFTY, BANKNIFTY and the 30 most liquid stocks",
+ "report": "P(payoff > premium at expiry), average return on premium, worst return, number of independent periods (horizon-length blocks)",
+ "stop_rule": "report immediately when any cell reaches >= 85% with >= 5 independent periods",
+ "no_changes_allowed": true}

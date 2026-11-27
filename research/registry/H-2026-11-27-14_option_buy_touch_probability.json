@@ -1,0 +1,16 @@
+{
+ "id": "H-2026-11-27-14",
+ "registered_at": "before computing",
+ "question": "Is >= 90% 'success' possible when BUYING options, at any timeframe, pattern or event (costs ignored)? Under which definition of success?",
+ "data": "real NSE end-of-day option prices incl. daily HIGH/LOW: NIFTY & BANKNIFTY index options, 30 most liquid stock options; 2016-01..2026-11",
+ "entry": "buy ATM CALL and ATM PUT at the day's close; contract = nearest expiry with at least the holding window left (plus 'hold to expiry' variant)",
+ "definitions": {
+  "D1_close_profit": "option close at exit day > entry price (holding 1, 2, 5, 10, 20 sessions, or expiry)",
+  "D2_touch_target": "option daily HIGH reaches entry x (1 + target) at any time within the window; target 5/10/20/30/50/100%",
+  "D3_target_before_stop": "target touched before stop (-30/-50/-70%) is touched; if both on the same day, count as stop (conservative); otherwise exit at window close"
+ },
+ "conditioning": "unconditional, plus every H-11 stock signal (calls), index regimes (VIX > 20/25, after big down day, Nifty above/below 200-DMA, expiry week)",
+ "report": "highest probability reached under each definition with n >= 200 and >= 20 distinct months, and the gross expected return of that exact rule (so a high win rate with negative expectancy is visible)",
+ "no_changes_allowed": true,
+ "amendment_before_any_result": "User request (before any result was seen): split every test by days-to-expiry at entry: FAR = expiry >= 20 calendar days away, NEAR = expiry < 20 days away (theta differs); both reported separately."
+}

@@ -1,0 +1,17 @@
+{
+ "id": "H-2026-11-26-05",
+ "registered_at": "2026-11-26, before computing (Part 4/5 audit)",
+ "type": "validation of displayed card outputs (spec asks for calibrated probabilities and validated market states)",
+ "outputs": [
+  "P(big move 20d) from frozen C3a model (trained <= 2024-06)",
+  "P(drawdown beyond 1.5 sigma 20d) from vol-only logistic (trained <= 2024-06)",
+  "range_bound_flag",
+  "high_adverse_risk_flag"
+ ],
+ "data": "holdout 2024-07-01 to last date with 20-day outcome; pooled 15 indices + 48 stocks (sealed set untouched); NIFTY and BANK reported separately",
+ "calibration_rule": "A probability is labelled CALIBRATED if Brier score < constant-base-rate Brier AND |mean predicted - observed rate| <= 3 percentage points AND no decile with |pred - obs| > 10 pts among deciles with n >= 200; otherwise 'uncalibrated' and the card shows the observed rate per decile instead.",
+ "label_rule": "range_bound_flag VALID if big-move rate when ON is lower than when OFF (bootstrap p < 0.05, day-block); high_adverse_risk_flag VALID if tail rate when ON is higher than when OFF (p < 0.05). Otherwise label withdrawn from the card.",
+ "no_changes_allowed": true,
+ "status": "evaluated 2026-11-26: P(big move) UNCALIBRATED (overstates; pooled 35.9% vs 30.6%); P(tail) calibrated pooled and NIFTY, not BANK; range-bound flag INVALID; adverse-risk flag INVALID (inverse)",
+ "part8_note": "The holdout-observed big-move rates now shown on cards were derived from the consumed holdout: PROVISIONAL, forward check via ledger item big_move_20d."
+}

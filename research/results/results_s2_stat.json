@@ -1,0 +1,271 @@
+{
+ "E1_HMM": {
+  "auc_tail_drawdown_20d_HMM": 0.484,
+  "auc_tail_drawdown_20d_rv20_baseline": 0.47,
+  "auc_direction_20d_HMM": 0.497,
+  "strategy_exposure_1_minus_Phigh": {
+   "CAGR": 7.91,
+   "maxDD": -28.0,
+   "Sharpe": 0.6
+  },
+  "strategy_always_long": {
+   "CAGR": 9.99,
+   "maxDD": -38.4,
+   "Sharpe": 0.66
+  }
+ },
+ "E2_vol_forecast": {
+  "R2_naive_rv20": 0.02,
+  "R2_EWMA": 0.121,
+  "R2_GARCH": -0.0,
+  "corr_vol_vs_next_vol": 0.605,
+  "vol_target_12pct_EWMA": {
+   "CAGR": 7.6,
+   "maxDD": -20.5,
+   "Sharpe": 0.68
+  },
+  "always_long": {
+   "CAGR": 9.99,
+   "maxDD": -38.4,
+   "Sharpe": 0.66
+  }
+ },
+ "E3_VaR99": {
+  "hist": {
+   "breach_rate": 1.57,
+   "expected": 1.0,
+   "kupiec_p": 0.001
+  },
+  "ewma_normal": {
+   "breach_rate": 1.96,
+   "expected": 1.0,
+   "kupiec_p": 0.0
+  },
+  "evt": {
+   "breach_rate": 0.84,
+   "expected": 1.0,
+   "kupiec_p": 0.27
+  }
+ },
+ "E4_quantile_regression": {
+  "q5": {
+   "model_coverage": 4.6,
+   "unconditional_coverage": 1.2,
+   "target": 5.0
+  },
+  "q95": {
+   "model_coverage": 97.2,
+   "unconditional_coverage": 99.1,
+   "target": 95.0
+  }
+ },
+ "E5_trend_survival": {
+  "uptrend": {
+   "spells": 2047,
+   "median_len": 39,
+   "hazard": {
+    "age 0-20d": {
+     "alive": 2047,
+     "end_prob_per_20d": 35.7
+    },
+    "age 20-60d": {
+     "alive": 1317,
+     "end_prob_per_20d": 16.0
+    },
+    "age 60-120d": {
+     "alive": 896,
+     "end_prob_per_20d": 9.6
+    },
+    "age 120-250d": {
+     "alive": 637,
+     "end_prob_per_20d": 7.9
+    },
+    "age 250-500d": {
+     "alive": 311,
+     "end_prob_per_20d": 7.0
+    },
+    "age 500-5000d": {
+     "alive": 37,
+     "end_prob_per_20d": 0.4
+    }
+   }
+  },
+  "downtrend": {
+   "spells": 2045,
+   "median_len": 25,
+   "hazard": {
+    "age 0-20d": {
+     "alive": 2045,
+     "end_prob_per_20d": 45.2
+    },
+    "age 20-60d": {
+     "alive": 1121,
+     "end_prob_per_20d": 23.3
+    },
+    "age 60-120d": {
+     "alive": 599,
+     "end_prob_per_20d": 16.5
+    },
+    "age 120-250d": {
+     "alive": 303,
+     "end_prob_per_20d": 11.7
+    },
+    "age 250-500d": {
+     "alive": 72,
+     "end_prob_per_20d": 7.9
+    },
+    "age 500-5000d": {
+     "alive": 1,
+     "end_prob_per_20d": 0.4
+    }
+   }
+  }
+ },
+ "E6_breadth_divergence": {
+  "Index near 1-yr high, breadth < 50% (divergence)": {
+   "20d": {
+    "up": 65.0,
+    "med": 2.55,
+    "avg_worst_dip": -3.3,
+    "indep": 1.0
+   },
+   "60d": {
+    "up": 35.0,
+    "med": -3.6,
+    "avg_worst_dip": -7.8,
+    "indep": 0.3
+   }
+  },
+  "Index near 1-yr high, breadth >= 65% (confirmed)": {
+   "20d": {
+    "up": 64.2,
+    "med": 1.25,
+    "avg_worst_dip": -3.4,
+    "indep": 82.0
+   },
+   "60d": {
+    "up": 66.3,
+    "med": 3.19,
+    "avg_worst_dip": -5.9,
+    "indep": 27.3
+   }
+  },
+  "All days": {
+   "20d": {
+    "up": 62.7,
+    "med": 1.48,
+    "avg_worst_dip": -3.9,
+    "indep": 291.1
+   },
+   "60d": {
+    "up": 65.8,
+    "med": 3.78,
+    "avg_worst_dip": -6.6,
+    "indep": 96.4
+   }
+  }
+ },
+ "E7_gaps": {
+  "indices": {
+   "up": {
+    "n": 5042,
+    "filled_same_day": 0.9,
+    "filled_within_5d": 28.6,
+    "continued_5d": 59.8
+   },
+   "down": {
+    "n": 4504,
+    "filled_same_day": 2.0,
+    "filled_within_5d": 38.2,
+    "continued_5d": 48.4
+   }
+  },
+  "stocks": {
+   "up": {
+    "n": 2008,
+    "filled_same_day": 46.1,
+    "filled_within_5d": 66.6,
+    "continued_5d": 53.6
+   },
+   "down": {
+    "n": 1950,
+    "filled_same_day": 49.3,
+    "filled_within_5d": 69.8,
+    "continued_5d": 47.0
+   }
+  }
+ },
+ "E8_multi_timeframe": {
+  "Weekly up, daily below 50-DMA (pullback in uptrend)": {
+   "up60": 61.1,
+   "med60": 3.5,
+   "avg_worst_dip60": -9.7,
+   "obs": 45521
+  },
+  "Weekly down, daily above 50-DMA (rally in downtrend)": {
+   "up60": 58.4,
+   "med60": 3.26,
+   "avg_worst_dip60": -11.1,
+   "obs": 29347
+  },
+  "All": {
+   "up60": 61.0,
+   "med60": 3.79,
+   "avg_worst_dip60": -10.0,
+   "obs": 352653
+  }
+ },
+ "E9_when_not_to_trade": {
+  "entries": 5229,
+  "by_efficiency_ratio_quintile": {
+   "lowest ER (choppy)": {
+    "trades": 1127,
+    "win": 35.5,
+    "avg": 2.52
+   },
+   "2": {
+    "trades": 1068,
+    "win": 35.1,
+    "avg": 2.48
+   },
+   "3": {
+    "trades": 1027,
+    "win": 33.1,
+    "avg": 2.93
+   },
+   "4": {
+    "trades": 1018,
+    "win": 33.2,
+    "avg": 2.65
+   },
+   "highest ER (clean trend)": {
+    "trades": 989,
+    "win": 33.4,
+    "avg": 2.11
+   }
+  },
+  "chosen_threshold_on_2005_14": 0.019,
+  "OOS_all_entries": {
+   "n": 2756,
+   "win": 32.5,
+   "avg": 1.73
+  },
+  "OOS_skip_low_ER": {
+   "n": 2433,
+   "win": 32.3,
+   "avg": 1.78
+  },
+  "OOS_skipped": {
+   "n": 323,
+   "avg": 1.4
+  }
+ },
+ "E10_change_point": {
+  "alarms": 42,
+  "next20d_vol_after_alarm": 34.3,
+  "next20d_vol_all_days": 17.5,
+  "worst_dip_20d_after_alarm": -8.5,
+  "worst_dip_20d_all": -3.9,
+  "up20_after_alarm": 59.5
+ }
+}

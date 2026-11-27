@@ -1,0 +1,396 @@
+{
+ "protocol": "validation_protocol.json",
+ "sealed_instruments": 53,
+ "C1_grid_validation_median_calmar": {
+  "ATR2_VT10": 0.851,
+  "ATR2_VT14": 0.528,
+  "ATR2_VT18": 0.424,
+  "ATR2.5_VT10": 0.841,
+  "ATR2.5_VT14": 0.566,
+  "ATR2.5_VT18": 0.431,
+  "ATR3_VT10": 0.774,
+  "ATR3_VT14": 0.492,
+  "ATR3_VT18": 0.421,
+  "ATR3.5_VT10": 0.6,
+  "ATR3.5_VT14": 0.382,
+  "ATR3.5_VT18": 0.305,
+  "ATR4_VT10": 0.517,
+  "ATR4_VT14": 0.308,
+  "ATR4_VT18": 0.291
+ },
+ "C1_chosen": "ATR 2 x vol target 10%",
+ "C1_final_A_orig_2021_26": {
+  "instruments": 63,
+  "median_dd_cut": 74.8,
+  "median_return_retained": 50.0,
+  "mean_calmar_diff": 0.53,
+  "calmar_ci95": [
+   0.434,
+   0.629
+  ],
+  "p": 0.0,
+  "gate_pass": false
+ },
+ "C1_final_B_SEALED_full": {
+  "instruments": 53,
+  "median_dd_cut": 86.3,
+  "median_return_retained": 54.9,
+  "mean_calmar_diff": 0.644,
+  "calmar_ci95": [
+   0.545,
+   0.741
+  ],
+  "p": 0.0,
+  "gate_pass": false
+ },
+ "C1_final_B_SEALED_2021_26": {
+  "instruments": 53,
+  "median_dd_cut": 78.2,
+  "median_return_retained": 43.0,
+  "mean_calmar_diff": 0.388,
+  "calmar_ci95": [
+   0.316,
+   0.46
+  ],
+  "p": 0.0,
+  "gate_pass": false
+ },
+ "C1_robustness_sealed_grid": {
+  "ATR2_VT14": {
+   "dd_cut": 76.1,
+   "retained": 59.9
+  },
+  "ATR3_VT10": {
+   "dd_cut": 82.2,
+   "retained": 57.7
+  },
+  "ATR3_VT14": {
+   "dd_cut": 71.8,
+   "retained": 64.3
+  },
+  "ATR3_VT18": {
+   "dd_cut": 63.7,
+   "retained": 70.9
+  },
+  "ATR4_VT14": {
+   "dd_cut": 65.4,
+   "retained": 67.2
+  }
+ },
+ "C1_deflated_sharpe_sealed_EW": 1.0,
+ "C2_final_A_orig_2021_26": {
+  "instruments": 63,
+  "share_instruments_better": 88.9,
+  "mean_err_reduction_volpts": 0.885,
+  "ci95": [
+   0.553,
+   1.229
+  ],
+  "p": 0.0,
+  "gate_pass": true
+ },
+ "C2_final_B_SEALED_2021_26": {
+  "instruments": 53,
+  "share_instruments_better": 90.6,
+  "mean_err_reduction_volpts": 1.217,
+  "ci95": [
+   0.906,
+   1.626
+  ],
+  "p": 0.0,
+  "gate_pass": true
+ },
+ "C3_tail_drawdown": {
+  "nested_cv_auc_mean": 0.6278,
+  "nested_cv_auc_folds": [
+   0.6487,
+   0.5993,
+   0.5983,
+   0.6122,
+   0.6805
+  ],
+  "chosen_hyperparameters": "(3, 0.06)",
+  "final_A_orig_2021_26": {
+   "rows": 90783,
+   "auc": 0.5906,
+   "auc_ci95": [
+    0.5488,
+    0.6272
+   ],
+   "baseline_vol_only_auc": 0.5627,
+   "improvement": 0.028,
+   "improvement_ci95": [
+    -0.0103,
+    0.0633
+   ],
+   "p_improvement": 0.08333333333333333,
+   "p_auc_above": 0.03,
+   "by_regime": {
+    "Nifty uptrend": 0.5913,
+    "Nifty downtrend": 0.5979,
+    "VIX<15": 0.5714,
+    "VIX>=15": 0.6108
+   },
+   "gate_pass": false
+  },
+  "final_B_SEALED_2021_26": {
+   "rows": 76373,
+   "auc": 0.6058,
+   "auc_ci95": [
+    0.5717,
+    0.6411
+   ],
+   "baseline_vol_only_auc": 0.5838,
+   "improvement": 0.022,
+   "improvement_ci95": [
+    -0.0122,
+    0.0552
+   ],
+   "p_improvement": 0.1,
+   "p_auc_above": 0.0,
+   "by_regime": {
+    "Nifty uptrend": 0.5969,
+    "Nifty downtrend": 0.6337,
+    "VIX<15": 0.597,
+    "VIX>=15": 0.6158
+   },
+   "gate_pass": false
+  }
+ },
+ "C3_big_move": {
+  "nested_cv_auc_mean": 0.609,
+  "nested_cv_auc_folds": [
+   0.6325,
+   0.6071,
+   0.5973,
+   0.5965,
+   0.6115
+  ],
+  "chosen_hyperparameters": "(3, 0.03)",
+  "final_A_orig_2021_26": {
+   "rows": 90783,
+   "auc": 0.5819,
+   "auc_ci95": [
+    0.559,
+    0.6093
+   ],
+   "baseline_vol_only_auc": 0.5488,
+   "improvement": 0.0331,
+   "improvement_ci95": [
+    0.016,
+    0.0511
+   ],
+   "p_improvement": 0.0,
+   "p_auc_above": 0.0,
+   "by_regime": {
+    "Nifty uptrend": 0.5854,
+    "Nifty downtrend": 0.59,
+    "VIX<15": 0.5818,
+    "VIX>=15": 0.5645
+   },
+   "gate_pass": true
+  },
+  "final_B_SEALED_2021_26": {
+   "rows": 76373,
+   "auc": 0.5726,
+   "auc_ci95": [
+    0.5461,
+    0.5985
+   ],
+   "baseline_vol_only_auc": 0.5532,
+   "improvement": 0.0195,
+   "improvement_ci95": [
+    0.001,
+    0.0377
+   ],
+   "p_improvement": 0.02,
+   "p_auc_above": 0.06,
+   "by_regime": {
+    "Nifty uptrend": 0.5654,
+    "Nifty downtrend": 0.5998,
+    "VIX<15": 0.5729,
+    "VIX>=15": 0.5614
+   },
+   "gate_pass": true
+  }
+ },
+ "C4_direction_beat_drift": {
+  "nested_cv_auc_mean": 0.6046,
+  "nested_cv_auc_folds": [
+   0.8362,
+   0.5652,
+   0.5255,
+   0.5444,
+   0.5517
+  ],
+  "chosen_hyperparameters": "(4, 0.06)",
+  "final_A_orig_2021_26": {
+   "rows": 90783,
+   "auc": 0.5299,
+   "auc_ci95": [
+    0.5096,
+    0.5525
+   ],
+   "baseline_vol_only_auc": 0.4858,
+   "improvement": 0.0441,
+   "improvement_ci95": [
+    0.0077,
+    0.0762
+   ],
+   "p_improvement": 0.01,
+   "p_auc_above": 0.22,
+   "by_regime": {
+    "Nifty uptrend": 0.516,
+    "Nifty downtrend": 0.5546,
+    "VIX<15": 0.515,
+    "VIX>=15": 0.5503
+   },
+   "gate_pass": false
+  },
+  "final_B_SEALED_2021_26": {
+   "rows": 76373,
+   "auc": 0.5297,
+   "auc_ci95": [
+    0.5028,
+    0.5527
+   ],
+   "baseline_vol_only_auc": 0.4852,
+   "improvement": 0.0445,
+   "improvement_ci95": [
+    0.0065,
+    0.0831
+   ],
+   "p_improvement": 0.013333333333333334,
+   "p_auc_above": 0.23,
+   "by_regime": {
+    "Nifty uptrend": 0.5144,
+    "Nifty downtrend": 0.5749,
+    "VIX<15": 0.5177,
+    "VIX>=15": 0.5466
+   },
+   "gate_pass": false
+  }
+ },
+ "C5_final_A_orig_2021_26": {
+  "instruments": 63,
+  "median_sharpe_diff": -0.135,
+  "EW_sharpe_diff_ci95": [
+   -0.365,
+   0.637
+  ],
+  "p": 0.284,
+  "deflated_sharpe": 0.985,
+  "gate_pass": false
+ },
+ "C5_final_B_SEALED_full": {
+  "instruments": 53,
+  "median_sharpe_diff": 0.06,
+  "EW_sharpe_diff_ci95": [
+   0.143,
+   0.973
+  ],
+  "p": 0.002,
+  "deflated_sharpe": 1.0,
+  "gate_pass": true
+ },
+ "C5_final_B_SEALED_2021_26": {
+  "instruments": 53,
+  "median_sharpe_diff": -0.114,
+  "EW_sharpe_diff_ci95": [
+   -0.257,
+   0.752
+  ],
+  "p": 0.134,
+  "deflated_sharpe": 0.981,
+  "gate_pass": false
+ },
+ "C6_momentum_SEALED": {
+  "months": 250,
+  "avg_monthly_excess": -0.019,
+  "ci95": [
+   -0.67,
+   0.753
+  ],
+  "p": 0.528,
+  "since_2021": -0.494,
+  "gate_pass": false
+ },
+ "C7_options": "INCONCLUSIVE by protocol: no out-of-universe option history; forward paper period required",
+ "multiple_testing": {
+  "C1_final_A_orig_2021_26": {
+   "p": 0.0,
+   "BH_significant": true,
+   "Bonferroni_significant": true
+  },
+  "C1_final_B_SEALED_full": {
+   "p": 0.0,
+   "BH_significant": true,
+   "Bonferroni_significant": true
+  },
+  "C1_final_B_SEALED_2021_26": {
+   "p": 0.0,
+   "BH_significant": true,
+   "Bonferroni_significant": true
+  },
+  "C2_final_A_orig_2021_26": {
+   "p": 0.0,
+   "BH_significant": true,
+   "Bonferroni_significant": true
+  },
+  "C2_final_B_SEALED_2021_26": {
+   "p": 0.0,
+   "BH_significant": true,
+   "Bonferroni_significant": true
+  },
+  "C3_big_move | final_A_orig_2021_26": {
+   "p": 0.0,
+   "BH_significant": true,
+   "Bonferroni_significant": true
+  },
+  "C5_final_B_SEALED_full": {
+   "p": 0.002,
+   "BH_significant": true,
+   "Bonferroni_significant": true
+  },
+  "C3_big_move | final_B_SEALED_2021_26": {
+   "p": 0.02,
+   "BH_significant": true,
+   "Bonferroni_significant": false
+  },
+  "C3_tail_drawdown | final_A_orig_2021_26": {
+   "p": 0.0833,
+   "BH_significant": false,
+   "Bonferroni_significant": false
+  },
+  "C3_tail_drawdown | final_B_SEALED_2021_26": {
+   "p": 0.1,
+   "BH_significant": false,
+   "Bonferroni_significant": false
+  },
+  "C5_final_B_SEALED_2021_26": {
+   "p": 0.134,
+   "BH_significant": false,
+   "Bonferroni_significant": false
+  },
+  "C4_direction_beat_drift | final_A_orig_2021_26": {
+   "p": 0.22,
+   "BH_significant": false,
+   "Bonferroni_significant": false
+  },
+  "C4_direction_beat_drift | final_B_SEALED_2021_26": {
+   "p": 0.23,
+   "BH_significant": false,
+   "Bonferroni_significant": false
+  },
+  "C5_final_A_orig_2021_26": {
+   "p": 0.284,
+   "BH_significant": false,
+   "Bonferroni_significant": false
+  },
+  "C6_momentum_SEALED": {
+   "p": 0.528,
+   "BH_significant": false,
+   "Bonferroni_significant": false
+  }
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "full": {
+  "trades": 256,
+  "ev_pos_n": 212,
+  "ev_pos_mean_ret_pct": 5.5,
+  "ev_pos_ci95_pct": [
+   -4.8,
+   16.0
+  ],
+  "ev_pos_p": 0.1494,
+  "ev_neg_n": 44,
+  "ev_neg_mean_ret_pct": 40.0,
+  "rank_corr_pred_ev_vs_ret": -0.175,
+  "pred_pop_mean": 48.2,
+  "actual_win_rate": 45.3,
+  "brier": 0.2632,
+  "brier_constant": 0.2478,
+  "by_underlying": {
+   "BANKNIFTY": {
+    "n": 127,
+    "ev_pos_n": 105,
+    "ev_pos_mean_ret_pct": 6.3,
+    "ev_neg_mean_ret_pct": 59.2
+   },
+   "NIFTY": {
+    "n": 129,
+    "ev_pos_n": 107,
+    "ev_pos_mean_ret_pct": 4.8,
+    "ev_neg_mean_ret_pct": 20.8
+   }
+  }
+ },
+ "development": {
+  "trades": 202,
+  "ev_pos_n": 165,
+  "ev_pos_mean_ret_pct": 1.5,
+  "ev_pos_ci95_pct": [
+   -8.5,
+   11.8
+  ],
+  "ev_pos_p": 0.398,
+  "ev_neg_n": 37,
+  "ev_neg_mean_ret_pct": 38.5,
+  "rank_corr_pred_ev_vs_ret": -0.253,
+  "pred_pop_mean": 47.4,
+  "actual_win_rate": 46.5,
+  "brier": 0.2672,
+  "brier_constant": 0.2488,
+  "by_underlying": {
+   "BANKNIFTY": {
+    "n": 101,
+    "ev_pos_n": 82,
+    "ev_pos_mean_ret_pct": 2.6,
+    "ev_neg_mean_ret_pct": 56.2
+   },
+   "NIFTY": {
+    "n": 101,
+    "ev_pos_n": 83,
+    "ev_pos_mean_ret_pct": 0.3,
+    "ev_neg_mean_ret_pct": 19.9
+   }
+  }
+ },
+ "holdout": {
+  "trades": 54,
+  "ev_pos_n": 47,
+  "ev_pos_mean_ret_pct": 19.9,
+  "ev_pos_ci95_pct": [
+   -4.0,
+   46.2
+  ],
+  "ev_pos_p": 0.051,
+  "ev_neg_n": 7,
+  "ev_neg_mean_ret_pct": 47.7,
+  "rank_corr_pred_ev_vs_ret": 0.047,
+  "pred_pop_mean": 51.5,
+  "actual_win_rate": 40.7,
+  "brier": 0.2482,
+  "brier_constant": 0.2414,
+  "by_underlying": {
+   "BANKNIFTY": {
+    "n": 26,
+    "ev_pos_n": 23,
+    "ev_pos_mean_ret_pct": 19.3,
+    "ev_neg_mean_ret_pct": 78.3
+   },
+   "NIFTY": {
+    "n": 28,
+    "ev_pos_n": 24,
+    "ev_pos_mean_ret_pct": 20.4,
+    "ev_neg_mean_ret_pct": 24.8
+   }
+  }
+ },
+ "verdict": "FAILED",
+ "pop_calibrated": false
+}

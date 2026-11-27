@@ -1,0 +1,77 @@
+{
+ "id": "H-2026-11-26-04",
+ "registered_at": "2026-11-26, before computing any regime-conditional statistic",
+ "type": "new hypotheses (Part 6): strategy performance conditional on market regime",
+ "regimes_causal_at_entry": {
+  "fc": "C2 20-day vol forecast, model refit yearly on data ending 30 days before the year (as in H-03)",
+  "iv": "IV30 at entry (research/results/s3_volmetrics_*.csv)",
+  "R1_high_move_cheap_iv": "fc percentile (own trailing 750 days) >= 0.60 AND iv < fc",
+  "R2_low_move_rich_iv": "fc percentile <= 0.40 AND iv > fc + 2 vol pts",
+  "R3_bullish_ok_risk": "close > 200-DMA x 1.02 AND 12m return > 0 AND close > 50-DMA AND NOT high-tail",
+  "R4_bearish_ok_risk": "close < 200-DMA x 0.98 AND 12m return < 0 AND close < 50-DMA AND NOT high-tail",
+  "R5_range_bound": "fc percentile <= 0.50 AND 20-day efficiency ratio <= 0.30",
+  "R6_uncertain_rising_vol": "NOT R3-trend AND NOT R4-trend AND (rv5/rv20 >= 1.2 OR CUSUM alarm in last 60 days)",
+  "R7_high_tail": "rv20 in top quintile of own trailing 1260 days OR CUSUM alarm in last 60 days",
+  "R8_poor_liquidity": "UNTESTABLE historically (no bid/ask history) - enforced live by spread gate only"
+ },
+ "pairs": {
+  "R1": [
+   "Long straddle (ATM)",
+   "Long strangle (25d)",
+   "Bull call spread (ATM / +gap)",
+   "Bear put spread (ATM / -gap)"
+  ],
+  "R2": [
+   "Bull put credit spread (25d / -gap)",
+   "Bear call credit spread (25d / +gap)",
+   "Iron condor (16d short / +-gap wings)",
+   "Iron butterfly (ATM short / +-gap wings)"
+  ],
+  "R3": [
+   "Bull call spread (ATM / +gap)",
+   "Long ATM call"
+  ],
+  "R4": [
+   "Bear put spread (ATM / -gap)",
+   "Long ATM put"
+  ],
+  "R5": [
+   "Iron condor (16d short / +-gap wings)",
+   "Iron butterfly (ATM short / +-gap wings)",
+   "Long call butterfly (ATM +-gap)"
+  ],
+  "R6": [
+   "Long straddle (ATM)",
+   "Long strangle (25d)"
+  ],
+  "R7": "reduce-exposure hypothesis: short-volatility structures (short strangle, short straddle, iron condor, iron butterfly, credit spreads) earn LESS inside R7 than outside; long-volatility structures are not worse inside R7"
+ },
+ "instruments": [
+  "NIFTY monthly",
+  "BANKNIFTY monthly",
+  "NIFTY weekly (2019+)"
+ ],
+ "futures": {
+  "F3": "long index futures only in R3, vol-targeted 14%, 3xATR trailing stop",
+  "F4": "short index futures only in R4, same sizing/stop",
+  "F7": "always-long futures with exposure halved in R7 vs always-long"
+ },
+ "statistic": "per-trade return on capital (P&L / capital incl. 12% notional margin for naked shorts) after realistic costs; also flat Rs200 check",
+ "split": "development <= 2024-06-30; holdout >= 2024-07-01",
+ "pass_rule": "A pair PASSES only if (1) development regime mean > 0 with bootstrap p significant after Benjamini-Hochberg (q = 0.05) across all option pairs, (2) development lift (regime mean - out-of-regime mean) > 0 with p < 0.10, (3) holdout regime mean > 0 with n >= 5 and also > 0 under flat Rs200. Dev pass with holdout n < 5 -> INSUFFICIENT DATA (D). R7 passes if short-vol lift < 0 (p < 0.10 dev) and same sign in holdout. Futures pass: dev Sharpe > 0 with block-bootstrap p < 0.05 and holdout Sharpe > 0, and for F7 Calmar improves in both periods.",
+ "risk_reporting_required": [
+  "worst trade / capital",
+  "CVaR 5%",
+  "max drawdown",
+  "sellers: worst loss in multiples of credit, share of profits erased by worst 5% trades, P&L when IV rose > 3 pts, margin",
+  "buyers: share of trades directionally right but losing, losers with IV contraction, P&L when |move| < 0.5 sigma (theta)",
+  "futures: worst day, overnight gap days > 2 sigma, max leverage"
+ ],
+ "no_changes_allowed": true,
+ "deviations_declared_before_final_verdicts": [
+  "Capital field from s3_options.capital_of has a 1-point floor, producing absurd return-on-capital for some credit structures (e.g. +756% means). Return on capital now uses capital floored at 1% of underlying, AND a second metric (P&L as % of underlying notional) must also pass. Both changes only make passing harder.",
+  "Minimum 10 development trades in-regime for a significance test (n=3 produced p=0).",
+  "Futures Sharpe computed on returns in excess of the 6% cash yield (first run wrongly included cash yield in Sharpe)."
+ ],
+ "status": "evaluated 2026-11-26: options 0/51 passed; R7 reduce-exposure hypothesis failed for short-vol on all 3; futures: BANKNIFTY F7 passed, other 5 failed"
+}

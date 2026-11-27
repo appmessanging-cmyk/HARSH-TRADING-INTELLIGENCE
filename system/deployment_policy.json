@@ -1,0 +1,14 @@
+{
+ "_rule": "Only forward-ledger evidence (forecasts recorded before their outcomes, from 2026-11-26 on) can promote a component. The Jul-2024..Nov-2026 holdout and the 53-instrument sealed set are CONSUMED and may not be used to select or promote anything. Promotion path: research -> paper (shown) -> forward-validated -> live-eligible (still requires the user's explicit approval). Multiple-testing: all promotion tests evaluated in one review are BH-corrected at q=0.05.",
+ "components": {
+  "vol_forecast_C2": {"current_status": "validated (sealed C2) / paper", "metric_key": "vol_20d", "min_forward_n": 60, "promotion_rule": "MAE improvement vs naive rv20 > 0 with bootstrap p < 0.05 and QLIKE_model < QLIKE_naive"},
+  "big_move_probability": {"current_status": "paper; raw uncalibrated, holdout recalibration PROVISIONAL", "metric_key": "big_move_calibrated", "min_forward_n": 120, "promotion_rule": "Brier skill > 0 vs constant 30.6% with observed rate inside the 95% CI of mean prediction"},
+  "tail_probability": {"current_status": "paper; calibrated on consumed holdout (pooled/NIFTY)", "metric_key": "tail", "min_forward_n": 120, "promotion_rule": "Brier skill >= 0 and |mean pred - observed| <= 3 pts"},
+  "range_20d_bands": {"current_status": "paper; gate failed marginally", "metric_key": "range_20d", "min_forward_n": 120, "promotion_rule": "q05 coverage CI includes 5% and q95 coverage CI includes 95%"},
+  "evt_var99": {"current_status": "paper", "metric_key": "evt_var99", "min_forward_n": 250, "promotion_rule": "Kupiec test p > 0.05"},
+  "opportunity_score_S1": {"current_status": "PROVISIONAL (holdout consumed)", "metric_key": "shadow_candidates", "min_forward_n": 100, "promotion_rule": "forward Spearman(S1 quintile, shadow net P&L) > 0 with p < 0.05 after BH"},
+  "banknifty_monthly_long_straddle": {"current_status": "Category B, paper", "metric_key": "shadow_candidates", "min_forward_n": 12, "promotion_rule": "forward mean net P&L > 0 after realistic costs AND flat Rs200, worst trade <= premium; plus >= 12 monthly cycles"},
+  "banknifty_F7_futures": {"current_status": "Category B, paper", "metric_key": "none_yet", "min_forward_n": 250, "promotion_rule": "forward Calmar above always-long over >= 12 months"},
+  "H-2026-11-26-02_weekly_straddle": {"current_status": "registered forward test", "metric_key": "shadow_candidates", "min_forward_n": 25, "promotion_rule": "as registered"}
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "selective_accuracy": {
+  "top 100%": 53.8,
+  "top 50%": 54.9,
+  "top 20%": 56.3,
+  "top 10%": 57.4,
+  "top 5%": 58.9
+ },
+ "months": 178,
+ "avg_top10": 1.57,
+ "avg_all": 1.44,
+ "avg_bottom10": 1.01,
+ "top10_beats_all_pct": 52.8,
+ "top_minus_bottom": 0.56,
+ "tstat": 1.57
+}

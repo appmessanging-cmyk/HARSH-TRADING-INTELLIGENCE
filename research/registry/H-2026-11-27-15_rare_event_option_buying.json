@@ -1,0 +1,7 @@
+{"id": "H-2026-11-27-15", "registered_at": "before computing", "question": "Do rare events (once a year to once in 5-10 years) give large option-buying payoffs (2x-5x) often enough?",
+ "events": ["VIX first close above 30 (after 60 days below)", "VIX first close above 25", "VIX at a 2-year low (<= 2nd percentile of trailing 500 days)", "Nifty 20-day realised vol at a 2-year low (compression)",
+            "Nifty -3% day (first in 30 days)", "Nifty -5% over 5 days", "Nifty new 52-week high after >= 60 days without one", "day before Union Budget / election result", "stock -8% single day (stocks only)"],
+ "trades": "ATM CALL, ATM PUT and straddle (CE+PE average) bought at the event-day close; FAR (>=20d) and NEAR (<20d) expiries; windows 5/10/20 sessions and to expiry",
+ "metrics": "per-event outcome list; P(option reached 2x/3x/5x at any time); close-to-close result; events per year",
+ "honesty_rule": "events are few; results are case studies, not validated rules; anything promising becomes a forward-ledger watch item",
+ "no_changes_allowed": true}

@@ -1,0 +1,61 @@
+trigger,thr,strategy,und,n,win,profitable,avg,avg_dev,avg_rec,years_pos
+own move,0.008,call,BANKNIFTY,189,31.7,32.8,-0.58,0.32,-4.29,5/11
+own move,0.008,call,NIFTY,165,46.7,46.7,8.0,7.27,10.91,10/11
+own move,0.008,call,STOCKS (30),5025,31.5,37.0,1.09,1.94,-1.93,7/11
+own move,0.008,put_sell,BANKNIFTY,279,76.3,78.9,4.24,4.83,1.76,8/11
+own move,0.008,put_sell,NIFTY,233,83.3,84.1,8.06,8.92,4.68,9/11
+own move,0.008,put_sell,STOCKS (30),7229,71.6,73.7,1.15,2.23,-2.85,6/11
+own move,0.01,call,BANKNIFTY,169,33.1,34.3,0.36,1.74,-5.58,4/11
+own move,0.01,call,NIFTY,141,43.3,43.3,5.96,6.02,5.71,9/11
+own move,0.01,call,STOCKS (30),4756,31.5,37.0,1.14,2.09,-2.32,7/11
+own move,0.01,put_sell,BANKNIFTY,238,78.2,80.3,5.16,5.03,5.73,10/11
+own move,0.01,put_sell,NIFTY,181,81.8,83.4,7.63,8.51,4.0,10/11
+own move,0.01,put_sell,STOCKS (30),6640,72.4,74.4,1.59,2.6,-2.24,7/11
+own move,0.015,call,BANKNIFTY,114,33.3,34.2,0.36,1.94,-6.61,5/11
+own move,0.015,call,NIFTY,79,45.6,48.1,8.16,9.19,4.13,8/11
+own move,0.015,call,STOCKS (30),3945,31.8,37.6,1.4,2.16,-1.55,8/11
+own move,0.015,put_sell,BANKNIFTY,148,77.0,78.4,3.57,5.56,-6.72,8/11
+own move,0.015,put_sell,NIFTY,89,83.1,84.3,7.33,8.63,2.22,10/11
+own move,0.015,put_sell,STOCKS (30),5165,73.8,75.6,2.38,3.26,-1.17,8/11
+own move,0.02,call,BANKNIFTY,76,31.6,31.6,-1.05,0.0,-6.15,3/11
+own move,0.02,call,NIFTY,33,45.5,45.5,7.27,6.67,10.0,6/10
+own move,0.02,call,STOCKS (30),3086,32.8,38.4,1.86,2.7,-1.65,8/11
+own move,0.02,put_sell,BANKNIFTY,92,71.7,72.8,0.38,3.15,-16.47,6/11
+own move,0.02,put_sell,NIFTY,36,72.2,72.2,-2.22,-1.33,-6.67,3/10
+own move,0.02,put_sell,STOCKS (30),3818,74.3,76.2,2.93,3.88,-1.21,9/11
+own move,0.03,call,BANKNIFTY,32,31.2,31.2,-1.25,-1.38,0.0,4/11
+own move,0.03,call,NIFTY,12,33.3,33.3,0.0,4.0,-20.0,3/8
+own move,0.03,call,STOCKS (30),1736,33.1,38.5,1.92,2.14,0.82,8/11
+own move,0.03,put_sell,BANKNIFTY,38,57.9,60.5,-8.32,-8.12,-10.64,4/11
+own move,0.03,put_sell,NIFTY,14,64.3,64.3,-8.57,0.0,-60.0,4/8
+own move,0.03,put_sell,STOCKS (30),2003,75.1,76.7,3.53,4.72,-2.66,7/11
+Nifty move,0.008,call,BANKNIFTY,165,35.2,35.8,1.4,1.9,-0.57,6/11
+Nifty move,0.008,call,NIFTY,165,46.7,46.7,8.0,7.27,10.91,10/11
+Nifty move,0.008,call,STOCKS (30),3950,35.9,41.3,3.79,4.26,1.98,9/11
+Nifty move,0.008,put_sell,BANKNIFTY,232,78.9,80.6,5.95,6.25,4.74,9/11
+Nifty move,0.008,put_sell,NIFTY,233,83.3,84.1,8.06,8.92,4.68,9/11
+Nifty move,0.008,put_sell,STOCKS (30),5240,75.6,77.3,3.8,4.47,0.95,10/11
+Nifty move,0.01,call,BANKNIFTY,141,34.8,35.5,1.22,1.86,-1.38,5/11
+Nifty move,0.01,call,NIFTY,141,43.3,43.3,5.96,6.02,5.71,9/11
+Nifty move,0.01,call,STOCKS (30),3306,36.0,41.6,3.97,4.35,2.52,9/11
+Nifty move,0.01,put_sell,BANKNIFTY,181,75.7,77.3,2.97,2.5,4.92,9/11
+Nifty move,0.01,put_sell,NIFTY,181,81.8,83.4,7.63,8.51,4.0,10/11
+Nifty move,0.01,put_sell,STOCKS (30),4086,74.6,76.3,3.05,3.93,-1.08,9/11
+Nifty move,0.015,call,BANKNIFTY,79,40.5,41.8,4.98,5.71,2.1,6/11
+Nifty move,0.015,call,NIFTY,79,45.6,48.1,8.16,9.19,4.13,8/11
+Nifty move,0.015,call,STOCKS (30),1773,36.3,42.2,4.13,4.5,2.29,9/11
+Nifty move,0.015,put_sell,BANKNIFTY,89,74.2,76.4,3.01,2.18,6.26,7/11
+Nifty move,0.015,put_sell,NIFTY,89,83.1,84.3,7.33,8.63,2.22,10/11
+Nifty move,0.015,put_sell,STOCKS (30),1918,76.0,77.4,3.61,4.47,-1.01,9/11
+Nifty move,0.02,call,BANKNIFTY,33,42.4,42.4,5.45,4.44,10.0,7/10
+Nifty move,0.02,call,NIFTY,33,45.5,45.5,7.27,6.67,10.0,6/10
+Nifty move,0.02,call,STOCKS (30),700,36.1,41.6,3.85,3.57,5.72,5/9
+Nifty move,0.02,put_sell,BANKNIFTY,36,63.9,66.7,-4.28,-6.07,4.68,4/10
+Nifty move,0.02,put_sell,NIFTY,36,72.2,72.2,-2.22,-1.33,-6.67,3/10
+Nifty move,0.02,put_sell,STOCKS (30),785,74.4,76.2,2.4,1.85,6.67,6/9
+Nifty move,0.03,call,BANKNIFTY,12,33.3,33.3,0.0,4.0,-20.0,3/8
+Nifty move,0.03,call,NIFTY,12,33.3,33.3,0.0,4.0,-20.0,3/8
+Nifty move,0.03,call,STOCKS (30),259,37.5,41.7,4.1,5.95,-10.0,3/6
+Nifty move,0.03,put_sell,BANKNIFTY,14,50.0,57.1,-8.14,-5.17,-25.97,4/8
+Nifty move,0.03,put_sell,NIFTY,14,64.3,64.3,-8.57,0.0,-60.0,4/8
+Nifty move,0.03,put_sell,STOCKS (30),261,68.6,71.6,-2.18,-2.63,1.33,5/6

@@ -1,0 +1,105 @@
+"""Whole-system audit for Harsh_Trading_Intelligence. Run after the pipeline: python system/audit_system.py
+Checks data freshness, that every strategy is present and complete, that card numbers match the research files, live API access,
+dashboard tabs (with and without JavaScript, desktop/phone, light/dark), ledger integrity and the test suite. Writes system/output/SYSTEM_AUDIT.md."""
+import os, sys, json, glob, subprocess, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common
+R = common.ROOT; OUT = R + "system/output/"; rows = []
+def chk(area, item, ok, detail=""): rows.append((area, item, "WARN" if isinstance(ok, str) and ok == "warn" else ("PASS" if bool(ok) else "FAIL"), str(detail)))
+
+dec = json.load(open(sorted(glob.glob(OUT + "20*/decision.json"))[-1]))
+ist = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata")
+last_session = pd.Timestamp(ist.date()) if ist.weekday() < 5 and (ist.hour, ist.minute) >= (15, 35) else pd.bdate_range(end=pd.Timestamp(ist.date()) - pd.Timedelta(days=1), periods=1)[0]
+
+# 1. data freshness
+chk("Data", "Pipeline output written today (UTC)", dec["run_at"][:10] == str(pd.Timestamp.now("UTC").date()), dec["run_at"][:16])
+for u in ("NIFTY", "BANKNIFTY"):
+    d = common.load_daily(u).index[-1]; chk("Data", f"{u} daily data up to last session", d >= last_session, f"last {d.date()} vs session {last_session.date()}")
+import s2_common as S2
+chk("Data", "India VIX up to last session", S2.VIX.index[-1] >= last_session - pd.Timedelta(days=3), str(S2.VIX.index[-1].date()))
+stale = [f.split("/")[-1][:-4] for f in glob.glob(R + "data/stk/*.csv") if pd.read_csv(f, usecols=["t"]).t.iloc[-1] < str(last_session.date())]
+import m9_pattern_scanner as m9
+stale30 = [s for s in stale if s in m9.TOP30]
+chk("Data", "30 scanner stocks up to last session", not stale30, f"stale: {stale30[:8]}" if stale30 else "all 30 current")
+fx = [pd.read_csv(f).t.iloc[-1] for f in glob.glob(R + "data/fx/*.csv")]
+chk("Data", "Forex pairs refreshed", len(fx) == 11 and min(fx) >= str((last_session - pd.Timedelta(days=4)).date()), f"{len(fx)} pairs, oldest {min(fx) if fx else None}")
+
+# 2. every strategy present and complete
+rules = {r["id"]: r for r in dec["rulebook"]["value"]["rules"]}
+for rid in ["I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8", "I9", "I10", "I11", "I12", "I13", "M1"]:
+    r = rules.get(rid); chk("Strategies", f"Rule {rid} present with trigger/today/probability", bool(r and r.get("trigger") and r.get("today") and r.get("probability")), (r or {}).get("name", "missing"))
+s8 = dec.get("s80b80", {}).get("value", {})
+for x in s8.get("sell80", []) + s8.get("buy80", []):
+    chk("Strategies", f"{x['id']} evaluated", x.get("status") in ("FIRES", "WAITING", "NOT TRADABLE") and bool(x.get("today")), f"{x.get('status')} - {x.get('today', '')[:90]}")
+chk("Strategies", "SELL-80 count = 11, BUY-80 count = 5", len(s8.get("sell80", [])) == 11 and len(s8.get("buy80", [])) == 5, f"{len(s8.get('sell80', []))} / {len(s8.get('buy80', []))}")
+pr = dec.get("predict95", {}).get("value", {}).get("predictions", [])
+chk("Strategies", "95% predictions: indices (24) + 30 stocks (60)", len(pr) >= 80, f"{len(pr)} predictions")
+chk("Strategies", "Forex scanner ran", "firing" in dec.get("forex", {}).get("value", {}), f"{len(dec['forex']['value'].get('firing', []))} signals; refreshed {dec['forex']['value'].get('refreshed')}")
+chk("Strategies", "Stock pattern scanner ran", "firing" in dec["pattern_scanner"]["value"], f"{len(dec['pattern_scanner']['value']['firing'])} hits")
+
+# 3. card numbers match research files
+h27 = json.load(open(R + "research/results/results_h27_plus080.json"))
+chk("Numbers", "+0.80 Strategy card = research (47% / +8.0%)", abs(rules["I7"]["prob_pct"] - h27["plus080_call"]["win_pct"]) < 0.05 and abs(rules["I7"]["avg_pct"] - h27["plus080_call"]["avg_pct"]) < 0.05, f"{rules['I7']['prob_pct']} / {rules['I7']['avg_pct']}")
+chk("Numbers", "+0.80 Sell-Put card = research", abs(rules["I8"]["prob_pct"] - h27["plus080_sellput"]["profitable_pct"]) < 0.05, rules["I8"]["prob_pct"])
+chk("Numbers", "+0.80 BankNifty Sell-Put card = research", abs(rules["I9"]["prob_pct"] - h27["plus080_bn_sellput_either"]["profitable_pct"]) < 0.05, rules["I9"]["prob_pct"])
+T = pd.read_csv(R + "research/results/h29_otm_expiry_trades.csv", parse_dates=["entry"]); r1 = S2.NIFTY.c.pct_change()
+x = T[(T.und == "NIFTY") & (T.type == "PE") & (T.sessions == 3) & (T.otm == 3)]; x = x[r1.reindex(x.entry).values > 0]; rs = x.short_pnl * 65
+chk("Numbers", "SELL-80 #1 recomputed from trades (225 / 93.3% / +₹800 / -₹44)", len(x) == 225 and abs((rs > 0).mean() * 100 - 93.3) < 0.1 and abs(rs[rs > 0].mean() - 800) < 1 and abs(rs[rs <= 0].mean() + 44) < 1,
+    f"n={len(x)} win={(rs > 0).mean() * 100:.1f}% avg win {rs[rs > 0].mean():.0f} avg loss {rs[rs <= 0].mean():.0f}")
+b = pd.read_csv(R + "research/results/h38_long_buy_pf3.csv"); bb = b[(b.und == "NIFTY") & (b.days == 215) & (b.strike == "80%") & (b.cond == "VIX>25")].iloc[0]
+chk("Numbers", "BUY-80 #1 recomputed (85.9% / 88.0%, 5:1)", abs(bb.win_pre2016 - 85.9) < 0.1 and abs(bb.win_2016on - 88.0) < 0.1 and abs(bb.rr - 5.0) < 0.06, f"{bb.win_pre2016:.1f} / {bb.win_2016on:.1f}, rr {bb.rr:.2f}")
+g = pd.read_csv(R + "research/results/h29_fail95_table.csv"); gg = g[(g.und == "NIFTY") & (g.type == "PE") & (g.sessions == 7) & (g.otm == 4)].iloc[0]
+chk("Numbers", "Lost Strategy NIFTY card = research", abs(rules["I10"]["prob_pct"] - gg.short_win_pct) < 0.05, f"{rules['I10']['prob_pct']} vs {gg.short_win_pct}")
+
+# 4. live API (Upstox through the token / proxy)
+try:
+    import data_fo
+    ex = data_fo.live_expiries("NIFTY"); ch = data_fo.live_chain("NIFTY", ex[0]) if ex else pd.DataFrame()
+    chk("Live API", "Upstox NIFTY option chain", len(ch) > 50, f"{len(ex)} expiries, {len(ch)} rows for {ex[0] if ex else '-'}")
+except Exception as e: chk("Live API", "Upstox NIFTY option chain", False, str(e)[:120])
+c7 = rules["I7"].get("contract") or {}
+chk("Live API", "+0.80 card shows a live contract with target/stop", bool(c7.get("contract") and c7.get("target_price")), c7.get("contract", c7.get("error")))
+chk("Live API", "Upstox token location", "warn" if not os.path.exists(R + "secrets/upstox_token.txt") and not os.environ.get("UPSTOX_ACCESS_TOKEN") else True,
+    "no local token file - fine in the cloud (proxy), needed on the laptop" if not os.path.exists(R + "secrets/upstox_token.txt") else "secrets/upstox_token.txt present")
+
+# 5. dashboard (Playwright)
+js = r"""
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const out = {};
+  for (const [name, w, js, th] of [['desk', 1280, true, 'light'], ['nojs', 1280, false, 'light'], ['phone', 400, true, 'light'], ['dark', 1280, true, 'dark']]) {
+    const c = await b.newContext({ viewport: { width: w, height: 900 }, javaScriptEnabled: js, colorScheme: th }); const p = await c.newPage(); const errs = []; p.on('pageerror', x => errs.push(x.message));
+    await p.goto('file://' + process.argv[2]); await p.waitForTimeout(400);
+    const vis = async () => p.evaluate(() => [...document.querySelectorAll('section.view')].filter(s => getComputedStyle(s).display !== 'none').map(s => s.id).join(','));
+    const tabs = await p.$$eval('nav.tabs a', a => a.map(x => x.textContent)); const res = {};
+    for (const t of tabs) { await p.click(`nav.tabs a:text-is("${t}")`); await p.waitForTimeout(120); res[t] = await vis(); }
+    out[name] = { errs, tabs: res, overflow: await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), bg: await p.evaluate(() => getComputedStyle(document.body).backgroundColor) };
+    await c.close(); }
+  console.log(JSON.stringify(out)); await b.close(); })();
+"""
+open("/tmp/_audit_dash.js", "w").write(js)
+try:
+    o = json.loads(subprocess.run(["node", "/tmp/_audit_dash.js", OUT + "DASHBOARD.html"], capture_output=True, text=True, timeout=180).stdout)
+    for k, v in o.items():
+        ok = all(v["tabs"][t].count(",") == 0 and v["tabs"][t] for t in v["tabs"]) and len(v["tabs"]) == 8
+        chk("Dashboard", f"{k}: all 8 tabs open exactly one section", ok, ", ".join(f"{t}->{s}" for t, s in v["tabs"].items()))
+        chk("Dashboard", f"{k}: no script errors", not v["errs"], v["errs"][:2])
+        chk("Dashboard", f"{k}: no horizontal scroll", not v["overflow"], v["bg"])
+except Exception as e: chk("Dashboard", "Playwright check", "warn", f"skipped: {str(e)[:100]} (needs node + playwright)")
+html = open(OUT + "DASHBOARD.html").read()
+chk("Dashboard", "Branded title Harsh_Trading_Intelligence", "<title>Harsh_Trading_Intelligence</title>" in html, "")
+for s in ["RARE EVENTS", "RANGE, NOT DIRECTION", "FUTURES", "+0.80 Strategy", "SELL-80", "BUY-80", "Lost Strategy", "95% predictions", "Forex", "Tested and rejected", "Today at a glance"]:
+    chk("Dashboard", f"Today page shows '{s}'", s in html, "")
+
+# 6. ledger + tests
+try:
+    import ledger; v = ledger.verify(); chk("Governance", "Forward ledger hash chain intact", bool(v.get("ok", v) if isinstance(v, dict) else v), str(v)[:120])
+except Exception as e: chk("Governance", "Forward ledger hash chain intact", False, str(e)[:120])
+t = subprocess.run([sys.executable, "-m", "pytest", "-q", R + "system/tests"], capture_output=True, text=True, env=dict(os.environ, SL_TEST_MODE="1"))
+chk("Tests", "Automated test suite", t.returncode == 0, t.stdout.strip().splitlines()[-1] if t.stdout.strip() else t.stderr[-200:])
+
+D = pd.DataFrame(rows, columns=["Area", "Check", "Result", "Detail"])
+n = D.Result.value_counts().to_dict()
+md = [f"# Harsh_Trading_Intelligence - System Audit ({ist:%Y-%m-%d %H:%M} IST)", "", f"**PASS {n.get('PASS', 0)} · WARN {n.get('WARN', 0)} · FAIL {n.get('FAIL', 0)}** (last completed session: {last_session.date()})", "",
+      "| Area | Check | Result | Detail |", "|---|---|---|---|"] + [f"| {a} | {c} | {'✅' if r == 'PASS' else '⚠️' if r == 'WARN' else '❌'} {r} | {d.replace('|', '/')[:220]} |" for a, c, r, d in rows]
+open(OUT + "SYSTEM_AUDIT.md", "w").write("\n".join(md) + "\n")
+print("\n".join(md[:3])); print(D[D.Result != "PASS"].to_string(index=False) if (D.Result != "PASS").any() else "all checks passed")

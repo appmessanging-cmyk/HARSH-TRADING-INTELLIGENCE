@@ -1,0 +1,5 @@
+{"id": "H-2026-11-27-18", "registered_at": "before computing", "question": "User: once an option is bought, do early signs in the first 1-3 days tell us the stop (-50%) will be hit, so we exit early and save the big loss?",
+ "data": "NIFTY & BANKNIFTY ATM options (real NSE daily prices), FAR and NEAR, CE and PE, 10-session trades, 2016-2024-06 (dev) + recent descriptive",
+ "early_signs": "option return after day 1/2/3, underlying move after day 1/2/3 (in sigma units), IV-proxy change (option return minus delta x underlying move), whether target already touched",
+ "rule_family": "exit early if early-sign bucket has P(stop later) >= 70%; compare average result of 'hold to target/stop' vs 'exit early on warning'",
+ "no_changes_allowed": true}

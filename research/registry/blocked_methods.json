@@ -1,0 +1,105 @@
+{
+ "_rule": "A method listed here may not be used by the analysis system (as signal, label, sizing rule or recommendation) unless an entry in research/registry/ with status 'passed' names it in 'reopens' and was evaluated on data not used before (forward period after its registration date, or never-touched instruments). Changing target, period, universe or validation rule does not count as new evidence.",
+ "blocked": {
+  "direction_forecast_primary": {
+   "evidence": "P2-dir, P5-1/5/30/60min, P5-90s/180s, C4 sealed AUC 0.530 p 0.23",
+   "allowed_use": "display as weak tilt with measured AUC; never primary engine, never sole trade trigger"
+  },
+  "label_bullish_high_confidence": {
+   "evidence": "P4: up 59.2% vs 56.3% base, Sharpe 0.234 vs 0.152 - not tested sealed; direction family failed C4",
+   "allowed_use": "none"
+  },
+  "label_bearish_high_confidence": {
+   "evidence": "P4-bear: market up 58.3% after 'bearish' label",
+   "allowed_use": "none"
+  },
+  "label_breakout_increasing": {
+   "evidence": "P4-bear: big-move rate 24.2% vs 31.7% base (opposite of claim)",
+   "allowed_use": "none"
+  },
+  "label_no_trade_as_return_timing": {
+   "evidence": "P4: verdict exposure CAGR 6.93% vs 10.04%, DD -37.9% vs -38.4%; 'high adverse risk' days returned 1.46% vs 1.22%",
+   "allowed_use": "risk flag only"
+  },
+  "hmm_regime_model": {
+   "evidence": "P2-E1_HMM no gain over volatility",
+   "allowed_use": "none"
+  },
+  "market_context_feature_set_E": {
+   "evidence": "P2: overfit, hurt OOS; feature set B frozen",
+   "allowed_use": "none; any new feature needs a registered hypothesis and nested CV"
+  },
+  "stock_momentum_selection": {
+   "evidence": "P2-sel t=1.57; C6 sealed -0.019%/month p 0.53",
+   "allowed_use": "none"
+  },
+  "trend_filter_standalone": {
+   "evidence": "C5 sealed full pass, 2021-26 fail",
+   "allowed_use": "component inside risk overlay, experimental"
+  },
+  "risk_overlay_ATR2_VT10": {
+   "evidence": "C1 sealed: return kept 54.9% < 70% gate",
+   "allowed_use": "none as validated config; frontier study I7 required"
+  },
+  "risk_overlay_ATR3_VT18_as_validated": {
+   "evidence": "chosen after seeing sealed results",
+   "allowed_use": "prospective forward test only"
+  },
+  "weekly_short_strangle": {
+   "evidence": "404 trades, win 75.5%, +306 pts realistic, -301 at flat Rs200, worst -1,439",
+   "allowed_use": "none"
+  },
+  "weekly_iron_condor": {
+   "evidence": "-4,854 pts, 1/8 years positive",
+   "allowed_use": "none"
+  },
+  "weekly_short_straddle": {
+   "evidence": "-1,069 pts, 3/8 years",
+   "allowed_use": "none"
+  },
+  "weekly_long_put_unconditional": {
+   "evidence": "-4,308 pts, 2/8 years",
+   "allowed_use": "none"
+  },
+  "weekly_long_straddle_unconditional": {
+   "evidence": "-1,657 pts, 3/8 years",
+   "allowed_use": "only via H-2026-11-26-02 (regime selection) once it passes"
+  },
+  "bull_put_credit_spread_weekly": {
+   "evidence": "win 81.7%, -864 pts (flat -1,372)",
+   "allowed_use": "none"
+  },
+  "long_atm_call_as_options_edge": {
+   "evidence": "H-2026-11-26-01: no edge beyond drift on NIFTY weekly/monthly, BANKNIFTY monthly",
+   "allowed_use": "none as options edge; directional exposure is cheaper through futures with risk overlay"
+  },
+  "monthly_short_premium_unfiltered": {
+   "evidence": "Nifty strangle -1,062, BN -16,458, iron condors negative",
+   "allowed_use": "paper only"
+  },
+  "calendar_diagonal": {
+   "evidence": "lost 9-10 of 11 years",
+   "allowed_use": "none"
+  },
+  "fii_pcr_oi_walls_basis_rollover_signals": {
+   "evidence": "A11, P3-oi, P3-basis",
+   "allowed_use": "context display only"
+  },
+  "win_rate_as_selection_criterion": {
+   "evidence": "bull put 81.7% win negative; short strangle 75% win ~0",
+   "allowed_use": "never rank or select strategies by win rate; use expectancy after costs, tail loss, holdout"
+  },
+  "model_ev_or_pop_as_trade_selector": {
+   "evidence": "H-2026-11-26-03 FAILED: straddles with predicted EV>0 returned +5.5% vs +40.0% for EV<=0 (rank corr -0.175); POP Brier 0.263 worse than constant 0.248. Earlier: 'buy when IV < forecast' filter turned BN long straddle +19,919 into -2,548 (risk8).",
+   "allowed_use": "display as unvalidated model estimate only; never a reason to enter, rank or size a trade"
+  },
+  "regime_conditional_option_selection": {
+   "evidence": "H-2026-11-26-04: 0 of 51 regime x strategy pairs (R1-R6, NIFTY/BANKNIFTY monthly, NIFTY weekly) passed development testing after BH; high-tail regime did not hurt short-vol",
+   "allowed_use": "display regime as risk context only; a regime may not select or size an options trade"
+  },
+  "futures_regime_long_short_F3_F4": {
+   "evidence": "H-2026-11-26-04: F3 failed holdout (excess CAGR -3.0% NIFTY, -0.2% BANKNIFTY); F4 negative in dev and holdout",
+   "allowed_use": "none"
+  }
+ }
+}

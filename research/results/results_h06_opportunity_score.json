@@ -1,0 +1,76 @@
+{
+ "S1_learned": {
+  "n": 2483,
+  "spearman": 0.065,
+  "p": 0.029,
+  "top_quintile_mean_bp": 3.6,
+  "bottom_quintile_mean_bp": -2.8,
+  "top_quintile_mean_ret_cap_pct": 8.9,
+  "top_quintile_win_pct": 49.3,
+  "top_mix": {
+   "shortvol": 210,
+   "longvol": 140,
+   "dirlong": 112,
+   "debit": 18
+  },
+  "PASSED": true
+ },
+ "S2_history": {
+  "n": 2483,
+  "spearman": -0.0885,
+  "p": 0.962,
+  "top_quintile_mean_bp": 7.9,
+  "bottom_quintile_mean_bp": -7.3,
+  "top_quintile_mean_ret_cap_pct": 7.1,
+  "top_quintile_win_pct": 31.6,
+  "top_mix": {
+   "dirlong": 233,
+   "debit": 179,
+   "longvol": 80,
+   "shortvol": 5
+  },
+  "PASSED": false
+ },
+ "dev_in_sample_S1_spearman": 0.0961,
+ "verdict": "S1 PASSED",
+ "S1_quintile_calibration_bp": [
+  {
+   "quintile": 0,
+   "predicted": -26.3,
+   "realised": -2.8,
+   "n": 497
+  },
+  {
+   "quintile": 1,
+   "predicted": -9.0,
+   "realised": 0.0,
+   "n": 496
+  },
+  {
+   "quintile": 2,
+   "predicted": -5.0,
+   "realised": -5.1,
+   "n": 497
+  },
+  {
+   "quintile": 3,
+   "predicted": -0.1,
+   "realised": -0.2,
+   "n": 496
+  },
+  {
+   "quintile": 4,
+   "predicted": 12.8,
+   "realised": 3.6,
+   "n": 497
+  }
+ ],
+ "S1_scale_calibrated": false,
+ "note_multiple_testing": "two scores tested; S1 p=0.029 would not survive Bonferroni over 2 (0.025)",
+ "S1_holdout_quintile_edges": [
+  -0.0012428740797206953,
+  -0.0006707643628998842,
+  -0.00029205181148559794,
+  0.00034738927296087344
+ ]
+}

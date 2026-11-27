@@ -1,0 +1,5 @@
+{"id": "H-2026-11-27-12", "registered_at": "before computing", "type": "user objective: a repeating pattern with >= 90% profit probability, any timeframe",
+ "universe": "30 most liquid stocks of the 48 (median traded value 2022-2024)",
+ "search": "all 45 signals of H-11 plus 'any day' (pure buy & hold), holds 5/10/20/60/120/250 sessions",
+ "pass_rule": ">= 90% gross win rate in BOTH discovery 2008-2017 and confirmation 2018-2024-06, with >= 100 trades and >= 20 distinct signal months in each period",
+ "no_changes_allowed": true}

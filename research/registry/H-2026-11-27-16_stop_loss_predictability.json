@@ -1,0 +1,6 @@
+{"id": "H-2026-11-27-16", "registered_at": "before computing", "question": "Can we predict which option-buying trades will hit the stop before the target (the 'one trade that takes back the profits')?",
+ "label": "stop first: target +20% vs stop -50%, 10-session window (tb20_s50 < 0)",
+ "features_at_entry": "CE/PE, FAR/NEAR, days to expiry, VIX level and 5-day change, index 1/5/20-day return, distance to 200-DMA, 20-day realised vol, day of week, days since last monthly expiry, today's gap and range",
+ "split": "train 2016-2020, test 2021-2024-06 (development data only); Jul-2024+ descriptive",
+ "pass_rule": "test AUC >= 0.60 AND trades in the lowest-predicted-stop quintile show positive average result (gross) in the test period",
+ "no_changes_allowed": true}

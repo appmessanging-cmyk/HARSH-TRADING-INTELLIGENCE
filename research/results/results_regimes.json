@@ -1,0 +1,632 @@
+{
+ "NIFTY": {
+  "episodes": [
+   {
+    "peak": "2000-02-11",
+    "trough": "2001-09-21",
+    "recovered": "2003-12-18",
+    "fall": -51.4,
+    "crash_days": 405,
+    "recovery_days": 562
+   },
+   {
+    "peak": "2004-01-14",
+    "trough": "2004-05-17",
+    "recovered": "2004-12-02",
+    "fall": -29.9,
+    "crash_days": 84,
+    "recovery_days": 140
+   },
+   {
+    "peak": "2006-05-10",
+    "trough": "2006-06-14",
+    "recovered": "2006-10-30",
+    "fall": -29.9,
+    "crash_days": 26,
+    "recovery_days": 96
+   },
+   {
+    "peak": "2008-01-08",
+    "trough": "2008-10-27",
+    "recovered": "2010-11-05",
+    "fall": -59.9,
+    "crash_days": 199,
+    "recovery_days": 499
+   },
+   {
+    "peak": "2010-11-05",
+    "trough": "2011-12-20",
+    "recovered": "2013-11-03",
+    "fall": -28.0,
+    "crash_days": 278,
+    "recovery_days": 470
+   },
+   {
+    "peak": "2015-03-03",
+    "trough": "2016-02-25",
+    "recovered": "2017-03-14",
+    "fall": -22.5,
+    "crash_days": 245,
+    "recovery_days": 257
+   },
+   {
+    "peak": "2020-01-14",
+    "trough": "2020-03-23",
+    "recovered": "2020-11-09",
+    "fall": -38.4,
+    "crash_days": 49,
+    "recovery_days": 158
+   }
+  ],
+  "hindsight": {
+   "Normal": {
+    "share_of_days": 48.2,
+    "h": {
+     "20": {
+      "up": 64.9,
+      "median": 1.48,
+      "worst": -21.1,
+      "days": 3201,
+      "indep": 160.1
+     },
+     "60": {
+      "up": 68.0,
+      "median": 3.68,
+      "worst": -37.9,
+      "days": 3161,
+      "indep": 52.7
+     },
+     "126": {
+      "up": 75.1,
+      "median": 6.87,
+      "worst": -36.0,
+      "days": 3095,
+      "indep": 24.6
+     },
+     "252": {
+      "up": 77.9,
+      "median": 10.06,
+      "worst": -56.4,
+      "days": 2969,
+      "indep": 11.8
+     }
+    }
+   },
+   "Crash (peak\u2192bottom)": {
+    "share_of_days": 19.2,
+    "h": {
+     "20": {
+      "up": 35.3,
+      "median": -2.39,
+      "worst": -38.6,
+      "days": 1286,
+      "indep": 64.3
+     },
+     "60": {
+      "up": 22.7,
+      "median": -5.87,
+      "worst": -41.0,
+      "days": 1286,
+      "indep": 21.4
+     },
+     "126": {
+      "up": 22.6,
+      "median": -7.86,
+      "worst": -50.0,
+      "days": 1286,
+      "indep": 10.2
+     },
+     "252": {
+      "up": 41.5,
+      "median": -4.07,
+      "worst": -56.8,
+      "days": 1286,
+      "indep": 5.1
+     }
+    }
+   },
+   "Recovery (bottom\u2192old peak)": {
+    "share_of_days": 32.6,
+    "h": {
+     "20": {
+      "up": 68.2,
+      "median": 2.52,
+      "worst": -12.7,
+      "days": 2181,
+      "indep": 109.0
+     },
+     "60": {
+      "up": 76.4,
+      "median": 7.2,
+      "worst": -15.1,
+      "days": 2181,
+      "indep": 36.4
+     },
+     "126": {
+      "up": 81.3,
+      "median": 10.27,
+      "worst": -17.3,
+      "days": 2181,
+      "indep": 17.3
+     },
+     "252": {
+      "up": 89.7,
+      "median": 21.46,
+      "worst": -22.9,
+      "days": 2181,
+      "indep": 8.7
+     }
+    }
+   }
+  },
+  "realtime": {
+   "Normal (within 10% of 1-yr high)": {
+    "share_of_days": 68.6,
+    "h": {
+     "20": {
+      "up": 60.8,
+      "median": 1.15,
+      "worst": -37.0,
+      "days": 4572,
+      "indep": 228.6
+     },
+     "60": {
+      "up": 63.4,
+      "median": 3.09,
+      "worst": -37.9,
+      "days": 4565,
+      "indep": 76.1
+     },
+     "126": {
+      "up": 69.1,
+      "median": 5.5,
+      "worst": -38.4,
+      "days": 4510,
+      "indep": 35.8
+     },
+     "252": {
+      "up": 78.0,
+      "median": 11.05,
+      "worst": -56.8,
+      "days": 4407,
+      "indep": 17.5
+     }
+    }
+   },
+   "Correction (10\u201320% below high)": {
+    "share_of_days": 18.1,
+    "h": {
+     "20": {
+      "up": 59.0,
+      "median": 1.48,
+      "worst": -20.4,
+      "days": 1205,
+      "indep": 60.2
+     },
+     "60": {
+      "up": 62.6,
+      "median": 3.93,
+      "worst": -24.2,
+      "days": 1172,
+      "indep": 19.5
+     },
+     "126": {
+      "up": 68.7,
+      "median": 8.2,
+      "worst": -50.0,
+      "days": 1161,
+      "indep": 9.2
+     },
+     "252": {
+      "up": 79.3,
+      "median": 14.7,
+      "worst": -50.3,
+      "days": 1138,
+      "indep": 4.5
+     }
+    }
+   },
+   "Crash mode (20%+ below, still falling)": {
+    "share_of_days": 9.6,
+    "h": {
+     "20": {
+      "up": 62.7,
+      "median": 2.77,
+      "worst": -38.6,
+      "days": 643,
+      "indep": 32.1
+     },
+     "60": {
+      "up": 52.7,
+      "median": 1.28,
+      "worst": -40.4,
+      "days": 643,
+      "indep": 10.7
+     },
+     "126": {
+      "up": 57.5,
+      "median": 3.62,
+      "worst": -45.5,
+      "days": 643,
+      "indep": 5.1
+     },
+     "252": {
+      "up": 55.5,
+      "median": 6.39,
+      "worst": -43.7,
+      "days": 643,
+      "indep": 2.6
+     }
+    }
+   },
+   "Rebound mode (20%+ below, back above 50-DMA)": {
+    "share_of_days": 3.7,
+    "h": {
+     "20": {
+      "up": 50.0,
+      "median": -0.03,
+      "worst": -25.5,
+      "days": 248,
+      "indep": 12.4
+     },
+     "60": {
+      "up": 56.0,
+      "median": 3.17,
+      "worst": -41.0,
+      "days": 248,
+      "indep": 4.1
+     },
+     "126": {
+      "up": 40.3,
+      "median": -4.15,
+      "worst": -49.5,
+      "days": 248,
+      "indep": 2.0
+     },
+     "252": {
+      "up": 43.5,
+      "median": -1.4,
+      "worst": -27.3,
+      "days": 248,
+      "indep": 1.0
+     }
+    }
+   }
+  },
+  "realtime_vs_hindsight": {
+   "Crash (peak\u2192bottom)": {
+    "Correction (10\u201320% below high)": 32.800000000000004,
+    "Crash mode (20%+ below, still falling)": 65.9,
+    "Normal (within 10% of 1-yr high)": 7.8,
+    "Rebound mode (20%+ below, back above 50-DMA)": 44.0
+   },
+   "Normal": {
+    "Correction (10\u201320% below high)": 23.1,
+    "Crash mode (20%+ below, still falling)": 0.0,
+    "Normal (within 10% of 1-yr high)": 64.1,
+    "Rebound mode (20%+ below, back above 50-DMA)": 0.0
+   },
+   "Recovery (bottom\u2192old peak)": {
+    "Correction (10\u201320% below high)": 44.1,
+    "Crash mode (20%+ below, still falling)": 34.1,
+    "Normal (within 10% of 1-yr high)": 28.1,
+    "Rebound mode (20%+ below, back above 50-DMA)": 56.00000000000001
+   }
+  }
+ },
+ "SENSEX": {
+  "episodes": [
+   {
+    "peak": "2000-02-11",
+    "trough": "2001-09-21",
+    "recovered": "2004-01-02",
+    "fall": -56.2,
+    "crash_days": 405,
+    "recovery_days": 572
+   },
+   {
+    "peak": "2004-01-14",
+    "trough": "2004-05-17",
+    "recovered": "2004-11-30",
+    "fall": -27.3,
+    "crash_days": 84,
+    "recovery_days": 138
+   },
+   {
+    "peak": "2006-05-10",
+    "trough": "2006-06-14",
+    "recovered": "2006-10-13",
+    "fall": -29.2,
+    "crash_days": 26,
+    "recovery_days": 86
+   },
+   {
+    "peak": "2008-01-08",
+    "trough": "2009-03-09",
+    "recovered": "2010-11-04",
+    "fall": -60.9,
+    "crash_days": 286,
+    "recovery_days": 411
+   },
+   {
+    "peak": "2010-11-05",
+    "trough": "2011-12-20",
+    "recovered": "2013-10-30",
+    "fall": -27.8,
+    "crash_days": 278,
+    "recovery_days": 467
+   },
+   {
+    "peak": "2015-01-29",
+    "trough": "2016-02-11",
+    "recovered": "2017-04-03",
+    "fall": -22.7,
+    "crash_days": 258,
+    "recovery_days": 281
+   },
+   {
+    "peak": "2020-01-14",
+    "trough": "2020-03-23",
+    "recovered": "2020-11-09",
+    "fall": -38.1,
+    "crash_days": 49,
+    "recovery_days": 158
+   }
+  ],
+  "hindsight": {
+   "Normal": {
+    "share_of_days": 47.7,
+    "h": {
+     "20": {
+      "up": 65.2,
+      "median": 1.45,
+      "worst": -20.4,
+      "days": 3168,
+      "indep": 158.4
+     },
+     "60": {
+      "up": 68.1,
+      "median": 3.77,
+      "worst": -37.5,
+      "days": 3128,
+      "indep": 52.1
+     },
+     "126": {
+      "up": 76.9,
+      "median": 7.1,
+      "worst": -35.9,
+      "days": 3062,
+      "indep": 24.3
+     },
+     "252": {
+      "up": 78.8,
+      "median": 10.33,
+      "worst": -56.3,
+      "days": 2936,
+      "indep": 11.7
+     }
+    }
+   },
+   "Crash (peak\u2192bottom)": {
+    "share_of_days": 20.7,
+    "h": {
+     "20": {
+      "up": 35.0,
+      "median": -2.51,
+      "worst": -37.2,
+      "days": 1386,
+      "indep": 69.3
+     },
+     "60": {
+      "up": 23.6,
+      "median": -5.98,
+      "worst": -41.9,
+      "days": 1386,
+      "indep": 23.1
+     },
+     "126": {
+      "up": 25.1,
+      "median": -7.57,
+      "worst": -51.0,
+      "days": 1386,
+      "indep": 11.0
+     },
+     "252": {
+      "up": 41.4,
+      "median": -4.15,
+      "worst": -58.2,
+      "days": 1386,
+      "indep": 5.5
+     }
+    }
+   },
+   "Recovery (bottom\u2192old peak)": {
+    "share_of_days": 31.6,
+    "h": {
+     "20": {
+      "up": 68.8,
+      "median": 2.55,
+      "worst": -11.4,
+      "days": 2113,
+      "indep": 105.7
+     },
+     "60": {
+      "up": 76.5,
+      "median": 6.97,
+      "worst": -14.2,
+      "days": 2113,
+      "indep": 35.2
+     },
+     "126": {
+      "up": 81.8,
+      "median": 9.51,
+      "worst": -19.6,
+      "days": 2113,
+      "indep": 16.8
+     },
+     "252": {
+      "up": 90.1,
+      "median": 20.21,
+      "worst": -22.9,
+      "days": 2113,
+      "indep": 8.4
+     }
+    }
+   }
+  },
+  "realtime": {
+   "Normal (within 10% of 1-yr high)": {
+    "share_of_days": 68.3,
+    "h": {
+     "20": {
+      "up": 61.4,
+      "median": 1.22,
+      "worst": -36.9,
+      "days": 4550,
+      "indep": 227.5
+     },
+     "60": {
+      "up": 64.1,
+      "median": 3.2,
+      "worst": -37.5,
+      "days": 4549,
+      "indep": 75.8
+     },
+     "126": {
+      "up": 70.8,
+      "median": 6.16,
+      "worst": -39.6,
+      "days": 4518,
+      "indep": 35.9
+     },
+     "252": {
+      "up": 78.0,
+      "median": 11.74,
+      "worst": -58.2,
+      "days": 4425,
+      "indep": 17.6
+     }
+    }
+   },
+   "Correction (10\u201320% below high)": {
+    "share_of_days": 18.1,
+    "h": {
+     "20": {
+      "up": 57.1,
+      "median": 0.99,
+      "worst": -20.4,
+      "days": 1206,
+      "indep": 60.3
+     },
+     "60": {
+      "up": 59.4,
+      "median": 3.15,
+      "worst": -24.9,
+      "days": 1167,
+      "indep": 19.4
+     },
+     "126": {
+      "up": 69.5,
+      "median": 7.87,
+      "worst": -51.0,
+      "days": 1132,
+      "indep": 9.0
+     },
+     "252": {
+      "up": 80.0,
+      "median": 15.3,
+      "worst": -53.5,
+      "days": 1099,
+      "indep": 4.4
+     }
+    }
+   },
+   "Crash mode (20%+ below, still falling)": {
+    "share_of_days": 9.8,
+    "h": {
+     "20": {
+      "up": 60.9,
+      "median": 2.55,
+      "worst": -37.2,
+      "days": 653,
+      "indep": 32.6
+     },
+     "60": {
+      "up": 51.1,
+      "median": 0.48,
+      "worst": -40.7,
+      "days": 653,
+      "indep": 10.9
+     },
+     "126": {
+      "up": 54.8,
+      "median": 2.39,
+      "worst": -46.4,
+      "days": 653,
+      "indep": 5.2
+     },
+     "252": {
+      "up": 54.5,
+      "median": 6.61,
+      "worst": -47.0,
+      "days": 653,
+      "indep": 2.6
+     }
+    }
+   },
+   "Rebound mode (20%+ below, back above 50-DMA)": {
+    "share_of_days": 3.9,
+    "h": {
+     "20": {
+      "up": 48.1,
+      "median": -0.32,
+      "worst": -28.2,
+      "days": 258,
+      "indep": 12.9
+     },
+     "60": {
+      "up": 50.0,
+      "median": 0.02,
+      "worst": -41.9,
+      "days": 258,
+      "indep": 4.3
+     },
+     "126": {
+      "up": 34.1,
+      "median": -8.15,
+      "worst": -47.9,
+      "days": 258,
+      "indep": 2.0
+     },
+     "252": {
+      "up": 40.7,
+      "median": -1.94,
+      "worst": -41.2,
+      "days": 258,
+      "indep": 1.0
+     }
+    }
+   }
+  },
+  "realtime_vs_hindsight": {
+   "Crash (peak\u2192bottom)": {
+    "Correction (10\u201320% below high)": 30.3,
+    "Crash mode (20%+ below, still falling)": 75.2,
+    "Normal (within 10% of 1-yr high)": 8.4,
+    "Rebound mode (20%+ below, back above 50-DMA)": 55.800000000000004
+   },
+   "Normal": {
+    "Correction (10\u201320% below high)": 23.799999999999997,
+    "Crash mode (20%+ below, still falling)": 0.0,
+    "Normal (within 10% of 1-yr high)": 63.5,
+    "Rebound mode (20%+ below, back above 50-DMA)": 0.0
+   },
+   "Recovery (bottom\u2192old peak)": {
+    "Correction (10\u201320% below high)": 45.9,
+    "Crash mode (20%+ below, still falling)": 24.8,
+    "Normal (within 10% of 1-yr high)": 28.1,
+    "Rebound mode (20%+ below, back above 50-DMA)": 44.2
+   }
+  }
+ }
+}

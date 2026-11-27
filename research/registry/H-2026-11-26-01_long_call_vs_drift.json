@@ -1,0 +1,13 @@
+{
+ "id": "H-2026-11-26-01",
+ "registered_at": "2026-11-26, before any computation of these statistics",
+ "type": "new hypothesis (audit of a Category B/D result, not a reopening of a failed one)",
+ "hypothesis": "Long ATM call results (NIFTY weekly, NIFTY monthly, BANKNIFTY monthly) contain an options edge beyond exposure to the underlying's upward drift.",
+ "null": "After subtracting entry-delta x underlying move (and the equivalent futures cost), mean P&L per trade is <= 0.",
+ "benchmarks": ["B1 delta-equivalent futures position over the same window (cost: flat Rs200 per round trip per lot)", "B2 delta-hedged option P&L = option P&L - delta0 * (S_expiry - F_entry)"],
+ "data": "Real NSE end-of-day option prices; same trade rules as s3_options.py (unchanged). Costs: realistic model and flat Rs200 variants.",
+ "split": "full period; development <= 2024-06-30; holdout >= 2024-07-01 (reported separately, not used for selection)",
+ "statistic": "mean hedged P&L per trade in points; 95% CI by stationary block bootstrap (block 4 trades, 5000 resamples); one-sided p",
+ "pass_rule": "Genuine options edge only if hedged mean > 0 with one-sided p < 0.05 (Bonferroni over 3 strategies: p < 0.0167) in full period AND hedged mean > 0 in holdout. Otherwise: result attributed to drift; strategy stays out of the options-edge list.",
+ "no_changes_allowed": "No filters, no target change, no period change after seeing results."
+}

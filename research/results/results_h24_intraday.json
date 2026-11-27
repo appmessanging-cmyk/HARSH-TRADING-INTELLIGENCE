@@ -1,0 +1,1140 @@
+{
+ "by_cut_median": {
+  "still_at_close_pct": {
+   "10:15": 72.35,
+   "11:45": 77.65,
+   "13:15": 83.80000000000001,
+   "14:15": 87.35,
+   "15:00": 94.85
+  },
+  "caught_pct": {
+   "10:15": 57.45,
+   "11:45": 67.15,
+   "13:15": 75.6,
+   "14:15": 81.35,
+   "15:00": 94.44999999999999
+  }
+ },
+ "table": [
+  {
+   "cut": "10:15",
+   "pattern": "10% below 20-day high in uptrend",
+   "close_fires": 817.0,
+   "intraday_fires": 797.0,
+   "still_at_close_pct": 77.7,
+   "caught_pct": 75.8
+  },
+  {
+   "cut": "10:15",
+   "pattern": "20/50 MA cross up",
+   "close_fires": 378.0,
+   "intraday_fires": 376.0,
+   "still_at_close_pct": 95.5,
+   "caught_pct": 95.0
+  },
+  {
+   "cut": "10:15",
+   "pattern": "3 down days",
+   "close_fires": 3766.0,
+   "intraday_fires": 3827.0,
+   "still_at_close_pct": 72.5,
+   "caught_pct": 73.7
+  },
+  {
+   "cut": "10:15",
+   "pattern": "5 down days",
+   "close_fires": 854.0,
+   "intraday_fires": 832.0,
+   "still_at_close_pct": 73.4,
+   "caught_pct": 71.5
+  },
+  {
+   "cut": "10:15",
+   "pattern": "52-week high breakout",
+   "close_fires": 820.0,
+   "intraday_fires": 580.0,
+   "still_at_close_pct": 68.1,
+   "caught_pct": 48.2
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Bollinger squeeze breakout up",
+   "close_fires": 426.0,
+   "intraday_fires": 282.0,
+   "still_at_close_pct": 79.1,
+   "caught_pct": 52.3
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Bullish engulfing",
+   "close_fires": 1329.0,
+   "intraday_fires": 812.0,
+   "still_at_close_pct": 68.6,
+   "caught_pct": 41.9
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Bullish marubozu",
+   "close_fires": 232.0,
+   "intraday_fires": 184.0,
+   "still_at_close_pct": 12.5,
+   "caught_pct": 9.9
+  },
+  {
+   "cut": "10:15",
+   "pattern": "CCI < -100 turns up",
+   "close_fires": 1485.0,
+   "intraday_fires": 1362.0,
+   "still_at_close_pct": 80.5,
+   "caught_pct": 73.9
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Doji after 3 down days",
+   "close_fires": 843.0,
+   "intraday_fires": 850.0,
+   "still_at_close_pct": 15.9,
+   "caught_pct": 16.0
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Donchian 20-day breakout",
+   "close_fires": 2399.0,
+   "intraday_fires": 1683.0,
+   "still_at_close_pct": 72.4,
+   "caught_pct": 50.8
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Gap down then close green",
+   "close_fires": 1883.0,
+   "intraday_fires": 2251.0,
+   "still_at_close_pct": 65.7,
+   "caught_pct": 78.5
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Hammer",
+   "close_fires": 521.0,
+   "intraday_fires": 619.0,
+   "still_at_close_pct": 9.0,
+   "caught_pct": 10.7
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Inside bar breakout up",
+   "close_fires": 1366.0,
+   "intraday_fires": 1068.0,
+   "still_at_close_pct": 73.2,
+   "caught_pct": 57.2
+  },
+  {
+   "cut": "10:15",
+   "pattern": "MACD bullish cross",
+   "close_fires": 1311.0,
+   "intraday_fires": 1109.0,
+   "still_at_close_pct": 82.2,
+   "caught_pct": 69.6
+  },
+  {
+   "cut": "10:15",
+   "pattern": "MACD cross below zero",
+   "close_fires": 735.0,
+   "intraday_fires": 648.0,
+   "still_at_close_pct": 81.3,
+   "caught_pct": 71.7
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Market uptrend + stock 52w breakout + volume",
+   "close_fires": 306.0,
+   "intraday_fires": 19.0,
+   "still_at_close_pct": 84.2,
+   "caught_pct": 5.2
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Morning star",
+   "close_fires": 979.0,
+   "intraday_fires": 789.0,
+   "still_at_close_pct": 71.6,
+   "caught_pct": 57.7
+  },
+  {
+   "cut": "10:15",
+   "pattern": "NR7 breakout up",
+   "close_fires": 1639.0,
+   "intraday_fires": 1280.0,
+   "still_at_close_pct": 72.3,
+   "caught_pct": 56.4
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Oversold cluster (RSI2<5, BB lower, 3 down)",
+   "close_fires": 684.0,
+   "intraday_fires": 601.0,
+   "still_at_close_pct": 66.6,
+   "caught_pct": 58.5
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Pullback to 20-DMA in uptrend",
+   "close_fires": 1749.0,
+   "intraday_fires": 1106.0,
+   "still_at_close_pct": 68.9,
+   "caught_pct": 43.6
+  },
+  {
+   "cut": "10:15",
+   "pattern": "RSI(14) < 30",
+   "close_fires": 1331.0,
+   "intraday_fires": 1326.0,
+   "still_at_close_pct": 80.2,
+   "caught_pct": 79.9
+  },
+  {
+   "cut": "10:15",
+   "pattern": "RSI(14) crosses up 30",
+   "close_fires": 412.0,
+   "intraday_fires": 326.0,
+   "still_at_close_pct": 77.3,
+   "caught_pct": 61.2
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Stochastic < 20 cross up",
+   "close_fires": 1205.0,
+   "intraday_fires": 1225.0,
+   "still_at_close_pct": 52.3,
+   "caught_pct": 53.2
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Three white soldiers",
+   "close_fires": 2573.0,
+   "intraday_fires": 2389.0,
+   "still_at_close_pct": 70.2,
+   "caught_pct": 65.2
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Up day on rising volume above 50-DMA",
+   "close_fires": 1582.0,
+   "intraday_fires": 68.0,
+   "still_at_close_pct": 86.8,
+   "caught_pct": 3.7
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Uptrend + 3 down days + RSI(2)<10",
+   "close_fires": 1298.0,
+   "intraday_fires": 1191.0,
+   "still_at_close_pct": 68.9,
+   "caught_pct": 63.3
+  },
+  {
+   "cut": "10:15",
+   "pattern": "Uptrend + bullish engulfing",
+   "close_fires": 870.0,
+   "intraday_fires": 566.0,
+   "still_at_close_pct": 67.5,
+   "caught_pct": 43.9
+  },
+  {
+   "cut": "11:45",
+   "pattern": "10% below 20-day high in uptrend",
+   "close_fires": 817.0,
+   "intraday_fires": 828.0,
+   "still_at_close_pct": 81.4,
+   "caught_pct": 82.5
+  },
+  {
+   "cut": "11:45",
+   "pattern": "20/50 MA cross up",
+   "close_fires": 378.0,
+   "intraday_fires": 379.0,
+   "still_at_close_pct": 95.8,
+   "caught_pct": 96.0
+  },
+  {
+   "cut": "11:45",
+   "pattern": "3 down days",
+   "close_fires": 3766.0,
+   "intraday_fires": 3877.0,
+   "still_at_close_pct": 77.7,
+   "caught_pct": 80.0
+  },
+  {
+   "cut": "11:45",
+   "pattern": "5 down days",
+   "close_fires": 854.0,
+   "intraday_fires": 868.0,
+   "still_at_close_pct": 78.8,
+   "caught_pct": 80.1
+  },
+  {
+   "cut": "11:45",
+   "pattern": "52-week high breakout",
+   "close_fires": 820.0,
+   "intraday_fires": 642.0,
+   "still_at_close_pct": 77.1,
+   "caught_pct": 60.4
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Bollinger squeeze breakout up",
+   "close_fires": 426.0,
+   "intraday_fires": 318.0,
+   "still_at_close_pct": 84.9,
+   "caught_pct": 63.4
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Bullish engulfing",
+   "close_fires": 1329.0,
+   "intraday_fires": 1010.0,
+   "still_at_close_pct": 73.3,
+   "caught_pct": 55.7
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Bullish marubozu",
+   "close_fires": 232.0,
+   "intraday_fires": 300.0,
+   "still_at_close_pct": 21.7,
+   "caught_pct": 28.0
+  },
+  {
+   "cut": "11:45",
+   "pattern": "CCI < -100 turns up",
+   "close_fires": 1485.0,
+   "intraday_fires": 1389.0,
+   "still_at_close_pct": 85.5,
+   "caught_pct": 79.9
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Doji after 3 down days",
+   "close_fires": 843.0,
+   "intraday_fires": 779.0,
+   "still_at_close_pct": 18.4,
+   "caught_pct": 17.0
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Donchian 20-day breakout",
+   "close_fires": 2399.0,
+   "intraday_fires": 1947.0,
+   "still_at_close_pct": 79.0,
+   "caught_pct": 64.2
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Gap down then close green",
+   "close_fires": 1883.0,
+   "intraday_fires": 2304.0,
+   "still_at_close_pct": 68.9,
+   "caught_pct": 84.3
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Hammer",
+   "close_fires": 521.0,
+   "intraday_fires": 660.0,
+   "still_at_close_pct": 15.9,
+   "caught_pct": 20.2
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Inside bar breakout up",
+   "close_fires": 1366.0,
+   "intraday_fires": 1195.0,
+   "still_at_close_pct": 77.6,
+   "caught_pct": 67.9
+  },
+  {
+   "cut": "11:45",
+   "pattern": "MACD bullish cross",
+   "close_fires": 1311.0,
+   "intraday_fires": 1198.0,
+   "still_at_close_pct": 84.8,
+   "caught_pct": 77.5
+  },
+  {
+   "cut": "11:45",
+   "pattern": "MACD cross below zero",
+   "close_fires": 735.0,
+   "intraday_fires": 704.0,
+   "still_at_close_pct": 83.9,
+   "caught_pct": 80.4
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Market uptrend + stock 52w breakout + volume",
+   "close_fires": 306.0,
+   "intraday_fires": 60.0,
+   "still_at_close_pct": 83.3,
+   "caught_pct": 16.3
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Morning star",
+   "close_fires": 979.0,
+   "intraday_fires": 845.0,
+   "still_at_close_pct": 77.4,
+   "caught_pct": 66.8
+  },
+  {
+   "cut": "11:45",
+   "pattern": "NR7 breakout up",
+   "close_fires": 1639.0,
+   "intraday_fires": 1386.0,
+   "still_at_close_pct": 78.9,
+   "caught_pct": 66.7
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Oversold cluster (RSI2<5, BB lower, 3 down)",
+   "close_fires": 684.0,
+   "intraday_fires": 673.0,
+   "still_at_close_pct": 68.6,
+   "caught_pct": 67.5
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Pullback to 20-DMA in uptrend",
+   "close_fires": 1749.0,
+   "intraday_fires": 1338.0,
+   "still_at_close_pct": 74.1,
+   "caught_pct": 56.7
+  },
+  {
+   "cut": "11:45",
+   "pattern": "RSI(14) < 30",
+   "close_fires": 1331.0,
+   "intraday_fires": 1362.0,
+   "still_at_close_pct": 82.3,
+   "caught_pct": 84.2
+  },
+  {
+   "cut": "11:45",
+   "pattern": "RSI(14) crosses up 30",
+   "close_fires": 412.0,
+   "intraday_fires": 356.0,
+   "still_at_close_pct": 81.2,
+   "caught_pct": 70.1
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Stochastic < 20 cross up",
+   "close_fires": 1205.0,
+   "intraday_fires": 1226.0,
+   "still_at_close_pct": 58.1,
+   "caught_pct": 59.1
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Three white soldiers",
+   "close_fires": 2573.0,
+   "intraday_fires": 2472.0,
+   "still_at_close_pct": 77.0,
+   "caught_pct": 74.0
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Up day on rising volume above 50-DMA",
+   "close_fires": 1582.0,
+   "intraday_fires": 214.0,
+   "still_at_close_pct": 93.0,
+   "caught_pct": 12.6
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Uptrend + 3 down days + RSI(2)<10",
+   "close_fires": 1298.0,
+   "intraday_fires": 1257.0,
+   "still_at_close_pct": 75.7,
+   "caught_pct": 73.3
+  },
+  {
+   "cut": "11:45",
+   "pattern": "Uptrend + bullish engulfing",
+   "close_fires": 870.0,
+   "intraday_fires": 665.0,
+   "still_at_close_pct": 73.2,
+   "caught_pct": 56.0
+  },
+  {
+   "cut": "13:15",
+   "pattern": "10% below 20-day high in uptrend",
+   "close_fires": 817.0,
+   "intraday_fires": 846.0,
+   "still_at_close_pct": 84.3,
+   "caught_pct": 87.3
+  },
+  {
+   "cut": "13:15",
+   "pattern": "20/50 MA cross up",
+   "close_fires": 378.0,
+   "intraday_fires": 373.0,
+   "still_at_close_pct": 97.6,
+   "caught_pct": 96.3
+  },
+  {
+   "cut": "13:15",
+   "pattern": "3 down days",
+   "close_fires": 3766.0,
+   "intraday_fires": 3891.0,
+   "still_at_close_pct": 82.7,
+   "caught_pct": 85.4
+  },
+  {
+   "cut": "13:15",
+   "pattern": "5 down days",
+   "close_fires": 854.0,
+   "intraday_fires": 881.0,
+   "still_at_close_pct": 83.9,
+   "caught_pct": 86.5
+  },
+  {
+   "cut": "13:15",
+   "pattern": "52-week high breakout",
+   "close_fires": 820.0,
+   "intraday_fires": 697.0,
+   "still_at_close_pct": 83.9,
+   "caught_pct": 71.3
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Bollinger squeeze breakout up",
+   "close_fires": 426.0,
+   "intraday_fires": 345.0,
+   "still_at_close_pct": 86.7,
+   "caught_pct": 70.2
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Bullish engulfing",
+   "close_fires": 1329.0,
+   "intraday_fires": 1131.0,
+   "still_at_close_pct": 78.9,
+   "caught_pct": 67.1
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Bullish marubozu",
+   "close_fires": 232.0,
+   "intraday_fires": 342.0,
+   "still_at_close_pct": 25.4,
+   "caught_pct": 37.5
+  },
+  {
+   "cut": "13:15",
+   "pattern": "CCI < -100 turns up",
+   "close_fires": 1485.0,
+   "intraday_fires": 1396.0,
+   "still_at_close_pct": 90.7,
+   "caught_pct": 85.3
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Doji after 3 down days",
+   "close_fires": 843.0,
+   "intraday_fires": 838.0,
+   "still_at_close_pct": 24.5,
+   "caught_pct": 24.3
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Donchian 20-day breakout",
+   "close_fires": 2399.0,
+   "intraday_fires": 2099.0,
+   "still_at_close_pct": 83.7,
+   "caught_pct": 73.2
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Gap down then close green",
+   "close_fires": 1883.0,
+   "intraday_fires": 2288.0,
+   "still_at_close_pct": 72.0,
+   "caught_pct": 87.5
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Hammer",
+   "close_fires": 521.0,
+   "intraday_fires": 656.0,
+   "still_at_close_pct": 26.5,
+   "caught_pct": 33.4
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Inside bar breakout up",
+   "close_fires": 1366.0,
+   "intraday_fires": 1207.0,
+   "still_at_close_pct": 84.4,
+   "caught_pct": 74.6
+  },
+  {
+   "cut": "13:15",
+   "pattern": "MACD bullish cross",
+   "close_fires": 1311.0,
+   "intraday_fires": 1217.0,
+   "still_at_close_pct": 89.6,
+   "caught_pct": 83.2
+  },
+  {
+   "cut": "13:15",
+   "pattern": "MACD cross below zero",
+   "close_fires": 735.0,
+   "intraday_fires": 705.0,
+   "still_at_close_pct": 88.2,
+   "caught_pct": 84.6
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Market uptrend + stock 52w breakout + volume",
+   "close_fires": 306.0,
+   "intraday_fires": 92.0,
+   "still_at_close_pct": 95.7,
+   "caught_pct": 28.8
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Morning star",
+   "close_fires": 979.0,
+   "intraday_fires": 870.0,
+   "still_at_close_pct": 86.2,
+   "caught_pct": 76.6
+  },
+  {
+   "cut": "13:15",
+   "pattern": "NR7 breakout up",
+   "close_fires": 1639.0,
+   "intraday_fires": 1427.0,
+   "still_at_close_pct": 84.7,
+   "caught_pct": 73.8
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Oversold cluster (RSI2<5, BB lower, 3 down)",
+   "close_fires": 684.0,
+   "intraday_fires": 704.0,
+   "still_at_close_pct": 74.7,
+   "caught_pct": 76.9
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Pullback to 20-DMA in uptrend",
+   "close_fires": 1749.0,
+   "intraday_fires": 1472.0,
+   "still_at_close_pct": 79.1,
+   "caught_pct": 66.6
+  },
+  {
+   "cut": "13:15",
+   "pattern": "RSI(14) < 30",
+   "close_fires": 1331.0,
+   "intraday_fires": 1361.0,
+   "still_at_close_pct": 84.7,
+   "caught_pct": 86.6
+  },
+  {
+   "cut": "13:15",
+   "pattern": "RSI(14) crosses up 30",
+   "close_fires": 412.0,
+   "intraday_fires": 400.0,
+   "still_at_close_pct": 81.2,
+   "caught_pct": 78.9
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Stochastic < 20 cross up",
+   "close_fires": 1205.0,
+   "intraday_fires": 1125.0,
+   "still_at_close_pct": 66.0,
+   "caught_pct": 61.6
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Three white soldiers",
+   "close_fires": 2573.0,
+   "intraday_fires": 2515.0,
+   "still_at_close_pct": 82.8,
+   "caught_pct": 80.9
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Up day on rising volume above 50-DMA",
+   "close_fires": 1582.0,
+   "intraday_fires": 428.0,
+   "still_at_close_pct": 92.5,
+   "caught_pct": 25.0
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Uptrend + 3 down days + RSI(2)<10",
+   "close_fires": 1298.0,
+   "intraday_fires": 1297.0,
+   "still_at_close_pct": 81.0,
+   "caught_pct": 80.9
+  },
+  {
+   "cut": "13:15",
+   "pattern": "Uptrend + bullish engulfing",
+   "close_fires": 870.0,
+   "intraday_fires": 745.0,
+   "still_at_close_pct": 78.8,
+   "caught_pct": 67.5
+  },
+  {
+   "cut": "14:15",
+   "pattern": "10% below 20-day high in uptrend",
+   "close_fires": 817.0,
+   "intraday_fires": 845.0,
+   "still_at_close_pct": 88.2,
+   "caught_pct": 91.2
+  },
+  {
+   "cut": "14:15",
+   "pattern": "20/50 MA cross up",
+   "close_fires": 378.0,
+   "intraday_fires": 377.0,
+   "still_at_close_pct": 97.9,
+   "caught_pct": 97.6
+  },
+  {
+   "cut": "14:15",
+   "pattern": "3 down days",
+   "close_fires": 3766.0,
+   "intraday_fires": 3922.0,
+   "still_at_close_pct": 86.2,
+   "caught_pct": 89.8
+  },
+  {
+   "cut": "14:15",
+   "pattern": "5 down days",
+   "close_fires": 854.0,
+   "intraday_fires": 874.0,
+   "still_at_close_pct": 87.5,
+   "caught_pct": 89.6
+  },
+  {
+   "cut": "14:15",
+   "pattern": "52-week high breakout",
+   "close_fires": 821.0,
+   "intraday_fires": 751.0,
+   "still_at_close_pct": 86.4,
+   "caught_pct": 79.0
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Bollinger squeeze breakout up",
+   "close_fires": 426.0,
+   "intraday_fires": 366.0,
+   "still_at_close_pct": 91.3,
+   "caught_pct": 78.4
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Bullish engulfing",
+   "close_fires": 1329.0,
+   "intraday_fires": 1219.0,
+   "still_at_close_pct": 83.7,
+   "caught_pct": 76.7
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Bullish marubozu",
+   "close_fires": 232.0,
+   "intraday_fires": 375.0,
+   "still_at_close_pct": 29.3,
+   "caught_pct": 47.4
+  },
+  {
+   "cut": "14:15",
+   "pattern": "CCI < -100 turns up",
+   "close_fires": 1485.0,
+   "intraday_fires": 1409.0,
+   "still_at_close_pct": 93.8,
+   "caught_pct": 89.0
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Doji after 3 down days",
+   "close_fires": 844.0,
+   "intraday_fires": 821.0,
+   "still_at_close_pct": 31.3,
+   "caught_pct": 30.5
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Donchian 20-day breakout",
+   "close_fires": 2402.0,
+   "intraday_fires": 2212.0,
+   "still_at_close_pct": 87.3,
+   "caught_pct": 80.3
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Gap down then close green",
+   "close_fires": 1883.0,
+   "intraday_fires": 2281.0,
+   "still_at_close_pct": 75.0,
+   "caught_pct": 90.8
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Hammer",
+   "close_fires": 521.0,
+   "intraday_fires": 678.0,
+   "still_at_close_pct": 35.0,
+   "caught_pct": 45.5
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Inside bar breakout up",
+   "close_fires": 1366.0,
+   "intraday_fires": 1254.0,
+   "still_at_close_pct": 89.0,
+   "caught_pct": 81.7
+  },
+  {
+   "cut": "14:15",
+   "pattern": "MACD bullish cross",
+   "close_fires": 1312.0,
+   "intraday_fires": 1242.0,
+   "still_at_close_pct": 91.5,
+   "caught_pct": 86.7
+  },
+  {
+   "cut": "14:15",
+   "pattern": "MACD cross below zero",
+   "close_fires": 735.0,
+   "intraday_fires": 699.0,
+   "still_at_close_pct": 91.0,
+   "caught_pct": 86.5
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Market uptrend + stock 52w breakout + volume",
+   "close_fires": 306.0,
+   "intraday_fires": 135.0,
+   "still_at_close_pct": 95.6,
+   "caught_pct": 42.2
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Morning star",
+   "close_fires": 979.0,
+   "intraday_fires": 893.0,
+   "still_at_close_pct": 88.8,
+   "caught_pct": 81.0
+  },
+  {
+   "cut": "14:15",
+   "pattern": "NR7 breakout up",
+   "close_fires": 1639.0,
+   "intraday_fires": 1484.0,
+   "still_at_close_pct": 88.7,
+   "caught_pct": 80.4
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Oversold cluster (RSI2<5, BB lower, 3 down)",
+   "close_fires": 684.0,
+   "intraday_fires": 739.0,
+   "still_at_close_pct": 78.6,
+   "caught_pct": 84.9
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Pullback to 20-DMA in uptrend",
+   "close_fires": 1749.0,
+   "intraday_fires": 1567.0,
+   "still_at_close_pct": 83.2,
+   "caught_pct": 74.5
+  },
+  {
+   "cut": "14:15",
+   "pattern": "RSI(14) < 30",
+   "close_fires": 1331.0,
+   "intraday_fires": 1368.0,
+   "still_at_close_pct": 88.3,
+   "caught_pct": 90.8
+  },
+  {
+   "cut": "14:15",
+   "pattern": "RSI(14) crosses up 30",
+   "close_fires": 412.0,
+   "intraday_fires": 396.0,
+   "still_at_close_pct": 87.4,
+   "caught_pct": 84.0
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Stochastic < 20 cross up",
+   "close_fires": 1205.0,
+   "intraday_fires": 1156.0,
+   "still_at_close_pct": 72.6,
+   "caught_pct": 69.6
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Three white soldiers",
+   "close_fires": 2576.0,
+   "intraday_fires": 2510.0,
+   "still_at_close_pct": 86.9,
+   "caught_pct": 84.7
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Up day on rising volume above 50-DMA",
+   "close_fires": 1582.0,
+   "intraday_fires": 636.0,
+   "still_at_close_pct": 92.8,
+   "caught_pct": 37.3
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Uptrend + 3 down days + RSI(2)<10",
+   "close_fires": 1298.0,
+   "intraday_fires": 1339.0,
+   "still_at_close_pct": 83.9,
+   "caught_pct": 86.5
+  },
+  {
+   "cut": "14:15",
+   "pattern": "Uptrend + bullish engulfing",
+   "close_fires": 870.0,
+   "intraday_fires": 808.0,
+   "still_at_close_pct": 83.4,
+   "caught_pct": 77.5
+  },
+  {
+   "cut": "15:00",
+   "pattern": "10% below 20-day high in uptrend",
+   "close_fires": 817.0,
+   "intraday_fires": 840.0,
+   "still_at_close_pct": 94.8,
+   "caught_pct": 97.4
+  },
+  {
+   "cut": "15:00",
+   "pattern": "20/50 MA cross up",
+   "close_fires": 378.0,
+   "intraday_fires": 373.0,
+   "still_at_close_pct": 99.7,
+   "caught_pct": 98.4
+  },
+  {
+   "cut": "15:00",
+   "pattern": "3 down days",
+   "close_fires": 3766.0,
+   "intraday_fires": 3913.0,
+   "still_at_close_pct": 94.0,
+   "caught_pct": 97.6
+  },
+  {
+   "cut": "15:00",
+   "pattern": "5 down days",
+   "close_fires": 854.0,
+   "intraday_fires": 884.0,
+   "still_at_close_pct": 94.0,
+   "caught_pct": 97.3
+  },
+  {
+   "cut": "15:00",
+   "pattern": "52-week high breakout",
+   "close_fires": 821.0,
+   "intraday_fires": 805.0,
+   "still_at_close_pct": 96.5,
+   "caught_pct": 94.6
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Bollinger squeeze breakout up",
+   "close_fires": 426.0,
+   "intraday_fires": 410.0,
+   "still_at_close_pct": 96.3,
+   "caught_pct": 92.7
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Bullish engulfing",
+   "close_fires": 1329.0,
+   "intraday_fires": 1313.0,
+   "still_at_close_pct": 93.8,
+   "caught_pct": 92.7
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Bullish marubozu",
+   "close_fires": 232.0,
+   "intraday_fires": 393.0,
+   "still_at_close_pct": 49.1,
+   "caught_pct": 83.2
+  },
+  {
+   "cut": "15:00",
+   "pattern": "CCI < -100 turns up",
+   "close_fires": 1485.0,
+   "intraday_fires": 1438.0,
+   "still_at_close_pct": 98.2,
+   "caught_pct": 95.1
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Doji after 3 down days",
+   "close_fires": 844.0,
+   "intraday_fires": 823.0,
+   "still_at_close_pct": 79.8,
+   "caught_pct": 77.8
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Donchian 20-day breakout",
+   "close_fires": 2402.0,
+   "intraday_fires": 2347.0,
+   "still_at_close_pct": 96.5,
+   "caught_pct": 94.3
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Gap down then close green",
+   "close_fires": 1883.0,
+   "intraday_fires": 2291.0,
+   "still_at_close_pct": 80.6,
+   "caught_pct": 98.0
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Hammer",
+   "close_fires": 521.0,
+   "intraday_fires": 647.0,
+   "still_at_close_pct": 63.8,
+   "caught_pct": 79.3
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Inside bar breakout up",
+   "close_fires": 1366.0,
+   "intraday_fires": 1321.0,
+   "still_at_close_pct": 96.4,
+   "caught_pct": 93.2
+  },
+  {
+   "cut": "15:00",
+   "pattern": "MACD bullish cross",
+   "close_fires": 1312.0,
+   "intraday_fires": 1282.0,
+   "still_at_close_pct": 98.0,
+   "caught_pct": 95.7
+  },
+  {
+   "cut": "15:00",
+   "pattern": "MACD cross below zero",
+   "close_fires": 735.0,
+   "intraday_fires": 723.0,
+   "still_at_close_pct": 97.2,
+   "caught_pct": 95.6
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Market uptrend + stock 52w breakout + volume",
+   "close_fires": 306.0,
+   "intraday_fires": 246.0,
+   "still_at_close_pct": 98.4,
+   "caught_pct": 79.1
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Morning star",
+   "close_fires": 979.0,
+   "intraday_fires": 945.0,
+   "still_at_close_pct": 96.8,
+   "caught_pct": 93.5
+  },
+  {
+   "cut": "15:00",
+   "pattern": "NR7 breakout up",
+   "close_fires": 1639.0,
+   "intraday_fires": 1584.0,
+   "still_at_close_pct": 96.5,
+   "caught_pct": 93.2
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Oversold cluster (RSI2<5, BB lower, 3 down)",
+   "close_fires": 684.0,
+   "intraday_fires": 739.0,
+   "still_at_close_pct": 88.6,
+   "caught_pct": 95.8
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Pullback to 20-DMA in uptrend",
+   "close_fires": 1749.0,
+   "intraday_fires": 1685.0,
+   "still_at_close_pct": 93.6,
+   "caught_pct": 90.2
+  },
+  {
+   "cut": "15:00",
+   "pattern": "RSI(14) < 30",
+   "close_fires": 1331.0,
+   "intraday_fires": 1377.0,
+   "still_at_close_pct": 94.2,
+   "caught_pct": 97.4
+  },
+  {
+   "cut": "15:00",
+   "pattern": "RSI(14) crosses up 30",
+   "close_fires": 412.0,
+   "intraday_fires": 401.0,
+   "still_at_close_pct": 97.3,
+   "caught_pct": 94.7
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Stochastic < 20 cross up",
+   "close_fires": 1205.0,
+   "intraday_fires": 1175.0,
+   "still_at_close_pct": 92.0,
+   "caught_pct": 89.7
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Three white soldiers",
+   "close_fires": 2576.0,
+   "intraday_fires": 2511.0,
+   "still_at_close_pct": 97.1,
+   "caught_pct": 94.7
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Up day on rising volume above 50-DMA",
+   "close_fires": 1582.0,
+   "intraday_fires": 1245.0,
+   "still_at_close_pct": 94.9,
+   "caught_pct": 74.7
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Uptrend + 3 down days + RSI(2)<10",
+   "close_fires": 1298.0,
+   "intraday_fires": 1341.0,
+   "still_at_close_pct": 93.4,
+   "caught_pct": 96.5
+  },
+  {
+   "cut": "15:00",
+   "pattern": "Uptrend + bullish engulfing",
+   "close_fires": 870.0,
+   "intraday_fires": 862.0,
+   "still_at_close_pct": 94.4,
+   "caught_pct": 93.6
+  }
+ ]
+}

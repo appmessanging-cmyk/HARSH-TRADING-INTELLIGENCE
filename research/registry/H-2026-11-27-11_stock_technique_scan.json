@@ -1,0 +1,8 @@
+{"id": "H-2026-11-27-11", "registered_at": "before computing", "type": "user request: test every common technique (candlesticks, indicators, VIX, volume, trend, breakouts, combinations) on 48 stocks, profit focus",
+ "universe": "48 liquid NSE stocks (data/stk), daily OHLCV; sealed set not used",
+ "trade_rule": "signal at close of day t; BUY at open of t+1; exit at close of t+h, h in {5, 10, 20} sessions; long only",
+ "metrics": "win rate (gross), average gross return, baseline = same stocks' unconditional win rate / average for the same h in the same period, lift = signal minus baseline; net shown at 0.25% round-trip cost",
+ "periods": "discovery 2008-01..2017-12; confirmation 2018-01..2024-06 (development data); Jul-2024+ shown as descriptive only (consumed, cannot validate)",
+ "multiple_testing": "Benjamini-Hochberg q=0.05 over all signal x horizon tests in discovery (date-clustered t-test of lift)",
+ "pass_rule": "PASSED if lift > 0 significant after BH in discovery AND lift > 0 and net average > 0 in confirmation with >= 100 trades. Any 'passed' rule is a forward candidate only (ledger), not validated.",
+ "no_changes_allowed": true}

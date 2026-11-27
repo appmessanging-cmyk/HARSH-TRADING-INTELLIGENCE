@@ -1,0 +1,23 @@
+{
+ "written": "2026-11-26, before downloading or testing the sealed set",
+ "data_partitions": {
+  "discovery": "Original universe (15 indices, 48 stocks) 2005-01-01 .. 2014-12-31: ideas and parameter grids explored here only",
+  "validation": "Original universe 2015-01-01 .. 2020-12-31: parameter choice by nested selection (inner purged CV / grid median), no other use",
+  "final_A_contaminated": "Original universe 2021-01-01 .. 2026-11-25: evaluated once; flagged as partly seen in earlier sections",
+  "final_B_SEALED_out_of_universe": "About 40 NSE stocks and several NSE indices never used in any earlier section; full history; downloaded after this protocol was written; evaluated exactly once",
+  "final_C_forward": "Live paper period from 2026-11-27 onward; sealed by time; logged, not evaluated here"
+ },
+ "leakage_controls": "Point-in-time features (data up to close t; trade at close t+1); purged splits remove training rows whose label window overlaps the test fold; embargo of 1% of rows (and >= label horizon) after each test fold; nested selection: hyperparameters chosen inside training folds only.",
+ "costs": "Futures: 0.07% per unit of turnover plus carry 5.2%/yr; equities: 0.12% per unit of turnover; cash earns 6%/yr.",
+ "statistics": "Stationary block bootstrap (mean block 20 days, 1000 reps) for confidence intervals on Sharpe, Calmar and AUC differences; Benjamini-Hochberg FDR at 5% across all candidate x final-set tests; Bonferroni shown alongside; Deflated Sharpe Ratio for strategy candidates given the number of grid trials.",
+ "candidates": {
+  "C1_risk_overlay": {"hypothesis": "ATR trailing stop + volatility targeting reduces max drawdown while keeping most return, vs always-long", "grid": "ATR multiple {2,2.5,3,3.5,4} x vol target {10,14,18}% (15 trials), chosen on validation by median Calmar", "gate": "On the sealed set: median drawdown reduction >= 40% AND median return retention >= 70% AND pooled Calmar improvement 95% CI > 0"},
+  "C2_vol_forecast": {"hypothesis": "HAR-style EWMA blend forecasts next-20-day realised volatility better than trailing 20-day volatility", "gate": "Lower mean absolute error on >= 70% of sealed instruments AND pooled block-bootstrap p < FDR threshold"},
+  "C3_risk_classifier": {"hypothesis": "Gradient boosting with price-action features predicts 20-day large drawdown / big move better than a volatility-only logistic baseline", "selection": "nested purged CV (5 outer, 3 inner folds) on discovery+validation; hyperparameters {depth 3,4} x {learning rate 0.03,0.06}", "gate": "Sealed-set AUC > 0.55 AND AUC improvement over the volatility-only baseline with 95% CI > 0"},
+  "C4_direction": {"hypothesis": "Gradient boosting predicts whether 20-day return beats the instrument's own historical drift", "gate": "Sealed-set AUC 95% CI above 0.52 (expected to fail; included to test the general claim)"},
+  "C5_trend_filter": {"hypothesis": "F1 trend rule (200-DMA + 12m momentum + 50-DMA exit) improves Sharpe vs buy-and-hold", "gate": "Median Sharpe difference > 0 on sealed set with pooled 95% CI > 0, and Deflated Sharpe > 0.95"},
+  "C6_momentum": {"hypothesis": "Top-decile 12-1 month momentum beats an equal-weight portfolio of the same stocks", "gate": "Sealed-universe monthly excess return 95% CI > 0"},
+  "C7_options": {"hypothesis": "Filtered premium selling and Bank Nifty long straddles keep positive expectancy", "status": "Cannot be tested out-of-universe (only NIFTY/BANKNIFTY option histories were downloaded); classified in advance as INCONCLUSIVE pending the forward paper period"}
+ },
+ "rule": "A result on one instrument, timeframe or regime is not evidence of general ability; a candidate passes only if its gate is met on the sealed out-of-universe set. Inconclusive results are reported as such."
+}

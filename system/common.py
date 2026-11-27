@@ -1,0 +1,139 @@
+"""Shared layer: paths, config, data loaders, option maths, costs, evidence tags, guard."""
+import os as _os
+_SLR = (_os.environ.get("STRATEGY_LAB_ROOT") or _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), ".."))).replace("\\", "/").rstrip("/") + "/"
+import json, os, subprocess, sys, urllib.parse, numpy as np, pandas as pd
+from scipy.stats import norm
+ROOT = _SLR + ""; DATA = ROOT + "data/"; SYS = ROOT + "system/"
+CFG = json.load(open(SYS + "config.json"))
+sys.path.insert(0, ROOT + "research/code")
+import guard  # noqa: E402  (blocked-method enforcement)
+R = 0.065
+UA = "Mozilla/5.0 (compatible; strategy-research/1.0)"
+
+def tag(value, category, evidence, note=None):
+    """Every output carries its evidence category so the decision layer knows what it may rely on."""
+    d = {"value": value, "evidence_category": category, "evidence": evidence}
+    if note: d["note"] = note
+    return d
+
+def upstox_token():
+    """On a home PC there is no session proxy: read the Upstox access token from the environment or secrets/upstox_token.txt (never committed)."""
+    t = os.environ.get("UPSTOX_ACCESS_TOKEN")
+    p = ROOT + "secrets/upstox_token.txt"
+    if not t and os.path.exists(p): t = open(p).read().strip()
+    return t
+def curl(url, timeout=40):
+    cmd = ["curl", "-s", "-m", str(timeout), "-A", UA, "-H", "Accept: application/json"]
+    if "api.upstox.com" in url and upstox_token(): cmd += ["-H", "Authorization: Bearer " + upstox_token()]
+    return subprocess.run(cmd + [url], capture_output=True, text=True).stdout
+
+# ---------------- daily data
+PROVISIONAL = {}
+def load_daily(u, allow_provisional=True):
+    f = DATA + CFG["underlyings"][u]["spot_csv"] + ".csv"
+    df = pd.read_csv(f, parse_dates=["t"], index_col="t")[["o", "h", "l", "c"]].astype(float)
+    df = df[~df.index.duplicated()].sort_index(); df = df[(df.c > 0)]
+    p = DATA + f"provisional_{u}.csv"
+    if allow_provisional and os.path.exists(p):
+        pr = pd.read_csv(p, parse_dates=["t"], index_col="t")
+        pr = pr[pr.index > df.index[-1]]
+        if len(pr): df = pd.concat([df, pr[["o", "h", "l", "c"]]]); PROVISIONAL[u] = str(pr.index[-1].date())
+    return df
+def make_provisional(u):
+    """After 15:35 IST, if today's official daily candle is missing, build it from today's 1-minute bars (marked provisional; replaced when the official candle arrives)."""
+    now = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata")
+    if now.weekday() >= 5 or (now.hour, now.minute) < (15, 35): return None
+    df = load_daily(u, allow_provisional=False); today = pd.Timestamp(now.date())
+    p = DATA + f"provisional_{u}.csv"
+    if df.index[-1] >= today:
+        if os.path.exists(p): os.remove(p)
+        return None
+    key = urllib.parse.quote(CFG["underlyings"][u]["upstox_key"], safe="")
+    try: c = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/intraday/{key}/minutes/1")).get("data", {}).get("candles", [])
+    except Exception: return None
+    if len(c) < 300: return None
+    d = pd.DataFrame(c, columns=["t", "o", "h", "l", "c", "v", "oi"]); d["t"] = pd.to_datetime(d.t).dt.tz_localize(None); d = d.sort_values("t")
+    if d.t.iloc[-1].date() != today.date() or d.t.iloc[-1].hour < 15: return None
+    row = pd.DataFrame([[today, d.o.iloc[0], d.h.max(), d.l.min(), d.c.iloc[-1]]], columns=["t", "o", "h", "l", "c"]); row.to_csv(p, index=False)
+    return str(today.date())
+
+def refresh_vix():
+    """Append missing India VIX daily candles from Upstox (it was never refreshed before SYS-3.8)."""
+    f = DATA + "VIX.csv"; old = pd.read_csv(f, parse_dates=["t"]); last = old.t.max(); today = pd.Timestamp.today().normalize()
+    key = urllib.parse.quote("NSE_INDEX|India VIX", safe="")
+    try:
+        rows = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/{key}/days/1/{(today + pd.Timedelta(days=1)):%Y-%m-%d}/{last + pd.Timedelta(days=1):%Y-%m-%d}")).get("data", {}).get("candles", [])
+    except Exception: return 0
+    new = pd.DataFrame([[pd.Timestamp(r[0][:10]), r[1], r[2], r[3], r[4], r[5], r[6] if len(r) > 6 else 0] for r in rows], columns=old.columns[:7]); new = new[new.t > last]
+    if len(new): pd.concat([old, new]).sort_values("t").to_csv(f, index=False)
+    return len(new)
+
+def refresh_daily(u):
+    """Append missing daily candles from Upstox v3 (credential injected by the session proxy)."""
+    f = DATA + CFG["underlyings"][u]["spot_csv"] + ".csv"; old = pd.read_csv(f, parse_dates=["t"])
+    last = old.t.max(); today = pd.Timestamp.today().normalize()
+    if last >= today: return 0
+    key = urllib.parse.quote(CFG["underlyings"][u]["upstox_key"], safe="")
+    try:
+        d = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/{key}/days/1/{(today + pd.Timedelta(days=1)):%Y-%m-%d}/{last + pd.Timedelta(days=1):%Y-%m-%d}"))
+        rows = d.get("data", {}).get("candles", [])
+    except Exception: return 0
+    new = pd.DataFrame([[pd.Timestamp(r[0][:10]), r[1], r[2], r[3], r[4], r[5], r[6] if len(r) > 6 else 0] for r in rows], columns=old.columns[:7])
+    new = new[new.t > last]
+    if len(new): pd.concat([old, new]).sort_values("t").to_csv(f, index=False)
+    return len(new)
+
+# ---------------- option maths (Black-76 on the same-expiry forward)
+def b76(F, K, T, s, cp):
+    F, K, T, s, cp = map(np.asarray, (F, K, T, s, cp))
+    d1 = (np.log(F / K) + 0.5 * s * s * T) / (s * np.sqrt(T)); d2 = d1 - s * np.sqrt(T); df = np.exp(-R * T)
+    return np.where(cp == 1, df * (F * norm.cdf(d1) - K * norm.cdf(d2)), df * (K * norm.cdf(-d2) - F * norm.cdf(-d1)))
+
+def implied_vol(P, F, K, T, cp):
+    P, F, K, T, cp = map(lambda x: np.asarray(x, float), (P, F, K, T, cp))
+    lo = np.full(P.shape, 0.01); hi = np.full(P.shape, 3.0)
+    for _ in range(60):
+        mid = (lo + hi) / 2; up = b76(F, K, T, mid, cp) > P; hi = np.where(up, mid, hi); lo = np.where(up, lo, mid)
+    iv = (lo + hi) / 2; intrinsic = np.exp(-R * T) * np.maximum(cp * (F - K), 0)
+    return np.where((P <= intrinsic + 1e-6) | (iv > 2.95) | (iv < 0.011), np.nan, iv)
+
+def greeks(F, K, T, s, cp):
+    F, K, T, s, cp = map(lambda x: np.asarray(x, float), (F, K, T, s, cp))
+    d1 = (np.log(F / K) + 0.5 * s * s * T) / (s * np.sqrt(T)); df = np.exp(-R * T)
+    return dict(delta=np.where(cp == 1, df * norm.cdf(d1), df * (norm.cdf(d1) - 1)), gamma=df * norm.pdf(d1) / (F * s * np.sqrt(T)),
+                vega=df * F * norm.pdf(d1) * np.sqrt(T) / 100, theta=-df * F * norm.pdf(d1) * s / (2 * np.sqrt(T)) / 365)
+
+# ---------------- costs (identical to research s3_options.py / backtest7.py)
+LIVE_LOT = {}
+def live_lot(u):
+    """Current lot size from Upstox option-contract metadata (falls back to the research schedule)."""
+    if u in LIVE_LOT: return LIVE_LOT[u]
+    try:
+        key = urllib.parse.quote(CFG["underlyings"][u]["upstox_key"], safe="")
+        d = json.loads(curl(f"https://api.upstox.com/v2/option/contract?instrument_key={key}"))["data"]
+        LIVE_LOT[u] = int(d[0]["lot_size"])
+    except Exception: LIVE_LOT[u] = None
+    return LIVE_LOT[u]
+def lot(u, t):
+    t = pd.Timestamp(t)
+    if t >= pd.Timestamp.today().normalize() - pd.Timedelta(days=10) and live_lot(u): return live_lot(u)
+    if u == "NIFTY": return 75 if t < pd.Timestamp("2021-07-01") else 50 if t < pd.Timestamp("2024-11-20") else 75
+    return 40 if t < pd.Timestamp("2020-05-01") else 25 if t < pd.Timestamp("2023-07-01") else 15 if t < pd.Timestamp("2024-11-20") else 30
+def stt_opt(t):
+    t = pd.Timestamp(t); return 0.0005 if t < pd.Timestamp("2023-04-01") else 0.000625 if t < pd.Timestamp("2024-10-01") else 0.001 if t < pd.Timestamp("2026-04-01") else 0.0015
+def slip_opt(u, prem, dlt, spread_pct=None):
+    if spread_pct is not None and spread_pct == spread_pct: return max(0.05, prem * spread_pct / 100 / 2)   # observed half-spread
+    a = abs(dlt) if dlt == dlt else 0.5
+    pct = 0.02 if a < .05 else 0.006 if a < .15 else 0.0025 if a < .6 else 0.012
+    if u == "BANKNIFTY": pct *= 2
+    return max(0.05, prem * pct * 1.5)
+def option_leg_cost(u, t, prem, dlt, sell, spread_pct=None, settle=False):
+    """Realistic per-unit cost in index points for one side of one leg."""
+    L = lot(u, t)
+    if settle: return 0.00125 * prem + 35 / L if prem > 0 else 0.0
+    brk = CFG["costs"]["brokerage_per_order"] / L; txn = 0.0005 * prem; gst = 0.18 * (brk + txn)
+    return brk + txn + gst + (stt_opt(t) * prem if sell else 0.00003 * prem) + slip_opt(u, prem, dlt, spread_pct)
+def flat_cost_pts(u, t, legs=1):
+    return CFG["costs"]["flat_per_trade"] * legs / lot(u, t)
+def futures_roundtrip_cost_pct():
+    return 0.0007        # same as research backtests (brokerage+STT+exchange+GST+stamp+slippage)

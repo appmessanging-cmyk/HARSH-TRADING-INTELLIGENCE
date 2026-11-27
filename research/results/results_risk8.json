@@ -1,0 +1,2647 @@
+{
+ "A_overlays": {
+  "NIFTY futures": {
+   "BASE: always long 1x": {
+    "full": {
+     "CAGR": 13.2,
+     "maxDD": -59.6,
+     "Sharpe": 0.7,
+     "Calmar": 0.22,
+     "CVaR5_daily": -3.09,
+     "worst_month": -26.4
+    },
+    "dev": {
+     "CAGR": 13.65,
+     "maxDD": -59.6,
+     "Sharpe": 0.68,
+     "Calmar": 0.23,
+     "CVaR5_daily": -3.32,
+     "worst_month": -26.4
+    },
+    "holdout": {
+     "CAGR": 12.42,
+     "maxDD": -38.3,
+     "Sharpe": 0.76,
+     "Calmar": 0.32,
+     "CVaR5_daily": -2.53,
+     "worst_month": -23.2
+    }
+   },
+   "M1 High-risk score: cut size by up to 50%": {
+    "full": {
+     "CAGR": 12.04,
+     "maxDD": -46.2,
+     "Sharpe": 0.77,
+     "Calmar": 0.26,
+     "CVaR5_daily": -2.42,
+     "worst_month": -15.7,
+     "return_retained_pct": 91,
+     "DD_reduction_pct": 22
+    },
+    "dev": {
+     "CAGR": 12.67,
+     "maxDD": -46.2,
+     "Sharpe": 0.76,
+     "Calmar": 0.27,
+     "CVaR5_daily": -2.6,
+     "worst_month": -15.7,
+     "return_retained_pct": 93,
+     "DD_reduction_pct": 22
+    },
+    "holdout": {
+     "CAGR": 10.94,
+     "maxDD": -24.7,
+     "Sharpe": 0.83,
+     "Calmar": 0.44,
+     "CVaR5_daily": -1.99,
+     "worst_month": -12.2,
+     "return_retained_pct": 88,
+     "DD_reduction_pct": 36
+    },
+    "avg_exposure": 0.9
+   },
+   "M2 Volatility targeting (14%)": {
+    "full": {
+     "CAGR": 10.85,
+     "maxDD": -29.0,
+     "Sharpe": 0.84,
+     "Calmar": 0.37,
+     "CVaR5_daily": -1.93,
+     "worst_month": -11.9,
+     "return_retained_pct": 82,
+     "DD_reduction_pct": 51
+    },
+    "dev": {
+     "CAGR": 11.55,
+     "maxDD": -29.0,
+     "Sharpe": 0.86,
+     "Calmar": 0.4,
+     "CVaR5_daily": -1.96,
+     "worst_month": -9.3,
+     "return_retained_pct": 85,
+     "DD_reduction_pct": 51
+    },
+    "holdout": {
+     "CAGR": 9.62,
+     "maxDD": -22.1,
+     "Sharpe": 0.78,
+     "Calmar": 0.44,
+     "CVaR5_daily": -1.89,
+     "worst_month": -11.9,
+     "return_retained_pct": 77,
+     "DD_reduction_pct": 42
+    },
+    "avg_exposure": 0.83
+   },
+   "M3 Volatility-expansion alarm (CUSUM): half size 20 days": {
+    "full": {
+     "CAGR": 14.07,
+     "maxDD": -51.8,
+     "Sharpe": 0.81,
+     "Calmar": 0.27,
+     "CVaR5_daily": -2.67,
+     "worst_month": -18.5,
+     "return_retained_pct": 107,
+     "DD_reduction_pct": 13
+    },
+    "dev": {
+     "CAGR": 14.75,
+     "maxDD": -51.8,
+     "Sharpe": 0.79,
+     "Calmar": 0.28,
+     "CVaR5_daily": -2.89,
+     "worst_month": -18.5,
+     "return_retained_pct": 108,
+     "DD_reduction_pct": 13
+    },
+    "holdout": {
+     "CAGR": 12.89,
+     "maxDD": -27.3,
+     "Sharpe": 0.9,
+     "Calmar": 0.47,
+     "CVaR5_daily": -2.18,
+     "worst_month": -14.7,
+     "return_retained_pct": 104,
+     "DD_reduction_pct": 29
+    },
+    "avg_exposure": 0.95
+   },
+   "M4 Avoid low-quality re-entry: half size while <50-DMA after a 10% fall": {
+    "full": {
+     "CAGR": 12.63,
+     "maxDD": -48.6,
+     "Sharpe": 0.79,
+     "Calmar": 0.26,
+     "CVaR5_daily": -2.47,
+     "worst_month": -15.5,
+     "return_retained_pct": 96,
+     "DD_reduction_pct": 18
+    },
+    "dev": {
+     "CAGR": 13.11,
+     "maxDD": -48.6,
+     "Sharpe": 0.76,
+     "Calmar": 0.27,
+     "CVaR5_daily": -2.64,
+     "worst_month": -15.5,
+     "return_retained_pct": 96,
+     "DD_reduction_pct": 18
+    },
+    "holdout": {
+     "CAGR": 11.76,
+     "maxDD": -27.6,
+     "Sharpe": 0.85,
+     "Calmar": 0.43,
+     "CVaR5_daily": -2.11,
+     "worst_month": -12.5,
+     "return_retained_pct": 95,
+     "DD_reduction_pct": 28
+    },
+    "avg_exposure": 0.91
+   },
+   "M5 Deterioration (own 60-day return < -1 sigma): half size": {
+    "full": {
+     "CAGR": 11.52,
+     "maxDD": -63.1,
+     "Sharpe": 0.66,
+     "Calmar": 0.18,
+     "CVaR5_daily": -2.94,
+     "worst_month": -21.7,
+     "return_retained_pct": 87,
+     "DD_reduction_pct": -6
+    },
+    "dev": {
+     "CAGR": 11.42,
+     "maxDD": -63.1,
+     "Sharpe": 0.61,
+     "Calmar": 0.18,
+     "CVaR5_daily": -3.2,
+     "worst_month": -21.7,
+     "return_retained_pct": 84,
+     "DD_reduction_pct": -6
+    },
+    "holdout": {
+     "CAGR": 11.72,
+     "maxDD": -30.3,
+     "Sharpe": 0.79,
+     "Calmar": 0.39,
+     "CVaR5_daily": -2.31,
+     "worst_month": -16.9,
+     "return_retained_pct": 94,
+     "DD_reduction_pct": 21
+    },
+    "avg_exposure": 0.97
+   },
+   "M7 Exit: 3xATR trailing stop, re-enter on 20-day high": {
+    "full": {
+     "CAGR": 13.62,
+     "maxDD": -24.0,
+     "Sharpe": 1.06,
+     "Calmar": 0.57,
+     "CVaR5_daily": -1.91,
+     "worst_month": -10.4,
+     "return_retained_pct": 103,
+     "DD_reduction_pct": 60
+    },
+    "dev": {
+     "CAGR": 16.02,
+     "maxDD": -24.0,
+     "Sharpe": 1.13,
+     "Calmar": 0.67,
+     "CVaR5_daily": -2.05,
+     "worst_month": -6.9,
+     "return_retained_pct": 117,
+     "DD_reduction_pct": 60
+    },
+    "holdout": {
+     "CAGR": 9.49,
+     "maxDD": -16.8,
+     "Sharpe": 0.94,
+     "Calmar": 0.57,
+     "CVaR5_daily": -1.63,
+     "worst_month": -10.4,
+     "return_retained_pct": 76,
+     "DD_reduction_pct": 56
+    },
+    "avg_exposure": 0.59
+   },
+   "M8 Event avoidance (Budget / election results)": {
+    "full": {
+     "CAGR": 11.98,
+     "maxDD": -59.6,
+     "Sharpe": 0.66,
+     "Calmar": 0.2,
+     "CVaR5_daily": -3.07,
+     "worst_month": -26.4,
+     "return_retained_pct": 91,
+     "DD_reduction_pct": 0
+    },
+    "dev": {
+     "CAGR": 11.94,
+     "maxDD": -59.6,
+     "Sharpe": 0.63,
+     "Calmar": 0.2,
+     "CVaR5_daily": -3.31,
+     "worst_month": -26.4,
+     "return_retained_pct": 87,
+     "DD_reduction_pct": 0
+    },
+    "holdout": {
+     "CAGR": 12.04,
+     "maxDD": -37.6,
+     "Sharpe": 0.76,
+     "Calmar": 0.32,
+     "CVaR5_daily": -2.47,
+     "worst_month": -23.2,
+     "return_retained_pct": 97,
+     "DD_reduction_pct": 2
+    },
+    "avg_exposure": 0.99
+   },
+   "COMBINED: M2 vol target x M7 stop": {
+    "full": {
+     "CAGR": 11.22,
+     "maxDD": -17.1,
+     "Sharpe": 1.18,
+     "Calmar": 0.66,
+     "CVaR5_daily": -1.44,
+     "worst_month": -5.0,
+     "return_retained_pct": 85,
+     "DD_reduction_pct": 71
+    },
+    "dev": {
+     "CAGR": 12.75,
+     "maxDD": -17.1,
+     "Sharpe": 1.29,
+     "Calmar": 0.75,
+     "CVaR5_daily": -1.46,
+     "worst_month": -5.0,
+     "return_retained_pct": 93,
+     "DD_reduction_pct": 71
+    },
+    "holdout": {
+     "CAGR": 8.55,
+     "maxDD": -17.1,
+     "Sharpe": 0.99,
+     "Calmar": 0.5,
+     "CVaR5_daily": -1.39,
+     "worst_month": -4.4,
+     "return_retained_pct": 69,
+     "DD_reduction_pct": 55
+    },
+    "avg_exposure": 0.5
+   },
+   "COMBINED: M1 x M2 x M3": {
+    "full": {
+     "CAGR": 10.29,
+     "maxDD": -20.0,
+     "Sharpe": 0.9,
+     "Calmar": 0.51,
+     "CVaR5_daily": -1.7,
+     "worst_month": -8.5,
+     "return_retained_pct": 78,
+     "DD_reduction_pct": 66
+    },
+    "dev": {
+     "CAGR": 11.06,
+     "maxDD": -20.0,
+     "Sharpe": 0.94,
+     "Calmar": 0.55,
+     "CVaR5_daily": -1.74,
+     "worst_month": -8.5,
+     "return_retained_pct": 81,
+     "DD_reduction_pct": 66
+    },
+    "holdout": {
+     "CAGR": 8.94,
+     "maxDD": -16.3,
+     "Sharpe": 0.83,
+     "Calmar": 0.55,
+     "CVaR5_daily": -1.61,
+     "worst_month": -6.1,
+     "return_retained_pct": 72,
+     "DD_reduction_pct": 57
+    },
+    "avg_exposure": 0.74
+   }
+  },
+  "BANK NIFTY futures": {
+   "BASE: always long 1x": {
+    "full": {
+     "CAGR": 15.28,
+     "maxDD": -68.5,
+     "Sharpe": 0.66,
+     "Calmar": 0.22,
+     "CVaR5_daily": -4.01,
+     "worst_month": -34.3
+    },
+    "dev": {
+     "CAGR": 17.04,
+     "maxDD": -68.5,
+     "Sharpe": 0.68,
+     "Calmar": 0.25,
+     "CVaR5_daily": -4.21,
+     "worst_month": -23.6
+    },
+    "holdout": {
+     "CAGR": 12.24,
+     "maxDD": -47.8,
+     "Sharpe": 0.62,
+     "Calmar": 0.26,
+     "CVaR5_daily": -3.48,
+     "worst_month": -34.3
+    }
+   },
+   "M1 High-risk score: cut size by up to 50%": {
+    "full": {
+     "CAGR": 14.71,
+     "maxDD": -55.2,
+     "Sharpe": 0.75,
+     "Calmar": 0.27,
+     "CVaR5_daily": -3.08,
+     "worst_month": -19.3,
+     "return_retained_pct": 96,
+     "DD_reduction_pct": 19
+    },
+    "dev": {
+     "CAGR": 16.87,
+     "maxDD": -55.2,
+     "Sharpe": 0.78,
+     "Calmar": 0.31,
+     "CVaR5_daily": -3.28,
+     "worst_month": -16.5,
+     "return_retained_pct": 99,
+     "DD_reduction_pct": 19
+    },
+    "holdout": {
+     "CAGR": 10.98,
+     "maxDD": -32.2,
+     "Sharpe": 0.68,
+     "Calmar": 0.34,
+     "CVaR5_daily": -2.58,
+     "worst_month": -19.3,
+     "return_retained_pct": 90,
+     "DD_reduction_pct": 33
+    },
+    "avg_exposure": 0.87
+   },
+   "M2 Volatility targeting (14%)": {
+    "full": {
+     "CAGR": 11.68,
+     "maxDD": -26.6,
+     "Sharpe": 0.85,
+     "Calmar": 0.44,
+     "CVaR5_daily": -2.0,
+     "worst_month": -15.8,
+     "return_retained_pct": 76,
+     "DD_reduction_pct": 61
+    },
+    "dev": {
+     "CAGR": 13.2,
+     "maxDD": -26.6,
+     "Sharpe": 0.93,
+     "Calmar": 0.5,
+     "CVaR5_daily": -1.95,
+     "worst_month": -10.2,
+     "return_retained_pct": 77,
+     "DD_reduction_pct": 61
+    },
+    "holdout": {
+     "CAGR": 9.05,
+     "maxDD": -25.9,
+     "Sharpe": 0.69,
+     "Calmar": 0.35,
+     "CVaR5_daily": -2.08,
+     "worst_month": -15.8,
+     "return_retained_pct": 74,
+     "DD_reduction_pct": 46
+    },
+    "avg_exposure": 0.68
+   },
+   "M3 Volatility-expansion alarm (CUSUM): half size 20 days": {
+    "full": {
+     "CAGR": 15.16,
+     "maxDD": -67.7,
+     "Sharpe": 0.69,
+     "Calmar": 0.22,
+     "CVaR5_daily": -3.6,
+     "worst_month": -25.8,
+     "return_retained_pct": 99,
+     "DD_reduction_pct": 1
+    },
+    "dev": {
+     "CAGR": 16.4,
+     "maxDD": -67.7,
+     "Sharpe": 0.7,
+     "Calmar": 0.24,
+     "CVaR5_daily": -3.83,
+     "worst_month": -23.8,
+     "return_retained_pct": 96,
+     "DD_reduction_pct": 1
+    },
+    "holdout": {
+     "CAGR": 12.99,
+     "maxDD": -40.1,
+     "Sharpe": 0.71,
+     "Calmar": 0.32,
+     "CVaR5_daily": -3.04,
+     "worst_month": -25.8,
+     "return_retained_pct": 106,
+     "DD_reduction_pct": 16
+    },
+    "avg_exposure": 0.95
+   },
+   "M4 Avoid low-quality re-entry: half size while <50-DMA after a 10% fall": {
+    "full": {
+     "CAGR": 15.32,
+     "maxDD": -55.7,
+     "Sharpe": 0.76,
+     "Calmar": 0.28,
+     "CVaR5_daily": -3.15,
+     "worst_month": -17.9,
+     "return_retained_pct": 100,
+     "DD_reduction_pct": 19
+    },
+    "dev": {
+     "CAGR": 17.51,
+     "maxDD": -55.7,
+     "Sharpe": 0.79,
+     "Calmar": 0.31,
+     "CVaR5_daily": -3.33,
+     "worst_month": -12.2,
+     "return_retained_pct": 103,
+     "DD_reduction_pct": 19
+    },
+    "holdout": {
+     "CAGR": 11.54,
+     "maxDD": -30.8,
+     "Sharpe": 0.69,
+     "Calmar": 0.37,
+     "CVaR5_daily": -2.73,
+     "worst_month": -17.9,
+     "return_retained_pct": 94,
+     "DD_reduction_pct": 36
+    },
+    "avg_exposure": 0.88
+   },
+   "M5 Deterioration (own 60-day return < -1 sigma): half size": {
+    "full": {
+     "CAGR": 14.75,
+     "maxDD": -67.7,
+     "Sharpe": 0.66,
+     "Calmar": 0.22,
+     "CVaR5_daily": -3.77,
+     "worst_month": -22.2,
+     "return_retained_pct": 97,
+     "DD_reduction_pct": 1
+    },
+    "dev": {
+     "CAGR": 15.84,
+     "maxDD": -67.7,
+     "Sharpe": 0.66,
+     "Calmar": 0.23,
+     "CVaR5_daily": -4.01,
+     "worst_month": -22.0,
+     "return_retained_pct": 93,
+     "DD_reduction_pct": 1
+    },
+    "holdout": {
+     "CAGR": 12.85,
+     "maxDD": -38.1,
+     "Sharpe": 0.68,
+     "Calmar": 0.34,
+     "CVaR5_daily": -3.17,
+     "worst_month": -22.2,
+     "return_retained_pct": 105,
+     "DD_reduction_pct": 20
+    },
+    "avg_exposure": 0.97
+   },
+   "M7 Exit: 3xATR trailing stop, re-enter on 20-day high": {
+    "full": {
+     "CAGR": 15.74,
+     "maxDD": -23.2,
+     "Sharpe": 0.94,
+     "Calmar": 0.68,
+     "CVaR5_daily": -2.58,
+     "worst_month": -12.4,
+     "return_retained_pct": 103,
+     "DD_reduction_pct": 66
+    },
+    "dev": {
+     "CAGR": 19.16,
+     "maxDD": -23.2,
+     "Sharpe": 1.04,
+     "Calmar": 0.83,
+     "CVaR5_daily": -2.74,
+     "worst_month": -8.9,
+     "return_retained_pct": 112,
+     "DD_reduction_pct": 66
+    },
+    "holdout": {
+     "CAGR": 9.93,
+     "maxDD": -19.4,
+     "Sharpe": 0.74,
+     "Calmar": 0.51,
+     "CVaR5_daily": -2.25,
+     "worst_month": -12.4,
+     "return_retained_pct": 81,
+     "DD_reduction_pct": 59
+    },
+    "avg_exposure": 0.54
+   },
+   "M8 Event avoidance (Budget / election results)": {
+    "full": {
+     "CAGR": 13.17,
+     "maxDD": -68.5,
+     "Sharpe": 0.6,
+     "Calmar": 0.19,
+     "CVaR5_daily": -3.98,
+     "worst_month": -34.3,
+     "return_retained_pct": 86,
+     "DD_reduction_pct": 0
+    },
+    "dev": {
+     "CAGR": 14.07,
+     "maxDD": -68.5,
+     "Sharpe": 0.6,
+     "Calmar": 0.21,
+     "CVaR5_daily": -4.21,
+     "worst_month": -23.6,
+     "return_retained_pct": 83,
+     "DD_reduction_pct": 0
+    },
+    "holdout": {
+     "CAGR": 11.62,
+     "maxDD": -46.4,
+     "Sharpe": 0.6,
+     "Calmar": 0.25,
+     "CVaR5_daily": -3.4,
+     "worst_month": -34.3,
+     "return_retained_pct": 95,
+     "DD_reduction_pct": 3
+    },
+    "avg_exposure": 0.99
+   },
+   "COMBINED: M2 vol target x M7 stop": {
+    "full": {
+     "CAGR": 11.91,
+     "maxDD": -17.3,
+     "Sharpe": 1.19,
+     "Calmar": 0.69,
+     "CVaR5_daily": -1.51,
+     "worst_month": -5.0,
+     "return_retained_pct": 78,
+     "DD_reduction_pct": 75
+    },
+    "dev": {
+     "CAGR": 13.74,
+     "maxDD": -14.1,
+     "Sharpe": 1.35,
+     "Calmar": 0.97,
+     "CVaR5_daily": -1.49,
+     "worst_month": -5.0,
+     "return_retained_pct": 81,
+     "DD_reduction_pct": 79
+    },
+    "holdout": {
+     "CAGR": 8.75,
+     "maxDD": -17.3,
+     "Sharpe": 0.91,
+     "Calmar": 0.5,
+     "CVaR5_daily": -1.53,
+     "worst_month": -4.7,
+     "return_retained_pct": 71,
+     "DD_reduction_pct": 64
+    },
+    "avg_exposure": 0.39
+   },
+   "COMBINED: M1 x M2 x M3": {
+    "full": {
+     "CAGR": 11.07,
+     "maxDD": -20.2,
+     "Sharpe": 0.92,
+     "Calmar": 0.55,
+     "CVaR5_daily": -1.77,
+     "worst_month": -9.8,
+     "return_retained_pct": 72,
+     "DD_reduction_pct": 71
+    },
+    "dev": {
+     "CAGR": 12.89,
+     "maxDD": -20.2,
+     "Sharpe": 1.04,
+     "Calmar": 0.64,
+     "CVaR5_daily": -1.73,
+     "worst_month": -9.8,
+     "return_retained_pct": 76,
+     "DD_reduction_pct": 71
+    },
+    "holdout": {
+     "CAGR": 7.93,
+     "maxDD": -19.3,
+     "Sharpe": 0.69,
+     "Calmar": 0.41,
+     "CVaR5_daily": -1.84,
+     "worst_month": -8.0,
+     "return_retained_pct": 65,
+     "DD_reduction_pct": 60
+    },
+    "avg_exposure": 0.6
+   }
+  },
+  "48-stock equal-weight": {
+   "BASE: always long 1x": {
+    "full": {
+     "CAGR": 23.01,
+     "maxDD": -54.9,
+     "Sharpe": 1.18,
+     "Calmar": 0.42,
+     "CVaR5_daily": -2.84,
+     "worst_month": -25.9
+    },
+    "dev": {
+     "CAGR": 25.08,
+     "maxDD": -54.9,
+     "Sharpe": 1.22,
+     "Calmar": 0.46,
+     "CVaR5_daily": -2.98,
+     "worst_month": -25.9
+    },
+    "holdout": {
+     "CAGR": 19.42,
+     "maxDD": -38.0,
+     "Sharpe": 1.12,
+     "Calmar": 0.51,
+     "CVaR5_daily": -2.55,
+     "worst_month": -23.5
+    }
+   },
+   "M1 High-risk score: cut size by up to 50%": {
+    "full": {
+     "CAGR": 21.55,
+     "maxDD": -41.8,
+     "Sharpe": 1.32,
+     "Calmar": 0.52,
+     "CVaR5_daily": -2.29,
+     "worst_month": -15.9,
+     "return_retained_pct": 94,
+     "DD_reduction_pct": 24
+    },
+    "dev": {
+     "CAGR": 24.02,
+     "maxDD": -41.8,
+     "Sharpe": 1.38,
+     "Calmar": 0.57,
+     "CVaR5_daily": -2.38,
+     "worst_month": -15.9,
+     "return_retained_pct": 96,
+     "DD_reduction_pct": 24
+    },
+    "holdout": {
+     "CAGR": 17.29,
+     "maxDD": -25.0,
+     "Sharpe": 1.21,
+     "Calmar": 0.69,
+     "CVaR5_daily": -2.11,
+     "worst_month": -12.6,
+     "return_retained_pct": 89,
+     "DD_reduction_pct": 34
+    },
+    "avg_exposure": 0.92
+   },
+   "M2 Volatility targeting (14%)": {
+    "full": {
+     "CAGR": 18.63,
+     "maxDD": -30.2,
+     "Sharpe": 1.34,
+     "Calmar": 0.62,
+     "CVaR5_daily": -1.95,
+     "worst_month": -11.4,
+     "return_retained_pct": 81,
+     "DD_reduction_pct": 45
+    },
+    "dev": {
+     "CAGR": 20.58,
+     "maxDD": -30.2,
+     "Sharpe": 1.44,
+     "Calmar": 0.68,
+     "CVaR5_daily": -1.95,
+     "worst_month": -10.7,
+     "return_retained_pct": 82,
+     "DD_reduction_pct": 45
+    },
+    "holdout": {
+     "CAGR": 15.24,
+     "maxDD": -21.0,
+     "Sharpe": 1.16,
+     "Calmar": 0.73,
+     "CVaR5_daily": -1.96,
+     "worst_month": -11.4,
+     "return_retained_pct": 78,
+     "DD_reduction_pct": 45
+    },
+    "avg_exposure": 0.85
+   },
+   "M3 Volatility-expansion alarm (CUSUM): half size 20 days": {
+    "full": {
+     "CAGR": 23.05,
+     "maxDD": -49.2,
+     "Sharpe": 1.31,
+     "Calmar": 0.47,
+     "CVaR5_daily": -2.49,
+     "worst_month": -21.9,
+     "return_retained_pct": 100,
+     "DD_reduction_pct": 10
+    },
+    "dev": {
+     "CAGR": 25.5,
+     "maxDD": -49.2,
+     "Sharpe": 1.36,
+     "Calmar": 0.52,
+     "CVaR5_daily": -2.61,
+     "worst_month": -21.9,
+     "return_retained_pct": 102,
+     "DD_reduction_pct": 10
+    },
+    "holdout": {
+     "CAGR": 18.83,
+     "maxDD": -26.3,
+     "Sharpe": 1.24,
+     "Calmar": 0.72,
+     "CVaR5_daily": -2.26,
+     "worst_month": -14.1,
+     "return_retained_pct": 97,
+     "DD_reduction_pct": 31
+    },
+    "avg_exposure": 0.95
+   },
+   "M4 Avoid low-quality re-entry: half size while <50-DMA after a 10% fall": {
+    "full": {
+     "CAGR": 23.06,
+     "maxDD": -37.8,
+     "Sharpe": 1.37,
+     "Calmar": 0.61,
+     "CVaR5_daily": -2.32,
+     "worst_month": -14.1,
+     "return_retained_pct": 100,
+     "DD_reduction_pct": 31
+    },
+    "dev": {
+     "CAGR": 25.82,
+     "maxDD": -37.8,
+     "Sharpe": 1.45,
+     "Calmar": 0.68,
+     "CVaR5_daily": -2.37,
+     "worst_month": -13.2,
+     "return_retained_pct": 103,
+     "DD_reduction_pct": 31
+    },
+    "holdout": {
+     "CAGR": 18.31,
+     "maxDD": -26.3,
+     "Sharpe": 1.22,
+     "Calmar": 0.7,
+     "CVaR5_daily": -2.21,
+     "worst_month": -14.1,
+     "return_retained_pct": 94,
+     "DD_reduction_pct": 31
+    },
+    "avg_exposure": 0.94
+   },
+   "M5 Deterioration (own 60-day return < -1 sigma): half size": {
+    "full": {
+     "CAGR": 21.83,
+     "maxDD": -53.5,
+     "Sharpe": 1.17,
+     "Calmar": 0.41,
+     "CVaR5_daily": -2.74,
+     "worst_month": -23.3,
+     "return_retained_pct": 95,
+     "DD_reduction_pct": 3
+    },
+    "dev": {
+     "CAGR": 23.98,
+     "maxDD": -53.5,
+     "Sharpe": 1.22,
+     "Calmar": 0.45,
+     "CVaR5_daily": -2.87,
+     "worst_month": -23.3,
+     "return_retained_pct": 96,
+     "DD_reduction_pct": 3
+    },
+    "holdout": {
+     "CAGR": 18.11,
+     "maxDD": -36.9,
+     "Sharpe": 1.09,
+     "Calmar": 0.49,
+     "CVaR5_daily": -2.47,
+     "worst_month": -23.0,
+     "return_retained_pct": 93,
+     "DD_reduction_pct": 3
+    },
+    "avg_exposure": 0.98
+   },
+   "M7 Exit: 3xATR trailing stop, re-enter on 20-day high": {
+    "full": {
+     "CAGR": 17.93,
+     "maxDD": -12.1,
+     "Sharpe": 1.65,
+     "Calmar": 1.48,
+     "CVaR5_daily": -1.57,
+     "worst_month": -7.4,
+     "return_retained_pct": 78,
+     "DD_reduction_pct": 78
+    },
+    "dev": {
+     "CAGR": 21.96,
+     "maxDD": -10.8,
+     "Sharpe": 1.85,
+     "Calmar": 2.04,
+     "CVaR5_daily": -1.6,
+     "worst_month": -7.4,
+     "return_retained_pct": 88,
+     "DD_reduction_pct": 80
+    },
+    "holdout": {
+     "CAGR": 11.12,
+     "maxDD": -12.1,
+     "Sharpe": 1.22,
+     "Calmar": 0.92,
+     "CVaR5_daily": -1.52,
+     "worst_month": -5.6,
+     "return_retained_pct": 57,
+     "DD_reduction_pct": 68
+    },
+    "avg_exposure": 0.48
+   },
+   "M8 Event avoidance (Budget / election results)": {
+    "full": {
+     "CAGR": 21.91,
+     "maxDD": -54.9,
+     "Sharpe": 1.16,
+     "Calmar": 0.4,
+     "CVaR5_daily": -2.82,
+     "worst_month": -25.9,
+     "return_retained_pct": 95,
+     "DD_reduction_pct": 0
+    },
+    "dev": {
+     "CAGR": 23.42,
+     "maxDD": -54.9,
+     "Sharpe": 1.17,
+     "Calmar": 0.43,
+     "CVaR5_daily": -2.97,
+     "worst_month": -25.9,
+     "return_retained_pct": 93,
+     "DD_reduction_pct": 0
+    },
+    "holdout": {
+     "CAGR": 19.29,
+     "maxDD": -37.6,
+     "Sharpe": 1.13,
+     "Calmar": 0.51,
+     "CVaR5_daily": -2.48,
+     "worst_month": -23.5,
+     "return_retained_pct": 99,
+     "DD_reduction_pct": 1
+    },
+    "avg_exposure": 0.99
+   },
+   "COMBINED: M2 vol target x M7 stop": {
+    "full": {
+     "CAGR": 15.09,
+     "maxDD": -12.3,
+     "Sharpe": 1.76,
+     "Calmar": 1.23,
+     "CVaR5_daily": -1.29,
+     "worst_month": -4.8,
+     "return_retained_pct": 66,
+     "DD_reduction_pct": 78
+    },
+    "dev": {
+     "CAGR": 17.92,
+     "maxDD": -9.6,
+     "Sharpe": 2.0,
+     "Calmar": 1.86,
+     "CVaR5_daily": -1.29,
+     "worst_month": -4.8,
+     "return_retained_pct": 71,
+     "DD_reduction_pct": 83
+    },
+    "holdout": {
+     "CAGR": 10.24,
+     "maxDD": -12.3,
+     "Sharpe": 1.31,
+     "Calmar": 0.83,
+     "CVaR5_daily": -1.29,
+     "worst_month": -3.3,
+     "return_retained_pct": 53,
+     "DD_reduction_pct": 68
+    },
+    "avg_exposure": 0.42
+   },
+   "COMBINED: M1 x M2 x M3": {
+    "full": {
+     "CAGR": 17.5,
+     "maxDD": -21.4,
+     "Sharpe": 1.41,
+     "Calmar": 0.82,
+     "CVaR5_daily": -1.77,
+     "worst_month": -9.9,
+     "return_retained_pct": 76,
+     "DD_reduction_pct": 61
+    },
+    "dev": {
+     "CAGR": 19.83,
+     "maxDD": -21.4,
+     "Sharpe": 1.54,
+     "Calmar": 0.93,
+     "CVaR5_daily": -1.78,
+     "worst_month": -9.9,
+     "return_retained_pct": 79,
+     "DD_reduction_pct": 61
+    },
+    "holdout": {
+     "CAGR": 13.49,
+     "maxDD": -16.2,
+     "Sharpe": 1.16,
+     "Calmar": 0.83,
+     "CVaR5_daily": -1.75,
+     "worst_month": -7.2,
+     "return_retained_pct": 69,
+     "DD_reduction_pct": 57
+    },
+    "avg_exposure": 0.78
+   }
+  }
+ },
+ "M6_adverse_move_prob_NIFTY_2016_26": {
+  "base": {
+   "CAGR": 12.33,
+   "maxDD": -38.3,
+   "Sharpe": 0.8,
+   "CVaR5_daily": -2.34,
+   "worst_month": -23.2
+  },
+  "with_M6": {
+   "CAGR": 11.2,
+   "maxDD": -38.3,
+   "Sharpe": 0.78,
+   "CVaR5_daily": -2.22,
+   "worst_month": -23.2
+  },
+  "days_flagged_pct": 14.8
+ },
+ "M6_adverse_move_prob_BANK_2016_26": {
+  "base": {
+   "CAGR": 13.9,
+   "maxDD": -47.8,
+   "Sharpe": 0.72,
+   "CVaR5_daily": -3.14,
+   "worst_month": -34.3
+  },
+  "with_M6": {
+   "CAGR": 14.09,
+   "maxDD": -47.8,
+   "Sharpe": 0.75,
+   "CVaR5_daily": -3.0,
+   "worst_month": -34.3
+  },
+  "days_flagged_pct": 14.0
+ },
+ "B_option_filters": {
+  "NIFTY | Short strangle (16d) | Sell premium only when IV30 > EWMA vol forecast + 1 pt (rich)": {
+   "without": {
+    "trades": 129,
+    "win": 76.7,
+    "total_pts": -1062,
+    "avg_pts": -8.2,
+    "worst_pts": -2112,
+    "max_dd_pts": -3659,
+    "profit_factor": 0.92,
+    "dev_avg": -28.4,
+    "holdout_avg": 8.8
+   },
+   "with_filter": {
+    "trades": 69,
+    "win": 72.5,
+    "total_pts": -96,
+    "avg_pts": -1.4,
+    "worst_pts": -1535,
+    "max_dd_pts": -1535,
+    "profit_factor": 0.98,
+    "dev_avg": -30.6,
+    "holdout_avg": 30.5
+   }
+  },
+  "NIFTY | Short straddle (ATM) | Sell premium only when IV30 > EWMA vol forecast + 1 pt (rich)": {
+   "without": {
+    "trades": 129,
+    "win": 55.0,
+    "total_pts": -4422,
+    "avg_pts": -34.3,
+    "worst_pts": -2621,
+    "max_dd_pts": -4684,
+    "profit_factor": 0.81,
+    "dev_avg": -66.0,
+    "holdout_avg": -7.5
+   },
+   "with_filter": {
+    "trades": 69,
+    "win": 53.6,
+    "total_pts": -2318,
+    "avg_pts": -33.6,
+    "worst_pts": -1811,
+    "max_dd_pts": -4357,
+    "profit_factor": 0.8,
+    "dev_avg": -78.6,
+    "holdout_avg": 15.5
+   }
+  },
+  "NIFTY | Iron condor (16d short / +-gap wings) | Sell premium only when IV30 > EWMA vol forecast + 1 pt (rich)": {
+   "without": {
+    "trades": 129,
+    "win": 75.2,
+    "total_pts": -965,
+    "avg_pts": -7.5,
+    "worst_pts": -337,
+    "max_dd_pts": -1983,
+    "profit_factor": 0.85,
+    "dev_avg": -33.2,
+    "holdout_avg": 14.2
+   },
+   "with_filter": {
+    "trades": 69,
+    "win": 71.0,
+    "total_pts": -1278,
+    "avg_pts": -18.5,
+    "worst_pts": -337,
+    "max_dd_pts": -2122,
+    "profit_factor": 0.69,
+    "dev_avg": -49.2,
+    "holdout_avg": 14.9
+   }
+  },
+  "NIFTY | Bull put credit spread (25d / -gap) | Sell premium only when IV30 > EWMA vol forecast + 1 pt (rich)": {
+   "without": {
+    "trades": 129,
+    "win": 82.9,
+    "total_pts": 220,
+    "avg_pts": 1.7,
+    "worst_pts": -264,
+    "max_dd_pts": -740,
+    "profit_factor": 1.05,
+    "dev_avg": -4.1,
+    "holdout_avg": 6.6
+   },
+   "with_filter": {
+    "trades": 69,
+    "win": 84.1,
+    "total_pts": 260,
+    "avg_pts": 3.8,
+    "worst_pts": -263,
+    "max_dd_pts": -659,
+    "profit_factor": 1.11,
+    "dev_avg": -8.4,
+    "holdout_avg": 17.1
+   }
+  },
+  "NIFTY | Bear call credit spread (25d / +gap) | Sell premium only when IV30 > EWMA vol forecast + 1 pt (rich)": {
+   "without": {
+    "trades": 129,
+    "win": 73.6,
+    "total_pts": -1935,
+    "avg_pts": -15.0,
+    "worst_pts": -392,
+    "max_dd_pts": -2604,
+    "profit_factor": 0.7,
+    "dev_avg": -35.8,
+    "holdout_avg": 2.5
+   },
+   "with_filter": {
+    "trades": 69,
+    "win": 71.0,
+    "total_pts": -1956,
+    "avg_pts": -28.4,
+    "worst_pts": -271,
+    "max_dd_pts": -2382,
+    "profit_factor": 0.53,
+    "dev_avg": -42.5,
+    "holdout_avg": -12.9
+   }
+  },
+  "NIFTY | Iron butterfly (ATM short / +-gap wings) | Sell premium only when IV30 > EWMA vol forecast + 1 pt (rich)": {
+   "without": {
+    "trades": 129,
+    "win": 30.2,
+    "total_pts": -1625,
+    "avg_pts": -12.6,
+    "worst_pts": -133,
+    "max_dd_pts": -2487,
+    "profit_factor": 0.73,
+    "dev_avg": -16.1,
+    "holdout_avg": -9.6
+   },
+   "with_filter": {
+    "trades": 69,
+    "win": 33.3,
+    "total_pts": -695,
+    "avg_pts": -10.1,
+    "worst_pts": -133,
+    "max_dd_pts": -1642,
+    "profit_factor": 0.79,
+    "dev_avg": -19.8,
+    "holdout_avg": 0.6
+   }
+  },
+  "BANKNIFTY | Short strangle (16d) | Sell premium only when IV30 > EWMA vol forecast + 1 pt (rich)": {
+   "without": {
+    "trades": 127,
+    "win": 74.8,
+    "total_pts": -16458,
+    "avg_pts": -129.6,
+    "worst_pts": -8345,
+    "max_dd_pts": -16067,
+    "profit_factor": 0.65,
+    "dev_avg": -231.5,
+    "holdout_avg": -41.1
+   },
+   "with_filter": {
+    "trades": 85,
+    "win": 72.9,
+    "total_pts": -10228,
+    "avg_pts": -120.3,
+    "worst_pts": -5488,
+    "max_dd_pts": -10642,
+    "profit_factor": 0.64,
+    "dev_avg": -144.1,
+    "holdout_avg": -86.4
+   }
+  },
+  "BANKNIFTY | Short straddle (ATM) | Sell premium only when IV30 > EWMA vol forecast + 1 pt (rich)": {
+   "without": {
+    "trades": 127,
+    "win": 53.5,
+    "total_pts": -24164,
+    "avg_pts": -190.3,
+    "worst_pts": -9460,
+    "max_dd_pts": -24002,
+    "profit_factor": 0.7,
+    "dev_avg": -287.6,
+    "holdout_avg": -105.8
+   },
+   "with_filter": {
+    "trades": 85,
+    "win": 50.6,
+    "total_pts": -18143,
+    "avg_pts": -213.4,
+    "worst_pts": -6285,
+    "max_dd_pts": -19116,
+    "profit_factor": 0.63,
+    "dev_avg": -191.5,
+    "holdout_avg": -244.8
+   }
+  },
+  "BANKNIFTY | Iron condor (16d short / +-gap wings) | Sell premium only when IV30 > EWMA vol forecast + 1 pt (rich)": {
+   "without": {
+    "trades": 127,
+    "win": 62.2,
+    "total_pts": -9415,
+    "avg_pts": -74.1,
+    "worst_pts": -920,
+    "max_dd_pts": -8790,
+    "profit_factor": 0.52,
+    "dev_avg": -121.6,
+    "holdout_avg": -32.9
+   },
+   "with_filter": {
+    "trades": 85,
+    "win": 58.8,
+    "total_pts": -7932,
+    "avg_pts": -93.3,
+    "worst_pts": -725,
+    "max_dd_pts": -7837,
+    "profit_factor": 0.42,
+    "dev_avg": -124.2,
+    "holdout_avg": -49.3
+   }
+  },
+  "BANKNIFTY | Bull put credit spread (25d / -gap) | Sell premium only when IV30 > EWMA vol forecast + 1 pt (rich)": {
+   "without": {
+    "trades": 127,
+    "win": 80.3,
+    "total_pts": 180,
+    "avg_pts": 1.4,
+    "worst_pts": -615,
+    "max_dd_pts": -1801,
+    "profit_factor": 1.01,
+    "dev_avg": -1.7,
+    "holdout_avg": 4.1
+   },
+   "with_filter": {
+    "trades": 85,
+    "win": 80.0,
+    "total_pts": -410,
+    "avg_pts": -4.8,
+    "worst_pts": -615,
+    "max_dd_pts": -2291,
+    "profit_factor": 0.95,
+    "dev_avg": 2.6,
+    "holdout_avg": -15.5
+   }
+  },
+  "BANKNIFTY | Bear call credit spread (25d / +gap) | Sell premium only when IV30 > EWMA vol forecast + 1 pt (rich)": {
+   "without": {
+    "trades": 127,
+    "win": 68.5,
+    "total_pts": -6921,
+    "avg_pts": -54.5,
+    "worst_pts": -905,
+    "max_dd_pts": -7154,
+    "profit_factor": 0.62,
+    "dev_avg": -73.4,
+    "holdout_avg": -38.1
+   },
+   "with_filter": {
+    "trades": 85,
+    "win": 65.9,
+    "total_pts": -6601,
+    "avg_pts": -77.7,
+    "worst_pts": -682,
+    "max_dd_pts": -6967,
+    "profit_factor": 0.49,
+    "dev_avg": -82.6,
+    "holdout_avg": -70.6
+   }
+  },
+  "BANKNIFTY | Iron butterfly (ATM short / +-gap wings) | Sell premium only when IV30 > EWMA vol forecast + 1 pt (rich)": {
+   "without": {
+    "trades": 127,
+    "win": 26.8,
+    "total_pts": -5064,
+    "avg_pts": -39.9,
+    "worst_pts": -709,
+    "max_dd_pts": -5423,
+    "profit_factor": 0.66,
+    "dev_avg": -33.6,
+    "holdout_avg": -45.4
+   },
+   "with_filter": {
+    "trades": 85,
+    "win": 25.9,
+    "total_pts": -3188,
+    "avg_pts": -37.5,
+    "worst_pts": -683,
+    "max_dd_pts": -4417,
+    "profit_factor": 0.69,
+    "dev_avg": -33.5,
+    "holdout_avg": -43.2
+   }
+  },
+  "NIFTY | Short strangle (16d) | Sell premium only when no Budget / election result inside the trade": {
+   "without": {
+    "trades": 129,
+    "win": 76.7,
+    "total_pts": -1062,
+    "avg_pts": -8.2,
+    "worst_pts": -2112,
+    "max_dd_pts": -3659,
+    "profit_factor": 0.92,
+    "dev_avg": -28.4,
+    "holdout_avg": 8.8
+   },
+   "with_filter": {
+    "trades": 115,
+    "win": 77.4,
+    "total_pts": -1859,
+    "avg_pts": -16.2,
+    "worst_pts": -2112,
+    "max_dd_pts": -3849,
+    "profit_factor": 0.85,
+    "dev_avg": -29.4,
+    "holdout_avg": -4.9
+   }
+  },
+  "NIFTY | Short straddle (ATM) | Sell premium only when no Budget / election result inside the trade": {
+   "without": {
+    "trades": 129,
+    "win": 55.0,
+    "total_pts": -4422,
+    "avg_pts": -34.3,
+    "worst_pts": -2621,
+    "max_dd_pts": -4684,
+    "profit_factor": 0.81,
+    "dev_avg": -66.0,
+    "holdout_avg": -7.5
+   },
+   "with_filter": {
+    "trades": 115,
+    "win": 56.5,
+    "total_pts": -4876,
+    "avg_pts": -42.4,
+    "worst_pts": -2621,
+    "max_dd_pts": -5489,
+    "profit_factor": 0.77,
+    "dev_avg": -64.9,
+    "holdout_avg": -23.2
+   }
+  },
+  "NIFTY | Iron condor (16d short / +-gap wings) | Sell premium only when no Budget / election result inside the trade": {
+   "without": {
+    "trades": 129,
+    "win": 75.2,
+    "total_pts": -965,
+    "avg_pts": -7.5,
+    "worst_pts": -337,
+    "max_dd_pts": -1983,
+    "profit_factor": 0.85,
+    "dev_avg": -33.2,
+    "holdout_avg": 14.2
+   },
+   "with_filter": {
+    "trades": 115,
+    "win": 75.7,
+    "total_pts": -851,
+    "avg_pts": -7.4,
+    "worst_pts": -337,
+    "max_dd_pts": -1733,
+    "profit_factor": 0.86,
+    "dev_avg": -31.4,
+    "holdout_avg": 13.1
+   }
+  },
+  "NIFTY | Bull put credit spread (25d / -gap) | Sell premium only when no Budget / election result inside the trade": {
+   "without": {
+    "trades": 129,
+    "win": 82.9,
+    "total_pts": 220,
+    "avg_pts": 1.7,
+    "worst_pts": -264,
+    "max_dd_pts": -740,
+    "profit_factor": 1.05,
+    "dev_avg": -4.1,
+    "holdout_avg": 6.6
+   },
+   "with_filter": {
+    "trades": 115,
+    "win": 84.3,
+    "total_pts": 465,
+    "avg_pts": 4.0,
+    "worst_pts": -264,
+    "max_dd_pts": -549,
+    "profit_factor": 1.12,
+    "dev_avg": 0.6,
+    "holdout_avg": 6.9
+   }
+  },
+  "NIFTY | Bear call credit spread (25d / +gap) | Sell premium only when no Budget / election result inside the trade": {
+   "without": {
+    "trades": 129,
+    "win": 73.6,
+    "total_pts": -1935,
+    "avg_pts": -15.0,
+    "worst_pts": -392,
+    "max_dd_pts": -2604,
+    "profit_factor": 0.7,
+    "dev_avg": -35.8,
+    "holdout_avg": 2.5
+   },
+   "with_filter": {
+    "trades": 115,
+    "win": 73.9,
+    "total_pts": -1713,
+    "avg_pts": -14.9,
+    "worst_pts": -392,
+    "max_dd_pts": -2569,
+    "profit_factor": 0.7,
+    "dev_avg": -38.6,
+    "holdout_avg": 5.3
+   }
+  },
+  "NIFTY | Iron butterfly (ATM short / +-gap wings) | Sell premium only when no Budget / election result inside the trade": {
+   "without": {
+    "trades": 129,
+    "win": 30.2,
+    "total_pts": -1625,
+    "avg_pts": -12.6,
+    "worst_pts": -133,
+    "max_dd_pts": -2487,
+    "profit_factor": 0.73,
+    "dev_avg": -16.1,
+    "holdout_avg": -9.6
+   },
+   "with_filter": {
+    "trades": 115,
+    "win": 30.4,
+    "total_pts": -1493,
+    "avg_pts": -13.0,
+    "worst_pts": -133,
+    "max_dd_pts": -2364,
+    "profit_factor": 0.72,
+    "dev_avg": -11.9,
+    "holdout_avg": -13.9
+   }
+  },
+  "BANKNIFTY | Short strangle (16d) | Sell premium only when no Budget / election result inside the trade": {
+   "without": {
+    "trades": 127,
+    "win": 74.8,
+    "total_pts": -16458,
+    "avg_pts": -129.6,
+    "worst_pts": -8345,
+    "max_dd_pts": -16067,
+    "profit_factor": 0.65,
+    "dev_avg": -231.5,
+    "holdout_avg": -41.1
+   },
+   "with_filter": {
+    "trades": 114,
+    "win": 75.4,
+    "total_pts": -14323,
+    "avg_pts": -125.6,
+    "worst_pts": -8345,
+    "max_dd_pts": -14782,
+    "profit_factor": 0.66,
+    "dev_avg": -226.4,
+    "holdout_avg": -38.1
+   }
+  },
+  "BANKNIFTY | Short straddle (ATM) | Sell premium only when no Budget / election result inside the trade": {
+   "without": {
+    "trades": 127,
+    "win": 53.5,
+    "total_pts": -24164,
+    "avg_pts": -190.3,
+    "worst_pts": -9460,
+    "max_dd_pts": -24002,
+    "profit_factor": 0.7,
+    "dev_avg": -287.6,
+    "holdout_avg": -105.8
+   },
+   "with_filter": {
+    "trades": 114,
+    "win": 54.4,
+    "total_pts": -19359,
+    "avg_pts": -169.8,
+    "worst_pts": -9460,
+    "max_dd_pts": -20676,
+    "profit_factor": 0.73,
+    "dev_avg": -256.6,
+    "holdout_avg": -94.4
+   }
+  },
+  "BANKNIFTY | Iron condor (16d short / +-gap wings) | Sell premium only when no Budget / election result inside the trade": {
+   "without": {
+    "trades": 127,
+    "win": 62.2,
+    "total_pts": -9415,
+    "avg_pts": -74.1,
+    "worst_pts": -920,
+    "max_dd_pts": -8790,
+    "profit_factor": 0.52,
+    "dev_avg": -121.6,
+    "holdout_avg": -32.9
+   },
+   "with_filter": {
+    "trades": 114,
+    "win": 62.3,
+    "total_pts": -7627,
+    "avg_pts": -66.9,
+    "worst_pts": -920,
+    "max_dd_pts": -7555,
+    "profit_factor": 0.55,
+    "dev_avg": -105.5,
+    "holdout_avg": -33.4
+   }
+  },
+  "BANKNIFTY | Bull put credit spread (25d / -gap) | Sell premium only when no Budget / election result inside the trade": {
+   "without": {
+    "trades": 127,
+    "win": 80.3,
+    "total_pts": 180,
+    "avg_pts": 1.4,
+    "worst_pts": -615,
+    "max_dd_pts": -1801,
+    "profit_factor": 1.01,
+    "dev_avg": -1.7,
+    "holdout_avg": 4.1
+   },
+   "with_filter": {
+    "trades": 114,
+    "win": 80.7,
+    "total_pts": 704,
+    "avg_pts": 6.2,
+    "worst_pts": -615,
+    "max_dd_pts": -2089,
+    "profit_factor": 1.07,
+    "dev_avg": 11.1,
+    "holdout_avg": 1.9
+   }
+  },
+  "BANKNIFTY | Bear call credit spread (25d / +gap) | Sell premium only when no Budget / election result inside the trade": {
+   "without": {
+    "trades": 127,
+    "win": 68.5,
+    "total_pts": -6921,
+    "avg_pts": -54.5,
+    "worst_pts": -905,
+    "max_dd_pts": -7154,
+    "profit_factor": 0.62,
+    "dev_avg": -73.4,
+    "holdout_avg": -38.1
+   },
+   "with_filter": {
+    "trades": 114,
+    "win": 69.3,
+    "total_pts": -5523,
+    "avg_pts": -48.5,
+    "worst_pts": -905,
+    "max_dd_pts": -6057,
+    "profit_factor": 0.65,
+    "dev_avg": -72.1,
+    "holdout_avg": -27.9
+   }
+  },
+  "BANKNIFTY | Iron butterfly (ATM short / +-gap wings) | Sell premium only when no Budget / election result inside the trade": {
+   "without": {
+    "trades": 127,
+    "win": 26.8,
+    "total_pts": -5064,
+    "avg_pts": -39.9,
+    "worst_pts": -709,
+    "max_dd_pts": -5423,
+    "profit_factor": 0.66,
+    "dev_avg": -33.6,
+    "holdout_avg": -45.4
+   },
+   "with_filter": {
+    "trades": 114,
+    "win": 28.9,
+    "total_pts": -2917,
+    "avg_pts": -25.6,
+    "worst_pts": -683,
+    "max_dd_pts": -3481,
+    "profit_factor": 0.77,
+    "dev_avg": -17.6,
+    "holdout_avg": -32.5
+   }
+  },
+  "NIFTY | Short strangle (16d) | Sell premium only when no volatility-expansion alarm in the last 60 days": {
+   "without": {
+    "trades": 129,
+    "win": 76.7,
+    "total_pts": -1062,
+    "avg_pts": -8.2,
+    "worst_pts": -2112,
+    "max_dd_pts": -3659,
+    "profit_factor": 0.92,
+    "dev_avg": -28.4,
+    "holdout_avg": 8.8
+   },
+   "with_filter": {
+    "trades": 102,
+    "win": 72.5,
+    "total_pts": -4291,
+    "avg_pts": -42.1,
+    "worst_pts": -2112,
+    "max_dd_pts": -4311,
+    "profit_factor": 0.66,
+    "dev_avg": -71.6,
+    "holdout_avg": -20.5
+   }
+  },
+  "NIFTY | Short straddle (ATM) | Sell premium only when no volatility-expansion alarm in the last 60 days": {
+   "without": {
+    "trades": 129,
+    "win": 55.0,
+    "total_pts": -4422,
+    "avg_pts": -34.3,
+    "worst_pts": -2621,
+    "max_dd_pts": -4684,
+    "profit_factor": 0.81,
+    "dev_avg": -66.0,
+    "holdout_avg": -7.5
+   },
+   "with_filter": {
+    "trades": 102,
+    "win": 50.0,
+    "total_pts": -9723,
+    "avg_pts": -95.3,
+    "worst_pts": -2621,
+    "max_dd_pts": -9985,
+    "profit_factor": 0.57,
+    "dev_avg": -126.3,
+    "holdout_avg": -72.8
+   }
+  },
+  "NIFTY | Iron condor (16d short / +-gap wings) | Sell premium only when no volatility-expansion alarm in the last 60 days": {
+   "without": {
+    "trades": 129,
+    "win": 75.2,
+    "total_pts": -965,
+    "avg_pts": -7.5,
+    "worst_pts": -337,
+    "max_dd_pts": -1983,
+    "profit_factor": 0.85,
+    "dev_avg": -33.2,
+    "holdout_avg": 14.2
+   },
+   "with_filter": {
+    "trades": 102,
+    "win": 70.6,
+    "total_pts": -2163,
+    "avg_pts": -21.2,
+    "worst_pts": -337,
+    "max_dd_pts": -2419,
+    "profit_factor": 0.66,
+    "dev_avg": -55.7,
+    "holdout_avg": 3.9
+   }
+  },
+  "NIFTY | Bull put credit spread (25d / -gap) | Sell premium only when no volatility-expansion alarm in the last 60 days": {
+   "without": {
+    "trades": 129,
+    "win": 82.9,
+    "total_pts": 220,
+    "avg_pts": 1.7,
+    "worst_pts": -264,
+    "max_dd_pts": -740,
+    "profit_factor": 1.05,
+    "dev_avg": -4.1,
+    "holdout_avg": 6.6
+   },
+   "with_filter": {
+    "trades": 102,
+    "win": 82.4,
+    "total_pts": -266,
+    "avg_pts": -2.6,
+    "worst_pts": -264,
+    "max_dd_pts": -897,
+    "profit_factor": 0.93,
+    "dev_avg": -10.6,
+    "holdout_avg": 3.2
+   }
+  },
+  "NIFTY | Bear call credit spread (25d / +gap) | Sell premium only when no volatility-expansion alarm in the last 60 days": {
+   "without": {
+    "trades": 129,
+    "win": 73.6,
+    "total_pts": -1935,
+    "avg_pts": -15.0,
+    "worst_pts": -392,
+    "max_dd_pts": -2604,
+    "profit_factor": 0.7,
+    "dev_avg": -35.8,
+    "holdout_avg": 2.5
+   },
+   "with_filter": {
+    "trades": 102,
+    "win": 70.6,
+    "total_pts": -2205,
+    "avg_pts": -21.6,
+    "worst_pts": -271,
+    "max_dd_pts": -2665,
+    "profit_factor": 0.61,
+    "dev_avg": -45.0,
+    "holdout_avg": -4.6
+   }
+  },
+  "NIFTY | Iron butterfly (ATM short / +-gap wings) | Sell premium only when no volatility-expansion alarm in the last 60 days": {
+   "without": {
+    "trades": 129,
+    "win": 30.2,
+    "total_pts": -1625,
+    "avg_pts": -12.6,
+    "worst_pts": -133,
+    "max_dd_pts": -2487,
+    "profit_factor": 0.73,
+    "dev_avg": -16.1,
+    "holdout_avg": -9.6
+   },
+   "with_filter": {
+    "trades": 102,
+    "win": 26.5,
+    "total_pts": -2266,
+    "avg_pts": -22.2,
+    "worst_pts": -133,
+    "max_dd_pts": -3092,
+    "profit_factor": 0.56,
+    "dev_avg": -29.6,
+    "holdout_avg": -16.8
+   }
+  },
+  "BANKNIFTY | Short strangle (16d) | Sell premium only when no volatility-expansion alarm in the last 60 days": {
+   "without": {
+    "trades": 127,
+    "win": 74.8,
+    "total_pts": -16458,
+    "avg_pts": -129.6,
+    "worst_pts": -8345,
+    "max_dd_pts": -16067,
+    "profit_factor": 0.65,
+    "dev_avg": -231.5,
+    "holdout_avg": -41.1
+   },
+   "with_filter": {
+    "trades": 98,
+    "win": 73.5,
+    "total_pts": -21720,
+    "avg_pts": -221.6,
+    "worst_pts": -8345,
+    "max_dd_pts": -21330,
+    "profit_factor": 0.5,
+    "dev_avg": -350.0,
+    "holdout_avg": -117.0
+   }
+  },
+  "BANKNIFTY | Short straddle (ATM) | Sell premium only when no volatility-expansion alarm in the last 60 days": {
+   "without": {
+    "trades": 127,
+    "win": 53.5,
+    "total_pts": -24164,
+    "avg_pts": -190.3,
+    "worst_pts": -9460,
+    "max_dd_pts": -24002,
+    "profit_factor": 0.7,
+    "dev_avg": -287.6,
+    "holdout_avg": -105.8
+   },
+   "with_filter": {
+    "trades": 98,
+    "win": 50.0,
+    "total_pts": -36509,
+    "avg_pts": -372.5,
+    "worst_pts": -9460,
+    "max_dd_pts": -36347,
+    "profit_factor": 0.49,
+    "dev_avg": -498.5,
+    "holdout_avg": -269.9
+   }
+  },
+  "BANKNIFTY | Iron condor (16d short / +-gap wings) | Sell premium only when no volatility-expansion alarm in the last 60 days": {
+   "without": {
+    "trades": 127,
+    "win": 62.2,
+    "total_pts": -9415,
+    "avg_pts": -74.1,
+    "worst_pts": -920,
+    "max_dd_pts": -8790,
+    "profit_factor": 0.52,
+    "dev_avg": -121.6,
+    "holdout_avg": -32.9
+   },
+   "with_filter": {
+    "trades": 98,
+    "win": 60.2,
+    "total_pts": -8181,
+    "avg_pts": -83.5,
+    "worst_pts": -920,
+    "max_dd_pts": -7555,
+    "profit_factor": 0.47,
+    "dev_avg": -109.8,
+    "holdout_avg": -62.0
+   }
+  },
+  "BANKNIFTY | Bull put credit spread (25d / -gap) | Sell premium only when no volatility-expansion alarm in the last 60 days": {
+   "without": {
+    "trades": 127,
+    "win": 80.3,
+    "total_pts": 180,
+    "avg_pts": 1.4,
+    "worst_pts": -615,
+    "max_dd_pts": -1801,
+    "profit_factor": 1.01,
+    "dev_avg": -1.7,
+    "holdout_avg": 4.1
+   },
+   "with_filter": {
+    "trades": 98,
+    "win": 78.6,
+    "total_pts": -1705,
+    "avg_pts": -17.4,
+    "worst_pts": -615,
+    "max_dd_pts": -2871,
+    "profit_factor": 0.83,
+    "dev_avg": -12.3,
+    "holdout_avg": -21.5
+   }
+  },
+  "BANKNIFTY | Bear call credit spread (25d / +gap) | Sell premium only when no volatility-expansion alarm in the last 60 days": {
+   "without": {
+    "trades": 127,
+    "win": 68.5,
+    "total_pts": -6921,
+    "avg_pts": -54.5,
+    "worst_pts": -905,
+    "max_dd_pts": -7154,
+    "profit_factor": 0.62,
+    "dev_avg": -73.4,
+    "holdout_avg": -38.1
+   },
+   "with_filter": {
+    "trades": 98,
+    "win": 67.3,
+    "total_pts": -5750,
+    "avg_pts": -58.7,
+    "worst_pts": -620,
+    "max_dd_pts": -6541,
+    "profit_factor": 0.59,
+    "dev_avg": -88.4,
+    "holdout_avg": -34.4
+   }
+  },
+  "BANKNIFTY | Iron butterfly (ATM short / +-gap wings) | Sell premium only when no volatility-expansion alarm in the last 60 days": {
+   "without": {
+    "trades": 127,
+    "win": 26.8,
+    "total_pts": -5064,
+    "avg_pts": -39.9,
+    "worst_pts": -709,
+    "max_dd_pts": -5423,
+    "profit_factor": 0.66,
+    "dev_avg": -33.6,
+    "holdout_avg": -45.4
+   },
+   "with_filter": {
+    "trades": 98,
+    "win": 23.5,
+    "total_pts": -5331,
+    "avg_pts": -54.4,
+    "worst_pts": -268,
+    "max_dd_pts": -5708,
+    "profit_factor": 0.53,
+    "dev_avg": -69.1,
+    "holdout_avg": -42.4
+   }
+  },
+  "NIFTY | Short strangle (16d) | Sell premium only in uptrend": {
+   "without": {
+    "trades": 129,
+    "win": 76.7,
+    "total_pts": -1062,
+    "avg_pts": -8.2,
+    "worst_pts": -2112,
+    "max_dd_pts": -3659,
+    "profit_factor": 0.92,
+    "dev_avg": -28.4,
+    "holdout_avg": 8.8
+   },
+   "with_filter": {
+    "trades": 98,
+    "win": 79.6,
+    "total_pts": 885,
+    "avg_pts": 9.0,
+    "worst_pts": -2112,
+    "max_dd_pts": -2274,
+    "profit_factor": 1.12,
+    "dev_avg": -9.7,
+    "holdout_avg": 25.6
+   }
+  },
+  "NIFTY | Short straddle (ATM) | Sell premium only in uptrend": {
+   "without": {
+    "trades": 129,
+    "win": 55.0,
+    "total_pts": -4422,
+    "avg_pts": -34.3,
+    "worst_pts": -2621,
+    "max_dd_pts": -4684,
+    "profit_factor": 0.81,
+    "dev_avg": -66.0,
+    "holdout_avg": -7.5
+   },
+   "with_filter": {
+    "trades": 98,
+    "win": 58.2,
+    "total_pts": -505,
+    "avg_pts": -5.2,
+    "worst_pts": -2621,
+    "max_dd_pts": -3496,
+    "profit_factor": 0.97,
+    "dev_avg": -29.7,
+    "holdout_avg": 16.6
+   }
+  },
+  "NIFTY | Iron condor (16d short / +-gap wings) | Sell premium only in uptrend": {
+   "without": {
+    "trades": 129,
+    "win": 75.2,
+    "total_pts": -965,
+    "avg_pts": -7.5,
+    "worst_pts": -337,
+    "max_dd_pts": -1983,
+    "profit_factor": 0.85,
+    "dev_avg": -33.2,
+    "holdout_avg": 14.2
+   },
+   "with_filter": {
+    "trades": 98,
+    "win": 77.6,
+    "total_pts": -252,
+    "avg_pts": -2.6,
+    "worst_pts": -337,
+    "max_dd_pts": -1688,
+    "profit_factor": 0.94,
+    "dev_avg": -28.0,
+    "holdout_avg": 19.9
+   }
+  },
+  "NIFTY | Bull put credit spread (25d / -gap) | Sell premium only in uptrend": {
+   "without": {
+    "trades": 129,
+    "win": 82.9,
+    "total_pts": 220,
+    "avg_pts": 1.7,
+    "worst_pts": -264,
+    "max_dd_pts": -740,
+    "profit_factor": 1.05,
+    "dev_avg": -4.1,
+    "holdout_avg": 6.6
+   },
+   "with_filter": {
+    "trades": 98,
+    "win": 83.7,
+    "total_pts": 405,
+    "avg_pts": 4.1,
+    "worst_pts": -263,
+    "max_dd_pts": -630,
+    "profit_factor": 1.12,
+    "dev_avg": -3.2,
+    "holdout_avg": 10.6
+   }
+  },
+  "NIFTY | Bear call credit spread (25d / +gap) | Sell premium only in uptrend": {
+   "without": {
+    "trades": 129,
+    "win": 73.6,
+    "total_pts": -1935,
+    "avg_pts": -15.0,
+    "worst_pts": -392,
+    "max_dd_pts": -2604,
+    "profit_factor": 0.7,
+    "dev_avg": -35.8,
+    "holdout_avg": 2.5
+   },
+   "with_filter": {
+    "trades": 98,
+    "win": 77.6,
+    "total_pts": -458,
+    "avg_pts": -4.7,
+    "worst_pts": -271,
+    "max_dd_pts": -1593,
+    "profit_factor": 0.89,
+    "dev_avg": -21.3,
+    "holdout_avg": 10.0
+   }
+  },
+  "NIFTY | Iron butterfly (ATM short / +-gap wings) | Sell premium only in uptrend": {
+   "without": {
+    "trades": 129,
+    "win": 30.2,
+    "total_pts": -1625,
+    "avg_pts": -12.6,
+    "worst_pts": -133,
+    "max_dd_pts": -2487,
+    "profit_factor": 0.73,
+    "dev_avg": -16.1,
+    "holdout_avg": -9.6
+   },
+   "with_filter": {
+    "trades": 98,
+    "win": 31.6,
+    "total_pts": -1133,
+    "avg_pts": -11.6,
+    "worst_pts": -133,
+    "max_dd_pts": -1790,
+    "profit_factor": 0.75,
+    "dev_avg": -12.1,
+    "holdout_avg": -11.1
+   }
+  },
+  "BANKNIFTY | Short strangle (16d) | Sell premium only in uptrend": {
+   "without": {
+    "trades": 127,
+    "win": 74.8,
+    "total_pts": -16458,
+    "avg_pts": -129.6,
+    "worst_pts": -8345,
+    "max_dd_pts": -16067,
+    "profit_factor": 0.65,
+    "dev_avg": -231.5,
+    "holdout_avg": -41.1
+   },
+   "with_filter": {
+    "trades": 100,
+    "win": 77.0,
+    "total_pts": -5001,
+    "avg_pts": -50.0,
+    "worst_pts": -8345,
+    "max_dd_pts": -8477,
+    "profit_factor": 0.83,
+    "dev_avg": -112.6,
+    "holdout_avg": -0.8
+   }
+  },
+  "BANKNIFTY | Short straddle (ATM) | Sell premium only in uptrend": {
+   "without": {
+    "trades": 127,
+    "win": 53.5,
+    "total_pts": -24164,
+    "avg_pts": -190.3,
+    "worst_pts": -9460,
+    "max_dd_pts": -24002,
+    "profit_factor": 0.7,
+    "dev_avg": -287.6,
+    "holdout_avg": -105.8
+   },
+   "with_filter": {
+    "trades": 100,
+    "win": 57.0,
+    "total_pts": -9946,
+    "avg_pts": -99.5,
+    "worst_pts": -9460,
+    "max_dd_pts": -12078,
+    "profit_factor": 0.81,
+    "dev_avg": -134.7,
+    "holdout_avg": -71.8
+   }
+  },
+  "BANKNIFTY | Iron condor (16d short / +-gap wings) | Sell premium only in uptrend": {
+   "without": {
+    "trades": 127,
+    "win": 62.2,
+    "total_pts": -9415,
+    "avg_pts": -74.1,
+    "worst_pts": -920,
+    "max_dd_pts": -8790,
+    "profit_factor": 0.52,
+    "dev_avg": -121.6,
+    "holdout_avg": -32.9
+   },
+   "with_filter": {
+    "trades": 100,
+    "win": 64.0,
+    "total_pts": -6135,
+    "avg_pts": -61.3,
+    "worst_pts": -920,
+    "max_dd_pts": -6594,
+    "profit_factor": 0.57,
+    "dev_avg": -80.6,
+    "holdout_avg": -46.2
+   }
+  },
+  "BANKNIFTY | Bull put credit spread (25d / -gap) | Sell premium only in uptrend": {
+   "without": {
+    "trades": 127,
+    "win": 80.3,
+    "total_pts": 180,
+    "avg_pts": 1.4,
+    "worst_pts": -615,
+    "max_dd_pts": -1801,
+    "profit_factor": 1.01,
+    "dev_avg": -1.7,
+    "holdout_avg": 4.1
+   },
+   "with_filter": {
+    "trades": 100,
+    "win": 79.0,
+    "total_pts": -1171,
+    "avg_pts": -11.7,
+    "worst_pts": -615,
+    "max_dd_pts": -2488,
+    "profit_factor": 0.88,
+    "dev_avg": -2.6,
+    "holdout_avg": -18.8
+   }
+  },
+  "BANKNIFTY | Bear call credit spread (25d / +gap) | Sell premium only in uptrend": {
+   "without": {
+    "trades": 127,
+    "win": 68.5,
+    "total_pts": -6921,
+    "avg_pts": -54.5,
+    "worst_pts": -905,
+    "max_dd_pts": -7154,
+    "profit_factor": 0.62,
+    "dev_avg": -73.4,
+    "holdout_avg": -38.1
+   },
+   "with_filter": {
+    "trades": 100,
+    "win": 71.0,
+    "total_pts": -3701,
+    "avg_pts": -37.0,
+    "worst_pts": -905,
+    "max_dd_pts": -5198,
+    "profit_factor": 0.7,
+    "dev_avg": -71.3,
+    "holdout_avg": -10.1
+   }
+  },
+  "BANKNIFTY | Iron butterfly (ATM short / +-gap wings) | Sell premium only in uptrend": {
+   "without": {
+    "trades": 127,
+    "win": 26.8,
+    "total_pts": -5064,
+    "avg_pts": -39.9,
+    "worst_pts": -709,
+    "max_dd_pts": -5423,
+    "profit_factor": 0.66,
+    "dev_avg": -33.6,
+    "holdout_avg": -45.4
+   },
+   "with_filter": {
+    "trades": 100,
+    "win": 27.0,
+    "total_pts": -3448,
+    "avg_pts": -34.5,
+    "worst_pts": -709,
+    "max_dd_pts": -4170,
+    "profit_factor": 0.7,
+    "dev_avg": -12.3,
+    "holdout_avg": -52.0
+   }
+  },
+  "NIFTY | Short strangle (16d) | Sell premium: all four filters": {
+   "without": {
+    "trades": 129,
+    "win": 76.7,
+    "total_pts": -1062,
+    "avg_pts": -8.2,
+    "worst_pts": -2112,
+    "max_dd_pts": -3659,
+    "profit_factor": 0.92,
+    "dev_avg": -28.4,
+    "holdout_avg": 8.8
+   },
+   "with_filter": {
+    "trades": 48,
+    "win": 72.9,
+    "total_pts": 189,
+    "avg_pts": 3.9,
+    "worst_pts": -777,
+    "max_dd_pts": -1823,
+    "profit_factor": 1.05,
+    "dev_avg": -65.8,
+    "holdout_avg": 79.7
+   }
+  },
+  "NIFTY | Short straddle (ATM) | Sell premium: all four filters": {
+   "without": {
+    "trades": 129,
+    "win": 55.0,
+    "total_pts": -4422,
+    "avg_pts": -34.3,
+    "worst_pts": -2621,
+    "max_dd_pts": -4684,
+    "profit_factor": 0.81,
+    "dev_avg": -66.0,
+    "holdout_avg": -7.5
+   },
+   "with_filter": {
+    "trades": 48,
+    "win": 56.2,
+    "total_pts": -1303,
+    "avg_pts": -27.1,
+    "worst_pts": -929,
+    "max_dd_pts": -3846,
+    "profit_factor": 0.82,
+    "dev_avg": -124.8,
+    "holdout_avg": 79.0
+   }
+  },
+  "NIFTY | Iron condor (16d short / +-gap wings) | Sell premium: all four filters": {
+   "without": {
+    "trades": 129,
+    "win": 75.2,
+    "total_pts": -965,
+    "avg_pts": -7.5,
+    "worst_pts": -337,
+    "max_dd_pts": -1983,
+    "profit_factor": 0.85,
+    "dev_avg": -33.2,
+    "holdout_avg": 14.2
+   },
+   "with_filter": {
+    "trades": 48,
+    "win": 70.8,
+    "total_pts": -1148,
+    "avg_pts": -23.9,
+    "worst_pts": -337,
+    "max_dd_pts": -2079,
+    "profit_factor": 0.63,
+    "dev_avg": -77.4,
+    "holdout_avg": 34.2
+   }
+  },
+  "NIFTY | Bull put credit spread (25d / -gap) | Sell premium: all four filters": {
+   "without": {
+    "trades": 129,
+    "win": 82.9,
+    "total_pts": 220,
+    "avg_pts": 1.7,
+    "worst_pts": -264,
+    "max_dd_pts": -740,
+    "profit_factor": 1.05,
+    "dev_avg": -4.1,
+    "holdout_avg": 6.6
+   },
+   "with_filter": {
+    "trades": 48,
+    "win": 85.4,
+    "total_pts": 219,
+    "avg_pts": 4.6,
+    "worst_pts": -263,
+    "max_dd_pts": -605,
+    "profit_factor": 1.14,
+    "dev_avg": -8.8,
+    "holdout_avg": 19.1
+   }
+  },
+  "NIFTY | Bear call credit spread (25d / +gap) | Sell premium: all four filters": {
+   "without": {
+    "trades": 129,
+    "win": 73.6,
+    "total_pts": -1935,
+    "avg_pts": -15.0,
+    "worst_pts": -392,
+    "max_dd_pts": -2604,
+    "profit_factor": 0.7,
+    "dev_avg": -35.8,
+    "holdout_avg": 2.5
+   },
+   "with_filter": {
+    "trades": 48,
+    "win": 72.9,
+    "total_pts": -1310,
+    "avg_pts": -27.3,
+    "worst_pts": -271,
+    "max_dd_pts": -2047,
+    "profit_factor": 0.53,
+    "dev_avg": -61.1,
+    "holdout_avg": 9.5
+   }
+  },
+  "NIFTY | Iron butterfly (ATM short / +-gap wings) | Sell premium: all four filters": {
+   "without": {
+    "trades": 129,
+    "win": 30.2,
+    "total_pts": -1625,
+    "avg_pts": -12.6,
+    "worst_pts": -133,
+    "max_dd_pts": -2487,
+    "profit_factor": 0.73,
+    "dev_avg": -16.1,
+    "holdout_avg": -9.6
+   },
+   "with_filter": {
+    "trades": 48,
+    "win": 31.2,
+    "total_pts": -971,
+    "avg_pts": -20.2,
+    "worst_pts": -133,
+    "max_dd_pts": -1522,
+    "profit_factor": 0.61,
+    "dev_avg": -28.1,
+    "holdout_avg": -11.6
+   }
+  },
+  "BANKNIFTY | Short strangle (16d) | Sell premium: all four filters": {
+   "without": {
+    "trades": 127,
+    "win": 74.8,
+    "total_pts": -16458,
+    "avg_pts": -129.6,
+    "worst_pts": -8345,
+    "max_dd_pts": -16067,
+    "profit_factor": 0.65,
+    "dev_avg": -231.5,
+    "holdout_avg": -41.1
+   },
+   "with_filter": {
+    "trades": 53,
+    "win": 81.1,
+    "total_pts": 1096,
+    "avg_pts": 20.7,
+    "worst_pts": -2527,
+    "max_dd_pts": -6676,
+    "profit_factor": 1.1,
+    "dev_avg": -183.7,
+    "holdout_avg": 249.6
+   }
+  },
+  "BANKNIFTY | Short straddle (ATM) | Sell premium: all four filters": {
+   "without": {
+    "trades": 127,
+    "win": 53.5,
+    "total_pts": -24164,
+    "avg_pts": -190.3,
+    "worst_pts": -9460,
+    "max_dd_pts": -24002,
+    "profit_factor": 0.7,
+    "dev_avg": -287.6,
+    "holdout_avg": -105.8
+   },
+   "with_filter": {
+    "trades": 53,
+    "win": 54.7,
+    "total_pts": -2265,
+    "avg_pts": -42.7,
+    "worst_pts": -3666,
+    "max_dd_pts": -10217,
+    "profit_factor": 0.89,
+    "dev_avg": -268.6,
+    "holdout_avg": 210.2
+   }
+  },
+  "BANKNIFTY | Iron condor (16d short / +-gap wings) | Sell premium: all four filters": {
+   "without": {
+    "trades": 127,
+    "win": 62.2,
+    "total_pts": -9415,
+    "avg_pts": -74.1,
+    "worst_pts": -920,
+    "max_dd_pts": -8790,
+    "profit_factor": 0.52,
+    "dev_avg": -121.6,
+    "holdout_avg": -32.9
+   },
+   "with_filter": {
+    "trades": 53,
+    "win": 64.2,
+    "total_pts": -1365,
+    "avg_pts": -25.7,
+    "worst_pts": -614,
+    "max_dd_pts": -2819,
+    "profit_factor": 0.75,
+    "dev_avg": -68.0,
+    "holdout_avg": 21.6
+   }
+  },
+  "BANKNIFTY | Bull put credit spread (25d / -gap) | Sell premium: all four filters": {
+   "without": {
+    "trades": 127,
+    "win": 80.3,
+    "total_pts": 180,
+    "avg_pts": 1.4,
+    "worst_pts": -615,
+    "max_dd_pts": -1801,
+    "profit_factor": 1.01,
+    "dev_avg": -1.7,
+    "holdout_avg": 4.1
+   },
+   "with_filter": {
+    "trades": 53,
+    "win": 83.0,
+    "total_pts": 683,
+    "avg_pts": 12.9,
+    "worst_pts": -615,
+    "max_dd_pts": -1458,
+    "profit_factor": 1.17,
+    "dev_avg": 36.8,
+    "holdout_avg": -14.0
+   }
+  },
+  "BANKNIFTY | Bear call credit spread (25d / +gap) | Sell premium: all four filters": {
+   "without": {
+    "trades": 127,
+    "win": 68.5,
+    "total_pts": -6921,
+    "avg_pts": -54.5,
+    "worst_pts": -905,
+    "max_dd_pts": -7154,
+    "profit_factor": 0.62,
+    "dev_avg": -73.4,
+    "holdout_avg": -38.1
+   },
+   "with_filter": {
+    "trades": 53,
+    "win": 67.9,
+    "total_pts": -3180,
+    "avg_pts": -60.0,
+    "worst_pts": -620,
+    "max_dd_pts": -4033,
+    "profit_factor": 0.56,
+    "dev_avg": -104.4,
+    "holdout_avg": -10.3
+   }
+  },
+  "BANKNIFTY | Iron butterfly (ATM short / +-gap wings) | Sell premium: all four filters": {
+   "without": {
+    "trades": 127,
+    "win": 26.8,
+    "total_pts": -5064,
+    "avg_pts": -39.9,
+    "worst_pts": -709,
+    "max_dd_pts": -5423,
+    "profit_factor": 0.66,
+    "dev_avg": -33.6,
+    "holdout_avg": -45.4
+   },
+   "with_filter": {
+    "trades": 53,
+    "win": 26.4,
+    "total_pts": -2334,
+    "avg_pts": -44.0,
+    "worst_pts": -268,
+    "max_dd_pts": -3911,
+    "profit_factor": 0.63,
+    "dev_avg": -59.5,
+    "holdout_avg": -26.7
+   }
+  },
+  "NIFTY | Long straddle (ATM) | Buy premium only when IV30 < EWMA vol forecast (cheap)": {
+   "without": {
+    "trades": 129,
+    "win": 44.2,
+    "total_pts": 3313,
+    "avg_pts": 25.7,
+    "worst_pts": -689,
+    "max_dd_pts": -4605,
+    "profit_factor": 1.17,
+    "dev_avg": 59.4,
+    "holdout_avg": -2.8
+   },
+   "with_filter": {
+    "trades": 37,
+    "win": 32.4,
+    "total_pts": 49,
+    "avg_pts": 1.3,
+    "worst_pts": -654,
+    "max_dd_pts": -4026,
+    "profit_factor": 1.01,
+    "dev_avg": -79.4,
+    "holdout_avg": 31.2
+   }
+  },
+  "NIFTY | Long strangle (25d) | Buy premium only when IV30 < EWMA vol forecast (cheap)": {
+   "without": {
+    "trades": 129,
+    "win": 30.2,
+    "total_pts": 1161,
+    "avg_pts": 9.0,
+    "worst_pts": -610,
+    "max_dd_pts": -4755,
+    "profit_factor": 1.07,
+    "dev_avg": 33.9,
+    "holdout_avg": -12.0
+   },
+   "with_filter": {
+    "trades": 37,
+    "win": 24.3,
+    "total_pts": -481,
+    "avg_pts": -13.0,
+    "worst_pts": -363,
+    "max_dd_pts": -3458,
+    "profit_factor": 0.92,
+    "dev_avg": -30.0,
+    "holdout_avg": -6.7
+   }
+  },
+  "BANKNIFTY | Long straddle (ATM) | Buy premium only when IV30 < EWMA vol forecast (cheap)": {
+   "without": {
+    "trades": 127,
+    "win": 46.5,
+    "total_pts": 19919,
+    "avg_pts": 156.8,
+    "worst_pts": -2456,
+    "max_dd_pts": -12634,
+    "profit_factor": 1.34,
+    "dev_avg": 262.0,
+    "holdout_avg": 65.6
+   },
+   "with_filter": {
+    "trades": 28,
+    "win": 39.3,
+    "total_pts": -2548,
+    "avg_pts": -91.0,
+    "worst_pts": -2456,
+    "max_dd_pts": -15127,
+    "profit_factor": 0.88,
+    "dev_avg": -132.4,
+    "holdout_avg": -82.0
+   }
+  },
+  "BANKNIFTY | Long strangle (25d) | Buy premium only when IV30 < EWMA vol forecast (cheap)": {
+   "without": {
+    "trades": 127,
+    "win": 35.4,
+    "total_pts": 17517,
+    "avg_pts": 137.9,
+    "worst_pts": -1738,
+    "max_dd_pts": -12213,
+    "profit_factor": 1.39,
+    "dev_avg": 241.2,
+    "holdout_avg": 48.3
+   },
+   "with_filter": {
+    "trades": 28,
+    "win": 25.0,
+    "total_pts": 1302,
+    "avg_pts": 46.5,
+    "worst_pts": -1013,
+    "max_dd_pts": -9858,
+    "profit_factor": 1.09,
+    "dev_avg": 179.6,
+    "holdout_avg": 17.6
+   }
+  },
+  "NIFTY | Long straddle (ATM) | Buy premium only around events or after a vol alarm": {
+   "without": {
+    "trades": 129,
+    "win": 44.2,
+    "total_pts": 3313,
+    "avg_pts": 25.7,
+    "worst_pts": -689,
+    "max_dd_pts": -4605,
+    "profit_factor": 1.17,
+    "dev_avg": 59.4,
+    "holdout_avg": -2.8
+   },
+   "with_filter": {
+    "trades": 38,
+    "win": 36.8,
+    "total_pts": -5315,
+    "avg_pts": -139.9,
+    "worst_pts": -689,
+    "max_dd_pts": -6163,
+    "profit_factor": 0.38,
+    "dev_avg": -70.2,
+    "holdout_avg": -226.0
+   }
+  },
+  "NIFTY | Long strangle (25d) | Buy premium only around events or after a vol alarm": {
+   "without": {
+    "trades": 129,
+    "win": 30.2,
+    "total_pts": 1161,
+    "avg_pts": 9.0,
+    "worst_pts": -610,
+    "max_dd_pts": -4755,
+    "profit_factor": 1.07,
+    "dev_avg": 33.9,
+    "holdout_avg": -12.0
+   },
+   "with_filter": {
+    "trades": 38,
+    "win": 21.1,
+    "total_pts": -4456,
+    "avg_pts": -117.3,
+    "worst_pts": -610,
+    "max_dd_pts": -4903,
+    "profit_factor": 0.26,
+    "dev_avg": -75.6,
+    "holdout_avg": -168.6
+   }
+  },
+  "BANKNIFTY | Long straddle (ATM) | Buy premium only around events or after a vol alarm": {
+   "without": {
+    "trades": 127,
+    "win": 46.5,
+    "total_pts": 19919,
+    "avg_pts": 156.8,
+    "worst_pts": -2456,
+    "max_dd_pts": -12634,
+    "profit_factor": 1.34,
+    "dev_avg": 262.0,
+    "holdout_avg": 65.6
+   },
+   "with_filter": {
+    "trades": 39,
+    "win": 41.0,
+    "total_pts": -8156,
+    "avg_pts": -209.1,
+    "worst_pts": -2456,
+    "max_dd_pts": -12053,
+    "profit_factor": 0.68,
+    "dev_avg": -169.6,
+    "holdout_avg": -250.7
+   }
+  },
+  "BANKNIFTY | Long strangle (25d) | Buy premium only around events or after a vol alarm": {
+   "without": {
+    "trades": 127,
+    "win": 35.4,
+    "total_pts": 17517,
+    "avg_pts": 137.9,
+    "worst_pts": -1738,
+    "max_dd_pts": -12213,
+    "profit_factor": 1.39,
+    "dev_avg": 241.2,
+    "holdout_avg": 48.3
+   },
+   "with_filter": {
+    "trades": 39,
+    "win": 30.8,
+    "total_pts": -5982,
+    "avg_pts": -153.4,
+    "worst_pts": -1738,
+    "max_dd_pts": -9032,
+    "profit_factor": 0.67,
+    "dev_avg": -126.5,
+    "holdout_avg": -181.7
+   }
+  }
+ }
+}

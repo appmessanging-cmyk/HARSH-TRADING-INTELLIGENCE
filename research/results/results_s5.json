@@ -1,0 +1,545 @@
+{
+ "engine_1min": {
+  "bars_train": 1500000,
+  "bars_test": 2464769,
+  "logistic": {
+   "auc": 0.5472,
+   "ci95": [
+    0.5451,
+    0.549
+   ],
+   "top10_gross_bp": 0.52,
+   "top10_net_bp": -2.3,
+   "top10_hit": 57.6
+  },
+  "boosting": {
+   "auc": 0.5549,
+   "ci95": [
+    0.5529,
+    0.5566
+   ],
+   "top10_gross_bp": 0.84,
+   "top10_net_bp": -2.15,
+   "top10_hit": 61.3
+  },
+  "magnitude_auc": 0.6795,
+  "magnitude_ci95": [
+   0.6768,
+   0.6821
+  ],
+  "by_daily_vol": {
+   "low daily vol": [
+    0.5525,
+    [
+     0.5502,
+     0.5543
+    ]
+   ],
+   "mid": [
+    0.5582,
+    [
+     0.5558,
+     0.5599
+    ]
+   ],
+   "high daily vol": [
+    0.5538,
+    [
+     0.5516,
+     0.5557
+    ]
+   ]
+  }
+ },
+ "engine_5min": {
+  "bars_train": 528261,
+  "bars_test": 509384,
+  "logistic": {
+   "auc": 0.5314,
+   "ci95": [
+    0.5291,
+    0.534
+   ],
+   "top10_gross_bp": 0.56,
+   "top10_net_bp": -2.02,
+   "top10_hit": 55.1
+  },
+  "boosting": {
+   "auc": 0.5331,
+   "ci95": [
+    0.5311,
+    0.5355
+   ],
+   "top10_gross_bp": 0.96,
+   "top10_net_bp": -1.74,
+   "top10_hit": 56.2
+  },
+  "magnitude_auc": 0.6649,
+  "magnitude_ci95": [
+   0.6615,
+   0.6687
+  ],
+  "by_daily_vol": {
+   "low daily vol": [
+    0.534,
+    [
+     0.5308,
+     0.5386
+    ]
+   ],
+   "mid": [
+    0.5332,
+    [
+     0.5308,
+     0.5366
+    ]
+   ],
+   "high daily vol": [
+    0.5319,
+    [
+     0.5286,
+     0.5348
+    ]
+   ]
+  }
+ },
+ "T1_5min_with_daily_trend": {
+  "auc": 0.5332,
+  "ci95": [
+   0.5307,
+   0.5354
+  ],
+  "top10_gross_bp": 0.98,
+  "top10_net_bp": -1.72,
+  "top10_hit": 56.3
+ },
+ "engine_30min": {
+  "bars_train": 87294,
+  "bars_test": 84407,
+  "logistic": {
+   "auc": 0.5148,
+   "ci95": [
+    0.5095,
+    0.5204
+   ],
+   "top10_gross_bp": 0.42,
+   "top10_net_bp": -1.9,
+   "top10_hit": 51.6
+  },
+  "boosting": {
+   "auc": 0.5151,
+   "ci95": [
+    0.5101,
+    0.5202
+   ],
+   "top10_gross_bp": 1.9,
+   "top10_net_bp": -0.93,
+   "top10_hit": 54.2
+  },
+  "magnitude_auc": 0.6388,
+  "magnitude_ci95": [
+   0.6342,
+   0.6432
+  ],
+  "by_daily_vol": {
+   "low daily vol": [
+    0.5134,
+    [
+     0.5057,
+     0.5236
+    ]
+   ],
+   "mid": [
+    0.5152,
+    [
+     0.509,
+     0.5205
+    ]
+   ],
+   "high daily vol": [
+    0.5166,
+    [
+     0.5079,
+     0.524
+    ]
+   ]
+  },
+  "rest_of_day_auc": [
+   0.5298,
+   [
+    0.5194,
+    0.5402
+   ]
+  ]
+ },
+ "T1_30min_with_daily_trend": {
+  "auc": 0.5167,
+  "ci95": [
+   0.5121,
+   0.5222
+  ],
+  "top10_gross_bp": 1.82,
+  "top10_net_bp": -1.0,
+  "top10_hit": 55.0
+ },
+ "engine_60min": {
+  "bars_train": 43749,
+  "bars_test": 42296,
+  "logistic": {
+   "auc": 0.5153,
+   "ci95": [
+    0.5079,
+    0.5227
+   ],
+   "top10_gross_bp": -0.19,
+   "top10_net_bp": -2.41,
+   "top10_hit": 51.0
+  },
+  "boosting": {
+   "auc": 0.5244,
+   "ci95": [
+    0.5178,
+    0.5307
+   ],
+   "top10_gross_bp": 2.06,
+   "top10_net_bp": -0.71,
+   "top10_hit": 56.2
+  },
+  "magnitude_auc": 0.6475,
+  "magnitude_ci95": [
+   0.6402,
+   0.6539
+  ],
+  "by_daily_vol": {
+   "low daily vol": [
+    0.5258,
+    [
+     0.516,
+     0.5357
+    ]
+   ],
+   "mid": [
+    0.5168,
+    [
+     0.5081,
+     0.5247
+    ]
+   ],
+   "high daily vol": [
+    0.5302,
+    [
+     0.5217,
+     0.5462
+    ]
+   ]
+  },
+  "rest_of_day_auc": [
+   0.5362,
+   [
+    0.5258,
+    0.5472
+   ]
+  ]
+ },
+ "T3_last30_to_next_day": {
+  "close_to_close": {
+   "train": {
+    "last30": {
+     "coef": -0.0667,
+     "t": -0.59,
+     "p": 0.55512
+    },
+    "n": 7380
+   },
+   "test": {
+    "last30": {
+     "coef": -0.2551,
+     "t": -2.62,
+     "p": 0.00872
+    },
+    "n": 7140
+   }
+  },
+  "open_to_close": {
+   "train": {
+    "last30": {
+     "coef": 0.0758,
+     "t": 0.84,
+     "p": 0.39882
+    },
+    "n": 7380
+   },
+   "test": {
+    "last30": {
+     "coef": 0.0416,
+     "t": 0.61,
+     "p": 0.54472
+    },
+    "n": 7140
+   }
+  }
+ },
+ "T4_gap": {
+  "first30": {
+   "train": {
+    "gap": {
+     "coef": -0.1263,
+     "t": -5.09,
+     "p": 0.0
+    },
+    "n": 7367
+   },
+   "test": {
+    "gap": {
+     "coef": -0.103,
+     "t": -2.62,
+     "p": 0.00868
+    },
+    "n": 7128
+   }
+  },
+  "rest_of_day": {
+   "train": {
+    "gap": {
+     "coef": 0.0194,
+     "t": 0.5,
+     "p": 0.61572
+    },
+    "n": 7367
+   },
+   "test": {
+    "gap": {
+     "coef": 0.0013,
+     "t": 0.04,
+     "p": 0.96983
+    },
+    "n": 7128
+   }
+  }
+ },
+ "T6_close_location_to_30_sessions": {
+  "train": {
+   "clv": {
+    "coef": -0.0037,
+    "t": -1.41,
+    "p": 0.1584
+   },
+   "last60": {
+    "coef": -0.028,
+    "t": -0.07,
+    "p": 0.94642
+   },
+   "n": 7380
+  },
+  "test": {
+   "clv": {
+    "coef": -0.0013,
+    "t": -0.44,
+    "p": 0.65765
+   },
+   "last60": {
+    "coef": -0.6644,
+    "t": -1.43,
+    "p": 0.15386
+   },
+   "n": 6792
+  }
+ },
+ "T7_first30_to_last30": {
+  "train": {
+   "first30": {
+    "coef": -0.0228,
+    "t": -1.83,
+    "p": 0.06695
+   },
+   "n": 7379
+  },
+  "test": {
+   "first30": {
+    "coef": -0.0089,
+    "t": -1.01,
+    "p": 0.31157
+   },
+   "n": 7128
+  }
+ },
+ "T5_intraday_rv_to_vol20": {
+  "mae_daily_only": 5.245,
+  "mae_with_intraday": 4.994,
+  "improvement_t": 11.02,
+  "p": 0.0
+ },
+ "T8_intraday_rv_to_tail20": {
+  "auc_daily_only": 0.539,
+  "auc_with_intraday": 0.5395,
+  "p_improvement": 0.13
+ },
+ "engine_daily": {
+  "test_days": 595,
+  "dir": [
+   0.5142,
+   [
+    0.4961,
+    0.5282
+   ]
+  ],
+  "big_move": [
+   0.6134,
+   [
+    0.5967,
+    0.6294
+   ]
+  ],
+  "tail_dd": [
+   0.6271,
+   [
+    0.6019,
+    0.6524
+   ]
+  ]
+ },
+ "engine_30_sessions": {
+  "test_days": 566,
+  "dir": [
+   0.5017,
+   [
+    0.4855,
+    0.5198
+   ]
+  ],
+  "big_move": [
+   0.6148,
+   [
+    0.5933,
+    0.6353
+   ]
+  ],
+  "tail_dd": [
+   0.5613,
+   [
+    0.5384,
+    0.5878
+   ]
+  ]
+ },
+ "engine_60_sessions": {
+  "test_days": 536,
+  "dir": [
+   0.538,
+   [
+    0.5234,
+    0.5552
+   ]
+  ],
+  "big_move": [
+   0.6634,
+   [
+    0.6468,
+    0.6771
+   ]
+  ],
+  "tail_dd": [
+   0.6208,
+   [
+    0.593,
+    0.6427
+   ]
+  ]
+ },
+ "transfer_verdicts": {
+  "T3 last-30-min -> next day (close-to-close)": {
+   "train_coef": -0.0667,
+   "test_coef": -0.2551,
+   "test_p": 0.00872,
+   "retained": false
+  },
+  "T3 last-30-min -> next day (open-to-close)": {
+   "train_coef": 0.0758,
+   "test_coef": 0.0416,
+   "test_p": 0.54472,
+   "retained": false
+  },
+  "T4 gap -> first 30 min": {
+   "train_coef": -0.1263,
+   "test_coef": -0.103,
+   "test_p": 0.00868,
+   "retained": false
+  },
+  "T4 gap -> rest of day": {
+   "train_coef": 0.0194,
+   "test_coef": 0.0013,
+   "test_p": 0.96983,
+   "retained": false
+  },
+  "T6 close location -> next 30 sessions": {
+   "train_coef": -0.0037,
+   "test_coef": -0.0013,
+   "test_p": 0.65765,
+   "retained": false
+  },
+  "T6 last hour -> next 30 sessions": {
+   "train_coef": -0.028,
+   "test_coef": -0.6644,
+   "test_p": 0.15386,
+   "retained": false
+  },
+  "T7 first 30 min -> last 30 min": {
+   "train_coef": -0.0228,
+   "test_coef": -0.0089,
+   "test_p": 0.31157,
+   "retained": false
+  },
+  "T5 intraday RV -> 20-session vol": {
+   "p": 0.0,
+   "retained": true
+  },
+  "T8 intraday RV -> 20-session tail": {
+   "p": 0.13,
+   "retained": false
+  },
+  "T1 daily trend -> 5-min direction": {
+   "auc_without": 0.5331,
+   "auc_with": 0.5332,
+   "retained": false
+  },
+  "T1 daily trend -> 30-min direction": {
+   "auc_without": 0.5151,
+   "auc_with": 0.5167,
+   "retained": false
+  },
+  "T2 1-min predictability higher on high-vol days": {
+   "low": [
+    0.5525,
+    [
+     0.5502,
+     0.5543
+    ]
+   ],
+   "high": [
+    0.5538,
+    [
+     0.5516,
+     0.5557
+    ]
+   ],
+   "retained": false
+  },
+  "T2 5-min predictability higher on high-vol days": {
+   "low": [
+    0.534,
+    [
+     0.5308,
+     0.5386
+    ]
+   ],
+   "high": [
+    0.5319,
+    [
+     0.5286,
+     0.5348
+    ]
+   ],
+   "retained": false
+  }
+ }
+}

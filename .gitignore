@@ -1,0 +1,10 @@
+data/
+__pycache__/
+*.pkl
+system/cache/
+system/output/*/decision.json
+secrets/
+dist/
+backups/
+.venv/
+system/output/pipeline_state.json

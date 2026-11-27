@@ -1,0 +1,6 @@
+{"id": "H-2026-11-26-10", "registered_at": "2026-11-26, before computing", "type": "Part 2 backlog I7 (risk-return frontier)",
+ "grid": "ATR multiple {2, 2.5, 3, 3.5, 4, none} x vol target {10, 14, 18, 22%, none}",
+ "data": "development only: 15 indices + 48 stocks, 2005-01..2024-06 (sealed set and holdout untouched)",
+ "metrics": "median across instruments: return retained vs buy&hold, max-DD reduction, Calmar, worst month, CVaR 5% daily, capital utilisation (average exposure)",
+ "pre_declared_choice_rule": "Among settings with median return retained >= 70%, choose the one with the highest median Calmar; ties -> lower exposure. The chosen setting becomes a FORWARD candidate only (ledger), never 'validated' on this data.",
+ "no_changes_allowed": true}

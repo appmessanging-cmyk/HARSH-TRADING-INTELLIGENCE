@@ -1,0 +1,7 @@
+{"id": "H-2026-11-27-13", "registered_at": "before computing", "type": "user objective: option BUYING with >= 90% profit probability",
+ "universe": "30 most liquid stocks (as H-12), real NSE stock-option prices 2016-2026 (bhavcopy; traded contracts only)",
+ "trade": "on each signal of H-11 (and every 5th ordinary day as baseline): next trading day buy the ATM CALL of the nearest monthly expiry with >= h+3 days left at its close; sell at the close h sessions later (last traded price, or intrinsic after expiry); h in {5, 10, 20}",
+ "metric": "gross win rate and average return on premium (costs excluded at the user's request; ~2-3% of premium round trip on liquid stock options)",
+ "periods": "development 2016-01..2024-06; Jul-2024+ descriptive (consumed)",
+ "pass_rule": "win rate >= 90% with >= 100 trades and >= 20 distinct months in development",
+ "no_changes_allowed": true}

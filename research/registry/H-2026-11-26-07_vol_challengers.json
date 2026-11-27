@@ -1,0 +1,11 @@
+{
+ "id": "H-2026-11-26-07",
+ "registered_at": "2026-11-26, before computing",
+ "type": "Part 2 backlog I1 / Part 9 performance comparison: volatility model champion vs challengers",
+ "champion": "C2 log-HAR on rv5/rv20/rv60/EWMA, pooled, refit yearly",
+ "challengers": {"EWMA": "RiskMetrics-style EWMA alpha 0.06", "NAIVE": "trailing rv20", "HAR_RANGE": "C2 + log Parkinson(20) and log Garman-Klass(20) range estimators", "GARCH_T": "GARCH(1,1) Student-t per instrument, refit yearly, 20-day average variance forecast", "HAR_VIX": "C2 + log India VIX (NIFTY only)"},
+ "data": "development only: 15 indices + 48 stocks, yearly walk-forward test years 2012-2024 (test ends 2024-06-30); the consumed holdout and sealed set are NOT used",
+ "metric": "QLIKE (primary) and MAE on 20-session-ahead realised vol; pooled; day-block bootstrap of loss differences vs champion",
+ "decision_rule": "A challenger that beats the champion on QLIKE with bootstrap p < 0.05/4 (Bonferroni over 4 challengers) becomes a FORWARD CHALLENGER: its forecasts are recorded in the ledger beside the champion's. The champion is replaced only if the challenger also wins on the forward ledger (>= 60 resolved forecasts). No switch on development evidence alone.",
+ "no_changes_allowed": true
+}

@@ -1,0 +1,486 @@
+{
+ "days": 3681,
+ "from": "2012-01-06",
+ "to": "2026-11-23",
+ "lead_or_lag": {
+  "5d": {
+   "corr_with_past_return": 0.417,
+   "corr_with_future_return": -0.013
+  },
+  "20d": {
+   "corr_with_past_return": 0.188,
+   "corr_with_future_return": 0.015
+  }
+ },
+ "buckets": {
+  "FII futures long-ratio": {
+   "Bottom 10% of past year (most bearish)": {
+    "5": {
+     "up": 58.9,
+     "med": 0.45,
+     "indep": 112.0
+    },
+    "20": {
+     "up": 60.5,
+     "med": 0.94,
+     "indep": 28.0
+    },
+    "60": {
+     "up": 71.6,
+     "med": 3.86,
+     "indep": 9.3
+    }
+   },
+   "10-30%": {
+    "5": {
+     "up": 56.8,
+     "med": 0.3,
+     "indep": 148.2
+    },
+    "20": {
+     "up": 59.9,
+     "med": 0.98,
+     "indep": 37.0
+    },
+    "60": {
+     "up": 65.7,
+     "med": 2.54,
+     "indep": 12.0
+    }
+   },
+   "Middle 30-70%": {
+    "5": {
+     "up": 57.4,
+     "med": 0.37,
+     "indep": 254.0
+    },
+    "20": {
+     "up": 64.4,
+     "med": 1.26,
+     "indep": 63.2
+    },
+    "60": {
+     "up": 70.2,
+     "med": 4.36,
+     "indep": 20.8
+    }
+   },
+   "70-90%": {
+    "5": {
+     "up": 53.7,
+     "med": 0.14,
+     "indep": 115.8
+    },
+    "20": {
+     "up": 58.5,
+     "med": 0.9,
+     "indep": 28.9
+    },
+    "60": {
+     "up": 60.2,
+     "med": 2.62,
+     "indep": 9.6
+    }
+   },
+   "Top 10% of past year (most bullish)": {
+    "5": {
+     "up": 57.5,
+     "med": 0.36,
+     "indep": 81.4
+    },
+    "20": {
+     "up": 62.4,
+     "med": 1.09,
+     "indep": 19.9
+    },
+    "60": {
+     "up": 66.7,
+     "med": 2.48,
+     "indep": 6.7
+    }
+   }
+  },
+  "Client (retail) futures long-ratio": {
+   "Bottom 10% of past year (most bearish)": {
+    "5": {
+     "up": 53.8,
+     "med": 0.19,
+     "indep": 84.8
+    },
+    "20": {
+     "up": 57.6,
+     "med": 0.87,
+     "indep": 20.9
+    },
+    "60": {
+     "up": 68.3,
+     "med": 2.75,
+     "indep": 7.0
+    }
+   },
+   "10-30%": {
+    "5": {
+     "up": 64.3,
+     "med": 0.6,
+     "indep": 98.0
+    },
+    "20": {
+     "up": 71.4,
+     "med": 1.71,
+     "indep": 24.4
+    },
+    "60": {
+     "up": 70.8,
+     "med": 4.28,
+     "indep": 8.2
+    }
+   },
+   "Middle 30-70%": {
+    "5": {
+     "up": 54.8,
+     "med": 0.26,
+     "indep": 249.2
+    },
+    "20": {
+     "up": 62.5,
+     "med": 1.29,
+     "indep": 62.2
+    },
+    "60": {
+     "up": 67.2,
+     "med": 3.88,
+     "indep": 20.7
+    }
+   },
+   "70-90%": {
+    "5": {
+     "up": 55.4,
+     "med": 0.24,
+     "indep": 151.6
+    },
+    "20": {
+     "up": 56.6,
+     "med": 0.62,
+     "indep": 37.6
+    },
+    "60": {
+     "up": 67.6,
+     "med": 3.33,
+     "indep": 12.5
+    }
+   },
+   "Top 10% of past year (most bullish)": {
+    "5": {
+     "up": 59.3,
+     "med": 0.46,
+     "indep": 127.8
+    },
+    "20": {
+     "up": 61.3,
+     "med": 1.02,
+     "indep": 31.9
+    },
+    "60": {
+     "up": 64.5,
+     "med": 2.96,
+     "indep": 10.0
+    }
+   }
+  },
+  "FII options bullishness": {
+   "Bottom 10% of past year (most bearish)": {
+    "5": {
+     "up": 47.4,
+     "med": -0.11,
+     "indep": 87.8
+    },
+    "20": {
+     "up": 55.5,
+     "med": 0.48,
+     "indep": 21.9
+    },
+    "60": {
+     "up": 58.9,
+     "med": 1.88,
+     "indep": 7.1
+    }
+   },
+   "10-30%": {
+    "5": {
+     "up": 55.9,
+     "med": 0.37,
+     "indep": 120.2
+    },
+    "20": {
+     "up": 61.5,
+     "med": 1.25,
+     "indep": 30.0
+    },
+    "60": {
+     "up": 63.9,
+     "med": 3.38,
+     "indep": 9.8
+    }
+   },
+   "Middle 30-70%": {
+    "5": {
+     "up": 56.1,
+     "med": 0.3,
+     "indep": 280.0
+    },
+    "20": {
+     "up": 61.5,
+     "med": 1.23,
+     "indep": 69.7
+    },
+    "60": {
+     "up": 65.2,
+     "med": 3.26,
+     "indep": 23.0
+    }
+   },
+   "70-90%": {
+    "5": {
+     "up": 62.3,
+     "med": 0.54,
+     "indep": 145.2
+    },
+    "20": {
+     "up": 66.5,
+     "med": 1.27,
+     "indep": 36.0
+    },
+    "60": {
+     "up": 75.8,
+     "med": 4.37,
+     "indep": 12.0
+    }
+   },
+   "Top 10% of past year (most bullish)": {
+    "5": {
+     "up": 62.1,
+     "med": 0.44,
+     "indep": 78.2
+    },
+    "20": {
+     "up": 60.6,
+     "med": 0.94,
+     "indep": 19.6
+    },
+    "60": {
+     "up": 74.7,
+     "med": 3.75,
+     "indep": 6.5
+    }
+   }
+  },
+  "Client options bullishness": {
+   "Bottom 10% of past year (most bearish)": {
+    "5": {
+     "up": 61.6,
+     "med": 0.39,
+     "indep": 73.0
+    },
+    "20": {
+     "up": 62.6,
+     "med": 1.19,
+     "indep": 18.2
+    },
+    "60": {
+     "up": 76.1,
+     "med": 4.2,
+     "indep": 6.1
+    }
+   },
+   "10-30%": {
+    "5": {
+     "up": 61.6,
+     "med": 0.53,
+     "indep": 144.8
+    },
+    "20": {
+     "up": 61.9,
+     "med": 1.02,
+     "indep": 35.7
+    },
+    "60": {
+     "up": 71.5,
+     "med": 3.89,
+     "indep": 11.8
+    }
+   },
+   "Middle 30-70%": {
+    "5": {
+     "up": 55.0,
+     "med": 0.29,
+     "indep": 275.8
+    },
+    "20": {
+     "up": 60.4,
+     "med": 1.04,
+     "indep": 68.8
+    },
+    "60": {
+     "up": 65.3,
+     "med": 3.55,
+     "indep": 22.7
+    }
+   },
+   "70-90%": {
+    "5": {
+     "up": 53.3,
+     "med": 0.17,
+     "indep": 138.2
+    },
+    "20": {
+     "up": 63.8,
+     "med": 1.24,
+     "indep": 34.5
+    },
+    "60": {
+     "up": 66.4,
+     "med": 3.47,
+     "indep": 11.3
+    }
+   },
+   "Top 10% of past year (most bullish)": {
+    "5": {
+     "up": 57.3,
+     "med": 0.33,
+     "indep": 79.6
+    },
+    "20": {
+     "up": 61.0,
+     "med": 0.93,
+     "indep": 19.9
+    },
+    "60": {
+     "up": 61.3,
+     "med": 1.97,
+     "indep": 6.5
+    }
+   }
+  },
+  "FII futures long-ratio (absolute levels)": {
+   "FII ratio < 25% (heavily short)": {
+    "5": {
+     "up": 53.9,
+     "med": 0.12,
+     "indep": 119.0,
+     "days": 595
+    },
+    "20": {
+     "up": 59.0,
+     "med": 0.69,
+     "indep": 29.2,
+     "days": 585
+    },
+    "60": {
+     "up": 61.7,
+     "med": 2.66,
+     "indep": 9.1,
+     "days": 545
+    }
+   },
+   "25-40%": {
+    "5": {
+     "up": 57.3,
+     "med": 0.45,
+     "indep": 76.4,
+     "days": 382
+    },
+    "20": {
+     "up": 65.5,
+     "med": 1.99,
+     "indep": 18.9,
+     "days": 377
+    },
+    "60": {
+     "up": 80.6,
+     "med": 5.16,
+     "indep": 6.3,
+     "days": 377
+    }
+   },
+   "40-60%": {
+    "5": {
+     "up": 58.3,
+     "med": 0.44,
+     "indep": 241.0,
+     "days": 1205
+    },
+    "20": {
+     "up": 63.1,
+     "med": 1.17,
+     "indep": 60.2,
+     "days": 1205
+    },
+    "60": {
+     "up": 66.6,
+     "med": 3.55,
+     "indep": 20.1,
+     "days": 1205
+    }
+   },
+   "> 60% (heavily long)": {
+    "5": {
+     "up": 56.9,
+     "med": 0.3,
+     "indep": 298.8,
+     "days": 1494
+    },
+    "20": {
+     "up": 60.0,
+     "med": 0.97,
+     "indep": 74.7,
+     "days": 1494
+    },
+    "60": {
+     "up": 65.8,
+     "med": 3.13,
+     "indep": 24.9,
+     "days": 1494
+    }
+   }
+  }
+ },
+ "base_any_day": {
+  "5": 56.9,
+  "20": 61.4,
+  "60": 67.0
+ },
+ "rules": {
+  "Always long Nifty": {
+   "CAGR": 12.14,
+   "maxDD": -38.4,
+   "Sharpe": 0.8,
+   "switches": 1
+  },
+  "Long only when FII ratio rose over last 5 days": {
+   "CAGR": 8.63,
+   "maxDD": -29.8,
+   "Sharpe": 0.79,
+   "switches": 640
+  },
+  "Long unless FII ratio in top 10% of past year (contrarian)": {
+   "CAGR": 9.45,
+   "maxDD": -38.4,
+   "Sharpe": 0.67,
+   "switches": 136
+  },
+  "Long only when FII ratio in bottom 30% of past year (contrarian buy)": {
+   "CAGR": 3.38,
+   "maxDD": -33.0,
+   "Sharpe": 0.36,
+   "switches": 206
+  }
+ },
+ "now": {
+  "FII_ratio": 0.201,
+  "Client_ratio": 0.702,
+  "FII_opt_bull": 0.39,
+  "Client_opt_bull": 0.53,
+  "FII_ratio_pct_of_past_year": 86.3,
+  "as_of": "2026-11-23"
+ }
+}

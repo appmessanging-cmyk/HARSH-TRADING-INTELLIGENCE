@@ -1,0 +1,37 @@
+{
+ "CRUDEOIL": {
+  "years": 21,
+  "corr_all": 0.99,
+  "corr_clean": 0.99,
+  "same_direction": 95.0,
+  "unit_break_years": []
+ },
+ "NATURALGAS": {
+  "years": 20,
+  "corr_all": 0.99,
+  "corr_clean": 0.99,
+  "same_direction": 95.0,
+  "unit_break_years": []
+ },
+ "COPPER": {
+  "years": 21,
+  "corr_all": 0.99,
+  "corr_clean": 0.99,
+  "same_direction": 90.0,
+  "unit_break_years": []
+ },
+ "GOLD": {
+  "years": 21,
+  "corr_all": 0.99,
+  "corr_clean": 0.99,
+  "same_direction": 100.0,
+  "unit_break_years": []
+ },
+ "SILVER": {
+  "years": 21,
+  "corr_all": 1.0,
+  "corr_clean": 1.0,
+  "same_direction": 100.0,
+  "unit_break_years": []
+ }
+}

@@ -1,0 +1,206 @@
+/home/user/strategy-lab/market_intel.py:59: IterationLimitWarning: Maximum number of iterations (1000) reached.
+  te[f"q{int(q*100)}"] = sm.QuantReg(zt, Xq).fit(q=q).predict(Xte) * te.vol_fc * SQ
+2012 15139
+/home/user/strategy-lab/market_intel.py:59: IterationLimitWarning: Maximum number of iterations (1000) reached.
+  te[f"q{int(q*100)}"] = sm.QuantReg(zt, Xq).fit(q=q).predict(Xte) * te.vol_fc * SQ
+2013 15156
+2014 14841
+2015 15075
+2016 15003
+2017 15084
+2018 15018
+2019 15398
+2020 15876
+2021 15624
+2022 15624
+2023 15498
+2024 15687
+2025 15687
+/home/user/strategy-lab/market_intel.py:59: IterationLimitWarning: Maximum number of iterations (1000) reached.
+  te[f"q{int(q*100)}"] = sm.QuantReg(zt, Xq).fit(q=q).predict(Xte) * te.vol_fc * SQ
+2026 13923
+{
+ "verdict_outcomes_2015_26": {
+  "Bearish with high confidence": {
+   "share_of_days": 1.8,
+   "n": 3279,
+   "up": 58.3,
+   "avg_fwd": 2.25,
+   "avg_abs_move": 7.68,
+   "next_vol_vs_now": 1.04,
+   "big_move_rate": 32.9,
+   "tail_rate": 11.5,
+   "avg_range": 14.39,
+   "sharpe_fwd": 0.221
+  },
+  "Breakout probability increasing": {
+   "share_of_days": 0.8,
+   "n": 1473,
+   "up": 59.2,
+   "avg_fwd": 2.53,
+   "avg_abs_move": 7.03,
+   "next_vol_vs_now": 0.87,
+   "big_move_rate": 24.2,
+   "tail_rate": 6.4,
+   "avg_range": 13.86,
+   "sharpe_fwd": 0.275
+  },
+  "Bullish but poor risk/reward: no trade": {
+   "share_of_days": 0.0,
+   "n": 11,
+   "up": 36.4,
+   "avg_fwd": -0.04,
+   "avg_abs_move": 2.83,
+   "next_vol_vs_now": 0.55,
+   "big_move_rate": 9.1,
+   "tail_rate": 0.0,
+   "avg_range": 8.56,
+   "sharpe_fwd": -0.009
+  },
+  "Bullish with high confidence": {
+   "share_of_days": 1.6,
+   "n": 2837,
+   "up": 59.2,
+   "avg_fwd": 1.57,
+   "avg_abs_move": 5.14,
+   "next_vol_vs_now": 0.91,
+   "big_move_rate": 28.1,
+   "tail_rate": 9.8,
+   "avg_range": 10.89,
+   "sharpe_fwd": 0.234
+  },
+  "Direction uncertain, range-bound likely": {
+   "share_of_days": 14.3,
+   "n": 25985,
+   "up": 59.0,
+   "avg_fwd": 1.8,
+   "avg_abs_move": 6.3,
+   "next_vol_vs_now": 0.77,
+   "big_move_rate": 22.3,
+   "tail_rate": 6.9,
+   "avg_range": 13.01,
+   "sharpe_fwd": 0.219
+  },
+  "Direction uncertain, volatility likely to expand": {
+   "share_of_days": 29.6,
+   "n": 54029,
+   "up": 57.4,
+   "avg_fwd": 1.26,
+   "avg_abs_move": 5.34,
+   "next_vol_vs_now": 1.17,
+   "big_move_rate": 33.4,
+   "tail_rate": 12.2,
+   "avg_range": 10.47,
+   "sharpe_fwd": 0.173
+  },
+  "No trade: high risk of a large adverse move": {
+   "share_of_days": 12.4,
+   "n": 22598,
+   "up": 57.1,
+   "avg_fwd": 1.46,
+   "avg_abs_move": 5.95,
+   "next_vol_vs_now": 1.05,
+   "big_move_rate": 36.9,
+   "tail_rate": 14.3,
+   "avg_range": 11.89,
+   "sharpe_fwd": 0.176
+  },
+  "No trade: no edge": {
+   "share_of_days": 39.4,
+   "n": 71881,
+   "up": 54.0,
+   "avg_fwd": 0.83,
+   "avg_abs_move": 6.16,
+   "next_vol_vs_now": 0.94,
+   "big_move_rate": 32.4,
+   "tail_rate": 14.3,
+   "avg_range": 12.64,
+   "sharpe_fwd": 0.098
+  },
+  "Premiums expensive vs expected volatility (sell defined-risk premium)": {
+   "share_of_days": 0.1,
+   "n": 144,
+   "up": 72.2,
+   "avg_fwd": 2.6,
+   "avg_abs_move": 6.73,
+   "next_vol_vs_now": 0.91,
+   "big_move_rate": 43.8,
+   "tail_rate": 16.7,
+   "avg_range": 13.06,
+   "sharpe_fwd": 0.284
+  }
+ },
+ "all_days": {
+  "up": 56.3,
+  "avg_fwd": 1.22,
+  "avg_abs_move": 5.93,
+  "big_move_rate": 31.7,
+  "tail_rate": 12.4,
+  "avg_range": 11.97,
+  "next_vol_vs_now": 1.0,
+  "sharpe_fwd": 0.152
+ },
+ "component_skill": {
+  "p_up": {
+   "auc": 0.492,
+   "avg_pred": 57.3,
+   "actual": 56.3,
+   "brier_skill_vs_base": -0.006
+  },
+  "p_tail": {
+   "auc": 0.587,
+   "avg_pred": 12.2,
+   "actual": 12.4,
+   "brier_skill_vs_base": -0.0
+  },
+  "p_touch": {
+   "auc": 0.57,
+   "avg_pred": 37.5,
+   "actual": 36.4,
+   "brier_skill_vs_base": 0.013
+  },
+  "p_big": {
+   "auc": 0.584,
+   "avg_pred": 32.7,
+   "actual": 31.7,
+   "brier_skill_vs_base": 0.019
+  }
+ },
+ "quantile_coverage": {
+  "q5": 3.9,
+  "q25": 24.0,
+  "q50": 52.4,
+  "q75": 79.6,
+  "q95": 96.9
+ },
+ "vol_forecast": {
+  "corr_forecast_vs_realised": 0.545,
+  "corr_naive": 0.503,
+  "mean_abs_err_forecast": 7.24,
+  "mean_abs_err_naive": 8.29
+ },
+ "range_check": {
+  "range_up_median_hit": 57.2,
+  "range_dn_median_hit": 52.8
+ },
+ "economics_nifty": {
+  "Always long Nifty 2015-26": {
+   "CAGR": 10.04,
+   "maxDD": -38.4,
+   "Sharpe": 0.67
+  },
+  "Exposure from verdicts (cut to 0 on bearish/adverse, 0.5 on vol expansion)": {
+   "CAGR": 6.93,
+   "maxDD": -37.9,
+   "Sharpe": 0.58
+  }
+ }
+}
+NIFTY {"date": "2026-11-23", "regime": "Normal, uptrend", "P(up 20d)": 58.4, "base rate": 57.6, "return 5/25/50/75/95% (20d)": [-8.3, -2.8, 0.8, 4.5, 10.2], "typical range (median max up / max down)": [4.0, -3.2], "vol forecast (annual %)": 18.7, "current vol": 15.7, "P(touch +1 sigma)": 33.9, "P(big adverse move)": 9.7, "P(big move either way)": 27.2, "reliability (Brier skill in this condition)": -0.008, "risk/reward (95%/5%)": 1.23, "quality (median/5% loss)": 0.09, "IV30 vs vol forecast (pts)": -1.9, "VERDICT": "Direction uncertain, range-bound likely", "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"}
+SENSEX {"date": "2026-11-23", "regime": "Normal, uptrend", "P(up 20d)": 57.8, "base rate": 57.6, "return 5/25/50/75/95% (20d)": [-8.5, -2.8, 0.9, 4.7, 10.7], "typical range (median max up / max down)": [4.2, -3.3], "vol forecast (annual %)": 19.2, "current vol": 16.3, "P(touch +1 sigma)": 33.9, "P(big adverse move)": 11.8, "P(big move either way)": 31.9, "reliability (Brier skill in this condition)": -0.008, "risk/reward (95%/5%)": 1.26, "quality (median/5% loss)": 0.11, "IV30 vs vol forecast (pts)": null, "VERDICT": "No trade: no edge", "suggested instrument/strategy": "Stay flat / hold existing hedged positions"}
+BANK {"date": "2026-11-23", "regime": "Normal, uptrend", "P(up 20d)": 60.1, "base rate": 57.6, "return 5/25/50/75/95% (20d)": [-10.5, -3.4, 1.0, 5.5, 12.8], "typical range (median max up / max down)": [5.0, -4.1], "vol forecast (annual %)": 23.7, "current vol": 22.7, "P(touch +1 sigma)": 42.3, "P(big adverse move)": 11.8, "P(big move either way)": 28.7, "reliability (Brier skill in this condition)": -0.008, "risk/reward (95%/5%)": 1.22, "quality (median/5% loss)": 0.09, "IV30 vs vol forecast (pts)": -5.7, "VERDICT": "No trade: no edge", "suggested instrument/strategy": "Stay flat / hold existing hedged positions"}
+IT {"date": "2026-11-23", "regime": "Correction (10-20% off high), uptrend", "P(up 20d)": 57.1, "base rate": 57.6, "return 5/25/50/75/95% (20d)": [-13.0, -4.4, 1.1, 7.1, 16.7], "typical range (median max up / max down)": [6.0, -4.8], "vol forecast (annual %)": 24.8, "current vol": 19.8, "P(touch +1 sigma)": 39.7, "P(big adverse move)": 11.8, "P(big move either way)": 36.1, "reliability (Brier skill in this condition)": 0.001, "risk/reward (95%/5%)": 1.29, "quality (median/5% loss)": 0.09, "IV30 vs vol forecast (pts)": null, "VERDICT": "Direction uncertain, volatility likely to expand", "suggested instrument/strategy": "Smaller size; long straddle/strangle only if premiums are cheap"}
+MID100 {"date": "2026-11-23", "regime": "Normal, uptrend", "P(up 20d)": 60.1, "base rate": 57.6, "return 5/25/50/75/95% (20d)": [-7.8, -2.6, 0.9, 4.5, 9.9], "typical range (median max up / max down)": [3.9, -3.0], "vol forecast (annual %)": 18.5, "current vol": 13.6, "P(touch +1 sigma)": 33.9, "P(big adverse move)": 9.7, "P(big move either way)": 31.9, "reliability (Brier skill in this condition)": -0.003, "risk/reward (95%/5%)": 1.26, "quality (median/5% loss)": 0.11, "IV30 vs vol forecast (pts)": null, "VERDICT": "Direction uncertain, volatility likely to expand", "suggested instrument/strategy": "Smaller size; long straddle/strangle only if premiums are cheap"}
+RELIANCE {"date": "2026-11-23", "regime": "Correction (10-20% off high), uptrend", "P(up 20d)": 72.4, "base rate": 57.6, "return 5/25/50/75/95% (20d)": [-14.7, -4.9, 0.9, 6.8, 17.8], "typical range (median max up / max down)": [6.4, -5.5], "vol forecast (annual %)": 30.7, "current vol": 42.2, "P(touch +1 sigma)": 31.5, "P(big adverse move)": 3.2, "P(big move either way)": 18.2, "reliability (Brier skill in this condition)": -0.02, "risk/reward (95%/5%)": 1.22, "quality (median/5% loss)": 0.06, "IV30 vs vol forecast (pts)": null, "VERDICT": "Direction uncertain, range-bound likely", "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"}
+HDFCBANK {"date": "2026-11-23", "regime": "Correction (10-20% off high), uptrend", "P(up 20d)": 60.1, "base rate": 57.6, "return 5/25/50/75/95% (20d)": [-13.7, -4.6, 1.4, 7.7, 19.0], "typical range (median max up / max down)": [6.9, -5.2], "vol forecast (annual %)": 28.9, "current vol": 28.2, "P(touch +1 sigma)": 35.0, "P(big adverse move)": 7.3, "P(big move either way)": 25.3, "reliability (Brier skill in this condition)": -0.008, "risk/reward (95%/5%)": 1.38, "quality (median/5% loss)": 0.1, "IV30 vs vol forecast (pts)": null, "VERDICT": "Direction uncertain, range-bound likely", "suggested instrument/strategy": "Defined-risk iron condor / credit spreads, only if premiums are not cheap"}
+TCS {"date": "2026-11-23", "regime": "Crash (20%+ off high), uptrend", "P(up 20d)": 58.4, "base rate": 57.6, "return 5/25/50/75/95% (20d)": [-15.6, -5.1, 1.5, 8.7, 20.8], "typical range (median max up / max down)": [7.5, -5.7], "vol forecast (annual %)": 29.3, "current vol": 23.1, "P(touch +1 sigma)": 42.3, "P(big adverse move)": 9.7, "P(big move either way)": 31.9, "reliability (Brier skill in this condition)": -0.001, "risk/reward (95%/5%)": 1.33, "quality (median/5% loss)": 0.1, "IV30 vs vol forecast (pts)": null, "VERDICT": "Direction uncertain, volatility likely to expand", "suggested instrument/strategy": "Smaller size; long straddle/strangle only if premiums are cheap"}

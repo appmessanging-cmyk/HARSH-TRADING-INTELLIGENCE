@@ -1,0 +1,49 @@
+stocks   dir        A base indicators                    {'auc': 0.503, 'auc_years_above_0_5': '11/15', 'n': 172891}
+stocks   dir        B +price-action                      {'auc': 0.507, 'auc_years_above_0_5': '14/15', 'n': 172891}
+stocks   dir        C +price-action +volume              {'auc': 0.506, 'auc_years_above_0_5': '12/15', 'n': 172891}
+stocks   dir        D +sequence (lags)                   {'auc': 0.506, 'auc_years_above_0_5': '11/15', 'n': 172891}
+stocks   dir        E +market context (breadth, VIX)     {'auc': 0.496, 'auc_years_above_0_5': '11/15', 'n': 172891}
+stocks   beat_drift A base indicators                    {'auc': 0.528, 'auc_years_above_0_5': '14/15', 'n': 172891}
+stocks   beat_drift B +price-action                      {'auc': 0.533, 'auc_years_above_0_5': '15/15', 'n': 172891}
+stocks   beat_drift C +price-action +volume              {'auc': 0.533, 'auc_years_above_0_5': '14/15', 'n': 172891}
+stocks   beat_drift D +sequence (lags)                   {'auc': 0.529, 'auc_years_above_0_5': '15/15', 'n': 172891}
+stocks   beat_drift E +market context (breadth, VIX)     {'auc': 0.505, 'auc_years_above_0_5': '11/15', 'n': 172891}
+stocks   tail_dd    A base indicators                    {'auc': 0.59, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   tail_dd    B +price-action                      {'auc': 0.604, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   tail_dd    C +price-action +volume              {'auc': 0.603, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   tail_dd    D +sequence (lags)                   {'auc': 0.597, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   tail_dd    E +market context (breadth, VIX)     {'auc': 0.581, 'auc_years_above_0_5': '14/15', 'n': 172771}
+stocks   touch_up   A base indicators                    {'auc': 0.578, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   touch_up   B +price-action                      {'auc': 0.581, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   touch_up   C +price-action +volume              {'auc': 0.582, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   touch_up   D +sequence (lags)                   {'auc': 0.579, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   touch_up   E +market context (breadth, VIX)     {'auc': 0.571, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   big_move   A base indicators                    {'auc': 0.586, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   big_move   B +price-action                      {'auc': 0.588, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   big_move   C +price-action +volume              {'auc': 0.588, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   big_move   D +sequence (lags)                   {'auc': 0.586, 'auc_years_above_0_5': '15/15', 'n': 172771}
+stocks   big_move   E +market context (breadth, VIX)     {'auc': 0.582, 'auc_years_above_0_5': '15/15', 'n': 172771}
+indices  dir        A base indicators                    {'auc': 0.518, 'auc_years_above_0_5': '10/15', 'n': 55006}
+indices  dir        B +price-action                      {'auc': 0.528, 'auc_years_above_0_5': '11/15', 'n': 55006}
+indices  dir        D +sequence (lags)                   {'auc': 0.521, 'auc_years_above_0_5': '11/15', 'n': 55006}
+indices  dir        E +market context (breadth, VIX)     {'auc': 0.514, 'auc_years_above_0_5': '12/15', 'n': 55006}
+indices  beat_drift A base indicators                    {'auc': 0.511, 'auc_years_above_0_5': '12/15', 'n': 55006}
+indices  beat_drift B +price-action                      {'auc': 0.525, 'auc_years_above_0_5': '12/15', 'n': 55006}
+indices  beat_drift D +sequence (lags)                   {'auc': 0.518, 'auc_years_above_0_5': '10/15', 'n': 55006}
+indices  beat_drift E +market context (breadth, VIX)     {'auc': 0.507, 'auc_years_above_0_5': '11/15', 'n': 55006}
+indices  tail_dd    A base indicators                    {'auc': 0.567, 'auc_years_above_0_5': '12/15', 'n': 55006}
+indices  tail_dd    B +price-action                      {'auc': 0.573, 'auc_years_above_0_5': '13/15', 'n': 55006}
+indices  tail_dd    D +sequence (lags)                   {'auc': 0.576, 'auc_years_above_0_5': '12/15', 'n': 55006}
+indices  tail_dd    E +market context (breadth, VIX)     {'auc': 0.549, 'auc_years_above_0_5': '11/15', 'n': 55006}
+indices  touch_up   A base indicators                    {'auc': 0.588, 'auc_years_above_0_5': '14/15', 'n': 55006}
+indices  touch_up   B +price-action                      {'auc': 0.594, 'auc_years_above_0_5': '15/15', 'n': 55006}
+indices  touch_up   D +sequence (lags)                   {'auc': 0.591, 'auc_years_above_0_5': '15/15', 'n': 55006}
+indices  touch_up   E +market context (breadth, VIX)     {'auc': 0.573, 'auc_years_above_0_5': '14/15', 'n': 55006}
+indices  big_move   A base indicators                    {'auc': 0.582, 'auc_years_above_0_5': '14/15', 'n': 55006}
+indices  big_move   B +price-action                      {'auc': 0.583, 'auc_years_above_0_5': '14/15', 'n': 55006}
+indices  big_move   D +sequence (lags)                   {'auc': 0.574, 'auc_years_above_0_5': '14/15', 'n': 55006}
+indices  big_move   E +market context (breadth, VIX)     {'auc': 0.578, 'auc_years_above_0_5': '13/15', 'n': 55006}
+selective_beat_drift_stocks {'top 100% most confident': {'accuracy': np.float64(52.2), 'n': 172891}, 'top 50% most confident': {'accuracy': np.float64(52.6), 'n': 86446}, 'top 20% most confident': {'accuracy': np.float64(52.0), 'n': 34579}, 'top 10% most confident': {'accuracy': np.float64(54.0), 'n': 17290}, 'top 5% most confident': {'accuracy': np.float64(57.8), 'n': 8645}}
+forecastability_beat_drift_stocks {'efficiency ratio low': 0.487, 'efficiency ratio mid': 0.501, 'efficiency ratio high': 0.524, 'vol vs its norm low': 0.486, 'vol vs its norm mid': 0.488, 'vol vs its norm high': 0.534, 'India VIX low': 0.478, 'India VIX mid': 0.501, 'India VIX high': 0.538}
+forecastability_tail_dd_stocks {'efficiency ratio low': 0.575, 'efficiency ratio mid': 0.581, 'efficiency ratio high': 0.588, 'vol vs its norm low': 0.563, 'vol vs its norm mid': 0.561, 'vol vs its norm high': 0.611, 'India VIX low': 0.527, 'India VIX mid': 0.59, 'India VIX high': 0.624}
+stock_selection_20d {'months': 178, 'avg_top10': np.float64(1.45), 'avg_all': np.float64(1.44), 'avg_bottom10': np.float64(1.43), 'top10_beats_all_pct_months': np.float64(43.8)}

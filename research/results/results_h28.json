@@ -1,0 +1,1506 @@
+{
+ "table": [
+  {
+   "trigger": "own move",
+   "thr": 0.008,
+   "strategy": "call",
+   "und": "BANKNIFTY",
+   "n": 189,
+   "win": 31.7,
+   "profitable": 32.8,
+   "avg": -0.58,
+   "avg_dev": 0.32,
+   "avg_rec": -4.29,
+   "years_pos": "5/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.008,
+   "strategy": "call",
+   "und": "NIFTY",
+   "n": 165,
+   "win": 46.7,
+   "profitable": 46.7,
+   "avg": 8.0,
+   "avg_dev": 7.27,
+   "avg_rec": 10.91,
+   "years_pos": "10/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.008,
+   "strategy": "call",
+   "und": "STOCKS (30)",
+   "n": 5025,
+   "win": 31.5,
+   "profitable": 37.0,
+   "avg": 1.09,
+   "avg_dev": 1.94,
+   "avg_rec": -1.93,
+   "years_pos": "7/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.008,
+   "strategy": "put_sell",
+   "und": "BANKNIFTY",
+   "n": 279,
+   "win": 76.3,
+   "profitable": 78.9,
+   "avg": 4.24,
+   "avg_dev": 4.83,
+   "avg_rec": 1.76,
+   "years_pos": "8/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.008,
+   "strategy": "put_sell",
+   "und": "NIFTY",
+   "n": 233,
+   "win": 83.3,
+   "profitable": 84.1,
+   "avg": 8.06,
+   "avg_dev": 8.92,
+   "avg_rec": 4.68,
+   "years_pos": "9/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.008,
+   "strategy": "put_sell",
+   "und": "STOCKS (30)",
+   "n": 7229,
+   "win": 71.6,
+   "profitable": 73.7,
+   "avg": 1.15,
+   "avg_dev": 2.23,
+   "avg_rec": -2.85,
+   "years_pos": "6/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.01,
+   "strategy": "call",
+   "und": "BANKNIFTY",
+   "n": 169,
+   "win": 33.1,
+   "profitable": 34.3,
+   "avg": 0.36,
+   "avg_dev": 1.74,
+   "avg_rec": -5.58,
+   "years_pos": "4/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.01,
+   "strategy": "call",
+   "und": "NIFTY",
+   "n": 141,
+   "win": 43.3,
+   "profitable": 43.3,
+   "avg": 5.96,
+   "avg_dev": 6.02,
+   "avg_rec": 5.71,
+   "years_pos": "9/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.01,
+   "strategy": "call",
+   "und": "STOCKS (30)",
+   "n": 4756,
+   "win": 31.5,
+   "profitable": 37.0,
+   "avg": 1.14,
+   "avg_dev": 2.09,
+   "avg_rec": -2.32,
+   "years_pos": "7/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.01,
+   "strategy": "put_sell",
+   "und": "BANKNIFTY",
+   "n": 238,
+   "win": 78.2,
+   "profitable": 80.3,
+   "avg": 5.16,
+   "avg_dev": 5.03,
+   "avg_rec": 5.73,
+   "years_pos": "10/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.01,
+   "strategy": "put_sell",
+   "und": "NIFTY",
+   "n": 181,
+   "win": 81.8,
+   "profitable": 83.4,
+   "avg": 7.63,
+   "avg_dev": 8.51,
+   "avg_rec": 4.0,
+   "years_pos": "10/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.01,
+   "strategy": "put_sell",
+   "und": "STOCKS (30)",
+   "n": 6640,
+   "win": 72.4,
+   "profitable": 74.4,
+   "avg": 1.59,
+   "avg_dev": 2.6,
+   "avg_rec": -2.24,
+   "years_pos": "7/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.015,
+   "strategy": "call",
+   "und": "BANKNIFTY",
+   "n": 114,
+   "win": 33.3,
+   "profitable": 34.2,
+   "avg": 0.36,
+   "avg_dev": 1.94,
+   "avg_rec": -6.61,
+   "years_pos": "5/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.015,
+   "strategy": "call",
+   "und": "NIFTY",
+   "n": 79,
+   "win": 45.6,
+   "profitable": 48.1,
+   "avg": 8.16,
+   "avg_dev": 9.19,
+   "avg_rec": 4.13,
+   "years_pos": "8/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.015,
+   "strategy": "call",
+   "und": "STOCKS (30)",
+   "n": 3945,
+   "win": 31.8,
+   "profitable": 37.6,
+   "avg": 1.4,
+   "avg_dev": 2.16,
+   "avg_rec": -1.55,
+   "years_pos": "8/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.015,
+   "strategy": "put_sell",
+   "und": "BANKNIFTY",
+   "n": 148,
+   "win": 77.0,
+   "profitable": 78.4,
+   "avg": 3.57,
+   "avg_dev": 5.56,
+   "avg_rec": -6.72,
+   "years_pos": "8/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.015,
+   "strategy": "put_sell",
+   "und": "NIFTY",
+   "n": 89,
+   "win": 83.1,
+   "profitable": 84.3,
+   "avg": 7.33,
+   "avg_dev": 8.63,
+   "avg_rec": 2.22,
+   "years_pos": "10/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.015,
+   "strategy": "put_sell",
+   "und": "STOCKS (30)",
+   "n": 5165,
+   "win": 73.8,
+   "profitable": 75.6,
+   "avg": 2.38,
+   "avg_dev": 3.26,
+   "avg_rec": -1.17,
+   "years_pos": "8/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.02,
+   "strategy": "call",
+   "und": "BANKNIFTY",
+   "n": 76,
+   "win": 31.6,
+   "profitable": 31.6,
+   "avg": -1.05,
+   "avg_dev": 0.0,
+   "avg_rec": -6.15,
+   "years_pos": "3/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.02,
+   "strategy": "call",
+   "und": "NIFTY",
+   "n": 33,
+   "win": 45.5,
+   "profitable": 45.5,
+   "avg": 7.27,
+   "avg_dev": 6.67,
+   "avg_rec": 10.0,
+   "years_pos": "6/10"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.02,
+   "strategy": "call",
+   "und": "STOCKS (30)",
+   "n": 3086,
+   "win": 32.8,
+   "profitable": 38.4,
+   "avg": 1.86,
+   "avg_dev": 2.7,
+   "avg_rec": -1.65,
+   "years_pos": "8/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.02,
+   "strategy": "put_sell",
+   "und": "BANKNIFTY",
+   "n": 92,
+   "win": 71.7,
+   "profitable": 72.8,
+   "avg": 0.38,
+   "avg_dev": 3.15,
+   "avg_rec": -16.47,
+   "years_pos": "6/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.02,
+   "strategy": "put_sell",
+   "und": "NIFTY",
+   "n": 36,
+   "win": 72.2,
+   "profitable": 72.2,
+   "avg": -2.22,
+   "avg_dev": -1.33,
+   "avg_rec": -6.67,
+   "years_pos": "3/10"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.02,
+   "strategy": "put_sell",
+   "und": "STOCKS (30)",
+   "n": 3818,
+   "win": 74.3,
+   "profitable": 76.2,
+   "avg": 2.93,
+   "avg_dev": 3.88,
+   "avg_rec": -1.21,
+   "years_pos": "9/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.03,
+   "strategy": "call",
+   "und": "BANKNIFTY",
+   "n": 32,
+   "win": 31.2,
+   "profitable": 31.2,
+   "avg": -1.25,
+   "avg_dev": -1.38,
+   "avg_rec": 0.0,
+   "years_pos": "4/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.03,
+   "strategy": "call",
+   "und": "NIFTY",
+   "n": 12,
+   "win": 33.3,
+   "profitable": 33.3,
+   "avg": 0.0,
+   "avg_dev": 4.0,
+   "avg_rec": -20.0,
+   "years_pos": "3/8"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.03,
+   "strategy": "call",
+   "und": "STOCKS (30)",
+   "n": 1736,
+   "win": 33.1,
+   "profitable": 38.5,
+   "avg": 1.92,
+   "avg_dev": 2.14,
+   "avg_rec": 0.82,
+   "years_pos": "8/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.03,
+   "strategy": "put_sell",
+   "und": "BANKNIFTY",
+   "n": 38,
+   "win": 57.9,
+   "profitable": 60.5,
+   "avg": -8.32,
+   "avg_dev": -8.12,
+   "avg_rec": -10.64,
+   "years_pos": "4/11"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.03,
+   "strategy": "put_sell",
+   "und": "NIFTY",
+   "n": 14,
+   "win": 64.3,
+   "profitable": 64.3,
+   "avg": -8.57,
+   "avg_dev": 0.0,
+   "avg_rec": -60.0,
+   "years_pos": "4/8"
+  },
+  {
+   "trigger": "own move",
+   "thr": 0.03,
+   "strategy": "put_sell",
+   "und": "STOCKS (30)",
+   "n": 2003,
+   "win": 75.1,
+   "profitable": 76.7,
+   "avg": 3.53,
+   "avg_dev": 4.72,
+   "avg_rec": -2.66,
+   "years_pos": "7/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.008,
+   "strategy": "call",
+   "und": "BANKNIFTY",
+   "n": 165,
+   "win": 35.2,
+   "profitable": 35.8,
+   "avg": 1.4,
+   "avg_dev": 1.9,
+   "avg_rec": -0.57,
+   "years_pos": "6/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.008,
+   "strategy": "call",
+   "und": "NIFTY",
+   "n": 165,
+   "win": 46.7,
+   "profitable": 46.7,
+   "avg": 8.0,
+   "avg_dev": 7.27,
+   "avg_rec": 10.91,
+   "years_pos": "10/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.008,
+   "strategy": "call",
+   "und": "STOCKS (30)",
+   "n": 3950,
+   "win": 35.9,
+   "profitable": 41.3,
+   "avg": 3.79,
+   "avg_dev": 4.26,
+   "avg_rec": 1.98,
+   "years_pos": "9/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.008,
+   "strategy": "put_sell",
+   "und": "BANKNIFTY",
+   "n": 232,
+   "win": 78.9,
+   "profitable": 80.6,
+   "avg": 5.95,
+   "avg_dev": 6.25,
+   "avg_rec": 4.74,
+   "years_pos": "9/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.008,
+   "strategy": "put_sell",
+   "und": "NIFTY",
+   "n": 233,
+   "win": 83.3,
+   "profitable": 84.1,
+   "avg": 8.06,
+   "avg_dev": 8.92,
+   "avg_rec": 4.68,
+   "years_pos": "9/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.008,
+   "strategy": "put_sell",
+   "und": "STOCKS (30)",
+   "n": 5240,
+   "win": 75.6,
+   "profitable": 77.3,
+   "avg": 3.8,
+   "avg_dev": 4.47,
+   "avg_rec": 0.95,
+   "years_pos": "10/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.01,
+   "strategy": "call",
+   "und": "BANKNIFTY",
+   "n": 141,
+   "win": 34.8,
+   "profitable": 35.5,
+   "avg": 1.22,
+   "avg_dev": 1.86,
+   "avg_rec": -1.38,
+   "years_pos": "5/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.01,
+   "strategy": "call",
+   "und": "NIFTY",
+   "n": 141,
+   "win": 43.3,
+   "profitable": 43.3,
+   "avg": 5.96,
+   "avg_dev": 6.02,
+   "avg_rec": 5.71,
+   "years_pos": "9/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.01,
+   "strategy": "call",
+   "und": "STOCKS (30)",
+   "n": 3306,
+   "win": 36.0,
+   "profitable": 41.6,
+   "avg": 3.97,
+   "avg_dev": 4.35,
+   "avg_rec": 2.52,
+   "years_pos": "9/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.01,
+   "strategy": "put_sell",
+   "und": "BANKNIFTY",
+   "n": 181,
+   "win": 75.7,
+   "profitable": 77.3,
+   "avg": 2.97,
+   "avg_dev": 2.5,
+   "avg_rec": 4.92,
+   "years_pos": "9/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.01,
+   "strategy": "put_sell",
+   "und": "NIFTY",
+   "n": 181,
+   "win": 81.8,
+   "profitable": 83.4,
+   "avg": 7.63,
+   "avg_dev": 8.51,
+   "avg_rec": 4.0,
+   "years_pos": "10/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.01,
+   "strategy": "put_sell",
+   "und": "STOCKS (30)",
+   "n": 4086,
+   "win": 74.6,
+   "profitable": 76.3,
+   "avg": 3.05,
+   "avg_dev": 3.93,
+   "avg_rec": -1.08,
+   "years_pos": "9/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.015,
+   "strategy": "call",
+   "und": "BANKNIFTY",
+   "n": 79,
+   "win": 40.5,
+   "profitable": 41.8,
+   "avg": 4.98,
+   "avg_dev": 5.71,
+   "avg_rec": 2.1,
+   "years_pos": "6/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.015,
+   "strategy": "call",
+   "und": "NIFTY",
+   "n": 79,
+   "win": 45.6,
+   "profitable": 48.1,
+   "avg": 8.16,
+   "avg_dev": 9.19,
+   "avg_rec": 4.13,
+   "years_pos": "8/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.015,
+   "strategy": "call",
+   "und": "STOCKS (30)",
+   "n": 1773,
+   "win": 36.3,
+   "profitable": 42.2,
+   "avg": 4.13,
+   "avg_dev": 4.5,
+   "avg_rec": 2.29,
+   "years_pos": "9/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.015,
+   "strategy": "put_sell",
+   "und": "BANKNIFTY",
+   "n": 89,
+   "win": 74.2,
+   "profitable": 76.4,
+   "avg": 3.01,
+   "avg_dev": 2.18,
+   "avg_rec": 6.26,
+   "years_pos": "7/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.015,
+   "strategy": "put_sell",
+   "und": "NIFTY",
+   "n": 89,
+   "win": 83.1,
+   "profitable": 84.3,
+   "avg": 7.33,
+   "avg_dev": 8.63,
+   "avg_rec": 2.22,
+   "years_pos": "10/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.015,
+   "strategy": "put_sell",
+   "und": "STOCKS (30)",
+   "n": 1918,
+   "win": 76.0,
+   "profitable": 77.4,
+   "avg": 3.61,
+   "avg_dev": 4.47,
+   "avg_rec": -1.01,
+   "years_pos": "9/11"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.02,
+   "strategy": "call",
+   "und": "BANKNIFTY",
+   "n": 33,
+   "win": 42.4,
+   "profitable": 42.4,
+   "avg": 5.45,
+   "avg_dev": 4.44,
+   "avg_rec": 10.0,
+   "years_pos": "7/10"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.02,
+   "strategy": "call",
+   "und": "NIFTY",
+   "n": 33,
+   "win": 45.5,
+   "profitable": 45.5,
+   "avg": 7.27,
+   "avg_dev": 6.67,
+   "avg_rec": 10.0,
+   "years_pos": "6/10"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.02,
+   "strategy": "call",
+   "und": "STOCKS (30)",
+   "n": 700,
+   "win": 36.1,
+   "profitable": 41.6,
+   "avg": 3.85,
+   "avg_dev": 3.57,
+   "avg_rec": 5.72,
+   "years_pos": "5/9"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.02,
+   "strategy": "put_sell",
+   "und": "BANKNIFTY",
+   "n": 36,
+   "win": 63.9,
+   "profitable": 66.7,
+   "avg": -4.28,
+   "avg_dev": -6.07,
+   "avg_rec": 4.68,
+   "years_pos": "4/10"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.02,
+   "strategy": "put_sell",
+   "und": "NIFTY",
+   "n": 36,
+   "win": 72.2,
+   "profitable": 72.2,
+   "avg": -2.22,
+   "avg_dev": -1.33,
+   "avg_rec": -6.67,
+   "years_pos": "3/10"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.02,
+   "strategy": "put_sell",
+   "und": "STOCKS (30)",
+   "n": 785,
+   "win": 74.4,
+   "profitable": 76.2,
+   "avg": 2.4,
+   "avg_dev": 1.85,
+   "avg_rec": 6.67,
+   "years_pos": "6/9"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.03,
+   "strategy": "call",
+   "und": "BANKNIFTY",
+   "n": 12,
+   "win": 33.3,
+   "profitable": 33.3,
+   "avg": 0.0,
+   "avg_dev": 4.0,
+   "avg_rec": -20.0,
+   "years_pos": "3/8"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.03,
+   "strategy": "call",
+   "und": "NIFTY",
+   "n": 12,
+   "win": 33.3,
+   "profitable": 33.3,
+   "avg": 0.0,
+   "avg_dev": 4.0,
+   "avg_rec": -20.0,
+   "years_pos": "3/8"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.03,
+   "strategy": "call",
+   "und": "STOCKS (30)",
+   "n": 259,
+   "win": 37.5,
+   "profitable": 41.7,
+   "avg": 4.1,
+   "avg_dev": 5.95,
+   "avg_rec": -10.0,
+   "years_pos": "3/6"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.03,
+   "strategy": "put_sell",
+   "und": "BANKNIFTY",
+   "n": 14,
+   "win": 50.0,
+   "profitable": 57.1,
+   "avg": -8.14,
+   "avg_dev": -5.17,
+   "avg_rec": -25.97,
+   "years_pos": "4/8"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.03,
+   "strategy": "put_sell",
+   "und": "NIFTY",
+   "n": 14,
+   "win": 64.3,
+   "profitable": 64.3,
+   "avg": -8.57,
+   "avg_dev": 0.0,
+   "avg_rec": -60.0,
+   "years_pos": "4/8"
+  },
+  {
+   "trigger": "Nifty move",
+   "thr": 0.03,
+   "strategy": "put_sell",
+   "und": "STOCKS (30)",
+   "n": 261,
+   "win": 68.6,
+   "profitable": 71.6,
+   "avg": -2.18,
+   "avg_dev": -2.63,
+   "avg_rec": 1.33,
+   "years_pos": "5/6"
+  }
+ ],
+ "per_stock": [
+  {
+   "thr": 0.015,
+   "stock": "ADANIENT",
+   "n": 153,
+   "win": 35.3,
+   "avg": 1.5,
+   "avg_rec": -7.1
+  },
+  {
+   "thr": 0.015,
+   "stock": "ADANIPORTS",
+   "n": 150,
+   "win": 36.0,
+   "avg": 1.8,
+   "avg_rec": -6.0
+  },
+  {
+   "thr": 0.015,
+   "stock": "ASIANPAINT",
+   "n": 128,
+   "win": 35.9,
+   "avg": 2.0,
+   "avg_rec": -2.2
+  },
+  {
+   "thr": 0.015,
+   "stock": "AXISBANK",
+   "n": 142,
+   "win": 31.0,
+   "avg": -1.4,
+   "avg_rec": -2.0
+  },
+  {
+   "thr": 0.015,
+   "stock": "BAJAJFINSV",
+   "n": 121,
+   "win": 28.1,
+   "avg": 1.1,
+   "avg_rec": -2.2
+  },
+  {
+   "thr": 0.015,
+   "stock": "BHARTIARTL",
+   "n": 136,
+   "win": 27.9,
+   "avg": -3.0,
+   "avg_rec": -3.2
+  },
+  {
+   "thr": 0.015,
+   "stock": "HCLTECH",
+   "n": 129,
+   "win": 28.7,
+   "avg": -0.5,
+   "avg_rec": -0.6
+  },
+  {
+   "thr": 0.015,
+   "stock": "HDFCBANK",
+   "n": 106,
+   "win": 21.7,
+   "avg": 5.4,
+   "avg_rec": -1.0
+  },
+  {
+   "thr": 0.015,
+   "stock": "HINDALCO",
+   "n": 162,
+   "win": 34.0,
+   "avg": 0.4,
+   "avg_rec": 4.4
+  },
+  {
+   "thr": 0.015,
+   "stock": "HINDUNILVR",
+   "n": 119,
+   "win": 31.9,
+   "avg": -0.8,
+   "avg_rec": 6.4
+  },
+  {
+   "thr": 0.015,
+   "stock": "ICICIBANK",
+   "n": 131,
+   "win": 35.9,
+   "avg": 2.5,
+   "avg_rec": 1.6
+  },
+  {
+   "thr": 0.015,
+   "stock": "INDUSINDBK",
+   "n": 149,
+   "win": 34.9,
+   "avg": 0.9,
+   "avg_rec": 0.0
+  },
+  {
+   "thr": 0.015,
+   "stock": "INFY",
+   "n": 119,
+   "win": 30.3,
+   "avg": 0.6,
+   "avg_rec": -1.5
+  },
+  {
+   "thr": 0.015,
+   "stock": "ITC",
+   "n": 111,
+   "win": 33.3,
+   "avg": 0.8,
+   "avg_rec": -2.0
+  },
+  {
+   "thr": 0.015,
+   "stock": "KOTAKBANK",
+   "n": 116,
+   "win": 20.7,
+   "avg": -1.0,
+   "avg_rec": -2.6
+  },
+  {
+   "thr": 0.015,
+   "stock": "LT",
+   "n": 125,
+   "win": 36.8,
+   "avg": 4.6,
+   "avg_rec": -6.4
+  },
+  {
+   "thr": 0.015,
+   "stock": "M&M",
+   "n": 136,
+   "win": 31.6,
+   "avg": -0.3,
+   "avg_rec": -1.8
+  },
+  {
+   "thr": 0.015,
+   "stock": "MARUTI",
+   "n": 127,
+   "win": 37.8,
+   "avg": 3.0,
+   "avg_rec": 4.0
+  },
+  {
+   "thr": 0.015,
+   "stock": "NTPC",
+   "n": 132,
+   "win": 33.3,
+   "avg": 0.9,
+   "avg_rec": -3.8
+  },
+  {
+   "thr": 0.015,
+   "stock": "ONGC",
+   "n": 140,
+   "win": 37.9,
+   "avg": 4.5,
+   "avg_rec": 3.5
+  },
+  {
+   "thr": 0.015,
+   "stock": "POWERGRID",
+   "n": 118,
+   "win": 28.8,
+   "avg": 1.3,
+   "avg_rec": -8.5
+  },
+  {
+   "thr": 0.015,
+   "stock": "RELIANCE",
+   "n": 125,
+   "win": 24.0,
+   "avg": 6.0,
+   "avg_rec": 8.8
+  },
+  {
+   "thr": 0.015,
+   "stock": "SBIN",
+   "n": 144,
+   "win": 33.3,
+   "avg": 0.0,
+   "avg_rec": -8.5
+  },
+  {
+   "thr": 0.015,
+   "stock": "SUNPHARMA",
+   "n": 128,
+   "win": 36.7,
+   "avg": 2.2,
+   "avg_rec": 0.9
+  },
+  {
+   "thr": 0.015,
+   "stock": "TATASTEEL",
+   "n": 149,
+   "win": 25.5,
+   "avg": 4.2,
+   "avg_rec": -0.7
+  },
+  {
+   "thr": 0.015,
+   "stock": "TCS",
+   "n": 117,
+   "win": 30.8,
+   "avg": 0.3,
+   "avg_rec": -3.8
+  },
+  {
+   "thr": 0.015,
+   "stock": "TECHM",
+   "n": 140,
+   "win": 35.0,
+   "avg": 1.2,
+   "avg_rec": -0.6
+  },
+  {
+   "thr": 0.015,
+   "stock": "TITAN",
+   "n": 141,
+   "win": 34.0,
+   "avg": 0.4,
+   "avg_rec": 2.8
+  },
+  {
+   "thr": 0.015,
+   "stock": "ULTRACEMCO",
+   "n": 138,
+   "win": 34.8,
+   "avg": 1.7,
+   "avg_rec": -6.2
+  },
+  {
+   "thr": 0.015,
+   "stock": "WIPRO",
+   "n": 113,
+   "win": 22.1,
+   "avg": 2.4,
+   "avg_rec": -7.8
+  },
+  {
+   "thr": 0.02,
+   "stock": "ADANIENT",
+   "n": 137,
+   "win": 35.8,
+   "avg": 1.8,
+   "avg_rec": -7.5
+  },
+  {
+   "thr": 0.02,
+   "stock": "ADANIPORTS",
+   "n": 132,
+   "win": 31.1,
+   "avg": -1.2,
+   "avg_rec": -5.6
+  },
+  {
+   "thr": 0.02,
+   "stock": "ASIANPAINT",
+   "n": 89,
+   "win": 41.6,
+   "avg": 5.6,
+   "avg_rec": -2.4
+  },
+  {
+   "thr": 0.02,
+   "stock": "AXISBANK",
+   "n": 113,
+   "win": 32.7,
+   "avg": -0.4,
+   "avg_rec": -3.3
+  },
+  {
+   "thr": 0.02,
+   "stock": "BAJAJFINSV",
+   "n": 95,
+   "win": 26.3,
+   "avg": -0.6,
+   "avg_rec": -2.9
+  },
+  {
+   "thr": 0.02,
+   "stock": "BHARTIARTL",
+   "n": 104,
+   "win": 32.7,
+   "avg": -0.4,
+   "avg_rec": 3.3
+  },
+  {
+   "thr": 0.02,
+   "stock": "HCLTECH",
+   "n": 95,
+   "win": 32.6,
+   "avg": 0.9,
+   "avg_rec": -0.9
+  },
+  {
+   "thr": 0.02,
+   "stock": "HDFCBANK",
+   "n": 69,
+   "win": 26.1,
+   "avg": 8.3,
+   "avg_rec": 4.2
+  },
+  {
+   "thr": 0.02,
+   "stock": "HINDALCO",
+   "n": 145,
+   "win": 35.9,
+   "avg": 1.5,
+   "avg_rec": 2.2
+  },
+  {
+   "thr": 0.02,
+   "stock": "HINDUNILVR",
+   "n": 83,
+   "win": 30.1,
+   "avg": -1.9,
+   "avg_rec": -1.1
+  },
+  {
+   "thr": 0.02,
+   "stock": "ICICIBANK",
+   "n": 105,
+   "win": 35.2,
+   "avg": 2.8,
+   "avg_rec": 4.0
+  },
+  {
+   "thr": 0.02,
+   "stock": "INDUSINDBK",
+   "n": 124,
+   "win": 41.1,
+   "avg": 4.7,
+   "avg_rec": -2.2
+  },
+  {
+   "thr": 0.02,
+   "stock": "INFY",
+   "n": 86,
+   "win": 30.2,
+   "avg": 0.7,
+   "avg_rec": -4.3
+  },
+  {
+   "thr": 0.02,
+   "stock": "ITC",
+   "n": 80,
+   "win": 31.2,
+   "avg": -0.7,
+   "avg_rec": -8.0
+  },
+  {
+   "thr": 0.02,
+   "stock": "KOTAKBANK",
+   "n": 84,
+   "win": 20.2,
+   "avg": -0.2,
+   "avg_rec": -4.8
+  },
+  {
+   "thr": 0.02,
+   "stock": "LT",
+   "n": 102,
+   "win": 39.2,
+   "avg": 5.6,
+   "avg_rec": -2.4
+  },
+  {
+   "thr": 0.02,
+   "stock": "M&M",
+   "n": 107,
+   "win": 30.8,
+   "avg": -0.4,
+   "avg_rec": -3.2
+  },
+  {
+   "thr": 0.02,
+   "stock": "MARUTI",
+   "n": 99,
+   "win": 38.4,
+   "avg": 3.0,
+   "avg_rec": 11.8
+  },
+  {
+   "thr": 0.02,
+   "stock": "NTPC",
+   "n": 94,
+   "win": 36.2,
+   "avg": 1.8,
+   "avg_rec": -1.2
+  },
+  {
+   "thr": 0.02,
+   "stock": "ONGC",
+   "n": 111,
+   "win": 38.7,
+   "avg": 4.3,
+   "avg_rec": 1.0
+  },
+  {
+   "thr": 0.02,
+   "stock": "POWERGRID",
+   "n": 94,
+   "win": 33.0,
+   "avg": 4.0,
+   "avg_rec": -8.0
+  },
+  {
+   "thr": 0.02,
+   "stock": "RELIANCE",
+   "n": 94,
+   "win": 22.3,
+   "avg": 5.5,
+   "avg_rec": 10.0
+  },
+  {
+   "thr": 0.02,
+   "stock": "SBIN",
+   "n": 112,
+   "win": 35.7,
+   "avg": 1.4,
+   "avg_rec": -4.2
+  },
+  {
+   "thr": 0.02,
+   "stock": "SUNPHARMA",
+   "n": 101,
+   "win": 30.7,
+   "avg": -1.6,
+   "avg_rec": 4.0
+  },
+  {
+   "thr": 0.02,
+   "stock": "TATASTEEL",
+   "n": 129,
+   "win": 24.0,
+   "avg": 2.6,
+   "avg_rec": -5.0
+  },
+  {
+   "thr": 0.02,
+   "stock": "TCS",
+   "n": 88,
+   "win": 29.5,
+   "avg": -0.1,
+   "avg_rec": -3.3
+  },
+  {
+   "thr": 0.02,
+   "stock": "TECHM",
+   "n": 114,
+   "win": 37.7,
+   "avg": 2.9,
+   "avg_rec": 1.6
+  },
+  {
+   "thr": 0.02,
+   "stock": "TITAN",
+   "n": 114,
+   "win": 38.6,
+   "avg": 3.2,
+   "avg_rec": 7.3
+  },
+  {
+   "thr": 0.02,
+   "stock": "ULTRACEMCO",
+   "n": 110,
+   "win": 35.5,
+   "avg": 1.7,
+   "avg_rec": -8.8
+  },
+  {
+   "thr": 0.02,
+   "stock": "WIPRO",
+   "n": 76,
+   "win": 18.4,
+   "avg": 1.6,
+   "avg_rec": -14.9
+  },
+  {
+   "thr": 0.03,
+   "stock": "ADANIENT",
+   "n": 103,
+   "win": 37.9,
+   "avg": 3.1,
+   "avg_rec": -10.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "ADANIPORTS",
+   "n": 90,
+   "win": 33.3,
+   "avg": 0.3,
+   "avg_rec": 4.7
+  },
+  {
+   "thr": 0.03,
+   "stock": "ASIANPAINT",
+   "n": 50,
+   "win": 32.0,
+   "avg": -0.8,
+   "avg_rec": -6.7
+  },
+  {
+   "thr": 0.03,
+   "stock": "AXISBANK",
+   "n": 66,
+   "win": 31.8,
+   "avg": -0.9,
+   "avg_rec": -2.9
+  },
+  {
+   "thr": 0.03,
+   "stock": "BAJAJFINSV",
+   "n": 53,
+   "win": 30.2,
+   "avg": 2.8,
+   "avg_rec": 0.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "BHARTIARTL",
+   "n": 60,
+   "win": 38.3,
+   "avg": 3.0,
+   "avg_rec": 2.5
+  },
+  {
+   "thr": 0.03,
+   "stock": "HCLTECH",
+   "n": 43,
+   "win": 34.9,
+   "avg": 4.4,
+   "avg_rec": 10.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "HDFCBANK",
+   "n": 24,
+   "win": 16.7,
+   "avg": 5.3,
+   "avg_rec": -5.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "HINDALCO",
+   "n": 99,
+   "win": 33.3,
+   "avg": 0.0,
+   "avg_rec": 12.3
+  },
+  {
+   "thr": 0.03,
+   "stock": "HINDUNILVR",
+   "n": 30,
+   "win": 33.3,
+   "avg": 0.0,
+   "avg_rec": 2.5
+  },
+  {
+   "thr": 0.03,
+   "stock": "ICICIBANK",
+   "n": 64,
+   "win": 29.7,
+   "avg": -0.9,
+   "avg_rec": -5.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "INDUSINDBK",
+   "n": 73,
+   "win": 43.8,
+   "avg": 6.3,
+   "avg_rec": -2.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "INFY",
+   "n": 44,
+   "win": 25.0,
+   "avg": -2.5,
+   "avg_rec": 1.4
+  },
+  {
+   "thr": 0.03,
+   "stock": "ITC",
+   "n": 34,
+   "win": 52.9,
+   "avg": 12.3,
+   "avg_rec": 0.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "KOTAKBANK",
+   "n": 41,
+   "win": 24.4,
+   "avg": 1.5,
+   "avg_rec": 2.5
+  },
+  {
+   "thr": 0.03,
+   "stock": "LT",
+   "n": 51,
+   "win": 37.3,
+   "avg": 3.5,
+   "avg_rec": -3.6
+  },
+  {
+   "thr": 0.03,
+   "stock": "M&M",
+   "n": 69,
+   "win": 33.3,
+   "avg": 0.7,
+   "avg_rec": 8.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "MARUTI",
+   "n": 55,
+   "win": 34.5,
+   "avg": 0.7,
+   "avg_rec": 14.3
+  },
+  {
+   "thr": 0.03,
+   "stock": "NTPC",
+   "n": 54,
+   "win": 24.1,
+   "avg": -5.1,
+   "avg_rec": -11.4
+  },
+  {
+   "thr": 0.03,
+   "stock": "ONGC",
+   "n": 67,
+   "win": 37.3,
+   "avg": 3.9,
+   "avg_rec": 12.7
+  },
+  {
+   "thr": 0.03,
+   "stock": "POWERGRID",
+   "n": 50,
+   "win": 32.0,
+   "avg": 3.8,
+   "avg_rec": 0.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "RELIANCE",
+   "n": 43,
+   "win": 25.6,
+   "avg": 9.2,
+   "avg_rec": 10.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "SBIN",
+   "n": 63,
+   "win": 46.0,
+   "avg": 7.6,
+   "avg_rec": 0.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "SUNPHARMA",
+   "n": 52,
+   "win": 28.8,
+   "avg": -2.7,
+   "avg_rec": 16.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "TATASTEEL",
+   "n": 95,
+   "win": 23.2,
+   "avg": 1.8,
+   "avg_rec": -2.9
+  },
+  {
+   "thr": 0.03,
+   "stock": "TCS",
+   "n": 34,
+   "win": 23.5,
+   "avg": -4.3,
+   "avg_rec": -6.7
+  },
+  {
+   "thr": 0.03,
+   "stock": "TECHM",
+   "n": 67,
+   "win": 32.8,
+   "avg": 0.1,
+   "avg_rec": 1.4
+  },
+  {
+   "thr": 0.03,
+   "stock": "TITAN",
+   "n": 72,
+   "win": 33.3,
+   "avg": 0.0,
+   "avg_rec": -5.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "ULTRACEMCO",
+   "n": 60,
+   "win": 43.3,
+   "avg": 6.6,
+   "avg_rec": -5.0
+  },
+  {
+   "thr": 0.03,
+   "stock": "WIPRO",
+   "n": 30,
+   "win": 20.0,
+   "avg": 2.0,
+   "avg_rec": -12.5
+  }
+ ]
+}

@@ -1,0 +1,1353 @@
+{
+ "walk_forward_2010_2026": {
+  "Indian indices | 30d": {
+   "days": 62330,
+   "accuracy": 58.5,
+   "always_up": 58.5,
+   "skill_vs_base": -0.4,
+   "confident_share": 0.0,
+   "confident_accuracy": 29.2,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Indian indices | 60d": {
+   "days": 61880,
+   "accuracy": 58.3,
+   "always_up": 60.1,
+   "skill_vs_base": -0.7,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Indian indices | 90d": {
+   "days": 61430,
+   "accuracy": 60.9,
+   "always_up": 61.4,
+   "skill_vs_base": -0.9,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Indian indices | 120d": {
+   "days": 60980,
+   "accuracy": 62.6,
+   "always_up": 62.6,
+   "skill_vs_base": -0.5,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Indian indices | 180d": {
+   "days": 60080,
+   "accuracy": 64.4,
+   "always_up": 64.3,
+   "skill_vs_base": 0.5,
+   "confident_share": 0.5,
+   "confident_accuracy": 68.4,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Indian stocks | 30d": {
+   "days": 194069,
+   "accuracy": 57.4,
+   "always_up": 57.4,
+   "skill_vs_base": -0.3,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Indian stocks | 60d": {
+   "days": 192629,
+   "accuracy": 60.1,
+   "always_up": 60.1,
+   "skill_vs_base": -0.4,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Indian stocks | 90d": {
+   "days": 191189,
+   "accuracy": 61.9,
+   "always_up": 61.9,
+   "skill_vs_base": -0.6,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Indian stocks | 120d": {
+   "days": 189749,
+   "accuracy": 63.8,
+   "always_up": 63.8,
+   "skill_vs_base": -0.4,
+   "confident_share": 0.1,
+   "confident_accuracy": 67.7,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Indian stocks | 180d": {
+   "days": 186869,
+   "accuracy": 66.2,
+   "always_up": 66.2,
+   "skill_vs_base": -0.4,
+   "confident_share": 1.6,
+   "confident_accuracy": 65.5,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "MCX commodities (INR) | 30d": {
+   "days": 18575,
+   "accuracy": 54.0,
+   "always_up": 54.4,
+   "skill_vs_base": -1.4,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "MCX commodities (INR) | 60d": {
+   "days": 18425,
+   "accuracy": 56.8,
+   "always_up": 57.3,
+   "skill_vs_base": -1.6,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "MCX commodities (INR) | 90d": {
+   "days": 18275,
+   "accuracy": 57.3,
+   "always_up": 58.5,
+   "skill_vs_base": -2.3,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "MCX commodities (INR) | 120d": {
+   "days": 18125,
+   "accuracy": 57.6,
+   "always_up": 58.7,
+   "skill_vs_base": -2.4,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "MCX commodities (INR) | 180d": {
+   "days": 17825,
+   "accuracy": 58.4,
+   "always_up": 59.8,
+   "skill_vs_base": -2.8,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Crypto | 30d": {
+   "days": 6661,
+   "accuracy": 51.0,
+   "always_up": 53.7,
+   "skill_vs_base": -4.2,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Crypto | 60d": {
+   "days": 6601,
+   "accuracy": 48.7,
+   "always_up": 55.3,
+   "skill_vs_base": -7.4,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Crypto | 90d": {
+   "days": 6541,
+   "accuracy": 48.5,
+   "always_up": 56.3,
+   "skill_vs_base": -5.4,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Crypto | 120d": {
+   "days": 6481,
+   "accuracy": 46.7,
+   "always_up": 55.3,
+   "skill_vs_base": -0.4,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  },
+  "Crypto | 180d": {
+   "days": 5996,
+   "accuracy": 54.7,
+   "always_up": 57.3,
+   "skill_vs_base": -1.5,
+   "confident_share": 0.0,
+   "confident_accuracy": null,
+   "p80_share": 0.0,
+   "p80_right": null
+  }
+ },
+ "calibration_60d": {
+  "0.00-0.35": {
+   "share": 0.0,
+   "actual_up": 83.0
+  },
+  "0.35-0.50": {
+   "share": 3.4,
+   "actual_up": 58.4
+  },
+  "0.50-0.60": {
+   "share": 24.2,
+   "actual_up": 61.0
+  },
+  "0.60-0.70": {
+   "share": 70.8,
+   "actual_up": 59.6
+  },
+  "0.70-0.80": {
+   "share": 1.2,
+   "actual_up": 55.3
+  },
+  "0.80-1.00": {
+   "share": 0.3,
+   "actual_up": 33.5
+  }
+ },
+ "today": {
+  "Indian indices | NIFTY 50": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 62.1,
+   "history_30d": 1391.4,
+   "P_up_60d": 62.9,
+   "history_60d": 693.5,
+   "P_up_90d": 64.5,
+   "history_90d": 460.0,
+   "P_up_120d": 66.9,
+   "history_120d": 343.3,
+   "P_up_180d": 70.9,
+   "history_180d": 227.6
+  },
+  "Indian indices | SENSEX": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 62.1,
+   "history_30d": 1391.4,
+   "P_up_60d": 62.9,
+   "history_60d": 693.5,
+   "P_up_90d": 64.5,
+   "history_90d": 460.0,
+   "P_up_120d": 66.9,
+   "history_120d": 343.3,
+   "P_up_180d": 70.9,
+   "history_180d": 227.6
+  },
+  "Indian indices | NIFTY BANK": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 62.1,
+   "history_30d": 1391.4,
+   "P_up_60d": 62.9,
+   "history_60d": 693.5,
+   "P_up_90d": 64.5,
+   "history_90d": 460.0,
+   "P_up_120d": 66.9,
+   "history_120d": 343.3,
+   "P_up_180d": 70.9,
+   "history_180d": 227.6
+  },
+  "Indian indices | NIFTY IT": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Up|+",
+   "P_up_30d": 54.6,
+   "history_30d": 150.6,
+   "P_up_60d": 53.7,
+   "history_60d": 75.1,
+   "P_up_90d": 55.0,
+   "history_90d": 49.8,
+   "P_up_120d": 55.6,
+   "history_120d": 37.0,
+   "P_up_180d": 62.1,
+   "history_180d": 24.6
+  },
+  "Indian indices | NIFTY PHARMA": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 62.1,
+   "history_30d": 1391.4,
+   "P_up_60d": 62.9,
+   "history_60d": 693.5,
+   "P_up_90d": 64.5,
+   "history_90d": 460.0,
+   "P_up_120d": 66.9,
+   "history_120d": 343.3,
+   "P_up_180d": 70.9,
+   "history_180d": 227.6
+  },
+  "Indian indices | NIFTY FMCG": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Up|+",
+   "P_up_30d": 54.6,
+   "history_30d": 150.6,
+   "P_up_60d": 53.7,
+   "history_60d": 75.1,
+   "P_up_90d": 55.0,
+   "history_90d": 49.8,
+   "P_up_120d": 55.6,
+   "history_120d": 37.0,
+   "P_up_180d": 62.1,
+   "history_180d": 24.6
+  },
+  "Indian indices | NIFTY AUTO": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|-",
+   "P_up_30d": 55.9,
+   "history_30d": 199.6,
+   "P_up_60d": 61.7,
+   "history_60d": 99.0,
+   "P_up_90d": 63.9,
+   "history_90d": 65.4,
+   "P_up_120d": 64.6,
+   "history_120d": 49.1,
+   "P_up_180d": 68.4,
+   "history_180d": 32.4
+  },
+  "Indian indices | NIFTY METAL": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Down|-",
+   "P_up_30d": 60.5,
+   "history_30d": 305.7,
+   "P_up_60d": 61.6,
+   "history_60d": 150.8,
+   "P_up_90d": 62.8,
+   "history_90d": 100.1,
+   "P_up_120d": 63.0,
+   "history_120d": 74.7,
+   "P_up_180d": 61.8,
+   "history_180d": 48.5
+  },
+  "Indian indices | NIFTY ENERGY": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Down|-",
+   "P_up_30d": 60.5,
+   "history_30d": 305.7,
+   "P_up_60d": 61.6,
+   "history_60d": 150.8,
+   "P_up_90d": 62.8,
+   "history_90d": 100.1,
+   "P_up_120d": 63.0,
+   "history_120d": 74.7,
+   "P_up_180d": 61.8,
+   "history_180d": 48.5
+  },
+  "Indian indices | NIFTY REALTY": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 62.1,
+   "history_30d": 1391.4,
+   "P_up_60d": 62.9,
+   "history_60d": 693.5,
+   "P_up_90d": 64.5,
+   "history_90d": 460.0,
+   "P_up_120d": 66.9,
+   "history_120d": 343.3,
+   "P_up_180d": 70.9,
+   "history_180d": 227.6
+  },
+  "Indian indices | NIFTY MEDIA": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 62.1,
+   "history_30d": 1391.4,
+   "P_up_60d": 62.9,
+   "history_60d": 693.5,
+   "P_up_90d": 64.5,
+   "history_90d": 460.0,
+   "P_up_120d": 66.9,
+   "history_120d": 343.3,
+   "P_up_180d": 70.9,
+   "history_180d": 227.6
+  },
+  "Indian indices | NIFTY PSUBANK": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 62.1,
+   "history_30d": 1391.4,
+   "P_up_60d": 62.9,
+   "history_60d": 693.5,
+   "P_up_90d": 64.5,
+   "history_90d": 460.0,
+   "P_up_120d": 66.9,
+   "history_120d": 343.3,
+   "P_up_180d": 70.9,
+   "history_180d": 227.6
+  },
+  "Indian indices | NIFTY INFRA": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 62.1,
+   "history_30d": 1391.4,
+   "P_up_60d": 62.9,
+   "history_60d": 693.5,
+   "P_up_90d": 64.5,
+   "history_90d": 460.0,
+   "P_up_120d": 66.9,
+   "history_120d": 343.3,
+   "P_up_180d": 70.9,
+   "history_180d": 227.6
+  },
+  "Indian indices | NIFTY MID100": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|-",
+   "P_up_30d": 55.9,
+   "history_30d": 199.6,
+   "P_up_60d": 61.7,
+   "history_60d": 99.0,
+   "P_up_90d": 63.9,
+   "history_90d": 65.4,
+   "P_up_120d": 64.6,
+   "history_120d": 49.1,
+   "P_up_180d": 68.4,
+   "history_180d": 32.4
+  },
+  "Indian indices | NIFTY NEXT50": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|-",
+   "P_up_30d": 55.9,
+   "history_30d": 199.6,
+   "P_up_60d": 61.7,
+   "history_60d": 99.0,
+   "P_up_90d": 63.9,
+   "history_90d": 65.4,
+   "P_up_120d": 64.6,
+   "history_120d": 49.1,
+   "P_up_180d": 68.4,
+   "history_180d": 32.4
+  },
+  "Indian stocks | ADANIENT": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Up|-",
+   "P_up_30d": 58.6,
+   "history_30d": 482.5,
+   "P_up_60d": 63.1,
+   "history_60d": 240.3,
+   "P_up_90d": 64.8,
+   "history_90d": 159.6,
+   "P_up_120d": 65.4,
+   "history_120d": 119.2,
+   "P_up_180d": 67.1,
+   "history_180d": 78.8
+  },
+  "Indian stocks | ADANIPORTS": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | APOLLOHOSP": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | ASIANPAINT": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Up|-",
+   "P_up_30d": 58.6,
+   "history_30d": 482.5,
+   "P_up_60d": 63.1,
+   "history_60d": 240.3,
+   "P_up_90d": 64.8,
+   "history_90d": 159.6,
+   "P_up_120d": 65.4,
+   "history_120d": 119.2,
+   "P_up_180d": 67.1,
+   "history_180d": 78.8
+  },
+  "Indian stocks | AXISBANK": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | BAJAJFINSV": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Up|-",
+   "P_up_30d": 58.6,
+   "history_30d": 482.5,
+   "P_up_60d": 63.1,
+   "history_60d": 240.3,
+   "P_up_90d": 64.8,
+   "history_90d": 159.6,
+   "P_up_120d": 65.4,
+   "history_120d": 119.2,
+   "P_up_180d": 67.1,
+   "history_180d": 78.8
+  },
+  "Indian stocks | BEL": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Down|-",
+   "P_up_30d": 58.2,
+   "history_30d": 708.8,
+   "P_up_60d": 61.0,
+   "history_60d": 347.9,
+   "P_up_90d": 63.0,
+   "history_90d": 228.3,
+   "P_up_120d": 63.2,
+   "history_120d": 169.3,
+   "P_up_180d": 64.7,
+   "history_180d": 109.2
+  },
+  "Indian stocks | BHARTIARTL": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | BPCL": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Down|-",
+   "P_up_30d": 58.4,
+   "history_30d": 1372.0,
+   "P_up_60d": 60.2,
+   "history_60d": 679.4,
+   "P_up_90d": 61.3,
+   "history_90d": 450.6,
+   "P_up_120d": 62.7,
+   "history_120d": 335.9,
+   "P_up_180d": 65.0,
+   "history_180d": 220.4
+  },
+  "Indian stocks | BRITANNIA": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Down|-",
+   "P_up_30d": 58.4,
+   "history_30d": 1372.0,
+   "P_up_60d": 60.2,
+   "history_60d": 679.4,
+   "P_up_90d": 61.3,
+   "history_90d": 450.6,
+   "P_up_120d": 62.7,
+   "history_120d": 335.9,
+   "P_up_180d": 65.0,
+   "history_180d": 220.4
+  },
+  "Indian stocks | CIPLA": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|-",
+   "P_up_30d": 57.0,
+   "history_30d": 413.8,
+   "P_up_60d": 62.5,
+   "history_60d": 205.6,
+   "P_up_90d": 63.4,
+   "history_90d": 136.6,
+   "P_up_120d": 65.1,
+   "history_120d": 101.8,
+   "P_up_180d": 67.8,
+   "history_180d": 67.2
+  },
+  "Indian stocks | COALINDIA": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Down|-",
+   "P_up_30d": 58.4,
+   "history_30d": 1372.0,
+   "P_up_60d": 60.2,
+   "history_60d": 679.4,
+   "P_up_90d": 61.3,
+   "history_90d": 450.6,
+   "P_up_120d": 62.7,
+   "history_120d": 335.9,
+   "P_up_180d": 65.0,
+   "history_180d": 220.4
+  },
+  "Indian stocks | DIVISLAB": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | DRREDDY": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | EICHERMOT": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | GRASIM": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|-",
+   "P_up_30d": 57.0,
+   "history_30d": 413.8,
+   "P_up_60d": 62.5,
+   "history_60d": 205.6,
+   "P_up_90d": 63.4,
+   "history_90d": 136.6,
+   "P_up_120d": 65.1,
+   "history_120d": 101.8,
+   "P_up_180d": 67.8,
+   "history_180d": 67.2
+  },
+  "Indian stocks | HCLTECH": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Up|+",
+   "P_up_30d": 61.5,
+   "history_30d": 159.7,
+   "P_up_60d": 63.5,
+   "history_60d": 79.7,
+   "P_up_90d": 65.9,
+   "history_90d": 53.0,
+   "P_up_120d": 69.6,
+   "history_120d": 39.6,
+   "P_up_180d": 75.2,
+   "history_180d": 26.4
+  },
+  "Indian stocks | HDFCBANK": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Up|+",
+   "P_up_30d": 59.9,
+   "history_30d": 743.0,
+   "P_up_60d": 61.8,
+   "history_60d": 370.5,
+   "P_up_90d": 64.0,
+   "history_90d": 246.0,
+   "P_up_120d": 65.2,
+   "history_120d": 184.0,
+   "P_up_180d": 66.8,
+   "history_180d": 122.1
+  },
+  "Indian stocks | HDFCLIFE": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Down|+",
+   "P_up_30d": 56.2,
+   "history_30d": 320.6,
+   "P_up_60d": 57.7,
+   "history_60d": 159.2,
+   "P_up_90d": 61.0,
+   "history_90d": 105.4,
+   "P_up_120d": 62.4,
+   "history_120d": 78.6,
+   "P_up_180d": 69.3,
+   "history_180d": 52.2
+  },
+  "Indian stocks | HEROMOTOCO": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Up|-",
+   "P_up_30d": 58.6,
+   "history_30d": 482.5,
+   "P_up_60d": 63.1,
+   "history_60d": 240.3,
+   "P_up_90d": 64.8,
+   "history_90d": 159.6,
+   "P_up_120d": 65.4,
+   "history_120d": 119.2,
+   "P_up_180d": 67.1,
+   "history_180d": 78.8
+  },
+  "Indian stocks | HINDALCO": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Down|-",
+   "P_up_30d": 58.4,
+   "history_30d": 1372.0,
+   "P_up_60d": 60.2,
+   "history_60d": 679.4,
+   "P_up_90d": 61.3,
+   "history_90d": 450.6,
+   "P_up_120d": 62.7,
+   "history_120d": 335.9,
+   "P_up_180d": 65.0,
+   "history_180d": 220.4
+  },
+  "Indian stocks | HINDUNILVR": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Down|+",
+   "P_up_30d": 55.2,
+   "history_30d": 221.0,
+   "P_up_60d": 55.6,
+   "history_60d": 108.5,
+   "P_up_90d": 57.1,
+   "history_90d": 70.9,
+   "P_up_120d": 58.8,
+   "history_120d": 51.7,
+   "P_up_180d": 60.7,
+   "history_180d": 34.2
+  },
+  "Indian stocks | ICICIBANK": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | INDUSINDBK": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|-",
+   "P_up_30d": 57.0,
+   "history_30d": 413.8,
+   "P_up_60d": 62.5,
+   "history_60d": 205.6,
+   "P_up_90d": 63.4,
+   "history_90d": 136.6,
+   "P_up_120d": 65.1,
+   "history_120d": 101.8,
+   "P_up_180d": 67.8,
+   "history_180d": 67.2
+  },
+  "Indian stocks | INFY": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Down|-",
+   "P_up_30d": 58.4,
+   "history_30d": 1372.0,
+   "P_up_60d": 60.2,
+   "history_60d": 679.4,
+   "P_up_90d": 61.3,
+   "history_90d": 450.6,
+   "P_up_120d": 62.7,
+   "history_120d": 335.9,
+   "P_up_180d": 65.0,
+   "history_180d": 220.4
+  },
+  "Indian stocks | ITC": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Up|+",
+   "P_up_30d": 61.5,
+   "history_30d": 159.7,
+   "P_up_60d": 63.5,
+   "history_60d": 79.7,
+   "P_up_90d": 65.9,
+   "history_90d": 53.0,
+   "P_up_120d": 69.6,
+   "history_120d": 39.6,
+   "P_up_180d": 75.2,
+   "history_180d": 26.4
+  },
+  "Indian stocks | JSWSTEEL": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | KOTAKBANK": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | LT": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | M&M": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | MARUTI": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Up|+",
+   "P_up_30d": 59.9,
+   "history_30d": 743.0,
+   "P_up_60d": 61.8,
+   "history_60d": 370.5,
+   "P_up_90d": 64.0,
+   "history_90d": 246.0,
+   "P_up_120d": 65.2,
+   "history_120d": 184.0,
+   "P_up_180d": 66.8,
+   "history_180d": 122.1
+  },
+  "Indian stocks | NESTLEIND": {
+   "as_of": "2026-11-23",
+   "state": "FearPeaked|Down|-",
+   "P_up_30d": 68.0,
+   "history_30d": 135.4,
+   "P_up_60d": 69.3,
+   "history_60d": 67.7,
+   "P_up_90d": 70.0,
+   "history_90d": 45.0,
+   "P_up_120d": 73.8,
+   "history_120d": 33.4,
+   "P_up_180d": 75.9,
+   "history_180d": 21.4
+  },
+  "Indian stocks | NTPC": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Down|-",
+   "P_up_30d": 58.4,
+   "history_30d": 1372.0,
+   "P_up_60d": 60.2,
+   "history_60d": 679.4,
+   "P_up_90d": 61.3,
+   "history_90d": 450.6,
+   "P_up_120d": 62.7,
+   "history_120d": 335.9,
+   "P_up_180d": 65.0,
+   "history_180d": 220.4
+  },
+  "Indian stocks | ONGC": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Down|-",
+   "P_up_30d": 58.4,
+   "history_30d": 1372.0,
+   "P_up_60d": 60.2,
+   "history_60d": 679.4,
+   "P_up_90d": 61.3,
+   "history_90d": 450.6,
+   "P_up_120d": 62.7,
+   "history_120d": 335.9,
+   "P_up_180d": 65.0,
+   "history_180d": 220.4
+  },
+  "Indian stocks | POWERGRID": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Down|-",
+   "P_up_30d": 58.2,
+   "history_30d": 708.8,
+   "P_up_60d": 61.0,
+   "history_60d": 347.9,
+   "P_up_90d": 63.0,
+   "history_90d": 228.3,
+   "P_up_120d": 63.2,
+   "history_120d": 169.3,
+   "P_up_180d": 64.7,
+   "history_180d": 109.2
+  },
+  "Indian stocks | RELIANCE": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Up|+",
+   "P_up_30d": 59.9,
+   "history_30d": 743.0,
+   "P_up_60d": 61.8,
+   "history_60d": 370.5,
+   "P_up_90d": 64.0,
+   "history_90d": 246.0,
+   "P_up_120d": 65.2,
+   "history_120d": 184.0,
+   "P_up_180d": 66.8,
+   "history_180d": 122.1
+  },
+  "Indian stocks | SBILIFE": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Down|+",
+   "P_up_30d": 55.2,
+   "history_30d": 221.0,
+   "P_up_60d": 55.6,
+   "history_60d": 108.5,
+   "P_up_90d": 57.1,
+   "history_90d": 70.9,
+   "P_up_120d": 58.8,
+   "history_120d": 51.7,
+   "P_up_180d": 60.7,
+   "history_180d": 34.2
+  },
+  "Indian stocks | SBIN": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | SHRIRAMFIN": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Down|-",
+   "P_up_30d": 58.2,
+   "history_30d": 708.8,
+   "P_up_60d": 61.0,
+   "history_60d": 347.9,
+   "P_up_90d": 63.0,
+   "history_90d": 228.3,
+   "P_up_120d": 63.2,
+   "history_120d": 169.3,
+   "P_up_180d": 64.7,
+   "history_180d": 109.2
+  },
+  "Indian stocks | SUNPHARMA": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|-",
+   "P_up_30d": 57.0,
+   "history_30d": 413.8,
+   "P_up_60d": 62.5,
+   "history_60d": 205.6,
+   "P_up_90d": 63.4,
+   "history_90d": 136.6,
+   "P_up_120d": 65.1,
+   "history_120d": 101.8,
+   "P_up_180d": 67.8,
+   "history_180d": 67.2
+  },
+  "Indian stocks | TATACONSUM": {
+   "as_of": "2026-11-23",
+   "state": "Correction|Up|+",
+   "P_up_30d": 59.9,
+   "history_30d": 743.0,
+   "P_up_60d": 61.8,
+   "history_60d": 370.5,
+   "P_up_90d": 64.0,
+   "history_90d": 246.0,
+   "P_up_120d": 65.2,
+   "history_120d": 184.0,
+   "P_up_180d": 66.8,
+   "history_180d": 122.1
+  },
+  "Indian stocks | TATASTEEL": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Down|-",
+   "P_up_30d": 58.4,
+   "history_30d": 1372.0,
+   "P_up_60d": 60.2,
+   "history_60d": 679.4,
+   "P_up_90d": 61.3,
+   "history_90d": 450.6,
+   "P_up_120d": 62.7,
+   "history_120d": 335.9,
+   "P_up_180d": 65.0,
+   "history_180d": 220.4
+  },
+  "Indian stocks | TCS": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Up|+",
+   "P_up_30d": 61.5,
+   "history_30d": 159.7,
+   "P_up_60d": 63.5,
+   "history_60d": 79.7,
+   "P_up_90d": 65.9,
+   "history_90d": 53.0,
+   "P_up_120d": 69.6,
+   "history_120d": 39.6,
+   "P_up_180d": 75.2,
+   "history_180d": 26.4
+  },
+  "Indian stocks | TECHM": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | TITAN": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|-",
+   "P_up_30d": 57.0,
+   "history_30d": 413.8,
+   "P_up_60d": 62.5,
+   "history_60d": 205.6,
+   "P_up_90d": 63.4,
+   "history_90d": 136.6,
+   "P_up_120d": 65.1,
+   "history_120d": 101.8,
+   "P_up_180d": 67.8,
+   "history_180d": 67.2
+  },
+  "Indian stocks | TRENT": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | ULTRACEMCO": {
+   "as_of": "2026-11-23",
+   "state": "Normal|Up|+",
+   "P_up_30d": 57.5,
+   "history_30d": 3625.8,
+   "P_up_60d": 60.2,
+   "history_60d": 1808.9,
+   "P_up_90d": 62.3,
+   "history_90d": 1200.6,
+   "P_up_120d": 64.9,
+   "history_120d": 897.0,
+   "P_up_180d": 68.2,
+   "history_180d": 593.5
+  },
+  "Indian stocks | WIPRO": {
+   "as_of": "2026-11-23",
+   "state": "Crash|Down|+",
+   "P_up_30d": 56.2,
+   "history_30d": 320.6,
+   "P_up_60d": 57.7,
+   "history_60d": 159.2,
+   "P_up_90d": 61.0,
+   "history_90d": 105.4,
+   "P_up_120d": 62.4,
+   "history_120d": 78.6,
+   "P_up_180d": 69.3,
+   "history_180d": 52.2
+  },
+  "MCX commodities (INR) | CRUDEOIL": {
+   "as_of": "2026-11-25",
+   "state": "Crash|Down|-",
+   "P_up_30d": 58.4,
+   "history_30d": 142.4,
+   "P_up_60d": 61.9,
+   "history_60d": 70.5,
+   "P_up_90d": 61.7,
+   "history_90d": 46.5,
+   "P_up_120d": 61.5,
+   "history_120d": 34.7,
+   "P_up_180d": 60.8,
+   "history_180d": 23.0
+  },
+  "MCX commodities (INR) | NATURALGAS": {
+   "as_of": "2026-11-25",
+   "state": "Crash|Up|+",
+   "P_up_30d": 49.4,
+   "history_30d": 33.6,
+   "P_up_60d": 49.9,
+   "history_60d": 16.8,
+   "P_up_90d": 52.2,
+   "history_90d": 11.2,
+   "P_up_120d": 52.3,
+   "history_120d": 8.3,
+   "P_up_180d": 55.2,
+   "history_180d": 5.4
+  },
+  "MCX commodities (INR) | COPPER": {
+   "as_of": "2026-11-25",
+   "state": "Crash|Down|-",
+   "P_up_30d": 58.4,
+   "history_30d": 142.4,
+   "P_up_60d": 61.9,
+   "history_60d": 70.5,
+   "P_up_90d": 61.7,
+   "history_90d": 46.5,
+   "P_up_120d": 61.5,
+   "history_120d": 34.7,
+   "P_up_180d": 60.8,
+   "history_180d": 23.0
+  },
+  "MCX commodities (INR) | GOLD": {
+   "as_of": "2026-11-25",
+   "state": "Crash|Down|-",
+   "P_up_30d": 58.4,
+   "history_30d": 142.4,
+   "P_up_60d": 61.9,
+   "history_60d": 70.5,
+   "P_up_90d": 61.7,
+   "history_90d": 46.5,
+   "P_up_120d": 61.5,
+   "history_120d": 34.7,
+   "P_up_180d": 60.8,
+   "history_180d": 23.0
+  },
+  "MCX commodities (INR) | SILVER": {
+   "as_of": "2026-11-25",
+   "state": "Crash|Down|-",
+   "P_up_30d": 58.4,
+   "history_30d": 142.4,
+   "P_up_60d": 61.9,
+   "history_60d": 70.5,
+   "P_up_90d": 61.7,
+   "history_90d": 46.5,
+   "P_up_120d": 61.5,
+   "history_120d": 34.7,
+   "P_up_180d": 60.8,
+   "history_180d": 23.0
+  },
+  "Crypto | BTC": {
+   "as_of": "2026-11-26",
+   "state": "Crash|Down|-",
+   "P_up_30d": 54.5,
+   "history_30d": 76.7,
+   "P_up_60d": 53.9,
+   "history_60d": 38.3,
+   "P_up_90d": 52.6,
+   "history_90d": 25.6,
+   "P_up_120d": 50.2,
+   "history_120d": 19.0,
+   "P_up_180d": 53.9,
+   "history_180d": 12.0
+  },
+  "Crypto | ETH": {
+   "as_of": "2026-11-26",
+   "state": "Crash|Down|-",
+   "P_up_30d": 54.5,
+   "history_30d": 76.7,
+   "P_up_60d": 53.9,
+   "history_60d": 38.3,
+   "P_up_90d": 52.6,
+   "history_90d": 25.6,
+   "P_up_120d": 50.2,
+   "history_120d": 19.0,
+   "P_up_180d": 53.9,
+   "history_180d": 12.0
+  }
+ },
+ "rulebook_60d": {
+  "Indian indices": {
+   "base": 60.4,
+   "best": [
+    [
+     "Crash|Up|+",
+     70.9,
+     21.9
+    ],
+    [
+     "FearPeaked|Down|-",
+     70.0,
+     28.6
+    ],
+    [
+     "Normal|Up|+",
+     62.9,
+     693.5
+    ]
+   ],
+   "worst": [
+    [
+     "Crash|Down|-",
+     54.1,
+     209.2
+    ],
+    [
+     "Correction|Up|+",
+     53.7,
+     75.1
+    ],
+    [
+     "Correction|Down|+",
+     52.2,
+     42.6
+    ]
+   ]
+  },
+  "Indian stocks": {
+   "base": 60.7,
+   "best": [
+    [
+     "FearPeaked|Down|-",
+     69.3,
+     67.7
+    ],
+    [
+     "Crash|Up|-",
+     64.3,
+     41.1
+    ],
+    [
+     "Crash|Up|+",
+     63.5,
+     79.7
+    ]
+   ],
+   "worst": [
+    [
+     "FearPeaked|Up|+",
+     58.1,
+     32.3
+    ],
+    [
+     "Crash|Down|+",
+     57.7,
+     159.2
+    ],
+    [
+     "Correction|Down|+",
+     55.6,
+     108.5
+    ]
+   ]
+  },
+  "MCX commodities (INR)": {
+   "base": 58.6,
+   "best": [
+    [
+     "Correction|Down|-",
+     64.4,
+     36.9
+    ],
+    [
+     "Crash|Down|-",
+     61.9,
+     70.4
+    ],
+    [
+     "Normal|Up|+",
+     60.2,
+     141.4
+    ]
+   ],
+   "worst": [
+    [
+     "Normal|Up|+",
+     60.2,
+     141.4
+    ],
+    [
+     "Crash|Down|+",
+     53.8,
+     20.4
+    ],
+    [
+     "Correction|Up|+",
+     52.1,
+     37.3
+    ]
+   ]
+  },
+  "Crypto": {
+   "base": 57.1,
+   "best": [
+    [
+     "Normal|Up|+",
+     60.3,
+     29.2
+    ],
+    [
+     "Crash|Down|-",
+     53.9,
+     38.3
+    ]
+   ],
+   "worst": [
+    [
+     "Normal|Up|+",
+     60.3,
+     29.2
+    ],
+    [
+     "Crash|Down|-",
+     53.9,
+     38.3
+    ]
+   ]
+  }
+ },
+ "shrinkage_M": 50
+}

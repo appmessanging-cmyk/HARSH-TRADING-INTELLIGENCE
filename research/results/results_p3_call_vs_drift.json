@@ -1,0 +1,164 @@
+{
+ "NIFTY weekly | Long ATM call": {
+  "full": {
+   "trades": 404,
+   "option_total_pts": 2650.0,
+   "option_avg": 6.6,
+   "win": 36.9,
+   "B1_delta_futures_total_pts": 1759.0,
+   "B1_avg": 4.4,
+   "hedged_avg": 0.6,
+   "hedged_total": 228.0,
+   "hedged_ci95": [
+    -12.2,
+    14.3
+   ],
+   "p_one_sided": 0.4824,
+   "option_minus_B1_total": 891.0,
+   "avg_entry_delta": 0.51
+  },
+  "development": {
+   "trades": 279,
+   "option_total_pts": 3516.0,
+   "option_avg": 12.6,
+   "win": 40.1,
+   "B1_delta_futures_total_pts": 3983.0,
+   "B1_avg": 14.3,
+   "hedged_avg": -3.4,
+   "hedged_total": -948.0,
+   "hedged_ci95": [
+    -17.9,
+    12.7
+   ],
+   "p_one_sided": 0.6734,
+   "option_minus_B1_total": -467.0,
+   "avg_entry_delta": 0.51
+  },
+  "holdout": {
+   "trades": 125,
+   "option_total_pts": -866.0,
+   "option_avg": -6.9,
+   "win": 29.6,
+   "B1_delta_futures_total_pts": -2224.0,
+   "B1_avg": -17.8,
+   "hedged_avg": 9.4,
+   "hedged_total": 1176.0,
+   "hedged_ci95": [
+    -15.2,
+    34.2
+   ],
+   "p_one_sided": 0.2252,
+   "option_minus_B1_total": 1358.0,
+   "avg_entry_delta": 0.5
+  },
+  "verdict": "NO EDGE BEYOND DRIFT"
+ },
+ "NIFTY monthly | Long ATM call": {
+  "full": {
+   "trades": 129,
+   "option_total_pts": 4281.0,
+   "option_avg": 33.2,
+   "win": 40.3,
+   "B1_delta_futures_total_pts": 2675.0,
+   "B1_avg": 20.7,
+   "hedged_avg": 10.9,
+   "hedged_total": 1407.0,
+   "hedged_ci95": [
+    -24.2,
+    47.1
+   ],
+   "p_one_sided": 0.2692,
+   "option_minus_B1_total": 1607.0,
+   "avg_entry_delta": 0.51
+  },
+  "development": {
+   "trades": 101,
+   "option_total_pts": 4800.0,
+   "option_avg": 47.5,
+   "win": 43.6,
+   "B1_delta_futures_total_pts": 4951.0,
+   "B1_avg": 49.0,
+   "hedged_avg": -3.1,
+   "hedged_total": -311.0,
+   "hedged_ci95": [
+    -38.1,
+    31.6
+   ],
+   "p_one_sided": 0.5654,
+   "option_minus_B1_total": -151.0,
+   "avg_entry_delta": 0.51
+  },
+  "holdout": {
+   "trades": 28,
+   "option_total_pts": -519.0,
+   "option_avg": -18.5,
+   "win": 28.6,
+   "B1_delta_futures_total_pts": -2276.0,
+   "B1_avg": -81.3,
+   "hedged_avg": 61.3,
+   "hedged_total": 1717.0,
+   "hedged_ci95": [
+    -39.5,
+    164.0
+   ],
+   "p_one_sided": 0.1144,
+   "option_minus_B1_total": 1758.0,
+   "avg_entry_delta": 0.5
+  },
+  "verdict": "NO EDGE BEYOND DRIFT"
+ },
+ "BANKNIFTY monthly | Long ATM call": {
+  "full": {
+   "trades": 127,
+   "option_total_pts": 18308.0,
+   "option_avg": 144.2,
+   "win": 39.4,
+   "B1_delta_futures_total_pts": 8613.0,
+   "B1_avg": 67.8,
+   "hedged_avg": 72.7,
+   "hedged_total": 9228.0,
+   "hedged_ci95": [
+    -40.6,
+    201.5
+   ],
+   "p_one_sided": 0.1174,
+   "option_minus_B1_total": 9695.0,
+   "avg_entry_delta": 0.51
+  },
+  "development": {
+   "trades": 101,
+   "option_total_pts": 14588.0,
+   "option_avg": 144.4,
+   "win": 41.6,
+   "B1_delta_futures_total_pts": 10416.0,
+   "B1_avg": 103.1,
+   "hedged_avg": 37.7,
+   "hedged_total": 3806.0,
+   "hedged_ci95": [
+    -69.0,
+    151.0
+   ],
+   "p_one_sided": 0.254,
+   "option_minus_B1_total": 4172.0,
+   "avg_entry_delta": 0.51
+  },
+  "holdout": {
+   "trades": 26,
+   "option_total_pts": 3720.0,
+   "option_avg": 143.1,
+   "win": 30.8,
+   "B1_delta_futures_total_pts": -1803.0,
+   "B1_avg": -69.3,
+   "hedged_avg": 208.6,
+   "hedged_total": 5422.0,
+   "hedged_ci95": [
+    -104.9,
+    552.2
+   ],
+   "p_one_sided": 0.1026,
+   "option_minus_B1_total": 5523.0,
+   "avg_entry_delta": 0.5
+  },
+  "verdict": "NO EDGE BEYOND DRIFT"
+ }
+}

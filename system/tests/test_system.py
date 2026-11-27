@@ -1,0 +1,143 @@
+import os as _os
+_SLR = (_os.environ.get("STRATEGY_LAB_ROOT") or _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../.."))).replace("\\", "/").rstrip("/") + "/"
+import os, sys, copy, numpy as np, pandas as pd, pytest
+os.environ["SL_TEST_MODE"] = "1"
+sys.path.insert(0, _SLR + "system")
+import common, run, m5_selector, card
+from common import guard
+
+@pytest.fixture(scope="module")
+def rep_eod():
+    return run.main(live=False, refresh=False)
+
+def test_guard_blocks_failed_methods():
+    for k in ["weekly_iron_condor", "weekly_short_strangle", "stock_momentum_selection", "model_ev_or_pop_as_trade_selector", "direction_forecast_primary"]:
+        with pytest.raises(PermissionError): guard.check(k)
+    assert guard.check("volatility_forecast")
+
+def test_iv_roundtrip():
+    F, K, T, s = 25000.0, 25500.0, 30 / 365, 0.15
+    for cp in (1, -1):
+        p = common.b76(F, K, T, s, cp); assert abs(float(common.implied_vol(np.array([p]), F, K, T, cp)[0]) - s) < 1e-4
+
+def test_payoff_maxloss_breakeven():
+    Row = lambda typ, k, px: pd.Series(dict(type=typ, strike=k, px=px))
+    legs = [(1, Row("CE", 100, 5.0)), (-1, Row("CE", 110, 2.0))]   # debit 3, max profit 7
+    ST = np.array([90.0, 100, 103, 110, 130]); v = card.payoff(legs, ST) - 3.0
+    assert list(v) == [-3, -3, 0, 7, 7]
+
+def test_no_trade_is_default_and_cards_withhold_without_live(rep_eod):
+    for u, c in rep_eod["decision_cards"].items():
+        assert c["final"] == "NO TRADE"
+        assert any("bid/ask" in m for m in c["data_freshness"]["missing"])
+        assert c["trade"] is None
+
+def test_direction_cannot_override_option_decision():
+    r = run.main(live=False, refresh=False)
+    # rerun selector with the trend state flipped: decisions must be identical
+    import m1_market, m2_options, m3_futures, m4_risk
+    spot = {u: common.load_daily(u) for u in common.CFG["underlyings"]}; asof = min(s.index[-1] for s in spot.values())
+    P = {u: pd.read_parquet(common.DATA + f"opt_{u}.parquet") for u in spot}; futs = pd.read_parquet(common.DATA + "futs.parquet")
+    m1s = {u: m1_market.analyse(u, spot[u], asof) for u in spot}; m2s, m3s = {}, {}
+    for u in spot:
+        day = P[u][P[u].date == P[u].date.max()]; ch = {e: g for e, g in day.groupby("expiry")}
+        m2s[u] = m2_options.analyse(u, ch, P[u], m1s[u], day.date.iloc[0]); m3s[u] = m3_futures.analyse(u, spot[u], futs, m1s[u], asof, 2500000)
+    m4 = m4_risk.analyse(m1s, m2s, m3s, 2500000); t = P["NIFTY"].date.max()
+    a = m5_selector.select(m1s, m2s, m3s, m4, t)
+    for u in m1s:
+        m1s[u]["trend"]["value"]["f1_state"] = "UP" if m1s[u]["trend"]["value"]["f1_state"] != "UP" else "NOT UP"
+        m1s[u]["base_rate_not_a_forecast"]["value"]["share_up_20d_history_pct"] = 99.0
+    b = m5_selector.select(m1s, m2s, m3s, m4, t)
+    strip = lambda d: [(x["underlying"], x["final"], [(c["id"], c["decision"]) for c in x["candidates"]]) for x in d["decisions"]]
+    assert strip(a) == strip(b)
+
+def test_every_output_carries_evidence(rep_eod):
+    m1 = rep_eod["module1_market"]["NIFTY"]
+    for k in ["trend", "volatility", "expected_range", "large_move", "downside", "touch_20d", "conditions"]:
+        assert m1[k]["evidence_category"] in ("A", "B", "C", "D", "context", "C-context")
+
+def test_withdrawn_labels_not_shown(rep_eod):
+    for u, c in rep_eod["decision_cards"].items():
+        assert "withdrawn" in c["market_condition"]["market_state"].lower()
+        assert "observed rate on 2024-07+ holdout" in c["market_condition"]["large_move_probability"]
+
+def test_strike_table_has_oi_greeks(rep_eod):
+    e = list(rep_eod["module2_options"]["NIFTY"]["expiries"]["value"].values())[0]["strike_probabilities"][0]
+    for k in ["ce_oi", "pe_oi", "ce_chg_oi", "ce_delta", "gamma", "ce_theta", "vega"]: assert k in e
+
+def test_ranking_has_all_lists_and_components(rep_eod):
+    R = rep_eod["opportunity_ranking"]
+    for k in ["best_options_to_buy", "best_defined_risk_sells", "best_futures_opportunities", "best_underlying_opportunities", "best_volatility_opportunities", "best_no_trade_candidates"]: assert k in R
+    r = R["best_options_to_buy"][0]
+    for k in ["expected_return", "probability_of_profit", "expected_loss", "risk_reward", "max_drawdown_contribution", "liquidity", "iv_vs_expected_rv", "probability_adverse", "forecast_reliability", "capital", "strategy_specific_risk"]: assert k in r
+    assert all(x["evidence"].startswith(("BLOCKED", "not offered")) for x in R["best_no_trade_candidates"])
+
+def test_ledger_tamper_evident_and_resolver(tmp_path, monkeypatch):
+    import ledger, json
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/")
+    f = dict(record_type="forecast", underlying="NIFTY", data_timestamp=dict(daily_as_of="2026-10-01", chain_date="2026-10-01"),
+             items=[dict(item="vol_5d", horizon=5, predicted=15.0, naive_rv20=14.0), dict(item="big_move_20d", horizon=20, p_raw=40.0, p_calibrated_holdout=30.0, p_vol_only=35.0)])
+    ledger.append("forecasts", f)
+    spot = {u: common.load_daily(u) for u in common.CFG["underlyings"]}
+    assert ledger.resolve(spot) == 2
+    assert all(v["chain_intact"] for v in ledger.verify().values())
+    p = tmp_path / "forecasts.jsonl"; txt = p.read_text().replace('"predicted":15.0', '"predicted":19.0'); p.write_text(txt)
+    assert not ledger.verify()["forecasts.jsonl"]["chain_intact"]
+
+def test_consumed_data_cannot_be_reused():
+    with pytest.raises(PermissionError): guard.assert_forward_only("2024-07-01")
+    assert guard.assert_forward_only("2026-12-01")
+
+def test_dashboard_never_labels_experimental_as_validated(rep_eod):
+    import dashboard, re
+    html = dashboard.render(rep_eod)
+    for tab in ["v-today", "v-rulebook", "v-overview", "v-options", "v-futures", "v-forecast", "v-risk", "v-research"]: assert f'id="{tab}"' in html
+    # every VALIDATED label must sit next to the volatility model or a data-quality PASS, never next to a trade candidate
+    for m in re.finditer(r'lb-val[^>]*title="([^"]*)"', html):
+        assert ("C2" in m.group(1)) or ("pass" in m.group(1).lower()) or ("live" in m.group(1).lower()) or ("validated" in m.group(1).lower()), m.group(1)
+    assert "Best validated opportunities today" in html and "<b>None.</b>" in html
+    for row in re.findall(r"<tr><td class='l'>[A-Z]+</td><td class='l'>[^<]*</td><td>[^<]*</td><td class='l'>(.*?)</td>", html):
+        assert "lb-val" not in row
+
+def test_horizons_never_forecast_direction(rep_eod):
+    for u, H in rep_eod["forecast_horizons"].items():
+        for k, x in H.items(): assert str(x.get("direction", "no forecast")).startswith("no forecast")
+
+def test_data_quality_gates(rep_eod):
+    dq = rep_eod["data_quality"]
+    comps = {r["component"]: r for r in dq["checks"]}
+    assert comps["NIFTY live option chain"]["status"] == "FAIL"          # EOD run must flag missing live chain
+    assert comps["MCX commodity contracts"]["status"] == "FAIL" and comps["MCX commodity contracts"]["requirement"]
+    assert dq["overall"] in ("PASS", "WARN", "FAIL")
+
+def test_ledger_records_are_marked_provisional_when_needed():
+    import ledger
+    for f in ledger.read("forecasts")[2:]:
+        assert "provisional_daily" in f["data_timestamp"]
+
+def test_user_scenario_big_move_expensive_iv_gives_no_trade(rep_eod):
+    """Big move likely + direction uncertain + IV expensive + model EV negative + short strangle unacceptable -> NO TRADE, with each module's view in the trace."""
+    import copy, m5_selector
+    from types import SimpleNamespace
+    d = rep_eod["module5_decision"]["decisions"][0]
+    tr = {t["module"]: t for t in d["decision_trace"]}
+    assert not tr["M1 large move"]["used_for_decision"] and not tr["M1 direction"]["used_for_decision"]
+    assert tr["M4 short strangle tail risk"]["view"].startswith("unacceptable")
+    # force the scenario on the selector inputs and re-run it
+    import run, common, m1_market, m2_options, m3_futures, m4_risk
+    spot = {u: common.load_daily(u) for u in common.CFG["underlyings"]}; asof = min(s.index[-1] for s in spot.values())
+    P = {u: pd.read_parquet(common.DATA + f"opt_{u}.parquet") for u in spot}; futs = pd.read_parquet(common.DATA + "futs.parquet")
+    m1s = {u: m1_market.analyse(u, spot[u], asof) for u in spot}; m2s, m3s = {}, {}
+    for u in spot:
+        day = P[u][P[u].date == P[u].date.max()]; ch = {e: g for e, g in day.groupby("expiry")}
+        m2s[u] = m2_options.analyse(u, ch, P[u], m1s[u], day.date.iloc[0]); m3s[u] = m3_futures.analyse(u, spot[u], futs, m1s[u], asof, 2500000)
+        m1s[u]["large_move"]["value"].update(in_top_tercile=True, holdout_observed_rate_for_this_prediction_level_pct=60.0)
+        m2s[u]["implied_vol"]["value"]["iv_minus_forecast_pts"] = 8.0
+    m4 = m4_risk.analyse(m1s, m2s, m3s, 2500000)
+    out = m5_selector.select(m1s, m2s, m3s, m4, P["NIFTY"].date.max())
+    for d in out["decisions"]:
+        assert not any(c["decision"].startswith("PAPER TRADE") and c["family"] != "long_volatility_straddle" for c in d["candidates"])
+        assert all(c["family"] != "short_volatility" for c in d["candidates"])
+        t = {x["module"]: x for x in d["decision_trace"]}
+        assert "expensive" in t["M2 implied vol"]["view"] and t["M1 large move"]["view"].endswith("(high)")
+    assert out["decisions"][0]["final"] == "NO TRADE"      # NIFTY: no evidence-backed candidate on this day

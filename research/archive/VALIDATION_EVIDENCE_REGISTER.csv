@@ -1,0 +1,17 @@
+candidate,test_set,result,ci95,p_value,BH_significant,Bonferroni_significant,gate_pass,implementation_decision
+C1 risk overlay (ATR 2 x vol target 10%),C1_final_A_orig_2021_26,"DD cut 74.8%, return kept 50.0%, Calmar +0.53","[0.434, 0.629]",0.0,True,True,False,Implement with forward-test of milder setting; fails 70% return gate as chosen
+C1 risk overlay (ATR 2 x vol target 10%),C1_final_B_SEALED_full,"DD cut 86.3%, return kept 54.9%, Calmar +0.644","[0.545, 0.741]",0.0,True,True,False,Implement with forward-test of milder setting; fails 70% return gate as chosen
+C1 risk overlay (ATR 2 x vol target 10%),C1_final_B_SEALED_2021_26,"DD cut 78.2%, return kept 43.0%, Calmar +0.388","[0.316, 0.46]",0.0,True,True,False,Implement with forward-test of milder setting; fails 70% return gate as chosen
+C2 volatility forecast,C2_final_A_orig_2021_26,better on 88.9%; err -0.885 pts,"[0.553, 1.229]",0.0,True,True,True,Implement
+C2 volatility forecast,C2_final_B_SEALED_2021_26,better on 90.6%; err -1.217 pts,"[0.906, 1.626]",0.0,True,True,True,Implement
+C3_big_move,C3_big_move | final_A_orig_2021_26,AUC 0.5819 vs vol-only 0.5488; nested CV 0.609,"[0.016, 0.0511]",0.0,True,True,True,Implement
+C3_big_move,C3_big_move | final_B_SEALED_2021_26,AUC 0.5726 vs vol-only 0.5532; nested CV 0.609,"[0.001, 0.0377]",0.02,True,False,True,Implement
+C3_tail_drawdown,C3_tail_drawdown | final_A_orig_2021_26,AUC 0.5906 vs vol-only 0.5627; nested CV 0.6278,"[-0.0103, 0.0633]",0.08333333333333333,False,False,False,Implement with vol-only fallback (no proven gain)
+C3_tail_drawdown,C3_tail_drawdown | final_B_SEALED_2021_26,AUC 0.6058 vs vol-only 0.5838; nested CV 0.6278,"[-0.0122, 0.0552]",0.1,False,False,False,Implement with vol-only fallback (no proven gain)
+C4_direction_beat_drift,C4_direction_beat_drift | final_A_orig_2021_26,AUC 0.5299 vs vol-only 0.4858; nested CV 0.6046,"[0.5096, 0.5525]",0.22,False,False,False,Do not use for trading; display as weak tilt only
+C4_direction_beat_drift,C4_direction_beat_drift | final_B_SEALED_2021_26,AUC 0.5297 vs vol-only 0.4852; nested CV 0.6046,"[0.5028, 0.5527]",0.23,False,False,False,Do not use for trading; display as weak tilt only
+C5 trend filter,C5_final_A_orig_2021_26,median Sharpe diff -0.135; DSR 0.985,"[-0.365, 0.637]",0.284,False,False,False,Inconclusive: use only as part of risk overlay
+C5 trend filter,C5_final_B_SEALED_full,median Sharpe diff 0.06; DSR 1.0,"[0.143, 0.973]",0.002,True,True,True,Inconclusive: use only as part of risk overlay
+C5 trend filter,C5_final_B_SEALED_2021_26,median Sharpe diff -0.114; DSR 0.981,"[-0.257, 0.752]",0.134,False,False,False,Inconclusive: use only as part of risk overlay
+C6 momentum,C6_momentum_SEALED,-0.019%/month,"[-0.67, 0.753]",0.528,False,False,False,Remove momentum sleeve
+C7 options,n/a,INCONCLUSIVE by protocol: no out-of-universe option history; forward paper period required,,,,,inconclusive,Paper trading only

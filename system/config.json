@@ -1,0 +1,53 @@
+{
+ "version": "SYS-3.9",
+ "underlyings": {
+  "NIFTY": {
+   "spot_csv": "NIFTY",
+   "upstox_key": "NSE_INDEX|Nifty 50",
+   "weekly_options": true
+  },
+  "BANKNIFTY": {
+   "spot_csv": "BANK",
+   "upstox_key": "NSE_INDEX|Nifty Bank",
+   "weekly_options": false
+  }
+ },
+ "capital_rs": 2500000,
+ "risk": {
+  "risk_per_trade_pct": 1.0,
+  "max_capital_at_risk_pct": 5.0,
+  "max_futures_notional_x": 1.0,
+  "margin_pct_notional": 0.12,
+  "portfolio_dd_halve_pct": -8.0,
+  "portfolio_dd_stop_pct": -15.0,
+  "max_loss_per_options_trade_pct": 2.5,
+  "_note": "risk_per_trade_pct applies to stop-based trades (futures); options trades are limited by their full max loss",
+  "f7_sleeve_pct": 100,
+  "_f7_note": "F7 was tested at 1x capital notional exposure, halved in R7"
+ },
+ "frozen_models": {
+  "vol": "C2 log-linear HAR on rv5/rv20/rv60/EWMA(alpha 0.06), fit on history up to as-of date",
+  "big_move": "C3a HistGradientBoosting depth 3 lr 0.03, feature set B, target |20d return| > 1 x 60d vol x sqrt(20)",
+  "tail": "vol-only logistic (C3b classifier not used: no proven gain)",
+  "evt": "POT on daily losses, threshold 95th pct, trailing 1500 days",
+  "touch": "block-bootstrap Monte Carlo of standardised returns scaled by C2 forecast (Category B, calibration study I4 pending)",
+  "overlay": "EXPERIMENTAL: trend state F1 x ATR3 trailing stop x vol target 18% (prospective forward test only; ATR2xVT10 failed)"
+ },
+ "costs": {
+  "brokerage_per_order": 35,
+  "flat_per_trade": 200
+ },
+ "selector": {
+  "min_ev_to_maxloss": 0.05,
+  "require_positive_ev_both_cost_models": true,
+  "max_spread_pct_of_premium": 3.0,
+  "h02_ratio_threshold": 1.1,
+  "h02_bigmove_tercile": 0.6667
+ },
+ "status_note": "Nothing is approved for live money. All trades are PAPER until forward tests pass (IMPLEMENTATION_DECISIONS.md).",
+ "overlay": {
+  "k_atr": 2.5,
+  "vol_target": 0.18,
+  "source": "H-2026-11-26-10 pre-declared frontier rule on development data; forward candidate only"
+ }
+}
