@@ -11,4 +11,4 @@ final = (now.hour, now.minute) >= (15, 35)
 run.main(live=True, refresh=True, record=final)
 print('run done', now)
 "
-python3 system/audit_system.py | head -3 || true
+python3 system/audit_system.py > /dev/null 2>&1 || true; sed -n 3p system/output/SYSTEM_AUDIT.md
