@@ -34,6 +34,15 @@ async function upstox(env, method, url, body) {
   return d;
 }
 
+async function relay(env, path, body) {
+  if (!env.RELAY_URL || !env.RELAY_KEY) throw new Error("Direct orders are not set up (RELAY_URL / RELAY_KEY missing).");
+  const t = await token(env); if (!t) throw new Error("Log in to Upstox first (daily).");
+  const raw = JSON.stringify(Object.assign({ upstox_token: t.access_token }, body)); const ts = String(Date.now() / 1000);
+  const sig = await hmac(env.RELAY_KEY, ts + "." + raw);
+  const r = await fetch(env.RELAY_URL.replace(/\/$/, "") + path, { method: "POST", headers: { "Content-Type": "application/json", "X-HTI-Time": ts, "X-HTI-Sig": sig }, body: raw });
+  const d = await r.json().catch(() => ({ error: "Relay did not answer" })); if (!r.ok || d.error) throw new Error(d.error || ("Relay HTTP " + r.status)); return d;
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url); const p = url.pathname;
@@ -75,10 +84,11 @@ export default {
       const sig = await getJSON(env, "signals", { signals: [] }); const today = await getJSON(env, "count_" + istDate(), 0);
       const k = await getJSON(env, "kotak_session", null);
       return J({ signals: sig, settings: s, upstox: t ? { connected: true, user: t.user } : { connected: false }, upstox_setup: !!(env.UPSTOX_API_KEY && env.UPSTOX_API_SECRET),
-                 kotak: { connected: !!(k && k.exp > Date.now()), setup: !!(env.KOTAK_CONSUMER_KEY && env.KOTAK_MOBILE && env.KOTAK_UCC) }, paper_today: paper, live_orders_today: today, dashboard: DASH });
+                 kotak: { connected: !!(k && k.exp > Date.now()), setup: !!(env.KOTAK_CONSUMER_KEY && env.KOTAK_MOBILE && env.KOTAK_UCC) }, relay: !!(env.RELAY_URL && env.RELAY_KEY), paper_today: paper, live_orders_today: today, dashboard: DASH });
     }
     if (p === "/api/settings" && req.method === "POST") {
       const b = await req.json(); const s = await settings(env);
+      if (b.mode === "LIVE" && !(env.RELAY_URL && env.RELAY_KEY)) return J({ error: "Direct orders are not set up yet (static-IP relay)." }, 400);
       if (b.mode === "LIVE") { if (b.confirm !== "LIVE" || String(b.pin) !== String(env.APP_PIN)) return J({ error: "To switch to LIVE type LIVE and your PIN." }, 400); s.mode = "LIVE"; }
       if (b.mode === "PAPER") s.mode = "PAPER";
       if (b.max_lots) s.max_lots = Math.max(1, Math.min(10, Number(b.max_lots) | 0));
@@ -99,6 +109,21 @@ export default {
       const all = await getJSON(env, "paper_orders", []); all.unshift(rec); await env.KV.put("paper_orders", JSON.stringify(all.slice(0, 300)));
       return J({ ok: true, paper: true, order: rec });
     }
+    if (p === "/api/live/order" && req.method === "POST") {
+      const b = await req.json(); const s = await settings(env);
+      if (s.mode !== "LIVE") return J({ error: "Switch to LIVE in Settings first." }, 400);
+      const lots = Number(b.lots) | 0, lot = Number(b.lot) | 0;
+      if (lots < 1 || lots > s.max_lots) return J({ error: `Lots must be 1-${s.max_lots} (change the limit in Settings).` }, 400);
+      const cnt = await getJSON(env, "count_" + istDate(), 0); if (cnt >= s.max_orders_per_day) return J({ error: `Daily limit of ${s.max_orders_per_day} live orders reached.` }, 400);
+      try {
+        const d = await relay(env, "/order", { instrument_key: b.instrument_key, symbol: b.symbol, side: b.side, qty: lots * lot, price: Number(b.price), target: b.target === "" ? null : b.target, stop: b.stop === "" ? null : b.stop, strategy: b.strategy });
+        await env.KV.put("count_" + istDate(), JSON.stringify(cnt + 1), { expirationTtl: 172800 }); return J(d);
+      } catch (e) { return J({ error: e.message }, 400); }
+    }
+    if (p === "/api/live/brackets") { try { return J(await relay(env, "/brackets", {})); } catch (e) { return J({ brackets: [], error: e.message }); } }
+    if (p === "/api/live/bracket" && req.method === "POST") { const b = await req.json(); try { return J(await relay(env, "/bracket/update", b)); } catch (e) { return J({ error: e.message }, 400); } }
+    if (p === "/api/live/modify" && req.method === "POST") { const b = await req.json(); try { return J(await relay(env, "/modify", b)); } catch (e) { return J({ error: e.message }, 400); } }
+    if (p === "/api/live/cancel" && req.method === "POST") { const b = await req.json(); try { return J(await relay(env, "/cancel", b)); } catch (e) { return J({ error: e.message }, 400); } }
     if (p === "/api/journal/delete" && req.method === "POST") {
       const b = await req.json(); const all = (await getJSON(env, "paper_orders", [])).filter(o => o.id !== b.id); await env.KV.put("paper_orders", JSON.stringify(all)); return J({ ok: true });
     }
@@ -185,14 +210,14 @@ const PINPAGE = `<header><h1>Harsh_Trading_Intelligence</h1><small>Enter your PI
 <label class="k" for="pin">PIN</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
 {{ERR}}<button class="btn prim" type="submit">Open</button></form></main>`;
 
-const APP = `<header><div class="row"><h1>Harsh_Trading_Intelligence</h1><span class="mode PAPER">MANUAL ORDERS</span></div><small id="sub">loading…</small>
+const APP = `<header><div class="row"><h1>Harsh_Trading_Intelligence</h1><span id="mode" class="mode PAPER">…</span></div><small id="sub">loading…</small>
 <nav><button data-t="signals" class="on">Signals</button><button data-t="orders">Orders</button><button data-t="settings">Settings</button></nav></header>
 <main id="m"></main><div id="dim" class="dim" hidden></div><div id="sheet" class="sheet" hidden></div>
 <script>
 let S=null, tab=(location.hash||"#signals").slice(1), timer=null;
 const $=s=>document.querySelector(s), esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])), rs=x=>x==null?"—":"₹"+Number(x).toLocaleString("en-IN",{maximumFractionDigits:2});
 async function api(p,b){const r=await fetch(p,b?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}:{});const d=await r.json().catch(()=>({error:"Network error"}));if(r.status===401&&p.startsWith("/api/"))location.reload();return d}
-async function load(){S=await api("/api/state");const g=S.signals||{};$("#sub").textContent=(g.generated_at?"Signals "+g.generated_at:"No signals uploaded yet")+" · NIFTY "+(g.nifty?Math.round(g.nifty).toLocaleString("en-IN"):"—")+" · VIX "+(g.vix??"—");render()}
+async function load(){S=await api("/api/state");$("#mode").textContent=S.relay?S.settings.mode:"MANUAL ORDERS";$("#mode").className="mode "+(S.relay&&S.settings.mode==="LIVE"?"LIVE":"PAPER");const g=S.signals||{};$("#sub").textContent=(g.generated_at?"Signals "+g.generated_at:"No signals uploaded yet")+" · NIFTY "+(g.nifty?Math.round(g.nifty).toLocaleString("en-IN"):"—")+" · VIX "+(g.vix??"—");render()}
 function setTab(t){tab=t;location.hash=t;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));clearInterval(timer);render();if(t==="orders")timer=setInterval(()=>tab==="orders"&&render(),15000)}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 function brokers(){let h="";
@@ -213,33 +238,43 @@ async function render(){const m=$("#m");
   const [u,k,j]=await Promise.all([S.upstox.connected?api("/api/orders"):Promise.resolve(null),S.kotak.connected?api("/api/kotak/orders"):Promise.resolve(null),api("/api/orders")]);
   const card=(o,br)=>'<div class="card" onclick="track(\\''+esc(o.order_id)+'\\',\\''+br+'\\')"><div class="row"><span class="sym">'+esc(o.side)+' '+esc(o.symbol)+'</span><span class="pill '+(/complete|traded/i.test(o.status)?"FIRES":"WAITING")+'">'+esc(o.status)+'</span></div><div class="mut">'+br.toUpperCase()+' · qty '+esc(o.qty)+' · filled '+esc(o.filled)+' · price '+rs(o.price)+' · avg '+rs(o.avg)+' · '+esc(o.time)+'</div>'+(o.msg?'<div class="mut">'+esc(o.msg)+'</div>':"")+'<div class="mut">Tap to track</div></div>';
   let h=brokers();
+  if(S.relay){const br=await api("/api/live/brackets");h+='<b>Live orders with target / stop (server)</b>'+(br.error?'<div class="mut">'+esc(br.error)+'</div>':((br.brackets||[]).map(x=>'<div class="card"><div class="row"><span class="sym">'+esc(x.side)+' '+esc(x.symbol)+'</span><span class="pill '+(x.state==="done"?"FIRES":"WAITING")+'">'+esc({entry_open:"ENTRY WAITING",exits_open:"IN TRADE",done:"CLOSED"+(x.exit?" ("+x.exit+")":""),cancelled:"CANCELLED"}[x.state]||x.state)+'</span></div><div class="mut">qty '+x.qty+' @ ₹'+x.price+' · '+esc(x.created)+' · '+esc(x.strategy||"")+'</div>'+
+   (x.state==="entry_open"||x.state==="exits_open"?'<div class="g3" style="grid-template-columns:1fr 1fr"><div><label class="k">Target</label><input id="bt'+x.id+'" inputmode="decimal" value="'+(x.target??"")+'"></div><div><label class="k">Stop</label><input id="bs'+x.id+'" inputmode="decimal" value="'+(x.stop??"")+'"></div></div><button class="btn prim" onclick="bUpd(\\''+x.id+'\\')">Update target / stop</button>'+(x.state==="entry_open"?'<button class="btn sell" onclick="bCan(\\''+esc(x.entry_id)+'\\')">Cancel entry order</button>':''):'')+((x.errors||[]).length?'<div class="err">'+esc(x.errors.slice(-1)[0])+'</div>':'')+'</div>').join("")||'<div class="card mut">No live orders yet.</div>'))}
   if(u)h+='<b>Upstox orders today</b>'+(u.live_error?'<div class="mut">'+esc(u.live_error)+'</div>':((u.live||[]).map(o=>card(o,"upstox")).join("")||'<div class="card mut">No Upstox orders today.</div>'));
   if(k)h+='<b>Kotak Neo orders today</b>'+(k.error?'<div class="mut">'+esc(k.error)+'</div>':((k.orders||[]).map(o=>card(o,"kotak")).join("")||'<div class="card mut">No Kotak orders today.</div>'));
   if(!u&&!k)h+='<div class="card mut">Log in to Upstox or Kotak above to track your real orders here.</div>';
   h+='<div class="row"><b>My notes (this app never sends orders)</b><button class="btn ghost" style="width:auto;padding:6px 12px" onclick="render()">Refresh</button></div>'+((j.paper||[]).map(o=>'<div class="card"><div class="row"><span class="sym">'+esc(o.side)+' '+esc(o.symbol)+'</span><span class="pill WAITING">'+(/Paper|PAPER/.test(o.status)?"PAPER":"MY NOTE")+'</span></div><div class="mut">'+esc(o.date)+' '+esc(o.time)+' · '+o.lots+' lot(s) = '+o.qty+' · '+rs(o.price)+' · '+esc(o.strategy)+'</div><div class="mut">'+esc(o.status)+' · target '+(o.target==null?"expiry":rs(o.target))+' · stop '+(o.stop==null?"none":rs(o.stop))+'</div><button class="btn ghost" style="padding:6px" onclick="delJ(\\''+esc(o.id)+'\\')">Delete note</button></div>').join("")||'<div class="card mut">Nothing yet.</div>');
   m.innerHTML=h}
- if(tab==="settings"){const s=S.settings;m.innerHTML=brokers()+'<div class="card"><b>How orders work</b><span class="mut">Since 1 April 2026 SEBI requires API orders to come from a registered static IP. This app has no fixed IP, so it does not send orders. Copy the order and place it in the Upstox or Kotak app; this app tracks it.</span></div>'+
+ if(tab==="settings"){const s=S.settings;m.innerHTML=brokers()+(S.relay?'<div class="card"><b>Direct orders: '+s.mode+'</b><span class="mut">LIVE sends real Upstox orders through your static-IP server, with target and stop managed automatically. PAPER sends nothing.</span>'+(s.mode!=="LIVE"?'<label class="k" for="cf">Type LIVE</label><input id="cf" autocomplete="off"><label class="k" for="pn">PIN</label><input id="pn" type="password" inputmode="numeric"><button class="btn sell" onclick="setMode(\\'LIVE\\')">Switch to LIVE</button>':'<button class="btn prim" onclick="setMode(\\'PAPER\\')">Back to PAPER</button>')+'<div id="se"></div></div>':'<div class="card"><b>How orders work</b><span class="mut">Since 1 April 2026 SEBI requires API orders to come from a registered static IP. Until your static-IP server is set up, copy the order and place it in the Upstox or Kotak app; this app tracks it.</span></div>')+'<div class="card"><label class="k" for="mo">Max live orders per day</label><input id="mo" type="number" min="1" max="20" value="'+s.max_orders_per_day+'"></div>'+
   '<div class="card"><label class="k" for="ml">Max lots per order (journal check)</label><input id="ml" type="number" min="1" max="10" value="'+s.max_lots+'"><button class="btn prim" onclick="saveLim()">Save</button></div>'+
   (S.upstox.connected?'<button class="btn ghost" onclick="api(\\'/upstox/logout\\',{}).then(load)">Log out of Upstox</button>':"")+(S.kotak.connected?'<button class="btn ghost" onclick="api(\\'/kotak/logout\\',{}).then(load)">Log out of Kotak</button>':"")+
   '<div class="card mut">Research results are history, not a promise. Selling options needs margin and can lose more than shown. Nothing here is personalised advice.</div>'}
 }
+function confirmLive(s,lots,px,tg,sl){if(window._cf===s.symbol+px+lots)return true;window._cf=s.symbol+px+lots;$("#res").innerHTML='<div class="err">REAL ORDER: '+esc(s.side)+' '+lots*s.lot+' x '+esc(s.symbol)+' @ ₹'+esc(px)+' · target '+(tg||"none")+' · stop '+(sl||"none")+'. Tap the red/green button again to confirm.</div>';return false}
+async function bUpd(id){const d=await api("/api/live/bracket",{bracket_id:id,target:$("#bt"+id).value===""?null:parseFloat($("#bt"+id).value),stop:$("#bs"+id).value===""?null:parseFloat($("#bs"+id).value)});alert2(d.error||"Target / stop updated")}
+async function bCan(oid){const d=await api("/api/live/cancel",{order_id:oid});alert2(d.error||"Cancel sent");render()}
+function alert2(t){const x=document.createElement("div");x.className="ok";x.style.cssText="position:fixed;left:16px;right:16px;bottom:20px;z-index:20";x.textContent=t;document.body.appendChild(x);setTimeout(()=>x.remove(),2500)}
 async function delJ(id){await api("/api/journal/delete",{id});render()}
-async function saveLim(){await api("/api/settings",{max_lots:$("#ml").value});load()}
+async function saveLim(){await api("/api/settings",{max_lots:$("#ml").value,max_orders_per_day:($("#mo")||{}).value});load()}
+async function setMode(md){const b={mode:md};if(md==="LIVE"){b.confirm=$("#cf").value.trim();b.pin=$("#pn").value}const d=await api("/api/settings",b);if(d.error){$("#se").innerHTML='<div class="err">'+esc(d.error)+'</div>';return}load()}
 function close(){$("#sheet").hidden=true;$("#dim").hidden=true}$("#dim").onclick=close;
 async function ord(i){const s=window._L[i];let lots=1;const sh=$("#sheet");$("#dim").hidden=false;sh.hidden=false;
  sh.innerHTML='<div class="row"><b>'+esc(s.side)+' · '+esc(s.symbol)+'</b><span class="pill '+esc(s.status)+'">'+esc(s.status)+'</span></div><div class="mut">'+esc(s.name)+'</div>'+
  '<label class="k">Lots (lot = '+s.lot+')</label><div class="step"><button id="mi">−</button><input id="lt" value="1" inputmode="numeric" style="text-align:center"><button id="pl">+</button></div>'+
- '<label class="k" for="px">Limit price</label><input id="px" inputmode="decimal" value="'+(s.price??"")+'"><div class="mut" id="lp">'+(S.upstox.connected?"Live price: tap refresh":"Log in to Upstox to see the live price")+'</div>'+(S.upstox.connected?'<button class="btn ghost" id="rf">Refresh live price</button>':"")+
+ '<label class="k" for="px">Limit price</label><input id="px" inputmode="decimal" value="'+(s.price??"")+'"><div class="g3" style="grid-template-columns:1fr 1fr"><div><label class="k" for="tg">Target</label><input id="tg" inputmode="decimal" value="'+(s.target==null||s.target===0?"":s.target)+'"></div><div><label class="k" for="sl">Stop-loss</label><input id="sl" inputmode="decimal" value="'+(s.stop==null?"":s.stop)+'"></div></div><div class="mut">Leave target or stop empty to skip it. After the entry fills, the server places both and cancels the other when one hits.</div><div class="mut" id="lp">'+(S.upstox.connected?"Live price: tap refresh":"Log in to Upstox to see the live price")+'</div>'+(S.upstox.connected?'<button class="btn ghost" id="rf">Refresh live price</button>':"")+
  '<div class="card" id="sum"></div>'+(s.status!=="FIRES"?'<div class="err">This signal is NOT firing now.</div>':"")+
- '<button class="btn prim" id="cp">Copy order</button><div class="err" style="background:var(--abg);color:var(--a)">This app does NOT send orders. Open the Upstox or Kotak app and place it there. The buttons below only save a note for you.</div>'+
+ (S.relay&&S.settings.mode==="LIVE"?'<button class="btn '+(s.side==="BUY"?"buy":"sell")+'" id="lv">SEND REAL ORDER TO UPSTOX</button>':(S.relay?'<div class="mut">Direct orders are ready. Switch to LIVE in Settings to send real orders.</div>':""))+'<button class="btn prim" id="cp">Copy order</button><div class="err" style="background:var(--abg);color:var(--a)">This app does NOT send orders. Open the Upstox or Kotak app and place it there. The buttons below only save a note for you.</div>'+
  '<div class="row" style="flex-wrap:nowrap"><button class="btn ghost" id="pu">I placed it in Upstox - save note</button><button class="btn ghost" id="pk">I placed it in Kotak - save note</button></div>'+
  '<button class="btn ghost" id="pp">Save as paper trade</button><button class="btn ghost" onclick="close()">Close</button><div id="res"></div>';
- const upd=()=>{lots=Math.max(1,parseInt($("#lt").value)||1);$("#lt").value=lots;const q=lots*s.lot,px=parseFloat($("#px").value)||0;$("#sum").innerHTML='<div class="row"><span>Quantity</span><b>'+q+'</b></div><div class="row"><span>'+(s.side==="BUY"?"You pay":"You receive")+'</span><b>'+rs(q*px)+'</b></div><div class="row"><span>Target / stop</span><b>'+(s.target==null?"expiry":s.target===0?"expire":rs(s.target))+' / '+(s.stop==null?"none":rs(s.stop))+'</b></div>'};
- $("#mi").onclick=()=>{$("#lt").value=Math.max(1,lots-1);upd()};$("#pl").onclick=()=>{$("#lt").value=lots+1;upd()};$("#lt").oninput=upd;$("#px").oninput=upd;upd();
+ const upd=()=>{lots=Math.max(1,parseInt($("#lt").value)||1);$("#lt").value=lots;const q=lots*s.lot,px=parseFloat($("#px").value)||0;$("#sum").innerHTML='<div class="row"><span>Quantity</span><b>'+q+'</b></div><div class="row"><span>'+(s.side==="BUY"?"You pay":"You receive")+'</span><b>'+rs(q*px)+'</b></div><div class="row"><span>Target / stop</span><b>'+($("#tg").value===""?"none":rs($("#tg").value))+' / '+($("#sl").value===""?"none":rs($("#sl").value))+'</b></div>'};
+ $("#mi").onclick=()=>{$("#lt").value=Math.max(1,lots-1);upd()};$("#pl").onclick=()=>{$("#lt").value=lots+1;upd()};$("#lt").oninput=upd;$("#px").oninput=upd;$("#tg").oninput=upd;$("#sl").oninput=upd;upd();
  if($("#rf"))$("#rf").onclick=async()=>{const d=await api("/api/ltp?key="+encodeURIComponent(s.instrument_key));$("#lp").textContent=d.ltp!=null?"Live price: ₹"+d.ltp:(d.error||"Live price unavailable")};
- $("#cp").onclick=async()=>{const t=ordText(s,lots,$("#px").value);try{await navigator.clipboard.writeText(t);$("#res").innerHTML='<div class="ok">Copied: '+esc(t)+'</div>'}catch(e){$("#res").innerHTML='<div class="card" style="user-select:all">'+esc(t)+'</div>'}};
+ $("#cp").onclick=async()=>{const t=ordText(Object.assign({},s,{target:$("#tg").value===""?null:Number($("#tg").value),stop:$("#sl").value===""?null:Number($("#sl").value)}),lots,$("#px").value);try{await navigator.clipboard.writeText(t);$("#res").innerHTML='<div class="ok">Copied: '+esc(t)+'</div>'}catch(e){$("#res").innerHTML='<div class="card" style="user-select:all">'+esc(t)+'</div>'}};
  const rec=async(kind,broker)=>{const d=await api("/api/order",{symbol:s.symbol,side:s.side,lots,lot:s.lot,price:parseFloat($("#px").value),strategy:s.id,target:s.target,stop:s.stop,kind,broker});
   $("#res").innerHTML=d.error?'<div class="err">'+esc(d.error)+'</div>':'<div class="ok">Saved in your journal.</div>';if(d.ok)setTimeout(()=>{close();setTab("orders")},900)};
+ if($("#lv"))$("#lv").onclick=async()=>{const tg=$("#tg").value,sl=$("#sl").value;if(!confirmLive(s,lots,$("#px").value,tg,sl))return;$("#lv").disabled=true;
+  const d=await api("/api/live/order",{instrument_key:s.instrument_key,symbol:s.symbol,side:s.side,lots,lot:s.lot,price:parseFloat($("#px").value),target:tg===""?"":parseFloat(tg),stop:sl===""?"":parseFloat(sl),strategy:s.id});
+  $("#res").innerHTML=d.error?'<div class="err">'+esc(d.error)+'</div>':'<div class="ok">Sent to Upstox. Order '+esc(d.order_id)+'. Target and stop go live after it fills.</div>';if(d.error)$("#lv").disabled=false;else setTimeout(()=>{close();setTab("orders")},1500)};
  $("#pu").onclick=()=>rec("manual","Upstox");$("#pk").onclick=()=>rec("manual","Kotak");$("#pp").onclick=()=>rec("paper")}
 async function track(id,br){const sh=$("#sheet");$("#dim").hidden=false;sh.hidden=false;sh.innerHTML='<b>Tracking '+esc(id)+'</b><div class="mut">Loading…</div>';
  const d=await api((br==="kotak"?"/api/kotak/history?id=":"/api/order/history?id=")+encodeURIComponent(id));
