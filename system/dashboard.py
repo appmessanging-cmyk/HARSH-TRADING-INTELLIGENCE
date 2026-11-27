@@ -162,7 +162,8 @@ def render(rep):
     # ---------------- RULEBOOK
     RB = (rep.get("rulebook") or {}).get("value")
     if RB:
-        rb = ['<section class="view" id="v-rulebook">']
+        import tabs_simple
+        rb = ['<section class="view" id="v-rulebook">' + tabs_simple.rulebook_html(rep) + '<details class="panel"><summary>Full rule details (all fields, stock rules S1-S25)</summary>']
         act = [r for r in RB["rules"] if r["active"]]
         rb.append(f'<div class="banner"><b>Active today: {len(act)}</b><span>{esc(", ".join(r["id"] + " " + r["name"] for r in act) or "none")}</span><span class="note">{esc(RB["note"])}</span></div>')
         def ctab(c):
@@ -181,7 +182,7 @@ def render(rep):
                                 f"<td class='l' style='white-space:normal;min-width:220px'><b>{esc(r['probability'])}</b></td><td class='l' style='white-space:normal;min-width:150px'>{esc(r['target'])}</td><td class='l' style='white-space:normal;min-width:200px'>{esc(r['stop'])}</td>"
                                 f"<td class='l' style='white-space:normal;min-width:140px'>{esc(r['hold'])}</td><td class='l' style='white-space:normal;min-width:140px'>{esc(r['max_profit'])}</td><td class='l' style='white-space:normal;min-width:160px'>{esc(r['max_loss'])}</td></tr>" for r in rs)
                       + "</tbody></table></div></div>")
-        rb.append("</section>"); out += rb
+        rb.append("</details></section>"); out += rb
     # ---------------- OVERVIEW
     o = ['<section class="view" id="v-overview">']
     mstat = lab("DATA STALE") + f" {esc(session)}" if stale else lab("VALIDATED", "live data") + " Market open — live quotes"
@@ -257,7 +258,8 @@ def render(rep):
     out += o
 
     # ---------------- OPTIONS SCANNER
-    p = ['<section class="view" id="v-options">']
+    import tabs_simple
+    p = ['<section class="view" id="v-options">' + tabs_simple.options_html(rep) + '<details class="panel"><summary>Full option chain and strategy comparison</summary>']
     p.append('<div class="panel"><h2>Options scanner</h2><div class="controls"><label for="o-und">Index</label><select id="o-und">' + "".join(f'<option value="{u}">{u}</option>' for u in U) + '</select><label for="o-exp">Expiry</label><select id="o-exp"></select></div>')
     for u in U:
         for ex, info in M2[u]["expiries"]["value"].items():
@@ -287,7 +289,7 @@ def render(rep):
     for u in U:
         for g in C[u]["grid"]:
             comp.append(f"<tr><td class='l'>{esc(u)}</td><td class='l'>{esc(g['structure'])}</td><td>{esc(g['expiry'])}</td><td>{num(g['net_premium_pts'])}</td><td>{esc(g['entry_range_pts'])}</td><td>{num(g['max_loss_pts']) if isinstance(g['max_loss_pts'], float) else esc(g['max_loss_pts'])}</td><td>{num(g['max_profit_pts']) if isinstance(g['max_profit_pts'], float) else esc(g['max_profit_pts'])}</td><td>{esc(g['breakevens'])}</td><td>{num(g['costs_pts_realistic'])}</td><td>{num(g['worst5pct_pnl_pts'], 1)}</td><td class='l'>{ev_label(g['evidence_status'])}</td></tr>")
-    p.append('<div class="panel"><h2>Strategy comparison</h2><p class="note">Every structure priced from the current chain. Model EV and POP are hidden here on purpose: they failed calibration (H-03) and must not drive choices.</p><div class="tbl"><table><thead><tr><th class="l">Index</th><th class="l">Structure</th><th>Expiry</th><th>Net premium</th><th>Entry range</th><th>Max loss</th><th>Max profit</th><th>Break-even</th><th>Costs</th><th>Worst 5%</th><th class="l">Status</th></tr></thead><tbody>' + "".join(comp) + "</tbody></table></div></div></section>")
+    p.append('<div class="panel"><h2>Strategy comparison</h2><p class="note">Every structure priced from the current chain. Model EV and POP are hidden here on purpose: they failed calibration (H-03) and must not drive choices.</p><div class="tbl"><table><thead><tr><th class="l">Index</th><th class="l">Structure</th><th>Expiry</th><th>Net premium</th><th>Entry range</th><th>Max loss</th><th>Max profit</th><th>Break-even</th><th>Costs</th><th>Worst 5%</th><th class="l">Status</th></tr></thead><tbody>' + "".join(comp) + "</tbody></table></div></div></details></section>")
     out += p
 
     # ---------------- FUTURES
@@ -325,7 +327,7 @@ def render(rep):
     fc.append("</div></details></section>"); out += fc
 
     # ---------------- RISK
-    rk = ['<section class="view" id="v-risk"><div class="grid2">']
+    rk = ['<section class="view" id="v-risk">' + tabs_simple.risk_html(rep) + '<details class="panel"><summary>Full risk details</summary><div class="grid2">']
     for u in U:
         m1 = M1[u]; x = RX.get(u, {}); r4 = M4["per_underlying"][u]
         warns = [("Volatility", f"{m1['volatility']['value']['regime']} — forecast {m1['volatility']['value']['forecast_annual_pct'][20]}% vs realised {m1['volatility']['value']['realised_20d_pct']}%", m1["volatility"]["value"]["regime"] in ("high", "extreme")),
@@ -340,11 +342,11 @@ def render(rep):
                   + f'<h3>Position sizing</h3><p>Futures: {r4["futures_stop_and_size"]["value"]["suggested_lots_if_long"]} lot(s) at a stop of {num(r4["futures_stop_and_size"]["value"]["stop_distance_pts"], 0)} pts (risk budget ₹{M4["limits"]["risk_per_trade_rs"]:,}). Options: max loss budget ₹{M4["limits"]["max_loss_per_options_trade_rs"]:,} per trade.</p></article>')
     ps = M4["portfolio"]
     rk.append(f'<article class="panel"><h2>Portfolio exposure (paper)</h2><dl class="kv"><dt>Open positions</dt><dd>{ps["open_positions"]}</dd><dt>Capital at risk</dt><dd>₹{num(ps["capital_at_risk_rs"], 0)} of ₹{num(common.CFG["capital_rs"], 0)}</dd><dt>Budget left</dt><dd>₹{num(M4["limits"]["capital_at_risk_budget_left_rs"], 0)}</dd><dt>Realised paper P&amp;L</dt><dd>₹{num(ps["realised_pnl_rs"], 0)}</dd><dt>Paper drawdown</dt><dd>{num(ps["drawdown_pct"])}% · {esc(M4["limits"]["rule"])}</dd></dl></article>')
-    rk.append("</div></section>"); out += rk
+    rk.append("</div></details></section>"); out += rk
 
     # ---------------- RESEARCH & VALIDATION
     h5, h6, i1, val, s7, p6 = _j("results_h05_card_calibration.json"), _j("results_h06_opportunity_score.json"), _j("results_i1_vol_challengers.json"), _j("results_validation.json"), _j("results_s7_realistic.json"), _j("results_p6_regimes.json")
-    rs = ['<section class="view" id="v-research">']
+    rs = ['<section class="view" id="v-research">' + tabs_simple.research_html(rep) + '<details class="panel"><summary>Full research and validation details</summary>']
     status_rows = [("Volatility forecast (C2)", "VALIDATED", "53 unseen instruments: better on 90.6%, error −1.22 vol pts", "63 + 53 instruments"),
                    ("Big-move probability", "EXPERIMENTAL", "ranks well (AUC 0.573 sealed) but raw values overstate; shown as observed rate", "76k rows sealed"),
                    ("Downside (tail) probability", "EXPERIMENTAL", "calibrated on consumed holdout for NIFTY/pooled, not BANKNIFTY", "36k rows"),
@@ -390,7 +392,7 @@ def render(rep):
            "The pipeline must be run every trading day for the forward record to build; missed days cannot be filled later."]
     dqrows = "".join(f"<tr><td class='l'>{esc(r['component'])}</td><td class='l'>{lab('VALIDATED', 'pass') if r['status'] == 'PASS' else lab('DATA STALE') if r['status'] == 'WARN' else lab('INSUFFICIENT DATA') if r['status'] == 'FAIL' else esc(r['status'])}</td><td class='l' style='white-space:normal'>{esc(r['detail'])}</td><td class='l' style='white-space:normal'>{esc(r['requirement'] or '')}</td></tr>" for r in DQ.get("checks", []))
     rs.append(f'<div class="grid2"><div class="panel"><h2>Known limitations</h2><ul class="plain">' + "".join(f"<li>{esc(x)}</li>" for x in lim) + '</ul></div>'
-              f'<div class="panel"><h2>Data quality</h2><div class="tbl"><table><thead><tr><th class="l">Input</th><th class="l">Status</th><th class="l">Detail</th><th class="l">Needed</th></tr></thead><tbody>{dqrows}</tbody></table></div></div></div></section>')
+              f'<div class="panel"><h2>Data quality</h2><div class="tbl"><table><thead><tr><th class="l">Input</th><th class="l">Status</th><th class="l">Detail</th><th class="l">Needed</th></tr></thead><tbody>{dqrows}</tbody></table></div></div></div></details></section>')
     out += rs
     out.append('<p class="note">Labels: VALIDATED = passed an untouched test · EXPERIMENTAL = promising, paper only · INSUFFICIENT DATA = not enough evidence · BLOCKED = failed testing · NO TRADE = stay out · DATA STALE = not live · RISK WARNING = elevated risk. Full archive: research/archive/.</p></div>')
     out.append("""<script>
