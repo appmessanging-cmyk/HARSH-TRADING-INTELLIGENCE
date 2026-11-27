@@ -1,9 +1,6 @@
-data/
 __pycache__/
-*.pkl
-system/cache/
-system/output/*/decision.json
-secrets/
+secrets/*
+!secrets/README.txt
 dist/
 backups/
 .venv/
