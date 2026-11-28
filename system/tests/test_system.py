@@ -188,3 +188,13 @@ def test_round4_risk_verdicts_and_open_loss():
 def test_phone_orders_gated_to_firing_strategies():
     w = open(common.ROOT + "phone_app/worker.js").read()
     assert 'ok.status !== "FIRES"' in w and 'on=a.status==="FIRES"' in w and 'if(s.status!=="FIRES"){alert2' in w
+
+def test_star_rating_rule_and_order():
+    import json
+    d = json.load(open(common.ROOT + "research/results/results_h42_stars.json")); S = d["strategies"]
+    assert len(S) == 29 and sum(d["counts"].values()) == 29
+    for k, m in S.items():
+        w, rr, pf = m["win"], (m["rr"] if m["rr"] is not None else 1e9), (m["pf"] if m["pf"] is not None else 1e9)
+        exp = 5 if (w >= 90 and rr >= 20 and pf >= 5) else 4 if (w >= 80 and rr >= 20 and pf >= 5) else 3 if (w >= 85 and rr >= 3 and pf >= 3) else 2 if ((w >= 80 and rr >= 3 and pf >= 3) or (rr >= 1.5 and pf >= 2)) else 1
+        assert m["stars"] == exp, k
+    ranks = sorted(S.values(), key=lambda m: m["rank"]); assert all(a["stars"] >= b["stars"] for a, b in zip(ranks, ranks[1:]))

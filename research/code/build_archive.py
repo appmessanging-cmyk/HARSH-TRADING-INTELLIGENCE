@@ -291,6 +291,9 @@ add("H40-round4", "External audit round 4 (2026-11-28)", "SELL-80 #1-#3: raw-fil
 add("H41-independent", "Final independent audit (2026-11-28)", "Re-derive SELL-80 #1-#3 with different code (index calendar/close), hand-check crash arithmetic, check long-dated option coverage", "Numbers reproduce", "NIFTY weekly puts", "weekly", "2019-2026", "225 / 77 / 77 trades", "independent code path",
     "#1 225 trades 93.3% worst -96 (match); average Rs 707 vs 743 (-5%, spot source). #2/#3 77 vs 76 trades. Crash hand-check -Rs 1,67,362 (match). Option file holds contracts only up to ~70 days: BUY-80 / 3-year calls cannot be priced from real data (wording corrected).", "", "", "n/a", "Wording fixed", "No", "VERIFIED with stated differences", "results_h41_independent.json", "negative")
 
+add("H42-stars", "User request (2026-11-28)", "Star rating of all 29 strategies from historical tests only (user's rule)", "Rank strategies 5-1 star", "all deployed strategies", "various", "2006-2026", "29 strategies", "history only; win = weaker test period",
+    "5 star 3 (SELL-80 #2, #5, I1) | 4 star 1 (SELL-80 #3) | 3 star 9 | 2 star 9 | 1 star 7. Inside a star: higher profit/loss first. Rating is history only; audit risk labels unchanged.", "History only; SELL-80 #5/#6 BankNifty weeklies no longer listed", "29", "n/a", "Stars on every card, best first, star filters", "No", "IMPLEMENTED (display)", "results_h42_stars.json", "positive")
+
 # ---------------- PART 2 categories (A strong / B promising / C failed / D insufficient)
 CAT = {
  "A04": ("B", "F1 trend state: C5 sealed full-period pass but 2021-26 fail (inconclusive); use only inside risk overlay"),

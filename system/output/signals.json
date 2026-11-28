@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-28 12:16 IST",
- "version": "SYS-4.1",
+ "generated_at": "2026-11-28 15:56 IST",
+ "version": "SYS-4.2",
  "nifty": 25607.2,
  "banknifty": 63040.9,
  "vix": 16.55,
@@ -187,6 +187,15 @@
     "max_profit": "+40% of premium per trade (2x the risk)",
     "max_loss": "-20% of premium (a gap can be worse)",
     "rr": "risk 1 : reward 2 (-20% / +40% of premium)"
+   },
+   "rating": {
+    "stars": 1,
+    "rank": 25,
+    "trades": 165,
+    "win": 45.5,
+    "rr": 2.0,
+    "pf": 1.67,
+    "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
    }
   },
   {
@@ -216,6 +225,15 @@
     "max_profit": "+20% of premium received",
     "max_loss": "-60% of premium (a big gap down can be worse - unlimited-risk position)",
     "rr": "risk 3 : reward 1 (+60% / -20% of premium) - high win rate pays for it"
+   },
+   "rating": {
+    "stars": 1,
+    "rank": 24,
+    "trades": 233,
+    "win": 83.8,
+    "rr": 0.33,
+    "pf": 1.88,
+    "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
    }
   },
   {
@@ -245,6 +263,15 @@
     "max_profit": "+20% of premium received",
     "max_loss": "-60% of premium (a big gap can be worse)",
     "rr": "risk 3 : reward 1 (+60% / -20% of premium) - high win rate pays for it"
+   },
+   "rating": {
+    "stars": 1,
+    "rank": 26,
+    "trades": 266,
+    "win": 80.0,
+    "rr": 0.34,
+    "pf": 1.38,
+    "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
    }
   },
   {
@@ -273,6 +300,15 @@
     "hold": "hold ~215 days = until expiry",
     "max_profit": "unlimited (history best +312% in 2009; average +87%)",
     "max_loss": "the full premium (\u224824% of index value per unit)"
+   },
+   "rating": {
+    "stars": 5,
+    "rank": 2,
+    "trades": 8,
+    "win": 100.0,
+    "rr": null,
+    "pf": null,
+    "basis": "8 crash episodes 2009-2022, model prices"
    }
   },
   {
@@ -302,6 +338,15 @@
     "hold": "~1,250 days, until expiry",
     "max_profit": "unlimited (history average +82%)",
     "max_loss": "full premium (\u224835% of index value); worst history -83% (bought at the 2007 top)"
+   },
+   "rating": {
+    "stars": 2,
+    "rank": 22,
+    "trades": 867,
+    "win": 84.1,
+    "rr": 2.49,
+    "pf": 13.18,
+    "basis": "weaker of before-2016 / 2016-on all three; model prices (long-dated options not in NSE data)"
    }
   },
   {
@@ -331,6 +376,15 @@
     "hold": "~1,000 days, until expiry",
     "max_profit": "unlimited (average +90%)",
     "max_loss": "full premium; worst history -60%"
+   },
+   "rating": {
+    "stars": 2,
+    "rank": 21,
+    "trades": 235,
+    "win": 83.3,
+    "rr": 3.08,
+    "pf": 15.42,
+    "basis": "weaker of before-2016 / 2016-on all three; model prices (long-dated options not in NSE data)"
    }
   },
   {
@@ -360,6 +414,15 @@
     "hold": "~90 days, until expiry",
     "max_profit": "unlimited (average +78%)",
     "max_loss": "full premium; worst -44%"
+   },
+   "rating": {
+    "stars": 3,
+    "rank": 13,
+    "trades": 8,
+    "win": 87.5,
+    "rr": 3.56,
+    "pf": 24.92,
+    "basis": "8 episodes 2000-2022, model prices; the single loss is the worst episode"
    }
   },
   {
@@ -389,6 +452,15 @@
     "hold": "~1,250 days, until expiry",
     "max_profit": "unlimited (average win +100%)",
     "max_loss": "full premium; average loss -7.6%, worst -14%"
+   },
+   "rating": {
+    "stars": 3,
+    "rank": 7,
+    "trades": 110,
+    "win": 94.1,
+    "rr": 13.28,
+    "pf": 278.83,
+    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
    }
   },
   {
@@ -418,6 +490,15 @@
     "hold": "~1,250 days, until expiry",
     "max_profit": "unlimited (average win +162%)",
     "max_loss": "full premium; average loss -8.7%, worst -16.7%"
+   },
+   "rating": {
+    "stars": 3,
+    "rank": 6,
+    "trades": 129,
+    "win": 92.3,
+    "rr": 18.54,
+    "pf": 280.37,
+    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
    }
   },
   {
@@ -444,6 +525,15 @@
     "hold": "until expiry (7 sessions)",
     "max_profit": "the premium received (avg ~29 pts = ~\u20b91,900 per lot)",
     "max_loss": "UNLIMITED in theory; history worst -1,738 pts (\u2248 -\u20b91.1 lakh per lot, March 2020) = 60x the"
+   },
+   "rating": {
+    "stars": 1,
+    "rank": 27,
+    "trades": 408,
+    "win": 92.2,
+    "rr": 0.09,
+    "pf": 1.34,
+    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    }
   },
   {
@@ -475,6 +565,15 @@
     "hold": "until expiry (10 sessions)",
     "max_profit": "premium (avg ~0.33% of the share value per lot)",
     "max_loss": "large: worst case -30% of the share value (a crash of that stock). Stock options settle by"
+   },
+   "rating": {
+    "stars": 1,
+    "rank": 23,
+    "trades": 2337,
+    "win": 94.8,
+    "rr": 0.11,
+    "pf": 2.41,
+    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    }
   },
   {
@@ -503,6 +602,15 @@
     "hold": "max 20 sessions",
     "max_profit": "+20% of premium",
     "max_loss": "-70% of premium (or more on a gap)"
+   },
+   "rating": {
+    "stars": 1,
+    "rank": 29,
+    "trades": 431,
+    "win": 76.6,
+    "rr": 0.29,
+    "pf": 0.94,
+    "basis": "rule statistics (target +20% before stop -70%, 431 trades 2016-24, real NSE prices); trade file not in this repo"
    }
   },
   {
@@ -531,6 +639,15 @@
     "hold": "to monthly expiry (~20 sessions)",
     "max_profit": "unlimited",
     "max_loss": "full premium (~\u20b980k per lot today)"
+   },
+   "rating": {
+    "stars": 1,
+    "rank": 28,
+    "trades": 127,
+    "win": 42.6,
+    "rr": 1.54,
+    "pf": 1.14,
+    "basis": "weaker of 2016-20 / 2021-26, real NSE prices, Rs 200 cost"
    }
   },
   {
@@ -567,6 +684,15 @@
     "worst_final": "-\u20b996/lot",
     "worst_open": "\u2212\u20b990,408/lot while open (entered 2024-06-03)",
     "crash": "\u2212\u20b9198,588/lot in a worst-case crash"
+   },
+   "rating": {
+    "stars": 3,
+    "rank": 9,
+    "trades": 225,
+    "win": 91.7,
+    "rr": 17.17,
+    "pf": 190.74,
+    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    }
   },
   {
@@ -602,6 +728,15 @@
     "worst_final": "+\u20b95/lot",
     "worst_open": "\u2212\u20b990,408/lot while open (entered 2024-06-03)",
     "crash": "\u2212\u20b9198,588/lot in a worst-case crash"
+   },
+   "rating": {
+    "stars": 5,
+    "rank": 1,
+    "trades": 76,
+    "win": 100.0,
+    "rr": null,
+    "pf": null,
+    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    }
   },
   {
@@ -638,6 +773,15 @@
     "worst_final": "-\u20b957/lot",
     "worst_open": "\u2212\u20b979,277/lot while open (entered 2024-06-03)",
     "crash": "\u2212\u20b9181,943/lot in a worst-case crash"
+   },
+   "rating": {
+    "stars": 4,
+    "rank": 4,
+    "trades": 76,
+    "win": 83.3,
+    "rr": 25.49,
+    "pf": 127.45,
+    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    }
   },
   {
@@ -671,6 +815,15 @@
     "worst_final": "-\u20b9148/lot",
     "worst_open": "",
     "crash": "\u2212\u20b9298,557/lot in a worst-case crash"
+   },
+   "rating": {
+    "stars": 3,
+    "rank": 10,
+    "trades": 130,
+    "win": 91.7,
+    "rr": 4.0,
+    "pf": 44.04,
+    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    }
   },
   {
@@ -697,6 +850,15 @@
     "worst_final": "-2.6 pts",
     "worst_open": "",
     "crash": ""
+   },
+   "rating": {
+    "stars": 5,
+    "rank": 3,
+    "trades": 130,
+    "win": 94.3,
+    "rr": 26.74,
+    "pf": 510.87,
+    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    }
   },
   {
@@ -723,6 +885,15 @@
     "worst_final": "-1.2 pts",
     "worst_open": "",
     "crash": ""
+   },
+   "rating": {
+    "stars": 3,
+    "rank": 8,
+    "trades": 89,
+    "win": 94.3,
+    "rr": 13.07,
+    "pf": 215.6,
+    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    }
   },
   {
@@ -749,6 +920,15 @@
     "worst_final": "-6.1 pts",
     "worst_open": "",
     "crash": ""
+   },
+   "rating": {
+    "stars": 2,
+    "rank": 17,
+    "trades": 83,
+    "win": 84.4,
+    "rr": 4.92,
+    "pf": 26.56,
+    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    }
   },
   {
@@ -775,6 +955,15 @@
     "worst_final": "-5.6 pts",
     "worst_open": "",
     "crash": ""
+   },
+   "rating": {
+    "stars": 2,
+    "rank": 20,
+    "trades": 140,
+    "win": 80.6,
+    "rr": 4.68,
+    "pf": 19.4,
+    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    }
   },
   {
@@ -809,6 +998,15 @@
     "worst_final": "-0.02% of share value",
     "worst_open": "",
     "crash": ""
+   },
+   "rating": {
+    "stars": 3,
+    "rank": 5,
+    "trades": 353,
+    "win": 86.7,
+    "rr": 15.84,
+    "pf": 284.18,
+    "basis": "weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes"
    }
   },
   {
@@ -843,6 +1041,15 @@
     "worst_final": "-0.13% of share value",
     "worst_open": "",
     "crash": ""
+   },
+   "rating": {
+    "stars": 2,
+    "rank": 14,
+    "trades": 391,
+    "win": 84.3,
+    "rr": 3.99,
+    "pf": 159.1,
+    "basis": "weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes"
    }
   },
   {
@@ -877,6 +1084,15 @@
     "worst_final": "-0.53% of share value",
     "worst_open": "",
     "crash": ""
+   },
+   "rating": {
+    "stars": 2,
+    "rank": 15,
+    "trades": 339,
+    "win": 81.8,
+    "rr": 3.16,
+    "pf": 42.8,
+    "basis": "weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes"
    }
   },
   {
@@ -907,6 +1123,15 @@
     "rr": "avg win +76% : avg loss -15% (5 : 1)",
     "max_loss": "the full premium paid",
     "worst_final": "-40%"
+   },
+   "rating": {
+    "stars": 3,
+    "rank": 11,
+    "trades": 110,
+    "win": 85.9,
+    "rr": 5.04,
+    "pf": 31.93,
+    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
    }
   },
   {
@@ -937,6 +1162,15 @@
     "rr": "avg win +71% : avg loss -14% (5 : 1)",
     "max_loss": "the full premium paid",
     "worst_final": "-41%"
+   },
+   "rating": {
+    "stars": 2,
+    "rank": 16,
+    "trades": 110,
+    "win": 83.5,
+    "rr": 5.09,
+    "pf": 29.92,
+    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
    }
   },
   {
@@ -967,6 +1201,15 @@
     "rr": "avg win +99% : avg loss -30% (3.4 : 1)",
     "max_loss": "the full premium paid",
     "worst_final": "-100%"
+   },
+   "rating": {
+    "stars": 2,
+    "rank": 19,
+    "trades": 110,
+    "win": 84.0,
+    "rr": 3.36,
+    "pf": 23.02,
+    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
    }
   },
   {
@@ -997,6 +1240,15 @@
     "rr": "avg win +119% : avg loss -32% (3.7 : 1)",
     "max_loss": "the full premium paid",
     "worst_final": "-89%"
+   },
+   "rating": {
+    "stars": 3,
+    "rank": 12,
+    "trades": 111,
+    "win": 85.9,
+    "rr": 3.73,
+    "pf": 28.11,
+    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
    }
   },
   {
@@ -1027,6 +1279,15 @@
     "rr": "avg win +86% : avg loss -19% (4.5 : 1)",
     "max_loss": "the full premium paid",
     "worst_final": "-47%"
+   },
+   "rating": {
+    "stars": 2,
+    "rank": 18,
+    "trades": 114,
+    "win": 84.0,
+    "rr": 4.48,
+    "pf": 25.58,
+    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
    }
   }
  ]

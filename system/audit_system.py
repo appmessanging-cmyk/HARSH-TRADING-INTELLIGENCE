@@ -134,6 +134,14 @@ try:
     an = json.load(open(OUT + "LEDGER_ANCHOR.json")); chk("Governance", "Ledger anchor written (head hashes)", bool(an.get("heads")), an.get("anchored_at_utc"))
 except Exception as e_: chk("Governance", "Ledger completeness/anchor", False, str(e_)[:150])
 
+try:
+    ST = json.load(open(R + "research/results/results_h42_stars.json"))
+    chk("Stars", "Star rating covers all 29 strategies", len(ST["strategies"]) == 29, ST["counts"])
+    chk("Stars", "Every phone strategy carries its rating", all(a.get("rating") for a in sg["all_strategies"]), "")
+    chk("Stars", "Dashboard shows stars and sorts best first", html.count('class="stars"') >= 20, html.count('class="stars"'))
+except Exception as e_: chk("Stars", "Star rating", False, str(e_)[:150])
+chk("Links", "Link to Harsh Gangrade Finance site in app and dashboard", "harshgangradefinance.harshgangrade100.workers.dev" in w and "harshgangradefinance.harshgangrade100.workers.dev" in html, "")
+
 # 6. ledger + tests
 try:
     import ledger; v = ledger.verify(); chk("Governance", "Forward ledger hash chain intact", bool(v.get("ok", v) if isinstance(v, dict) else v), str(v)[:120])

@@ -1,0 +1,274 @@
+{
+ "rule": "5: win>=90, R:R>=20, profit/loss>=5 | 4: win>=80, R:R>=20, P/L>=5 | 3: win>=85, R:R>=3, P/L>=3 | 2: (win>=80, R:R>=3, P/L>=3) or (R:R>=1.5, P/L>=2) | 1: rest. Win = weaker test period. Inside a star: higher profit/loss first.",
+ "created": "2026-11-28 10:18:51.854703+00:00",
+ "counts": {
+  "5": 3,
+  "4": 1,
+  "3": 9,
+  "2": 9,
+  "1": 7
+ },
+ "strategies": {
+  "SELL-80 #2": {
+   "stars": 5,
+   "rank": 1,
+   "trades": 76,
+   "win": 100.0,
+   "rr": null,
+   "pf": null,
+   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
+  },
+  "I1": {
+   "stars": 5,
+   "rank": 2,
+   "trades": 8,
+   "win": 100.0,
+   "rr": null,
+   "pf": null,
+   "basis": "8 crash episodes 2009-2022, model prices"
+  },
+  "SELL-80 #5": {
+   "stars": 5,
+   "rank": 3,
+   "trades": 130,
+   "win": 94.3,
+   "rr": 26.74,
+   "pf": 510.87,
+   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
+  },
+  "SELL-80 #3": {
+   "stars": 4,
+   "rank": 4,
+   "trades": 76,
+   "win": 83.3,
+   "rr": 25.49,
+   "pf": 127.45,
+   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
+  },
+  "SELL-80 #9": {
+   "stars": 3,
+   "rank": 5,
+   "trades": 353,
+   "win": 86.7,
+   "rr": 15.84,
+   "pf": 284.18,
+   "basis": "weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes"
+  },
+  "I13": {
+   "stars": 3,
+   "rank": 6,
+   "trades": 129,
+   "win": 92.3,
+   "rr": 18.54,
+   "pf": 280.37,
+   "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+  },
+  "I12": {
+   "stars": 3,
+   "rank": 7,
+   "trades": 110,
+   "win": 94.1,
+   "rr": 13.28,
+   "pf": 278.83,
+   "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+  },
+  "SELL-80 #6": {
+   "stars": 3,
+   "rank": 8,
+   "trades": 89,
+   "win": 94.3,
+   "rr": 13.07,
+   "pf": 215.6,
+   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
+  },
+  "SELL-80 #1": {
+   "stars": 3,
+   "rank": 9,
+   "trades": 225,
+   "win": 91.7,
+   "rr": 17.17,
+   "pf": 190.74,
+   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
+  },
+  "SELL-80 #4": {
+   "stars": 3,
+   "rank": 10,
+   "trades": 130,
+   "win": 91.7,
+   "rr": 4.0,
+   "pf": 44.04,
+   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
+  },
+  "BUY-80 #1": {
+   "stars": 3,
+   "rank": 11,
+   "trades": 110,
+   "win": 85.9,
+   "rr": 5.04,
+   "pf": 31.93,
+   "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+  },
+  "BUY-80 #4": {
+   "stars": 3,
+   "rank": 12,
+   "trades": 111,
+   "win": 85.9,
+   "rr": 3.73,
+   "pf": 28.11,
+   "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+  },
+  "I4": {
+   "stars": 3,
+   "rank": 13,
+   "trades": 8,
+   "win": 87.5,
+   "rr": 3.56,
+   "pf": 24.92,
+   "basis": "8 episodes 2000-2022, model prices; the single loss is the worst episode"
+  },
+  "SELL-80 #10": {
+   "stars": 2,
+   "rank": 14,
+   "trades": 391,
+   "win": 84.3,
+   "rr": 3.99,
+   "pf": 159.1,
+   "basis": "weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes"
+  },
+  "SELL-80 #11": {
+   "stars": 2,
+   "rank": 15,
+   "trades": 339,
+   "win": 81.8,
+   "rr": 3.16,
+   "pf": 42.8,
+   "basis": "weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes"
+  },
+  "BUY-80 #2": {
+   "stars": 2,
+   "rank": 16,
+   "trades": 110,
+   "win": 83.5,
+   "rr": 5.09,
+   "pf": 29.92,
+   "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+  },
+  "SELL-80 #7": {
+   "stars": 2,
+   "rank": 17,
+   "trades": 83,
+   "win": 84.4,
+   "rr": 4.92,
+   "pf": 26.56,
+   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
+  },
+  "BUY-80 #5": {
+   "stars": 2,
+   "rank": 18,
+   "trades": 114,
+   "win": 84.0,
+   "rr": 4.48,
+   "pf": 25.58,
+   "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+  },
+  "BUY-80 #3": {
+   "stars": 2,
+   "rank": 19,
+   "trades": 110,
+   "win": 84.0,
+   "rr": 3.36,
+   "pf": 23.02,
+   "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+  },
+  "SELL-80 #8": {
+   "stars": 2,
+   "rank": 20,
+   "trades": 140,
+   "win": 80.6,
+   "rr": 4.68,
+   "pf": 19.4,
+   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
+  },
+  "I3": {
+   "stars": 2,
+   "rank": 21,
+   "trades": 235,
+   "win": 83.3,
+   "rr": 3.08,
+   "pf": 15.42,
+   "basis": "weaker of before-2016 / 2016-on all three; model prices (long-dated options not in NSE data)"
+  },
+  "I2": {
+   "stars": 2,
+   "rank": 22,
+   "trades": 867,
+   "win": 84.1,
+   "rr": 2.49,
+   "pf": 13.18,
+   "basis": "weaker of before-2016 / 2016-on all three; model prices (long-dated options not in NSE data)"
+  },
+  "I11": {
+   "stars": 1,
+   "rank": 23,
+   "trades": 2337,
+   "win": 94.8,
+   "rr": 0.11,
+   "pf": 2.41,
+   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
+  },
+  "I8": {
+   "stars": 1,
+   "rank": 24,
+   "trades": 233,
+   "win": 83.8,
+   "rr": 0.33,
+   "pf": 1.88,
+   "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
+  },
+  "I7": {
+   "stars": 1,
+   "rank": 25,
+   "trades": 165,
+   "win": 45.5,
+   "rr": 2.0,
+   "pf": 1.67,
+   "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
+  },
+  "I9": {
+   "stars": 1,
+   "rank": 26,
+   "trades": 266,
+   "win": 80.0,
+   "rr": 0.34,
+   "pf": 1.38,
+   "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
+  },
+  "I10": {
+   "stars": 1,
+   "rank": 27,
+   "trades": 408,
+   "win": 92.2,
+   "rr": 0.09,
+   "pf": 1.34,
+   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
+  },
+  "I6": {
+   "stars": 1,
+   "rank": 28,
+   "trades": 127,
+   "win": 42.6,
+   "rr": 1.54,
+   "pf": 1.14,
+   "basis": "weaker of 2016-20 / 2021-26, real NSE prices, Rs 200 cost"
+  },
+  "I5": {
+   "stars": 1,
+   "rank": 29,
+   "trades": 431,
+   "win": 76.6,
+   "rr": 0.29,
+   "pf": 0.94,
+   "basis": "rule statistics (target +20% before stop -70%, 431 trades 2016-24, real NSE prices); trade file not in this repo"
+  }
+ }
+}

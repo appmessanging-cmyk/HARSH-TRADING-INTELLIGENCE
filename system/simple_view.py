@@ -57,6 +57,7 @@ CSS = """
 .td .why{font-size:.86rem;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
 .td .bar{height:6px;background:var(--bg2);border-radius:6px;overflow:hidden}.td .bar i{display:block;height:100%;background:var(--a)}
 .td .foot{color:var(--mut);font-size:.8rem}
+.td .stars{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.td .st{color:#F5B544;font-size:1.05rem;letter-spacing:1px}.td .st0{color:var(--line)}.td .stx{font-size:.8rem;color:var(--mut)}
 .td .empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:18px;color:var(--mut)}
 </style>"""
 def _details(r, sell):
@@ -93,6 +94,22 @@ def _open_loss(rid):
     if not b: return ""
     return (f'<div style="grid-column:1/-1;background:var(--r-bg);border-radius:10px;padding:8px 10px"><div class="k">Worst loss while the trade was open</div>'
             f'<div class="v neg">−₹{-b["worst_intraday_loss_rs"]:,} / lot <small>(day low; −₹{-b["worst_real_mark_to_market_loss_rs"]:,} at close) · entered {b["worst_trade_entry"]}, election-result day crash next morning · ended as a win only because it recovered by expiry</small></div></div>')
+
+_STARS = None
+def _stars():
+    global _STARS
+    if _STARS is None:
+        try: _STARS = _json.load(open(common.ROOT + "research/results/results_h42_stars.json"))["strategies"]
+        except Exception: _STARS = {}
+    return _STARS
+def _rank(i): return (_stars().get(i) or {}).get("rank", 999)
+def star_html(i):
+    """User's rating (history only): stars + win (weaker period) / R:R / profit-to-loss."""
+    m = _stars().get(i)
+    if not m: return ""
+    rr = "no loss" if m["rr"] is None else f'1:{m["rr"]:.1f}'; pf = "no loss" if m["pf"] is None else f'{m["pf"]:.0f}×' if m["pf"] >= 10 else f'{m["pf"]:.1f}×'
+    return (f'<div class="stars" title="Rating from history: {e(m["basis"])}"><span class="st">{"★" * m["stars"]}<span class="st0">{"★" * (5 - m["stars"])}</span></span>'
+            f'<span class="stx">win {m["win"]:.0f}% · R:R {rr} · profit {pf} loss</span></div>')
 
 def truth_box(key):
     """Full-truth panel (SYS-4.0 audit): status, what can go wrong, what was never tested. Always visible."""
@@ -154,14 +171,14 @@ def _s80b80(rep):
     o = []
     def pill(st): return {"FIRES": ("fires", "SIGNAL TODAY"), "NOT TRADABLE": ("nottr", "NOT TRADABLE NOW")}.get(st, ("wait", "WAITING"))
     o.append(f'''<div class="fam" style="--fc:var(--fs);--fbg:var(--fs-bg)"><div class="famhead"><span class="famchip">SELL-80</span><p>Option-selling rules that won at least 80% of trades, with the average win at least 3× the average loss, in 2019-22 and again in 2023-26 (real NSE prices, hold to expiry, ₹200 per leg).</p></div><div class="cards">''')
-    for x in s8["sell80"]:
+    for x in sorted(s8["sell80"], key=lambda x: _rank(x["id"])):     # best first (star rating)
         pc = pill(x.get("status")); c = x.get("contract") if isinstance(x.get("contract"), dict) and not x["contract"].get("error") else None
         cl = ""
         if c: cl = f'<div class="why" style="border:0;padding:0">{"Example (next entry): " if x.get("contract_is_example") else ("Sell now: " if x.get("status") == "FIRES" else "If it fires: ")}<b>{e(c["contract"])}</b> at {p2(c["sell_at"])} · you receive {rs(c["receive_rs"])}/lot · break-even {c["breakeven"]:,.0f}</div>'
         if x.get("contracts"): cl = "".join(f'<div class="why" style="border:0;padding:0">Sell <b>{e(k.get("contract", k.get("error", "")))}</b> at {p2(k.get("sell_at"))} · receive {rs(k.get("receive_rs"))}/lot</div>' for k in x["contracts"])
         wmin = min(x["win_a"], x["win_b"])
         o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{wmin:.0f}%+</b><span>trades won<br>win : loss {e(x["rr"])}</span></div><span class="pill {pc[0]}">{pc[1]}</span></div>
-<div class="title">{e(x["id"])} <small>· {e(x["und"])}</small></div>
+<div class="title">{e(x["id"])} <small>· {e(x["und"])}</small></div>{star_html(x["id"])}
 <div class="grid"><div><div class="k">When</div><div class="v">{e(x["when"])}</div></div><div><div class="k">Do</div><div class="v">{e(x["side"])} {x["otm"]}% {"below" if "PUT" in x["side"] else "above"} price</div></div>
 <div><div class="k">Entry</div><div class="v">{x["sessions"]} sessions before {"weekly" if x["und"] != "STOCKS" else "monthly"} expiry, at the close</div></div><div><div class="k">Exit</div><div class="v">Hold to expiry</div></div>
 <div><div class="k">Avg win / avg loss</div><div class="v"><span class="pos">{e(x["avg_win"]) or "—"}</span> / <span class="neg">{e(x["avg_loss"]) or "—"}</span></div></div><div><div class="k">Worst final result</div><div class="v neg">{e(x["worst"])}</div></div>{_open_loss(x["id"])}</div>
@@ -169,10 +186,10 @@ def _s80b80(rep):
 <div class="why">Today: {e(x.get("today", ""))}</div></article>''')
     o.append(f'</div><p class="foot"><b class="neg">Risk:</b> {e(s8.get("warning", ""))}</p></div>')
     o.append(f'''<div class="fam" style="--fc:var(--fb);--fbg:var(--fb-bg)"><div class="famhead"><span class="famchip">BUY-80</span><p>Option-buying rules (long-dated calls bought when fear is high) that won at least 80% with the average win at least 3× the average loss, before and after 2016. Prices are modelled from India VIX; ~13 separate fear episodes 2009-2022.</p></div><div class="cards">''')
-    for x in s8["buy80"]:
+    for x in sorted(s8["buy80"], key=lambda x: _rank(x["id"])):
         pc = pill(x.get("status")); c = x.get("contract") if isinstance(x.get("contract"), dict) and not x["contract"].get("error") else None
         o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{min(x["win_a"], x["win_b"]):.0f}%+</b><span>trades won<br>win : loss {e(x["rr"])}</span></div><span class="pill {pc[0]}">{pc[1]}</span></div>
-<div class="title">{e(x["id"])} <small>· {e(x["und"])}</small></div>
+<div class="title">{e(x["id"])} <small>· {e(x["und"])}</small></div>{star_html(x["id"])}
 <div class="grid"><div><div class="k">When</div><div class="v">{e(x["when"])}</div></div><div><div class="k">Buy</div><div class="v">CALL, strike {int(x["strike"] * 100)}% of spot</div></div>
 <div><div class="k">Expiry</div><div class="v">≈ {x["days"]} days</div></div><div><div class="k">Exit</div><div class="v">Hold to expiry, no stop</div></div>
 <div><div class="k">Avg win / avg loss</div><div class="v"><span class="pos">{e(x["avg_win"])}</span> / <span class="neg">{e(x["avg_loss"])}</span></div></div><div><div class="k">Worst trade</div><div class="v neg">{e(x["worst"])}</div></div></div>
@@ -206,7 +223,7 @@ def render(rep):
 <div>3. If you see it after 3:30 PM, the tested entry is gone. Next-day buying was <b>not tested</b>, so skip that day.</div>
 <div>4. After buying: place the target and stop-loss shown on the card. If neither is hit, exit on the "Hold till" date.</div>
 <div style="color:var(--mut)">Example: yesterday NIFTY closed at 25,000. At 3:20 PM today it is 25,220 (+0.88%), so the trigger is ON. If it is 25,150 (+0.60%), the trigger is OFF.</div></div></div><div class="cards">''')
-    for rid in ("I7", "I8", "I9"):
+    for rid in sorted(("I7", "I8", "I9"), key=_rank):
         r = next((x for x in rb["rules"] if x["id"] == rid), None)
         if not r: continue
         c = r.get("contract") if isinstance(r.get("contract"), dict) and not r["contract"].get("error") and r["contract"].get("entry") else None
@@ -220,7 +237,7 @@ def render(rep):
         yrs = " ".join(f'<span class="tag">{y}: <b class="{"pos" if v_ > 0 else "neg"}">{v_:+.0f}%</b></span>' for y, v_ in (r.get("by_year") or {}).items())
         cline = (f'<b>{e(c["contract"].replace(" CE", " CALL").replace(" PE", " PUT"))}</b>' if c else "contract shown when the live chain is available")
         o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{r.get("prob_pct", 0):.0f}%</b><span>{"trades profitable" if sell else "hit +40% before -20%"}<br>avg {r.get("avg_pct", 0):+.1f}% / trade</span></div><span class="pill {pill[0]}">{pill[1]}</span></div>
-<div class="title">{e(r["name"])}</div>
+<div class="title">{e(r["name"])}</div>{star_html(r["id"])}
 <div class="why" style="border:0;padding:0">{"SELL" if sell else "BUY"}: {cline}</div>
 <div class="grid"><div><div class="k">{"Sell at" if sell else "Buy at"}</div><div class="v">{p2(c["entry"]) if c else "—"}</div></div><div><div class="k">Target ({"buy back" if sell else "sell"})</div><div class="v pos">{p2(c["target_price"]) if c else "—"} <small>({"-20%" if sell else "+40%"})</small></div></div>
 <div><div class="k">Stop-loss</div><div class="v neg">{p2(c["stop_price"]) if c else "—"} <small>({"+60%" if sell else "-20%"})</small></div></div><div><div class="k">Hold till (max)</div><div class="v">{pd.Timestamp(c["hold_till"]).strftime("%d %b %Y") if c else ("5" if sell else "10") + " sessions"}</div></div>
@@ -240,7 +257,7 @@ def render(rep):
 <div class="title">Lost Strategy: BUY a NIFTY PUT 4% below spot, 7 sessions before weekly expiry, hold to expiry</div>
 <div class="why">Lost in {s.get("long_loss_pct", 96.6):.1f}% of {int(s.get("n", 408))} weeks. Why: NIFTY rarely falls 4% in 7 sessions, so the put expires worthless.</div></article>''')
         o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{s.get("short_win_pct", 94.9):.1f}%</b><span>trades profitable<br>after ₹200 cost</span></div><span class="pill {"buy" if r10["active"] else "wait"}">{"SELL PUT - ENTRY WINDOW" if r10["active"] else "WAITING"}</span></div>
-<div class="title">Lost Strategy opposite: SELL that NIFTY PUT (hold to expiry)</div>
+<div class="title">Lost Strategy opposite: SELL that NIFTY PUT (hold to expiry)</div>{star_html("I10")}
 <div class="why" style="border:0;padding:0">SELL: <b>{e(c["contract"].replace(" PE", " PUT")) if c else "contract shown when the live chain is available"}</b></div>
 <div class="grid"><div><div class="k">Sell at</div><div class="v">{p2(c["entry"]) if c else "—"}</div></div><div><div class="k">You receive</div><div class="v pos">{rs(c["premium_rs_per_lot"]) + " / lot" if c else "—"}</div></div>
 <div><div class="k">Target</div><div class="v">Expire worthless</div></div><div><div class="k">Hold till</div><div class="v">{pd.Timestamp(c["expiry"]).strftime("%d %b %Y") if c else "expiry"}</div></div>
@@ -252,7 +269,7 @@ def render(rep):
     if r11:
         s3 = r11.get("stats31") or {}
         o.append(f'''<div class="cards"><article class="card"><div class="top"><div class="prob"><b>{s3.get("short_win_pct", 95.3):.1f}%</b><span>trades profitable<br>(stocks, after costs)</span></div><span class="pill {"buy" if r11["active"] else "wait"}">{"ENTRY WINDOW" if r11["active"] else "WAITING"}</span></div>
-<div class="title">Lost Strategy opposite - STOCKS: SELL a stock PUT 10% below price</div>
+<div class="title">Lost Strategy opposite - STOCKS: SELL a stock PUT 10% below price</div>{star_html("I11")}
 <div class="grid"><div><div class="k">Lost Strategy (buy) lost</div><div class="v neg">{s3.get("long_loss_pct", 97.5)}%</div></div><div><div class="k">Opposite (sell) won</div><div class="v pos">{s3.get("short_win_pct", 95.3)}%</div></div>
 <div><div class="k">When</div><div class="v">10 sessions before monthly expiry</div></div><div><div class="k">Hold</div><div class="v">to expiry</div></div>
 <div><div class="k">Avg result</div><div class="v pos">+{s3.get("short_avg_pct_spot", 0.16):.2f}% of share value</div></div><div><div class="k">Worst trade</div><div class="v neg">{s3.get("short_worst_pct_spot", -30.4):.0f}% of share value</div></div></div>
@@ -304,14 +321,14 @@ def render(rep):
                                ("other", "OTHER NIFTY SETUPS", "Tested setups that are not rare events and do not meet the SELL-80 / BUY-80 bar.", ("--fx", "--fx-bg"))]:
       sel = [x for x in rb["rules"] if x["scope"] == "INDEX" and x["id"] not in ("I7", "I8", "I9", "I10") and bool(x.get("rare")) == (grp == "rare")]
       o.append(f'<div class="fam" style="--fc:var({fam[0]});--fbg:var({fam[1]})"><div class="famhead"><span class="famchip">{ttl}</span><p>{sub}</p></div><div class="cards">')
-      for r in sorted(sel, key=lambda x: not x["active"]):
+      for r in sorted(sel, key=lambda x: _rank(x["id"])):
         c = r.get("contract") if isinstance(r.get("contract"), dict) and not r["contract"].get("error") else None
         status = ("buy", "BUY NOW") if r["active"] else (("na", "NOT AVAILABLE") if r.get("evidence_label") == "INSUFFICIENT DATA" else ("wait", "WAITING"))
         pnum = {"I1": "100%", "I2": "90%", "I3": "92%", "I4": "88%", "I5": "77%", "I6": "47%", "I12": "96%", "I13": "94%"}.get(r["id"], "")
         bar = ""
         if r["id"] == "I1" and cw.get("vix"): bar = f'<div><div class="k">VIX {cw["vix"]} of 30 needed</div><div class="bar"><i style="width:{min(100, cw["vix"] / 30 * 100):.0f}%"></i></div></div>'
         o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{pnum}</b><span>history<br>{e(r["n"])}</span></div><span class="pill {status[0]}">{status[1]}</span></div>
-<div class="title">{e(r["name"])}</div>{bar}
+<div class="title">{e(r["name"])}</div>{star_html(r["id"])}{bar}
 <div class="grid"><div><div class="k">Buy</div><div class="v">{e(r["buy"])}</div></div><div><div class="k">When</div><div class="v">{e(r["trigger"])}</div></div>
 <div><div class="k">Stop-loss</div><div class="v">{e(r["stop"].split(" - ")[0])}</div></div><div><div class="k">Hold</div><div class="v">{e(r["hold"])}</div></div>
 <div><div class="k">Max profit</div><div class="v pos">{e(r["max_profit"].split(" (")[0])}</div></div><div><div class="k">Max loss</div><div class="v neg">{e(r["max_loss"].split(";")[0])}</div></div></div>

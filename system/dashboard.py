@@ -155,7 +155,7 @@ def render(rep):
     any_card = C[U[0]]; session = any_card["data_freshness"]["status"]
     stale = not session.startswith("LIVE")
     out = [CSS, '<div class="wrap">']
-    out.append(f'<header class="brand"><div class="brand-in"><div class="logo" aria-hidden="true"><i style="height:38%"></i><i style="height:70%"></i><i style="height:52%"></i><i style="height:92%"></i><i style="height:64%"></i></div><div><h1>Harsh_Trading_Intelligence</h1><p>NIFTY · BANKNIFTY · 30 F&amp;O stocks · Forex — research-backed signals, checked every day</p></div><span class="sub">{esc(rep["version"])} · run {esc(rep["run_at"][:16])} UTC · data to {esc(rep["as_of"])}</span></div></header>')
+    out.append(f'<header class="brand"><div class="brand-in"><div class="logo" aria-hidden="true"><i style="height:38%"></i><i style="height:70%"></i><i style="height:52%"></i><i style="height:92%"></i><i style="height:64%"></i></div><div><h1>Harsh_Trading_Intelligence</h1><p><a href="https://harshgangradefinance.harshgangrade100.workers.dev/" target="_blank" rel="noopener" style="color:#F5B544;font-weight:600">↗ Harsh Gangrade Finance (my other site)</a></p><p>NIFTY · BANKNIFTY · 30 F&amp;O stocks · Forex — research-backed signals, checked every day</p></div><span class="sub">{esc(rep["version"])} · run {esc(rep["run_at"][:16])} UTC · data to {esc(rep["as_of"])}</span></div></header>')
     tabs = [("today", "Today"), ("rulebook", "Rulebook"), ("overview", "Overview"), ("options", "Options scanner"), ("futures", "Futures scanner"), ("forecast", "Forecasts"), ("risk", "Risk"), ("research", "Research & validation")]
     out.append('<nav class="tabs" aria-label="Sections">' + "".join(f'<a href="#v-{k}" data-tab="{k}">{v}</a>' for k, v in tabs) + "</nav>")
 

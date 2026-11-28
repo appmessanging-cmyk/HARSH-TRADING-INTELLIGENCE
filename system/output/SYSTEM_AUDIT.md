@@ -1,10 +1,10 @@
-# Harsh_Trading_Intelligence - System Audit (2026-11-28 12:28 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-11-28 15:56 IST)
 
-**PASS 98 · WARN 1 · FAIL 0** (last completed session: 2026-11-27)
+**PASS 102 · WARN 1 · FAIL 0** (last completed session: 2026-11-27)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
-| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-11-28 06:46 |
+| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-11-28 10:26 |
 | Data | NIFTY daily data up to last session | ✅ PASS | last 2026-11-27 vs session 2026-11-27 |
 | Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-11-27 vs session 2026-11-27 |
 | Data | India VIX up to last session | ✅ PASS | 2026-11-27 |
@@ -99,7 +99,11 @@
 | Round 4 | Every strategy on the phone has target/stop/risk-reward/max-loss shown up front | ✅ PASS | 29 strategies |
 | Round 4 | Phone: Buy/Sell button only when the strategy FIRES (client) | ✅ PASS |  |
 | Round 4 | Phone: server blocks orders for non-firing / mismatched strategies | ✅ PASS |  |
-| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 3, 'missing': [], 'complete': True} |
-| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-11-28 06:46:14.908871+00:00 |
-| Governance | Forward ledger hash chain intact | ✅ PASS | {'decisions.jsonl': {'records': 8, 'chain_intact': True}, 'forecasts.jsonl': {'records': 8, 'chain_intact': True}, 'outc |
-| Tests | Automated test suite | ✅ PASS | 22 passed in 38.63s |
+| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 4, 'missing': [], 'complete': True} |
+| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-11-28 10:26:04.542423+00:00 |
+| Stars | Star rating covers all 29 strategies | ✅ PASS | {'5': 3, '4': 1, '3': 9, '2': 9, '1': 7} |
+| Stars | Every phone strategy carries its rating | ✅ PASS |  |
+| Stars | Dashboard shows stars and sorts best first | ✅ PASS | 29 |
+| Links | Link to Harsh Gangrade Finance site in app and dashboard | ✅ PASS |  |
+| Governance | Forward ledger hash chain intact | ✅ PASS | {'decisions.jsonl': {'records': 10, 'chain_intact': True}, 'forecasts.jsonl': {'records': 10, 'chain_intact': True}, 'ou |
+| Tests | Automated test suite | ✅ PASS | 23 passed in 37.50s |

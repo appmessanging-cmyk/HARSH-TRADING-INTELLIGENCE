@@ -76,7 +76,9 @@ def build(rep):
         ev = t.get("status", "NOT AUDITED"); tr = list(t.get("reasons") or [])
         if status == "NOT TRADABLE": ev = "NOT TRADABLE"; tr = ["NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"]
         allr.append(dict(id=i, name=name, family=fam, status=status or "WAITING", prob=prob, today=today, win=win, evidence=ev,
-                         truth=tr, never=list(t.get("not_tested") or []), has_order=i in have, plan=PLAN.get(i, {})))
+                         truth=tr, never=list(t.get("not_tested") or []), has_order=i in have, plan=PLAN.get(i, {}), rating=STARS.get(i)))
+    try: STARS = json.load(open(__import__("common").ROOT + "research/results/results_h42_stars.json"))["strategies"]
+    except Exception: STARS = {}
     try: R40 = json.load(open(__import__("common").ROOT + "research/results/results_h40_round4.json"))
     except Exception: R40 = {}
     PLAN = {}
