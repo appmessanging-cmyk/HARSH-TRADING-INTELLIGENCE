@@ -204,6 +204,29 @@ input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--l
 .ok{background:var(--gbg);color:var(--g);padding:10px;border-radius:10px}.err{background:var(--rbg);color:var(--r);padding:10px;border-radius:10px}
 .tl{border-left:3px solid var(--line);padding-left:12px;display:grid;gap:6px}
 a{color:var(--v)}[hidden]{display:none!important}
+body{font-size:16px}
+header h1{font-size:1.15rem;line-height:1.15}
+nav.bn{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:7;display:flex;gap:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav.bn button{flex:1;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font:600 .78rem Inter;padding:6px 0;border-radius:12px}
+nav.bn button i{font-style:normal;font-size:1.25rem}nav.bn button.on{background:var(--vbg);color:var(--v)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.tn{font:700 1.6rem "Space Grotesk",sans-serif}.tn.pos{color:var(--g)}.tk{color:var(--mut);font-size:.75rem}
+.note{background:var(--abg);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:.86rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 .88rem Inter}
+.chip span{color:var(--mut);font-weight:500}.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}.chip.on span{color:inherit;opacity:.7}
+.sc{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--fc);border-radius:16px;padding:14px;display:grid;gap:8px;min-width:0}
+.big{display:flex;align-items:center;gap:10px}.big b{font:700 2.1rem/1 "Space Grotesk",sans-serif;color:var(--fc)}.big span{color:var(--mut);font-size:.78rem;line-height:1.2}
+.nm{font-weight:600;line-height:1.35;overflow-wrap:anywhere}.today{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:.86rem;overflow-wrap:anywhere}
+.ct{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px dashed var(--line);border-radius:12px;padding:10px}.ct .v{overflow-wrap:anywhere}
+.btn.sm{width:auto;padding:10px 18px;flex:none}
+.OFF{background:var(--line);color:var(--mut)}
+details.tr{border-top:1px solid var(--line);padding-top:8px}details.tr summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}details.tr summary::after{content:"▾";margin-left:auto;color:var(--mut)}details.tr[open] summary::after{content:"▴"}
+details.tr ul{margin:8px 0;padding-left:18px;font-size:.88rem;display:grid;gap:4px}
+.ev{font:700 .7rem Inter;padding:3px 8px;border-radius:6px;letter-spacing:.03em}.ev.amb{background:var(--abg);color:var(--a)}.ev.red{background:var(--rbg);color:var(--r)}.ev.gry{background:var(--line);color:var(--mut)}.ev.grn{background:var(--gbg);color:var(--g)}
+.shd{display:flex;gap:12px;align-items:center;position:sticky;top:-18px;background:var(--card);padding:4px 0 8px;z-index:1}.x{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 1.1rem Inter}.pos{color:var(--g)}
+main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+
 </style></head><body>${body}</body></html>`;
 }
 
@@ -217,10 +240,35 @@ const PINPAGE = `<header><h1>Harsh_Trading_Intelligence</h1><small>Enter your PI
 <label class="k" for="pin">PIN</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
 {{ERR}}<button class="btn prim" type="submit">Open</button></form></main>`;
 
-const APP = `<header><div class="row"><h1>Harsh_Trading_Intelligence</h1><span id="mode" class="mode PAPER">…</span></div><small id="sub">loading…</small>
-<nav><button data-t="signals" class="on">Signals</button><button data-t="orders">Orders</button><button data-t="settings">Settings</button></nav></header>
+const APP = `<header><div class="row"><h1>Harsh Trading<br>Intelligence</h1><span id="mode" class="mode PAPER">…</span></div><small id="sub">loading…</small>
+</header><nav class="bn"><button data-t="signals" class="on"><i>📊</i>Strategies</button><button data-t="orders"><i>🧾</i>Orders</button><button data-t="settings"><i>⚙️</i>Settings</button></nav>
 <main id="m"></main><div id="dim" class="dim" hidden></div><div id="sheet" class="sheet" hidden></div>
 <script>
+let flt="all";
+const FAM=[["all","All"],["now","Signal now"],["+0.80","+0.80"],["SELL-80","SELL-80"],["BUY-80","BUY-80"],["RARE","Rare events"],["LOST","Lost"],["OTHER","Other"]];
+const FCOL={"+0.80":"#e07b00","SELL-80":"#5a46d8","BUY-80":"#0a9b6b","RARE":"#d8433a","LOST":"#14213d","OTHER":"#2b7bd8"};
+const EVC={CONDITIONAL:"amb",REJECTED:"red",INSUFFICIENT:"gry","NOT TRADABLE":"gry","NOT AUDITED":"gry",APPROVED:"grn"};
+function stLabel(x){return x==="FIRES"?"SIGNAL NOW":x}
+function stCls(x){return x==="FIRES"?"FIRES":(x==="WAITING"?"WAITING":"OFF")}
+function sigTab(){const g=S.signals||{},A=g.all_strategies||[],O=g.signals||[];window._L=O;
+ const byId={};O.forEach((o,i)=>{(byId[o.id]=byId[o.id]||[]).push(i)});
+ const fires=A.filter(a=>a.status==="FIRES").length;
+ let L=A.filter(a=>flt==="all"||(flt==="now"?a.status==="FIRES":a.family===flt));
+ L=L.slice().sort((x,y)=>(x.status==="FIRES"?0:1)-(y.status==="FIRES"?0:1));
+ let h='<div class="tiles"><div class="tile"><div class="tn '+(fires?"pos":"")+'">'+fires+'</div><div class="tk">signal now</div></div><div class="tile"><div class="tn">'+A.length+'</div><div class="tk">strategies</div></div><div class="tile"><div class="tn">0</div><div class="tk">approved</div></div></div>';
+ h+='<div class="note">No strategy is approved for real money yet. Every % is from history. Tap <b>Full truth</b> on a card before trading.</div>';
+ h+='<div class="chips">'+FAM.map(f=>{const n=f[0]==="all"?A.length:f[0]==="now"?fires:A.filter(a=>a.family===f[0]).length;return '<button class="chip'+(flt===f[0]?" on":"")+'" data-f="'+f[0]+'">'+f[1]+' <span>'+n+'</span></button>'}).join("")+'</div>';
+ if(!A.length)return h+'<div class="card">No data yet. The cloud update uploads it on market days.</div>';
+ if(!L.length)h+='<div class="card mut">Nothing here right now.</div>';
+ h+=L.map(a=>{const c=FCOL[a.family]||"#5a46d8",ord=(byId[a.id]||[]);
+  return '<article class="sc" style="--fc:'+c+'"><div class="row"><span class="fam" style="background:'+c+'">'+esc(a.family)+'</span><span class="pill '+stCls(a.status)+'">'+esc(stLabel(a.status))+'</span></div>'+
+  '<div class="big">'+(a.win!=null?'<b>'+Math.round(a.win)+'%</b><span>won in<br>history</span>':'<span>see details</span>')+'</div>'+
+  '<div class="nm">'+esc(a.name)+'</div><div class="mut">'+esc(a.prob||"")+'</div>'+
+  (a.today?'<div class="today"><b>Today:</b> '+esc(a.today)+'</div>':'')+
+  ord.map(i=>{const o=O[i];return '<div class="ct"><div><div class="k">'+esc(o.side)+'</div><div class="v">'+esc(o.symbol)+'</div><div class="mut">'+rs(o.price)+' · lot '+esc(o.lot)+'</div></div><button class="btn sm '+(o.side==="BUY"?"buy":"sell")+'" data-o="'+i+'">'+(o.side==="BUY"?"Buy":"Sell")+'</button></div>'}).join("")+
+  '<details class="tr"><summary><span class="ev '+(EVC[a.evidence]||"gry")+'">'+esc(a.evidence)+'</span> Full truth</summary><ul>'+(a.truth||[]).map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul>'+((a.never||[]).length?'<div class="mut"><b>Never tested:</b> '+esc(a.never.join(", "))+'</div>':'')+'</details></article>'}).join("");
+ return h+'<a class="btn ghost" style="display:block;text-align:center;text-decoration:none" href="'+S.dashboard+'" target="_blank" rel="noopener">Open full dashboard (charts, all details)</a>'}
+function bindSig(){document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{flt=b.dataset.f;render()});document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>ord(+b.dataset.o))}
 let S=null, tab=(location.hash||"#signals").slice(1), timer=null;
 const $=s=>document.querySelector(s), esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])), rs=x=>x==null?"—":"₹"+Number(x).toLocaleString("en-IN",{maximumFractionDigits:2});
 async function api(p,b){const r=await fetch(p,b?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}:{});const d=await r.json().catch(()=>({error:"Network error"}));if(r.status===401&&p.startsWith("/api/"))location.reload();return d}
@@ -234,14 +282,7 @@ function brokers(){let h="";
 async function kLogin(){const d=await api("/kotak/login",{totp:$("#kt").value.trim(),mpin:$("#km").value.trim()});if(d.error){$("#ke").innerHTML='<div class="err">'+esc(d.error)+'</div>';return}load()}
 function ordText(s,lots,px){return s.side+" "+s.symbol+" | "+lots+" lot ("+lots*s.lot+" qty) | LIMIT "+px+" | Target "+(s.target==null?"hold to expiry":s.target===0?"let it expire":s.target)+" | Stop "+(s.stop==null?"none":s.stop)+" | "+s.id}
 async function render(){const m=$("#m");
- if(tab==="signals"){const L=(S.signals.signals||[]).slice().sort((a,b)=>(a.status==="FIRES"?0:1)-(b.status==="FIRES"?0:1));window._L=L;
-  m.innerHTML='<div class="card"><div class="row"><b>'+(S.signals.firing||0)+' firing now</b><a href="'+S.dashboard+'" target="_blank" rel="noopener">Full dashboard ↗</a></div><span class="mut">Tap a card, copy the order, place it in your Upstox or Kotak app. Closing-data rules: order at 3:15-3:25 PM.</span></div>'+
-  (L.length?L.map((s,i)=>'<div class="card"><div class="row"><span class="fam">'+esc(s.family)+'</span><span class="pill '+esc(s.status)+'">'+(s.status==="FIRES"?"SIGNAL NOW":esc(s.status))+'</span></div>'+
-  '<div class="sym">'+esc(s.side)+' · '+esc(s.symbol)+'</div><div class="mut">'+esc(s.name)+'</div>'+
-  '<div class="g3"><div><div class="k">Price</div><div class="v">'+rs(s.price)+'</div></div><div><div class="k">Target</div><div class="v" style="color:var(--g)">'+(s.target==null?"expiry":s.target===0?"expire":rs(s.target))+'</div></div><div><div class="k">Stop</div><div class="v" style="color:var(--r)">'+(s.stop==null?"none":rs(s.stop))+'</div></div></div>'+
-  '<div class="mut">'+esc(s.prob)+' · lot '+esc(s.lot)+' · hold '+esc(s.hold_till)+'</div><div class="mut">'+esc(s.today||"")+'</div>'+
-  (s.evidence?'<div class="err" style="background:var(--abg);color:var(--ink)"><b style="color:var(--a)">'+esc(s.evidence)+'</b> · '+esc(s.truth||"history only, no forward record yet")+'</div>':"")+
-  '<button class="btn '+(s.side==="BUY"?"buy":"sell")+'" onclick="ord('+i+')">'+(s.side==="BUY"?"Buy":"Sell")+' · order details'+(s.status==="FIRES"?"":" (not firing)")+'</button></div>').join(""):'<div class="card">No signals yet. The hourly cloud update uploads them on market days.</div>')}
+ if(tab==="signals"){m.innerHTML=sigTab();bindSig()}
  if(tab==="orders"){m.innerHTML=brokers()+'<div class="card mut">Loading orders…</div>';
   const [u,k,j]=await Promise.all([S.upstox.connected?api("/api/orders"):Promise.resolve(null),S.kotak.connected?api("/api/kotak/orders"):Promise.resolve(null),api("/api/orders")]);
   const card=(o,br)=>'<div class="card" onclick="track(\\''+esc(o.order_id)+'\\',\\''+br+'\\')"><div class="row"><span class="sym">'+esc(o.side)+' '+esc(o.symbol)+'</span><span class="pill '+(/complete|traded/i.test(o.status)?"FIRES":"WAITING")+'">'+esc(o.status)+'</span></div><div class="mut">'+br.toUpperCase()+' · qty '+esc(o.qty)+' · filled '+esc(o.filled)+' · price '+rs(o.price)+' · avg '+rs(o.avg)+' · '+esc(o.time)+'</div>'+(o.msg?'<div class="mut">'+esc(o.msg)+'</div>':"")+'<div class="mut">Tap to track</div></div>';
@@ -265,28 +306,41 @@ function alert2(t){const x=document.createElement("div");x.className="ok";x.styl
 async function delJ(id){await api("/api/journal/delete",{id});render()}
 async function saveLim(){await api("/api/settings",{max_lots:$("#ml").value,max_orders_per_day:($("#mo")||{}).value});load()}
 async function setMode(md){const b={mode:md};if(md==="LIVE"){b.confirm=$("#cf").value.trim();b.pin=$("#pn").value}const d=await api("/api/settings",b);if(d.error){$("#se").innerHTML='<div class="err">'+esc(d.error)+'</div>';return}load()}
-function close(){$("#sheet").hidden=true;$("#dim").hidden=true}$("#dim").onclick=close;
-async function ord(i){const s=window._L[i];let lots=1;const sh=$("#sheet");$("#dim").hidden=false;sh.hidden=false;
- sh.innerHTML='<div class="row"><b>'+esc(s.side)+' · '+esc(s.symbol)+'</b><span class="pill '+esc(s.status)+'">'+esc(s.status)+'</span></div><div class="mut">'+esc(s.name)+'</div>'+
- '<label class="k">Lots (lot = '+s.lot+')</label><div class="step"><button id="mi">−</button><input id="lt" value="1" inputmode="numeric" style="text-align:center"><button id="pl">+</button></div>'+
- '<label class="k" for="px">Limit price</label><input id="px" inputmode="decimal" value="'+(s.price??"")+'"><div class="g3" style="grid-template-columns:1fr 1fr"><div><label class="k" for="tg">Target</label><input id="tg" inputmode="decimal" value="'+(s.target==null||s.target===0?"":s.target)+'"></div><div><label class="k" for="sl">Stop-loss</label><input id="sl" inputmode="decimal" value="'+(s.stop==null?"":s.stop)+'"></div></div><div class="mut">Leave target or stop empty to skip it. After the entry fills, the server places both and cancels the other when one hits.</div><div class="mut" id="lp">'+(S.upstox.connected?"Live price: tap refresh":"Log in to Upstox to see the live price")+'</div>'+(S.upstox.connected?'<button class="btn ghost" id="rf">Refresh live price</button>':"")+
- '<div class="card" id="sum"></div>'+(s.status!=="FIRES"?'<div class="err">This signal is NOT firing now.</div>':"")+
- (S.relay&&S.settings.mode==="LIVE"?'<button class="btn '+(s.side==="BUY"?"buy":"sell")+'" id="lv">SEND REAL ORDER TO UPSTOX</button>':(S.relay?'<div class="mut">Direct orders are ready. Switch to LIVE in Settings to send real orders.</div>':""))+'<button class="btn prim" id="cp">Copy order</button><div class="err" style="background:var(--abg);color:var(--a)">This app does NOT send orders. Open the Upstox or Kotak app and place it there. The buttons below only save a note for you.</div>'+
- '<div class="row" style="flex-wrap:nowrap"><button class="btn ghost" id="pu">I placed it in Upstox - save note</button><button class="btn ghost" id="pk">I placed it in Kotak - save note</button></div>'+
- '<button class="btn ghost" id="pp">Save as paper trade</button><button class="btn ghost" onclick="close()">Close</button><div id="res"></div>';
- const upd=()=>{lots=Math.max(1,parseInt($("#lt").value)||1);$("#lt").value=lots;const q=lots*s.lot,px=parseFloat($("#px").value)||0;$("#sum").innerHTML='<div class="row"><span>Quantity</span><b>'+q+'</b></div><div class="row"><span>'+(s.side==="BUY"?"You pay":"You receive")+'</span><b>'+rs(q*px)+'</b></div><div class="row"><span>Target / stop</span><b>'+($("#tg").value===""?"none":rs($("#tg").value))+' / '+($("#sl").value===""?"none":rs($("#sl").value))+'</b></div>'};
- $("#mi").onclick=()=>{$("#lt").value=Math.max(1,lots-1);upd()};$("#pl").onclick=()=>{$("#lt").value=lots+1;upd()};$("#lt").oninput=upd;$("#px").oninput=upd;$("#tg").oninput=upd;$("#sl").oninput=upd;upd();
- if($("#rf"))$("#rf").onclick=async()=>{const d=await api("/api/ltp?key="+encodeURIComponent(s.instrument_key));$("#lp").textContent=d.ltp!=null?"Live price: ₹"+d.ltp:(d.error||"Live price unavailable")};
- $("#cp").onclick=async()=>{const t=ordText(Object.assign({},s,{target:$("#tg").value===""?null:Number($("#tg").value),stop:$("#sl").value===""?null:Number($("#sl").value)}),lots,$("#px").value);try{await navigator.clipboard.writeText(t);$("#res").innerHTML='<div class="ok">Copied: '+esc(t)+'</div>'}catch(e){$("#res").innerHTML='<div class="card" style="user-select:all">'+esc(t)+'</div>'}};
- const rec=async(kind,broker)=>{const d=await api("/api/order",{symbol:s.symbol,side:s.side,lots,lot:s.lot,price:parseFloat($("#px").value),strategy:s.id,target:s.target,stop:s.stop,kind,broker});
-  $("#res").innerHTML=d.error?'<div class="err">'+esc(d.error)+'</div>':'<div class="ok">Saved in your journal.</div>';if(d.ok)setTimeout(()=>{close();setTab("orders")},900)};
- if($("#lv"))$("#lv").onclick=async()=>{const tg=$("#tg").value,sl=$("#sl").value;if(!confirmLive(s,lots,$("#px").value,tg,sl))return;$("#lv").disabled=true;
-  const d=await api("/api/live/order",{instrument_key:s.instrument_key,symbol:s.symbol,side:s.side,lots,lot:s.lot,price:parseFloat($("#px").value),target:tg===""?"":parseFloat(tg),stop:sl===""?"":parseFloat(sl),strategy:s.id});
-  $("#res").innerHTML=d.error?'<div class="err">'+esc(d.error)+'</div>':'<div class="ok">Sent to Upstox. Order '+esc(d.order_id)+'. Target and stop go live after it fills.</div>';if(d.error)$("#lv").disabled=false;else setTimeout(()=>{close();setTab("orders")},1500)};
- $("#pu").onclick=()=>rec("manual","Upstox");$("#pk").onclick=()=>rec("manual","Kotak");$("#pp").onclick=()=>rec("paper")}
-async function track(id,br){const sh=$("#sheet");$("#dim").hidden=false;sh.hidden=false;sh.innerHTML='<b>Tracking '+esc(id)+'</b><div class="mut">Loading…</div>';
+function hideSheet(){$("#sheet").hidden=true;$("#dim").hidden=true;document.body.style.overflow=""}
+function closeSheet(){if(history.state&&history.state.sheet)history.back();else hideSheet()}
+function openSheet(){const sh=$("#sheet");$("#dim").hidden=false;sh.hidden=false;sh.scrollTop=0;document.body.style.overflow="hidden";if(!(history.state&&history.state.sheet))history.pushState({sheet:1},"");return sh}
+window.addEventListener("popstate",()=>{if(!$("#sheet").hidden)hideSheet()});$("#dim").onclick=closeSheet;
+async function ord(i){const s=window._L[i];const sh=openSheet();let lots=1;const live=!!(S.relay&&S.settings.mode==="LIVE");const B=s.side==="BUY";
+ sh.innerHTML='<div class="shd"><button class="x" id="cx" aria-label="Cancel">✕</button><div><div class="k">'+(B?"BUY":"SELL")+' · '+esc(s.family)+'</div><b class="sym">'+esc(s.symbol)+'</b></div></div>'+
+ '<div class="today">'+esc(s.prob||"")+(s.evidence?' · <span class="ev '+(EVC[s.evidence]||"gry")+'">'+esc(s.evidence)+'</span>':'')+'</div>'+
+ (s.status!=="FIRES"?'<div class="err">This strategy is NOT giving a signal now. Ordering now is outside the rule.</div>':'')+
+ '<label class="k">Lots (1 lot = '+esc(s.lot)+' qty)</label><div class="step"><button id="mi">−</button><input id="lt" value="1" inputmode="numeric" style="text-align:center"><button id="pl">+</button></div>'+
+ '<label class="k" for="px">Limit price (₹)</label><div class="step"><input id="px" inputmode="decimal" value="'+(s.price??"")+'">'+(S.upstox.connected?'<button id="rf" style="width:auto;padding:0 12px;font-size:.85rem">Live</button>':'')+'</div><div class="mut" id="lp"></div>'+
+ '<div class="g3" style="grid-template-columns:1fr 1fr"><div><label class="k" for="tg">Target (₹)</label><input id="tg" inputmode="decimal" placeholder="none" value="'+(s.target==null||s.target===0?"":s.target)+'"></div><div><label class="k" for="sl">Stop-loss (₹)</label><input id="sl" inputmode="decimal" placeholder="none" value="'+(s.stop==null?"":s.stop)+'"></div></div>'+
+ '<div class="card" id="sum"></div>'+
+ (live?'<button class="btn '+(B?"buy":"sell")+'" id="lv">'+(B?"BUY NOW":"SELL NOW")+' on Upstox</button>':
+  '<button class="btn '+(B?"buy":"sell")+'" id="lv" disabled style="opacity:.45">'+(B?"BUY NOW":"SELL NOW")+'</button><div class="note">'+(S.relay?'Direct orders are ready. Turn on <b>LIVE</b> in Settings to send real orders.':'<b>Direct buy/sell switches on after your static-IP server (VPS) is set up</b> - SEBI rule for API orders. Until then: tap <b>Copy order</b>, then place it in the Upstox/Kotak app.')+'</div>')+
+ '<button class="btn prim" id="cp">Copy order</button>'+
+ '<details class="tr"><summary>Save a note (optional)</summary><div style="display:grid;gap:8px;margin-top:8px"><button class="btn ghost" id="pu">I placed it in Upstox</button><button class="btn ghost" id="pk">I placed it in Kotak</button><button class="btn ghost" id="pp">Paper trade</button></div></details>'+
+ '<button class="btn ghost" id="cx2">Cancel</button><div id="res"></div>';
+ $("#cx").onclick=closeSheet;$("#cx2").onclick=closeSheet;
+ const val=id=>$(id).value.trim()===""?null:parseFloat($(id).value);
+ const upd=()=>{lots=Math.max(1,parseInt($("#lt").value)||1);const q=lots*s.lot,px=parseFloat($("#px").value)||0,tg=val("#tg"),sl=val("#sl");let w="";
+  if(px&&tg!=null&&sl!=null){if(B&&!(sl<px&&px<tg))w="For a BUY: stop-loss < price < target";if(!B&&!(tg<px&&px<sl))w="For a SELL: target < price < stop-loss"}
+  $("#sum").innerHTML='<div class="row"><span>Quantity</span><b>'+q+'</b></div><div class="row"><span>'+(B?"You pay":"You receive")+'</span><b>'+rs(q*px)+'</b></div>'+
+  (tg!=null?'<div class="row"><span>Profit at target</span><b class="pos">'+rs(Math.abs(tg-px)*q)+'</b></div>':'')+(sl!=null?'<div class="row"><span>Loss at stop-loss</span><b style="color:var(--r)">'+rs(Math.abs(sl-px)*q)+'</b></div>':'<div class="row"><span>Loss at stop-loss</span><b style="color:var(--r)">no stop set</b></div>')+(w?'<div class="err">'+w+'</div>':'');return !w};
+ $("#mi").onclick=()=>{$("#lt").value=Math.max(1,lots-1);window._cf=null;upd()};$("#pl").onclick=()=>{$("#lt").value=lots+1;window._cf=null;upd()};["#lt","#px","#tg","#sl"].forEach(x=>$(x).oninput=()=>{window._cf=null;upd()});upd();
+ if($("#rf"))$("#rf").onclick=async()=>{const d=await api("/api/ltp?key="+encodeURIComponent(s.instrument_key));if(d.ltp!=null){$("#px").value=d.ltp;upd();$("#lp").textContent="Live price: ₹"+d.ltp}else $("#lp").textContent=d.error||"Live price unavailable"};
+ $("#cp").onclick=async()=>{const t=ordText(Object.assign({},s,{target:val("#tg"),stop:val("#sl")}),lots,$("#px").value);try{await navigator.clipboard.writeText(t);$("#res").innerHTML='<div class="ok">Copied: '+esc(t)+'</div>'}catch(e){$("#res").innerHTML='<div class="card" style="user-select:all">'+esc(t)+'</div>'}};
+ const rec=async(kind,broker)=>{const d=await api("/api/order",{symbol:s.symbol,side:s.side,lots,lot:s.lot,price:parseFloat($("#px").value),strategy:s.id,target:val("#tg"),stop:val("#sl"),kind,broker});
+  $("#res").innerHTML=d.error?'<div class="err">'+esc(d.error)+'</div>':'<div class="ok">Saved in your journal.</div>';if(d.ok)setTimeout(()=>{closeSheet();setTimeout(()=>setTab("orders"),150)},900)};
+ $("#pu").onclick=()=>rec("manual","Upstox");$("#pk").onclick=()=>rec("manual","Kotak");$("#pp").onclick=()=>rec("paper");
+ if(live)$("#lv").onclick=async()=>{if(!upd())return;const tg=val("#tg"),sl=val("#sl"),px=$("#px").value;if(!confirmLive(s,lots,px,tg,sl))return;$("#lv").disabled=true;
+  const d=await api("/api/live/order",{instrument_key:s.instrument_key,symbol:s.symbol,side:s.side,lots,lot:s.lot,price:parseFloat(px),target:tg??"",stop:sl??"",strategy:s.id});
+  $("#res").innerHTML=d.error?'<div class="err">'+esc(d.error)+'</div>':'<div class="ok">Sent to Upstox. Order '+esc(d.order_id)+'. Target and stop-loss go live after it fills.</div>';if(d.error)$("#lv").disabled=false;else setTimeout(()=>{closeSheet();setTimeout(()=>setTab("orders"),150)},1500)}}
+async function track(id,br){const sh=openSheet();sh.innerHTML='<b>Tracking '+esc(id)+'</b><div class="mut">Loading…</div>';
  const d=await api((br==="kotak"?"/api/kotak/history?id=":"/api/order/history?id=")+encodeURIComponent(id));
  sh.innerHTML='<b>'+br.toUpperCase()+' order '+esc(id)+'</b>'+(d.error?'<div class="err">'+esc(d.error)+'</div>':'<div class="tl">'+(d.steps||[]).map(x=>'<div><b>'+esc(x.status)+'</b> <span class="mut">'+esc(x.time)+(x.filled?' · filled '+x.filled+' @ '+rs(x.avg):'')+'</span>'+(x.msg?'<div class="mut">'+esc(x.msg)+'</div>':'')+'</div>').join("")+'</div>')+
- '<div class="mut">To modify or cancel, use the '+(br==="kotak"?"Kotak Neo":"Upstox")+' app.</div><button class="btn ghost" onclick="track(\\''+esc(id)+'\\',\\''+br+'\\')">Refresh</button><button class="btn ghost" onclick="close()">Close</button>'}
+ '<div class="mut">To modify or cancel, use the '+(br==="kotak"?"Kotak Neo":"Upstox")+' app.</div><button class="btn ghost" onclick="track(\\''+esc(id)+'\\',\\''+br+'\\')">Refresh</button><button class="btn ghost" onclick="closeSheet()">Close</button>'}
 load().then(()=>setTab(tab));
 </script>`;

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28 04:13 IST",
+ "generated_at": "2026-11-28 11:17 IST",
  "version": "SYS-4.0",
  "nifty": 25607.2,
  "banknifty": 63040.9,
@@ -157,6 +157,590 @@
    "today": "VIX 16.6 (needs 30)",
    "evidence": "INSUFFICIENT",
    "truth": ""
+  }
+ ],
+ "all_strategies": [
+  {
+   "id": "I7",
+   "name": "+0.80 Strategy (BUY CALL, 1:2)",
+   "family": "+0.80",
+   "status": "WAITING",
+   "prob": "46.7% hit +40% before -20%; average +8.0% per trade; 10/11 years profitable (165 trades 2016-2026, real NSE prices)",
+   "today": "Nifty -1.07% (last close) - needs +0.80%",
+   "win": 46.7,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "2024-26 trades were looked at while building the rule; the forward record is the only clean test",
+    "same-day target+stop was counted as a loss (conservative)",
+    "costs (~1% of premium) are NOT included in the headline numbers"
+   ],
+   "never": [
+    "option price at 3:20 PM vs close",
+    "gap risk beyond the stop (stop assumed filled at the stop price)"
+   ],
+   "has_order": true
+  },
+  {
+   "id": "I8",
+   "name": "+0.80 Sell-Put (SELL PUT, high win rate)",
+   "family": "+0.80",
+   "status": "WAITING",
+   "prob": "84.1% of trades profitable; average +8.1% of premium; 9/11 years profitable (233 trades 2016-2026)",
+   "today": "Nifty -1.07% (last close) - needs +0.80%",
+   "win": 84.1,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "2024-26 trades were looked at while building the rule; the forward record is the only clean test",
+    "same-day target+stop was counted as a loss (conservative)",
+    "costs (~1% of premium) are NOT included in the headline numbers"
+   ],
+   "never": [
+    "option price at 3:20 PM vs close",
+    "gap risk beyond the stop (stop assumed filled at the stop price)"
+   ],
+   "has_order": true
+  },
+  {
+   "id": "I9",
+   "name": "+0.80 BankNifty Sell-Put",
+   "family": "+0.80",
+   "status": "WAITING",
+   "prob": "80.1% of trades profitable; average +5.2% of premium (266 trades 2016-2026, either trigger)",
+   "today": "Nifty -1.07%, BankNifty -0.78% (last close) - not triggered",
+   "win": 80.1,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "2024-26 trades were looked at while building the rule; the forward record is the only clean test",
+    "same-day target+stop was counted as a loss (conservative)",
+    "costs (~1% of premium) are NOT included in the headline numbers"
+   ],
+   "never": [
+    "option price at 3:20 PM vs close",
+    "gap risk beyond the stop (stop assumed filled at the stop price)"
+   ],
+   "has_order": true
+  },
+  {
+   "id": "I1",
+   "name": "Crash buy: VIX first close >= 30",
+   "family": "RARE",
+   "status": "WAITING",
+   "prob": "8/8 crash episodes profitable 2009-2022 (model-priced); paying 1.25x fair -> 6/8",
+   "today": "VIX 16.6 (needs 30)",
+   "win": 100.0,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "only 8 crash episodes 2009-2022 - too few to trust a percentage",
+    "option prices are model values (Black-Scholes with India VIX), not traded prices; paying 1.25x fair price turns 8/8 into 6/8",
+    "on a VIX-30 day option spreads are very wide"
+   ],
+   "never": [
+    "real fills on crash days",
+    "bid/ask"
+   ],
+   "has_order": true
+  },
+  {
+   "id": "I2",
+   "name": "Long-term deep ITM Nifty call (any day)",
+   "family": "RARE",
+   "status": "WAITING",
+   "prob": "90.1% of entry days 2006-2023 profitable at expiry (867 entries, but only ~5 independent 3.4-year periods)",
+   "today": "NOT EXECUTABLE today: 2028-2030 NIFTY options have no live quotes near the 80% strike. The liquid ~1-year version (Dec-2027) has only ~70% history (918 entries) - not the 90% rule.",
+   "win": 90.1,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+    "deep in-the-money long-dated options may have no seller at a fair price"
+   ],
+   "never": [
+    "real fills",
+    "bid/ask",
+    "liquidity on the day VIX passes 25"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "I3",
+   "name": "Nifty below 200-DMA: long-term deep ITM call",
+   "family": "RARE",
+   "status": "WAITING",
+   "prob": "91.9% NIFTY / 91.7% BANKNIFTY (235 entries, 6 periods, model-priced)",
+   "today": "Nifty above 200-DMA (+6.7%)",
+   "win": 91.9,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+    "deep in-the-money long-dated options may have no seller at a fair price"
+   ],
+   "never": [
+    "real fills",
+    "bid/ask",
+    "liquidity on the day VIX passes 25"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "I4",
+   "name": "Deep fall + fear: 3-month call",
+   "family": "RARE",
+   "status": "WAITING",
+   "prob": "7/8 episodes profitable (87.5%, model-priced)",
+   "today": "Nifty -2.7% from 52w high, VIX 16.6",
+   "win": 87.5,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+    "deep in-the-money long-dated options may have no seller at a fair price"
+   ],
+   "never": [
+    "real fills",
+    "bid/ask",
+    "liquidity on the day VIX passes 25"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "I12",
+   "name": "Fear Buy 3Y: VIX above 25 -> 3.4-year NIFTY call",
+   "family": "RARE",
+   "status": "WAITING",
+   "prob": "95.5% profitable (94.1% before 2016, 100% after); average win +100.5% vs average loss -7.6% = 13 : 1 (110 entry days, ~13 episodes)",
+   "today": "VIX 16.6 (needs above 25)",
+   "win": 95.5,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+    "deep in-the-money long-dated options may have no seller at a fair price"
+   ],
+   "never": [
+    "real fills",
+    "bid/ask",
+    "liquidity on the day VIX passes 25"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "I13",
+   "name": "Deep Fall 3Y: NIFTY 15% down -> 3.4-year BANKNIFTY call",
+   "family": "RARE",
+   "status": "WAITING",
+   "prob": "93.8% profitable (92.3% before 2016, 100% after); average win +161.6% vs average loss -8.7% = 18.5 : 1 (129 entry days)",
+   "today": "NIFTY -2.7% from its 1-year high (needs -15%)",
+   "win": 93.8,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+    "deep in-the-money long-dated options may have no seller at a fair price"
+   ],
+   "never": [
+    "real fills",
+    "bid/ask",
+    "liquidity on the day VIX passes 25"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "I10",
+   "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "family": "LOST",
+   "status": "WAITING",
+   "prob": "The worst strategy (BUY this put) lost 96.6% of the time. Its opposite (SELL) won 94.9% after \u20b9200 cost (93.0% in 2019-23, 98.0% in 2024-26)",
+   "today": "Next suitable expiry 2026-12-08 is 6 sessions away - not the entry day",
+   "win": 96.6,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "same structure as SELL-80: many small wins, one crash week lost -1,738 pts (about Rs 1.1 lakh per lot) in March 2020"
+   ],
+   "never": [
+    "bid/ask"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "I11",
+   "name": "Lost Strategy (opposite) - stocks Sell-Put 10% OTM",
+   "family": "LOST",
+   "status": "WAITING",
+   "prob": "The Lost Strategy (BUY this put) lost 97.5%. Its opposite (SELL) won 95.3% after costs (95.4% 2019-23, 95.0% 2024-26); 28/30 stocks positive",
+   "today": "Monthly expiry 2026-12-29 is 21 sessions away - entry around 2026-12-15",
+   "win": 97.5,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "stock option premiums 10% out of the money are tiny, so bid/ask gaps can wipe out much of the edge",
+    "stock options settle by delivery if in the money at expiry",
+    "results use the 30 stocks most liquid in 2022-24 (survivors)",
+    "same short-put crash risk as SELL-80: rare large losses"
+   ],
+   "never": [
+    "real bid/ask",
+    "earnings and corporate events",
+    "delivery cost"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "I5",
+   "name": "Nifty below 200-DMA: monthly call, +20% target",
+   "family": "OTHER",
+   "status": "WAITING",
+   "prob": "76.6% target before stop (431 trades 2016-2024; real NSE prices)",
+   "today": "Nifty above 200-DMA",
+   "win": 76.6,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "real NSE monthly option closes 2016-2024, but target and stop were checked on daily closes, not intraday",
+    "76.6% is target-before-stop, not profit after costs; the headline does not include costs or worse fills",
+    "rule shape was picked after looking at 2016-2024"
+   ],
+   "never": [
+    "bid/ask at entry",
+    "intraday stop fills"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "I6",
+   "name": "BANKNIFTY monthly long straddle (Category B)",
+   "family": "OTHER",
+   "status": "WAITING",
+   "prob": "46.5% win, average +\u20b94,704/lot, 127 monthly trades 2016-2026; holdout PF 4.3 (15 trades)",
+   "today": "REJECTED: tested entry rule: enter only on the first trading day after the monthly expiry (last expiry 2026-11-23; next entry day is the day after 2026-12-29); one lot max loss Rs76,233 exceeds per-trade max-loss budget Rs62,500",
+   "win": 46.5,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "wins only 46.5% of months - most months lose; the average is carried by a few big months",
+    "the holdout profit factor 4.3 comes from only 15 trades",
+    "a long straddle loses steadily in calm markets"
+   ],
+   "never": [
+    "bid/ask on both legs",
+    "IV crush after events"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "SELL-80 #1",
+   "name": "SELL-80 #1 \u00b7 NIFTY closes green (above yesterday's close)",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "prob": "92%+ won \u00b7 win:loss 18 : 1 \u00b7 225 trades",
+   "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03",
+   "win": 92.0,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "with Rs 1 worse fills the win rate falls to 79.6%",
+    "one crash like the worst 3-session fall since 2009 (-14.9%) would lose about Rs 198,588 per lot",
+    "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
+   ],
+   "never": [
+    "option bid/ask at entry (only closes are in the data)",
+    "option price at 3:20 PM vs close",
+    "margin calls during a crash",
+    "the 2016-2018 period (this trade file starts in 2019)"
+   ],
+   "has_order": true
+  },
+  {
+   "id": "SELL-80 #2",
+   "name": "SELL-80 #2 \u00b7 NIFTY closes +0.80% or more",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "prob": "100%+ won \u00b7 win:loss no loss \u00b7 76 trades",
+   "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03",
+   "win": 100.0,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "one crash like the worst 3-session fall since 2009 (-14.9%) would lose about Rs 198,588 per lot",
+    "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
+   ],
+   "never": [
+    "option bid/ask at entry (only closes are in the data)",
+    "option price at 3:20 PM vs close",
+    "margin calls during a crash",
+    "the 2016-2018 period (this trade file starts in 2019)"
+   ],
+   "has_order": true
+  },
+  {
+   "id": "SELL-80 #3",
+   "name": "SELL-80 #3 \u00b7 NIFTY closes +0.80% or more",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "prob": "83%+ won \u00b7 win:loss 29 : 1 \u00b7 76 trades",
+   "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03",
+   "win": 83.0,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "with Rs 1 worse fills the win rate falls to 78.9%",
+    "one crash like the worst 3-session fall since 2009 (-14.9%) would lose about Rs 181,943 per lot",
+    "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
+   ],
+   "never": [
+    "option bid/ask at entry (only closes are in the data)",
+    "option price at 3:20 PM vs close",
+    "margin calls during a crash",
+    "the 2016-2018 period (this trade file starts in 2019)"
+   ],
+   "has_order": true
+  },
+  {
+   "id": "SELL-80 #4",
+   "name": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "prob": "92%+ won \u00b7 win:loss 4 : 1 to 28 : 1 \u00b7 130 trades",
+   "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-04",
+   "win": 92.0,
+   "evidence": "REJECTED",
+   "truth": [
+    "the filter is no better than random weeks (p=0.58); selling every week did as well",
+    "one crash like the worst 7-session fall since 2009 (-22.9%) would lose about Rs 298,557 per lot",
+    "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
+   ],
+   "never": [
+    "option bid/ask at entry (only closes are in the data)",
+    "option price at 3:20 PM vs close",
+    "margin calls during a crash",
+    "the 2016-2018 period (this trade file starts in 2019)"
+   ],
+   "has_order": true
+  },
+  {
+   "id": "SELL-80 #5",
+   "name": "SELL-80 #5 \u00b7 NIFTY within 3% of its 20-day high AND closes green",
+   "family": "SELL-80",
+   "status": "NOT TRADABLE",
+   "prob": "94%+ won \u00b7 win:loss 27 : 1 \u00b7 130 trades",
+   "today": "BANKNIFTY weekly options were discontinued in Nov-2024; this rule needs a weekly expiry.",
+   "win": 94.0,
+   "evidence": "NOT TRADABLE",
+   "truth": [
+    "NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"
+   ],
+   "never": [],
+   "has_order": false
+  },
+  {
+   "id": "SELL-80 #6",
+   "name": "SELL-80 #6 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "family": "SELL-80",
+   "status": "NOT TRADABLE",
+   "prob": "94%+ won \u00b7 win:loss 13 : 1 \u00b7 89 trades",
+   "today": "BANKNIFTY weekly options were discontinued in Nov-2024; this rule needs a weekly expiry.",
+   "win": 94.0,
+   "evidence": "NOT TRADABLE",
+   "truth": [
+    "NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"
+   ],
+   "never": [],
+   "has_order": false
+  },
+  {
+   "id": "SELL-80 #7",
+   "name": "SELL-80 #7 \u00b7 NIFTY 20-day volatility below 15% AND green close",
+   "family": "SELL-80",
+   "status": "NOT TRADABLE",
+   "prob": "84%+ won \u00b7 win:loss 5 : 1+ \u00b7 83 trades",
+   "today": "BANKNIFTY weekly options were discontinued in Nov-2024; this rule needs a weekly expiry.",
+   "win": 84.0,
+   "evidence": "NOT TRADABLE",
+   "truth": [
+    "NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"
+   ],
+   "never": [],
+   "has_order": false
+  },
+  {
+   "id": "SELL-80 #8",
+   "name": "SELL-80 #8 \u00b7 India VIX below 18 AND NIFTY above 50-DMA",
+   "family": "SELL-80",
+   "status": "NOT TRADABLE",
+   "prob": "81%+ won \u00b7 win:loss 5 : 1+ \u00b7 140 trades",
+   "today": "BANKNIFTY weekly options were discontinued in Nov-2024; this rule needs a weekly expiry.",
+   "win": 81.0,
+   "evidence": "NOT TRADABLE",
+   "truth": [
+    "NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"
+   ],
+   "never": [],
+   "has_order": false
+  },
+  {
+   "id": "SELL-80 #9",
+   "name": "SELL-80 #9 \u00b7 Stock below its 50-DMA but above its 200-DMA (dip in an uptrend)",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "prob": "87%+ won \u00b7 win:loss 16 : 1+ \u00b7 353 trades",
+   "today": "0 stock(s) meet the condition: none \u00b7 monthly expiry 2026-12-29 is 21 sessions away (enter \u2248 2026-12-15)",
+   "win": 87.0,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
+    "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
+    "stock options are settled by delivery if in the money at expiry",
+    "results include only the 30 stocks most liquid in 2022-24, which favours stocks that survived"
+   ],
+   "never": [
+    "real bid/ask",
+    "earnings and corporate events",
+    "delivery settlement cost"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "SELL-80 #10",
+   "name": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "prob": "84%+ won \u00b7 win:loss 4 : 1+ \u00b7 391 trades",
+   "today": "0 stock(s) meet the condition: none \u00b7 monthly expiry 2026-12-29 is 21 sessions away (enter \u2248 2026-12-18)",
+   "win": 84.0,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
+    "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
+    "stock options are settled by delivery if in the money at expiry",
+    "results include only the 30 stocks most liquid in 2022-24, which favours stocks that survived"
+   ],
+   "never": [
+    "real bid/ask",
+    "earnings and corporate events",
+    "delivery settlement cost"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "SELL-80 #11",
+   "name": "SELL-80 #11 \u00b7 Stock below its 50-DMA but above its 200-DMA",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "prob": "82%+ won \u00b7 win:loss 3.2 : 1+ \u00b7 339 trades",
+   "today": "0 stock(s) meet the condition: none \u00b7 monthly expiry 2026-12-29 is 21 sessions away (enter \u2248 2026-12-18)",
+   "win": 82.0,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
+    "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
+    "stock options are settled by delivery if in the money at expiry",
+    "results include only the 30 stocks most liquid in 2022-24, which favours stocks that survived"
+   ],
+   "never": [
+    "real bid/ask",
+    "earnings and corporate events",
+    "delivery settlement cost"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "BUY-80 #1",
+   "name": "BUY-80 #1 \u00b7 India VIX closes above 25",
+   "family": "BUY-80",
+   "status": "WAITING",
+   "prob": "86%+ won \u00b7 win:loss 5 : 1 \u00b7 110 trades",
+   "today": "India VIX 16.6 (needs above 25)",
+   "win": 86.0,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+    "deep in-the-money long-dated options may have no seller at a fair price"
+   ],
+   "never": [
+    "real fills",
+    "bid/ask",
+    "liquidity on the day VIX passes 25"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "BUY-80 #2",
+   "name": "BUY-80 #2 \u00b7 India VIX closes above 25",
+   "family": "BUY-80",
+   "status": "WAITING",
+   "prob": "84%+ won \u00b7 win:loss 5 : 1 \u00b7 110 trades",
+   "today": "India VIX 16.6 (needs above 25)",
+   "win": 84.0,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+    "deep in-the-money long-dated options may have no seller at a fair price"
+   ],
+   "never": [
+    "real fills",
+    "bid/ask",
+    "liquidity on the day VIX passes 25"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "BUY-80 #3",
+   "name": "BUY-80 #3 \u00b7 India VIX closes above 25",
+   "family": "BUY-80",
+   "status": "WAITING",
+   "prob": "84%+ won \u00b7 win:loss 3.4 : 1 \u00b7 110 trades",
+   "today": "India VIX 16.6 (needs above 25)",
+   "win": 84.0,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+    "deep in-the-money long-dated options may have no seller at a fair price"
+   ],
+   "never": [
+    "real fills",
+    "bid/ask",
+    "liquidity on the day VIX passes 25"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "BUY-80 #4",
+   "name": "BUY-80 #4 \u00b7 India VIX closes above 25",
+   "family": "BUY-80",
+   "status": "WAITING",
+   "prob": "86%+ won \u00b7 win:loss 3.7 : 1 \u00b7 111 trades",
+   "today": "India VIX 16.6 (needs above 25)",
+   "win": 86.0,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+    "deep in-the-money long-dated options may have no seller at a fair price"
+   ],
+   "never": [
+    "real fills",
+    "bid/ask",
+    "liquidity on the day VIX passes 25"
+   ],
+   "has_order": false
+  },
+  {
+   "id": "BUY-80 #5",
+   "name": "BUY-80 #5 \u00b7 India VIX closes above 25",
+   "family": "BUY-80",
+   "status": "WAITING",
+   "prob": "84%+ won \u00b7 win:loss 4.5 : 1 \u00b7 114 trades",
+   "today": "India VIX 16.6 (needs above 25)",
+   "win": 84.0,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+    "deep in-the-money long-dated options may have no seller at a fair price"
+   ],
+   "never": [
+    "real fills",
+    "bid/ask",
+    "liquidity on the day VIX passes 25"
+   ],
+   "has_order": false
   }
  ]
 }

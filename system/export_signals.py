@@ -66,10 +66,27 @@ def build(rep):
     for o in out:
         k = (o["id"], o["instrument_key"])
         if k not in seen: seen.add(k); uniq.append(o)
+    # every strategy, even with no orderable contract right now (so nothing looks removed on the phone)
+    have = {o["id"] for o in uniq}; allr = []
+    def info(i, name, fam, status, prob, today):
+        t = TR.get(key({"id": i})) or TR.get(i) or {}
+        import re as _re
+        m_ = _re.search(r"(\d+(?:\.\d+)?)%", prob or ""); f_ = _re.search(r"(\d+)/(\d+)", prob or "")
+        win = float(m_.group(1)) if m_ else (round(100 * int(f_.group(1)) / int(f_.group(2)), 1) if f_ and int(f_.group(2)) else None)
+        ev = t.get("status", "NOT AUDITED"); tr = list(t.get("reasons") or [])
+        if status == "NOT TRADABLE": ev = "NOT TRADABLE"; tr = ["NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"]
+        allr.append(dict(id=i, name=name, family=fam, status=status or "WAITING", prob=prob, today=today, win=win, evidence=ev,
+                         truth=tr, never=list(t.get("not_tested") or []), has_order=i in have))
+    famof = {"I1": "RARE", "I2": "RARE", "I3": "RARE", "I4": "RARE", "I12": "RARE", "I13": "RARE", "I7": "+0.80", "I8": "+0.80", "I9": "+0.80", "I10": "LOST", "I11": "LOST", "I5": "OTHER", "I6": "OTHER"}
+    for rid in ["I7", "I8", "I9", "I1", "I2", "I3", "I4", "I12", "I13", "I10", "I11", "I5", "I6"]:
+        r = R.get(rid)
+        if r: info(rid, r["name"], famof[rid], "FIRES" if r.get("active") else ("NOT AVAILABLE" if r.get("available") is False else "WAITING"), (r.get("probability") or "")[:140], r.get("today"))
+    for x in s8.get("sell80", []) + s8.get("buy80", []):
+        info(x["id"], f'{x["id"]} · {x["when"]}', "SELL-80" if x["id"].startswith("SELL") else "BUY-80", x.get("status"), f'{min(x["win_a"], x["win_b"]):.0f}%+ won · win:loss {x["rr"]} · {x.get("trades", "")} trades', x.get("today"))
     m1 = rep.get("module1_market", {})
     return dict(generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"),
                 nifty=_num((m1.get("NIFTY") or {}).get("price")), banknifty=_num((m1.get("BANKNIFTY") or {}).get("price")), vix=_num(s8.get("vix")),
-                firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq)
+                firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq, all_strategies=allr)
 
 def write(rep, out_dir):
     d = build(rep); json.dump(d, open(os.path.join(out_dir, "signals.json"), "w"), indent=1, default=str); return d
