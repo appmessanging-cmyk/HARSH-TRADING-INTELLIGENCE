@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-28 11:20 IST",
- "version": "SYS-4.0",
+ "generated_at": "2026-11-28 12:16 IST",
+ "version": "SYS-4.1",
  "nifty": 25607.2,
  "banknifty": 63040.9,
  "vix": 16.55,
@@ -79,7 +79,7 @@
    "product": "D",
    "prob": "92%+ won \u00b7 win:loss 18 : 1",
    "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03",
-   "evidence": "CONDITIONAL",
+   "evidence": "REJECTED",
    "truth": "win 93.3% at the close price, 79.6% if you sell Rs 1 lower; crash stress about Rs 198,588/lot"
   },
   {
@@ -98,7 +98,7 @@
    "product": "D",
    "prob": "100%+ won \u00b7 win:loss no loss",
    "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03",
-   "evidence": "CONDITIONAL",
+   "evidence": "REJECTED",
    "truth": "win 100.0% at the close price, 92.1% if you sell Rs 1 lower; crash stress about Rs 198,588/lot"
   },
   {
@@ -117,7 +117,7 @@
    "product": "D",
    "prob": "83%+ won \u00b7 win:loss 29 : 1",
    "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03",
-   "evidence": "CONDITIONAL",
+   "evidence": "REJECTED",
    "truth": "win 90.8% at the close price, 78.9% if you sell Rs 1 lower; crash stress about Rs 181,943/lot"
   },
   {
@@ -178,7 +178,16 @@
     "option price at 3:20 PM vs close",
     "gap risk beyond the stop (stop assumed filled at the stop price)"
    ],
-   "has_order": true
+   "has_order": true,
+   "plan": {
+    "do": "BUY NIFTY ATM CALL, monthly expiry >= 20 days away",
+    "target": "+40% on the option price (sell when touched)",
+    "stop": "-20% on the option price",
+    "hold": "max 10 sessions, then exit at market",
+    "max_profit": "+40% of premium per trade (2x the risk)",
+    "max_loss": "-20% of premium (a gap can be worse)",
+    "rr": "risk 1 : reward 2 (-20% / +40% of premium)"
+   }
   },
   {
    "id": "I8",
@@ -198,7 +207,16 @@
     "option price at 3:20 PM vs close",
     "gap risk beyond the stop (stop assumed filled at the stop price)"
    ],
-   "has_order": true
+   "has_order": true,
+   "plan": {
+    "do": "SELL NIFTY ATM PUT, monthly expiry >= 20 days away (needs F&O margin)",
+    "target": "buy back when the put falls 20% (keep 20% of premium)",
+    "stop": "buy back if the put rises 60%",
+    "hold": "max 5 sessions, then buy back",
+    "max_profit": "+20% of premium received",
+    "max_loss": "-60% of premium (a big gap down can be worse - unlimited-risk position)",
+    "rr": "risk 3 : reward 1 (+60% / -20% of premium) - high win rate pays for it"
+   }
   },
   {
    "id": "I9",
@@ -218,7 +236,16 @@
     "option price at 3:20 PM vs close",
     "gap risk beyond the stop (stop assumed filled at the stop price)"
    ],
-   "has_order": true
+   "has_order": true,
+   "plan": {
+    "do": "SELL BANKNIFTY ATM PUT, monthly expiry >= 20 days away (needs F&O margin)",
+    "target": "buy back when the put falls 20%",
+    "stop": "buy back if the put rises 60%",
+    "hold": "max 5 sessions",
+    "max_profit": "+20% of premium received",
+    "max_loss": "-60% of premium (a big gap can be worse)",
+    "rr": "risk 3 : reward 1 (+60% / -20% of premium) - high win rate pays for it"
+   }
   },
   {
    "id": "I1",
@@ -238,7 +265,15 @@
     "real fills on crash days",
     "bid/ask"
    ],
-   "has_order": true
+   "has_order": true,
+   "plan": {
+    "do": "NIFTY CALL, strike ~80% of spot, expiry ~215 days (Mar/Jun/Dec quarterly; avoid Sep)",
+    "target": "none required; optional early booking at +25% (reached in 8/8 crashes)",
+    "stop": "NO STOP - a -30% stop would have cut wins from 8/8 to 5/8 (option fell -35% to -",
+    "hold": "hold ~215 days = until expiry",
+    "max_profit": "unlimited (history best +312% in 2009; average +87%)",
+    "max_loss": "the full premium (\u224824% of index value per unit)"
+   }
   },
   {
    "id": "I2",
@@ -250,7 +285,7 @@
    "win": 90.1,
    "evidence": "INSUFFICIENT",
    "truth": [
-    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
     "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
     "deep in-the-money long-dated options may have no seller at a fair price"
    ],
@@ -259,7 +294,15 @@
     "bid/ask",
     "liquidity on the day VIX passes 25"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "NIFTY CALL, strike ~80% of spot, expiry ~3.4 years (the listed Jun/Dec long-dated expiry nearest 1,250 days)",
+    "target": "none; hold to expiry",
+    "stop": "none (stops would exit in normal drawdowns)",
+    "hold": "~1,250 days, until expiry",
+    "max_profit": "unlimited (history average +82%)",
+    "max_loss": "full premium (\u224835% of index value); worst history -83% (bought at the 2007 top)"
+   }
   },
   {
    "id": "I3",
@@ -271,7 +314,7 @@
    "win": 91.9,
    "evidence": "INSUFFICIENT",
    "truth": [
-    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
     "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
     "deep in-the-money long-dated options may have no seller at a fair price"
    ],
@@ -280,7 +323,15 @@
     "bid/ask",
     "liquidity on the day VIX passes 25"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "NIFTY CALL ~80% strike, expiry ~1,000 days (Dec long-dated)",
+    "target": "none; hold to expiry",
+    "stop": "none",
+    "hold": "~1,000 days, until expiry",
+    "max_profit": "unlimited (average +90%)",
+    "max_loss": "full premium; worst history -60%"
+   }
   },
   {
    "id": "I4",
@@ -292,7 +343,7 @@
    "win": 87.5,
    "evidence": "INSUFFICIENT",
    "truth": [
-    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
     "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
     "deep in-the-money long-dated options may have no seller at a fair price"
    ],
@@ -301,7 +352,15 @@
     "bid/ask",
     "liquidity on the day VIX passes 25"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "NIFTY CALL ~90% strike, expiry ~90 days",
+    "target": "none; hold to expiry",
+    "stop": "none",
+    "hold": "~90 days, until expiry",
+    "max_profit": "unlimited (average +78%)",
+    "max_loss": "full premium; worst -44%"
+   }
   },
   {
    "id": "I12",
@@ -313,7 +372,7 @@
    "win": 95.5,
    "evidence": "INSUFFICIENT",
    "truth": [
-    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
     "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
     "deep in-the-money long-dated options may have no seller at a fair price"
    ],
@@ -322,7 +381,15 @@
     "bid/ask",
     "liquidity on the day VIX passes 25"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "NIFTY CALL, strike ~80% of spot, expiry ~1,250 days (longest listed Jun/Dec expiry)",
+    "target": "none; hold to expiry",
+    "stop": "none",
+    "hold": "~1,250 days, until expiry",
+    "max_profit": "unlimited (average win +100%)",
+    "max_loss": "full premium; average loss -7.6%, worst -14%"
+   }
   },
   {
    "id": "I13",
@@ -334,7 +401,7 @@
    "win": 93.8,
    "evidence": "INSUFFICIENT",
    "truth": [
-    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
     "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
     "deep in-the-money long-dated options may have no seller at a fair price"
    ],
@@ -343,7 +410,15 @@
     "bid/ask",
     "liquidity on the day VIX passes 25"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "BANKNIFTY CALL, strike ~80% of spot, expiry ~1,250 days",
+    "target": "none; hold to expiry",
+    "stop": "none",
+    "hold": "~1,250 days, until expiry",
+    "max_profit": "unlimited (average win +162%)",
+    "max_loss": "full premium; average loss -8.7%, worst -16.7%"
+   }
   },
   {
    "id": "I10",
@@ -353,14 +428,23 @@
    "prob": "The worst strategy (BUY this put) lost 96.6% of the time. Its opposite (SELL) won 94.9% after \u20b9200 cost (93.0% in 2019-23, 98.0% in 2024-26)",
    "today": "Next suitable expiry 2026-12-08 is 6 sessions away - not the entry day",
    "win": 96.6,
-   "evidence": "CONDITIONAL",
+   "evidence": "REJECTED",
    "truth": [
+    "REAL-MONEY RISK CHECK FAILED: history worst about Rs 1.1 lakh per lot (Mar-2020) = 4.5x the Rs 25,000 risk budget",
     "same structure as SELL-80: many small wins, one crash week lost -1,738 pts (about Rs 1.1 lakh per lot) in March 2020"
    ],
    "never": [
     "bid/ask"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "SELL NIFTY PUT ~4% below spot, weekly expiry 7 sessions away; hold to expiry (needs F&O margin)",
+    "target": "hold to expiry - the put expires worthless and you keep the premium",
+    "stop": "none tested (hold to expiry)",
+    "hold": "until expiry (7 sessions)",
+    "max_profit": "the premium received (avg ~29 pts = ~\u20b91,900 per lot)",
+    "max_loss": "UNLIMITED in theory; history worst -1,738 pts (\u2248 -\u20b91.1 lakh per lot, March 2020) = 60x the"
+   }
   },
   {
    "id": "I11",
@@ -370,8 +454,9 @@
    "prob": "The Lost Strategy (BUY this put) lost 97.5%. Its opposite (SELL) won 95.3% after costs (95.4% 2019-23, 95.0% 2024-26); 28/30 stocks positive",
    "today": "Monthly expiry 2026-12-29 is 21 sessions away - entry around 2026-12-15",
    "win": 97.5,
-   "evidence": "CONDITIONAL",
+   "evidence": "REJECTED",
    "truth": [
+    "REAL-MONEY RISK CHECK FAILED: a stock can fall 20-30% in days; one lot can lose far above the Rs 25,000 risk budget",
     "stock option premiums 10% out of the money are tiny, so bid/ask gaps can wipe out much of the edge",
     "stock options settle by delivery if in the money at expiry",
     "results use the 30 stocks most liquid in 2022-24 (survivors)",
@@ -382,7 +467,15 @@
     "earnings and corporate events",
     "delivery cost"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "SELL a stock PUT ~10% below the share price, monthly expiry 10 sessions away; hold to expiry",
+    "target": "the put expires worthless - keep the premium",
+    "stop": "none tested",
+    "hold": "until expiry (10 sessions)",
+    "max_profit": "premium (avg ~0.33% of the share value per lot)",
+    "max_loss": "large: worst case -30% of the share value (a crash of that stock). Stock options settle by"
+   }
   },
   {
    "id": "I5",
@@ -402,7 +495,15 @@
     "bid/ask at entry",
     "intraday stop fills"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "NIFTY ATM CALL, expiry >= 20 days away",
+    "target": "+20% on the option price",
+    "stop": "-70% on the option price",
+    "hold": "max 20 sessions",
+    "max_profit": "+20% of premium",
+    "max_loss": "-70% of premium (or more on a gap)"
+   }
   },
   {
    "id": "I6",
@@ -422,7 +523,15 @@
     "bid/ask on both legs",
     "IV crush after events"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "BANKNIFTY ATM CALL + ATM PUT, next monthly expiry",
+    "target": "none tested; hold to expiry",
+    "stop": "none tested",
+    "hold": "to monthly expiry (~20 sessions)",
+    "max_profit": "unlimited",
+    "max_loss": "full premium (~\u20b980k per lot today)"
+   }
   },
   {
    "id": "SELL-80 #1",
@@ -432,8 +541,11 @@
    "prob": "92%+ won \u00b7 win:loss 18 : 1 \u00b7 225 trades",
    "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03",
    "win": 92.0,
-   "evidence": "CONDITIONAL",
+   "evidence": "REJECTED",
    "truth": [
+    "REAL-MONEY RISK CHECK FAILED: a one-day -13% crash would lose about Rs 167,362 per lot = 6.7x the Rs 25,000 risk budget (1% of capital)",
+    "worst loss while a trade was open: Rs 90,408 per lot (entered 2024-06-03, election-result crash next day); the trade recovered by expiry, so 'worst trade' hid it",
+    "vs other weeks, after correcting for the 8,578 cells searched (needs p < 5.83e-06): the higher WIN RATE is significant (p = 1.14e-07), the higher AVERAGE PROFIT is not (p = 0.0425)",
     "with Rs 1 worse fills the win rate falls to 79.6%",
     "one crash like the worst 3-session fall since 2009 (-14.9%) would lose about Rs 198,588 per lot",
     "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
@@ -444,7 +556,18 @@
     "margin calls during a crash",
     "the 2016-2018 period (this trade file starts in 2019)"
    ],
-   "has_order": true
+   "has_order": true,
+   "plan": {
+    "do": "SELL PUT 3% below price, 3 sessions before weekly expiry, at the close",
+    "target": "keep the full premium (hold to expiry)",
+    "stop": "none (stops were tested and hurt results)",
+    "hold": "until expiry",
+    "rr": "avg win +\u20b9800/lot : avg loss -\u20b944/lot (18 : 1)",
+    "max_loss": "UNLIMITED in theory (naked short put)",
+    "worst_final": "-\u20b996/lot",
+    "worst_open": "\u2212\u20b990,408/lot while open (entered 2024-06-03)",
+    "crash": "\u2212\u20b9198,588/lot in a worst-case crash"
+   }
   },
   {
    "id": "SELL-80 #2",
@@ -454,8 +577,11 @@
    "prob": "100%+ won \u00b7 win:loss no loss \u00b7 76 trades",
    "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03",
    "win": 100.0,
-   "evidence": "CONDITIONAL",
+   "evidence": "REJECTED",
    "truth": [
+    "REAL-MONEY RISK CHECK FAILED: a one-day -13% crash would lose about Rs 167,362 per lot = 6.7x the Rs 25,000 risk budget (1% of capital)",
+    "worst loss while a trade was open: Rs 90,408 per lot (entered 2024-06-03, election-result crash next day); the trade recovered by expiry, so 'worst trade' hid it",
+    "vs other weeks, after correcting for the 8,578 cells searched (needs p < 5.83e-06): the higher WIN RATE is significant (p = 4.27e-06), the higher AVERAGE PROFIT is not (p = 0.000486)",
     "one crash like the worst 3-session fall since 2009 (-14.9%) would lose about Rs 198,588 per lot",
     "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
    ],
@@ -465,7 +591,18 @@
     "margin calls during a crash",
     "the 2016-2018 period (this trade file starts in 2019)"
    ],
-   "has_order": true
+   "has_order": true,
+   "plan": {
+    "do": "SELL PUT 3% below price, 3 sessions before weekly expiry, at the close",
+    "target": "keep the full premium (hold to expiry)",
+    "stop": "none (stops were tested and hurt results)",
+    "hold": "until expiry",
+    "rr": "avg win +\u20b91,271/lot : avg loss none (no loss)",
+    "max_loss": "UNLIMITED in theory (naked short put)",
+    "worst_final": "+\u20b95/lot",
+    "worst_open": "\u2212\u20b990,408/lot while open (entered 2024-06-03)",
+    "crash": "\u2212\u20b9198,588/lot in a worst-case crash"
+   }
   },
   {
    "id": "SELL-80 #3",
@@ -475,8 +612,11 @@
    "prob": "83%+ won \u00b7 win:loss 29 : 1 \u00b7 76 trades",
    "today": "NIFTY -1.07% \u00b7 VIX 16.6 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-03",
    "win": 83.0,
-   "evidence": "CONDITIONAL",
+   "evidence": "REJECTED",
    "truth": [
+    "REAL-MONEY RISK CHECK FAILED: a one-day -13% crash would lose about Rs 152,271 per lot = 6.1x the Rs 25,000 risk budget (1% of capital)",
+    "worst loss while a trade was open: Rs 79,277 per lot (entered 2024-06-03, election-result crash next day); the trade recovered by expiry, so 'worst trade' hid it",
+    "vs other weeks, after correcting for the 8,578 cells searched (needs p < 5.83e-06): the higher WIN RATE is significant (p = 2.85e-08), the higher AVERAGE PROFIT is not (p = 0.00431)",
     "with Rs 1 worse fills the win rate falls to 78.9%",
     "one crash like the worst 3-session fall since 2009 (-14.9%) would lose about Rs 181,943 per lot",
     "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
@@ -487,7 +627,18 @@
     "margin calls during a crash",
     "the 2016-2018 period (this trade file starts in 2019)"
    ],
-   "has_order": true
+   "has_order": true,
+   "plan": {
+    "do": "SELL PUT 4% below price, 3 sessions before weekly expiry, at the close",
+    "target": "keep the full premium (hold to expiry)",
+    "stop": "none (stops were tested and hurt results)",
+    "hold": "until expiry",
+    "rr": "avg win +\u20b9868/lot : avg loss -\u20b935/lot (29 : 1)",
+    "max_loss": "UNLIMITED in theory (naked short put)",
+    "worst_final": "-\u20b957/lot",
+    "worst_open": "\u2212\u20b979,277/lot while open (entered 2024-06-03)",
+    "crash": "\u2212\u20b9181,943/lot in a worst-case crash"
+   }
   },
   {
    "id": "SELL-80 #4",
@@ -509,7 +660,18 @@
     "margin calls during a crash",
     "the 2016-2018 period (this trade file starts in 2019)"
    ],
-   "has_order": true
+   "has_order": true,
+   "plan": {
+    "do": "SELL PUT 5% below price, 7 sessions before weekly expiry, at the close",
+    "target": "keep the full premium (hold to expiry)",
+    "stop": "none (stops were tested and hurt results)",
+    "hold": "until expiry",
+    "rr": "avg win +\u20b9360/lot : avg loss -\u20b954/lot (4 : 1 to 28 : 1)",
+    "max_loss": "UNLIMITED in theory (naked short put)",
+    "worst_final": "-\u20b9148/lot",
+    "worst_open": "",
+    "crash": "\u2212\u20b9298,557/lot in a worst-case crash"
+   }
   },
   {
    "id": "SELL-80 #5",
@@ -524,7 +686,18 @@
     "NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"
    ],
    "never": [],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "SELL PUT 4% below price, 3 sessions before weekly expiry, at the close",
+    "target": "keep the full premium (hold to expiry)",
+    "stop": "none (stops were tested and hurt results)",
+    "hold": "until expiry",
+    "rr": "avg win  : avg loss  (27 : 1)",
+    "max_loss": "UNLIMITED in theory (naked short put)",
+    "worst_final": "-2.6 pts",
+    "worst_open": "",
+    "crash": ""
+   }
   },
   {
    "id": "SELL-80 #6",
@@ -539,7 +712,18 @@
     "NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"
    ],
    "never": [],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "SELL PUT 5% below price, 5 sessions before weekly expiry, at the close",
+    "target": "keep the full premium (hold to expiry)",
+    "stop": "none (stops were tested and hurt results)",
+    "hold": "until expiry",
+    "rr": "avg win  : avg loss  (13 : 1)",
+    "max_loss": "UNLIMITED in theory (naked short put)",
+    "worst_final": "-1.2 pts",
+    "worst_open": "",
+    "crash": ""
+   }
   },
   {
    "id": "SELL-80 #7",
@@ -554,7 +738,18 @@
     "NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"
    ],
    "never": [],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "SELL PUT 6% below price, 7 sessions before weekly expiry, at the close",
+    "target": "keep the full premium (hold to expiry)",
+    "stop": "none (stops were tested and hurt results)",
+    "hold": "until expiry",
+    "rr": "avg win  : avg loss  (5 : 1+)",
+    "max_loss": "UNLIMITED in theory (naked short put)",
+    "worst_final": "-6.1 pts",
+    "worst_open": "",
+    "crash": ""
+   }
   },
   {
    "id": "SELL-80 #8",
@@ -569,7 +764,18 @@
     "NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"
    ],
    "never": [],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "SELL PUT 6% below price, 5 sessions before weekly expiry, at the close",
+    "target": "keep the full premium (hold to expiry)",
+    "stop": "none (stops were tested and hurt results)",
+    "hold": "until expiry",
+    "rr": "avg win  : avg loss  (5 : 1+)",
+    "max_loss": "UNLIMITED in theory (naked short put)",
+    "worst_final": "-5.6 pts",
+    "worst_open": "",
+    "crash": ""
+   }
   },
   {
    "id": "SELL-80 #9",
@@ -579,8 +785,9 @@
    "prob": "87%+ won \u00b7 win:loss 16 : 1+ \u00b7 353 trades",
    "today": "0 stock(s) meet the condition: none \u00b7 monthly expiry 2026-12-29 is 21 sessions away (enter \u2248 2026-12-15)",
    "win": 87.0,
-   "evidence": "CONDITIONAL",
+   "evidence": "REJECTED",
    "truth": [
+    "REAL-MONEY RISK CHECK FAILED: a stock can fall 20-30% in days; one lot of a naked stock put can lose lakhs, far above the Rs 25,000 risk budget",
     "stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
     "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
     "stock options are settled by delivery if in the money at expiry",
@@ -591,7 +798,18 @@
     "earnings and corporate events",
     "delivery settlement cost"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "SELL PUT 12% below price, 10 sessions before monthly expiry, at the close",
+    "target": "keep the full premium (hold to expiry)",
+    "stop": "none (stops were tested and hurt results)",
+    "hold": "until expiry",
+    "rr": "avg win +0.15% of share value : avg loss -0.01% (16 : 1+)",
+    "max_loss": "UNLIMITED in theory (naked short put)",
+    "worst_final": "-0.02% of share value",
+    "worst_open": "",
+    "crash": ""
+   }
   },
   {
    "id": "SELL-80 #10",
@@ -601,8 +819,9 @@
    "prob": "84%+ won \u00b7 win:loss 4 : 1+ \u00b7 391 trades",
    "today": "0 stock(s) meet the condition: none \u00b7 monthly expiry 2026-12-29 is 21 sessions away (enter \u2248 2026-12-18)",
    "win": 84.0,
-   "evidence": "CONDITIONAL",
+   "evidence": "REJECTED",
    "truth": [
+    "REAL-MONEY RISK CHECK FAILED: naked stock call: a 20-30% jump loses far above the Rs 25,000 risk budget",
     "stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
     "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
     "stock options are settled by delivery if in the money at expiry",
@@ -613,7 +832,18 @@
     "earnings and corporate events",
     "delivery settlement cost"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "SELL CALL 12% below price, 7 sessions before monthly expiry, at the close",
+    "target": "keep the full premium (hold to expiry)",
+    "stop": "none (stops were tested and hurt results)",
+    "hold": "until expiry",
+    "rr": "avg win +0.17% of share value : avg loss -0.01% (4 : 1+)",
+    "max_loss": "UNLIMITED in theory (naked short put)",
+    "worst_final": "-0.13% of share value",
+    "worst_open": "",
+    "crash": ""
+   }
   },
   {
    "id": "SELL-80 #11",
@@ -623,8 +853,9 @@
    "prob": "82%+ won \u00b7 win:loss 3.2 : 1+ \u00b7 339 trades",
    "today": "0 stock(s) meet the condition: none \u00b7 monthly expiry 2026-12-29 is 21 sessions away (enter \u2248 2026-12-18)",
    "win": 82.0,
-   "evidence": "CONDITIONAL",
+   "evidence": "REJECTED",
    "truth": [
+    "REAL-MONEY RISK CHECK FAILED: a stock can fall 20-30% in days; one lot can lose far above the Rs 25,000 risk budget",
     "stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
     "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
     "stock options are settled by delivery if in the money at expiry",
@@ -635,7 +866,18 @@
     "earnings and corporate events",
     "delivery settlement cost"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "SELL PUT 10% below price, 7 sessions before monthly expiry, at the close",
+    "target": "keep the full premium (hold to expiry)",
+    "stop": "none (stops were tested and hurt results)",
+    "hold": "until expiry",
+    "rr": "avg win +0.13% of share value : avg loss -0.02% (3.2 : 1+)",
+    "max_loss": "UNLIMITED in theory (naked short put)",
+    "worst_final": "-0.53% of share value",
+    "worst_open": "",
+    "crash": ""
+   }
   },
   {
    "id": "BUY-80 #1",
@@ -647,7 +889,7 @@
    "win": 86.0,
    "evidence": "INSUFFICIENT",
    "truth": [
-    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
     "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
     "deep in-the-money long-dated options may have no seller at a fair price"
    ],
@@ -656,7 +898,16 @@
     "bid/ask",
     "liquidity on the day VIX passes 25"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "NIFTY CALL, strike \u2248 80% of spot, expiry \u2248 215 days, hold to expiry (no stop)",
+    "target": "none - hold to expiry",
+    "stop": "none",
+    "hold": "about 215 days",
+    "rr": "avg win +76% : avg loss -15% (5 : 1)",
+    "max_loss": "the full premium paid",
+    "worst_final": "-40%"
+   }
   },
   {
    "id": "BUY-80 #2",
@@ -668,7 +919,7 @@
    "win": 84.0,
    "evidence": "INSUFFICIENT",
    "truth": [
-    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
     "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
     "deep in-the-money long-dated options may have no seller at a fair price"
    ],
@@ -677,7 +928,16 @@
     "bid/ask",
     "liquidity on the day VIX passes 25"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "NIFTY CALL, strike \u2248 80% of spot, expiry \u2248 190 days, hold to expiry (no stop)",
+    "target": "none - hold to expiry",
+    "stop": "none",
+    "hold": "about 190 days",
+    "rr": "avg win +71% : avg loss -14% (5 : 1)",
+    "max_loss": "the full premium paid",
+    "worst_final": "-41%"
+   }
   },
   {
    "id": "BUY-80 #3",
@@ -689,7 +949,7 @@
    "win": 84.0,
    "evidence": "INSUFFICIENT",
    "truth": [
-    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
     "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
     "deep in-the-money long-dated options may have no seller at a fair price"
    ],
@@ -698,7 +958,16 @@
     "bid/ask",
     "liquidity on the day VIX passes 25"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "NIFTY CALL, strike \u2248 90% of spot, expiry \u2248 365 days, hold to expiry (no stop)",
+    "target": "none - hold to expiry",
+    "stop": "none",
+    "hold": "about 365 days",
+    "rr": "avg win +99% : avg loss -30% (3.4 : 1)",
+    "max_loss": "the full premium paid",
+    "worst_final": "-100%"
+   }
   },
   {
    "id": "BUY-80 #4",
@@ -710,7 +979,7 @@
    "win": 86.0,
    "evidence": "INSUFFICIENT",
    "truth": [
-    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
     "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
     "deep in-the-money long-dated options may have no seller at a fair price"
    ],
@@ -719,7 +988,16 @@
     "bid/ask",
     "liquidity on the day VIX passes 25"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "BANKNIFTY CALL, strike \u2248 80% of spot, expiry \u2248 255 days, hold to expiry (no stop)",
+    "target": "none - hold to expiry",
+    "stop": "none",
+    "hold": "about 255 days",
+    "rr": "avg win +119% : avg loss -32% (3.7 : 1)",
+    "max_loss": "the full premium paid",
+    "worst_final": "-89%"
+   }
   },
   {
    "id": "BUY-80 #5",
@@ -731,7 +1009,7 @@
    "win": 84.0,
    "evidence": "INSUFFICIENT",
    "truth": [
-    "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
     "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
     "deep in-the-money long-dated options may have no seller at a fair price"
    ],
@@ -740,7 +1018,16 @@
     "bid/ask",
     "liquidity on the day VIX passes 25"
    ],
-   "has_order": false
+   "has_order": false,
+   "plan": {
+    "do": "TCS CALL, strike \u2248 80% of spot, expiry \u2248 90 days, hold to expiry (no stop)",
+    "target": "none - hold to expiry",
+    "stop": "none",
+    "hold": "about 90 days",
+    "rr": "avg win +86% : avg loss -19% (4.5 : 1)",
+    "max_loss": "the full premium paid",
+    "worst_final": "-47%"
+   }
   }
  ]
 }

@@ -125,6 +125,10 @@ export default {
       if (s.mode !== "LIVE") return J({ error: "Switch to LIVE in Settings first." }, 400);
       const lots = Number(b.lots) | 0, lot = Number(b.lot) | 0;
       if (lots < 1 || lots > s.max_lots) return J({ error: `Lots must be 1-${s.max_lots} (change the limit in Settings).` }, 400);
+      const sg = await getJSON(env, "signals", { signals: [] });
+      const ok = (sg.signals || []).find(x => x.id === b.strategy && x.instrument_key === b.instrument_key && x.side === b.side);
+      if (!ok) return J({ error: "This contract/side does not belong to that strategy - order blocked." }, 400);
+      if (ok.status !== "FIRES") return J({ error: "The strategy condition is NOT met today - order blocked. It unlocks only when the card says SIGNAL NOW." }, 400);
       const cnt = await getJSON(env, "count_" + istDate(), 0); if (cnt >= s.max_orders_per_day) return J({ error: `Daily limit of ${s.max_orders_per_day} live orders reached.` }, 400);
       try {
         const d = await relay(env, "/order", { instrument_key: b.instrument_key, symbol: b.symbol, side: b.side, qty: lots * lot, price: Number(b.price), target: b.target === "" ? null : b.target, stop: b.stop === "" ? null : b.stop, strategy: b.strategy });
@@ -229,7 +233,38 @@ details.tr{border-top:1px solid var(--line);padding-top:8px}details.tr summary{c
 details.tr ul{margin:8px 0;padding-left:18px;font-size:.88rem;display:grid;gap:4px}
 .ev{font:700 .7rem Inter;padding:3px 8px;border-radius:6px;letter-spacing:.03em}.ev.amb{background:var(--abg);color:var(--a)}.ev.red{background:var(--rbg);color:var(--r)}.ev.gry{background:var(--line);color:var(--mut)}.ev.grn{background:var(--gbg);color:var(--g)}
 .shd{display:flex;gap:12px;align-items:center;position:sticky;top:-18px;background:var(--card);padding:4px 0 8px;z-index:1}.x{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 1.1rem Inter}.pos{color:var(--g)}
-iframe.dashf{position:fixed;top:0;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));width:100%;height:calc(100% - 62px - env(safe-area-inset-bottom,0px));border:0;background:var(--bg);z-index:3}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:14px;line-height:1.4}
+header{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:8px}
+header h1{font-size:1rem;line-height:1.2}header h1 br{display:none}header small{font-size:.72rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mode{font-size:.62rem;padding:2px 8px}
+main{gap:10px;padding-left:12px;padding-right:12px}
+.tiles{gap:6px}.tile{padding:6px}.tn{font-size:1.25rem}.tk{font-size:.68rem}
+.note{font-size:.78rem;padding:8px 10px}
+.chips{margin:0 -12px;padding-left:12px;padding-right:12px;gap:6px}.chip{padding:6px 11px;font-size:.8rem}
+.sc{padding:11px 12px;gap:6px;border-radius:14px}
+.big b{font-size:1.55rem}.big span{font-size:.7rem}
+.nm{font-size:.92rem}.mut{font-size:.78rem}.today{font-size:.8rem;padding:6px 9px}
+.fam,.pill{font-size:.64rem;padding:2px 7px}
+.ct{padding:8px 10px}.ct .v{font-size:.9rem;font-weight:600}.k{font-size:.64rem}
+.ct.off{opacity:.75;border-style:dotted}.lock{font-size:.72rem;color:var(--mut);text-align:right;flex:none;line-height:1.3}
+.btn{padding:10px;font-size:.88rem}.btn.sm{padding:8px 16px}
+details.tr summary{font-size:.86rem}details.tr ul{font-size:.8rem}
+nav.bn button{font-size:.68rem;padding:4px 0}nav.bn button i{font-size:1.05rem}
+input,select{padding:9px;font-size:.95rem}.step button{width:40px;height:40px}
+.sheet{gap:8px;font-size:.88rem}.x{width:38px;height:38px}
+.pdo{font-size:.8rem;background:var(--vbg);border-radius:8px;padding:6px 8px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pc{background:var(--bg);border-radius:8px;padding:5px 8px;min-width:0}.pv{font-size:.78rem;font-weight:600;overflow-wrap:anywhere;line-height:1.3}.pv.g{color:var(--g)}.pv.r{color:var(--r)}
+.warn{background:var(--rbg);color:var(--r);border-radius:8px;padding:6px 8px;font-size:.78rem;font-weight:600}
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#24346b,#0b1428 70%);color:#fff;transition:opacity .3s}
+#splash.gone{opacity:0;pointer-events:none}.sp-in{display:grid;justify-items:center;gap:8px;animation:pop .45s ease-out}
+.sp-in b{font:700 1.25rem "Space Grotesk",sans-serif}.sp-in span{color:#ffd166;font:600 .9rem Inter;letter-spacing:.2em;text-transform:uppercase}
+.sp-logo{display:flex;align-items:flex-end;gap:5px;height:44px}.sp-logo i{width:9px;border-radius:3px;background:#2ec4b6}.sp-logo i:nth-child(1){height:40%;background:#ffb703}.sp-logo i:nth-child(2){height:75%}.sp-logo i:nth-child(3){height:55%;background:#ffb703}.sp-logo i:nth-child(4){height:100%}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-color-scheme:dark){.sc,.tile,.chip{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 6px 18px rgba(0,0,0,.35)}.sc{background:#151e31}}
+.sc{box-shadow:0 4px 14px rgba(20,33,61,.06)}
+iframe.dashf{position:fixed;top:0;left:0;right:0;bottom:calc(54px + env(safe-area-inset-bottom,0px));width:100%;height:calc(100% - 54px - env(safe-area-inset-bottom,0px));border:0;background:var(--bg);z-index:3}
 main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 
 </style></head><body>${body}</body></html>`;
@@ -245,9 +280,9 @@ const PINPAGE = `<header><h1>Harsh_Trading_Intelligence</h1><small>Enter your PI
 <label class="k" for="pin">PIN</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
 {{ERR}}<button class="btn prim" type="submit">Open</button></form></main>`;
 
-const APP = `<header><div class="row"><h1>Harsh Trading<br>Intelligence</h1><span id="mode" class="mode PAPER">…</span></div><small id="sub">loading…</small>
+const APP = `<header><div class="row"><h1>Harsh Trading Intelligence</h1><span id="mode" class="mode PAPER">…</span></div><small id="sub">loading…</small>
 </header><nav class="bn"><button data-t="home"><i>🏠</i>Home</button><button data-t="signals"><i>💹</i>Trade</button><button data-t="orders"><i>🧾</i>Orders</button><button data-t="settings"><i>⚙️</i>Settings</button></nav>
-<main id="m"></main><div id="dim" class="dim" hidden></div><div id="sheet" class="sheet" hidden></div>
+<div id="splash"><div class="sp-in"><div class="sp-logo"><i></i><i></i><i></i><i></i></div><b>Harsh Trading Intelligence</b><span>Welcome</span></div></div><main id="m"></main><div id="dim" class="dim" hidden></div><div id="sheet" class="sheet" hidden></div>
 <script>
 let flt="all";
 const FAM=[["all","All"],["now","Signal now"],["+0.80","+0.80"],["SELL-80","SELL-80"],["BUY-80","BUY-80"],["RARE","Rare events"],["LOST","Lost"],["OTHER","Other"]];
@@ -255,6 +290,9 @@ const FCOL={"+0.80":"#e07b00","SELL-80":"#5a46d8","BUY-80":"#0a9b6b","RARE":"#d8
 const EVC={CONDITIONAL:"amb",REJECTED:"red",INSUFFICIENT:"gry","NOT TRADABLE":"gry","NOT AUDITED":"gry",APPROVED:"grn"};
 function stLabel(x){return x==="FIRES"?"SIGNAL NOW":x}
 function stCls(x){return x==="FIRES"?"FIRES":(x==="WAITING"?"WAITING":"OFF")}
+function planH(p){if(!p||!Object.keys(p).length)return "";const c=(k,v,cl)=>v?'<div class="pc"><div class="k">'+k+'</div><div class="pv '+(cl||"")+'">'+esc(v)+'</div></div>':"";
+ return (p.do?'<div class="pdo">'+esc(p.do)+'</div>':'')+'<div class="pg">'+c("Target",p.target,"g")+c("Stop-loss",p.stop,"r")+c("Risk : reward",p.rr)+c("Max loss",p.max_loss,"r")+c("Hold",p.hold)+c("Worst final result",p.worst_final,"r")+'</div>'+
+ (p.worst_open?'<div class="warn">⚠️ Worst loss while the trade was open: '+esc(p.worst_open.replace(" while open",""))+'</div>':'')+(p.crash?'<div class="warn">💥 '+esc(p.crash)+'</div>':'')}
 function sigTab(){const g=S.signals||{},A=g.all_strategies||[],O=g.signals||[];window._L=O;
  const byId={};O.forEach((o,i)=>{(byId[o.id]=byId[o.id]||[]).push(i)});
  const fires=A.filter(a=>a.status==="FIRES").length;
@@ -268,9 +306,9 @@ function sigTab(){const g=S.signals||{},A=g.all_strategies||[],O=g.signals||[];w
  h+=L.map(a=>{const c=FCOL[a.family]||"#5a46d8",ord=(byId[a.id]||[]);
   return '<article class="sc" style="--fc:'+c+'"><div class="row"><span class="fam" style="background:'+c+'">'+esc(a.family)+'</span><span class="pill '+stCls(a.status)+'">'+esc(stLabel(a.status))+'</span></div>'+
   '<div class="big">'+(a.win!=null?'<b>'+Math.round(a.win)+'%</b><span>won in<br>history</span>':'<span>see details</span>')+'</div>'+
-  '<div class="nm">'+esc(a.name)+'</div><div class="mut">'+esc(a.prob||"")+'</div>'+
+  '<div class="nm">'+esc(a.name)+'</div>'+planH(a.plan||{})+
   (a.today?'<div class="today"><b>Today:</b> '+esc(a.today)+'</div>':'')+
-  ord.map(i=>{const o=O[i];return '<div class="ct"><div><div class="k">'+esc(o.side)+'</div><div class="v">'+esc(o.symbol)+'</div><div class="mut">'+rs(o.price)+' · lot '+esc(o.lot)+'</div></div><button class="btn sm '+(o.side==="BUY"?"buy":"sell")+'" data-o="'+i+'">'+(o.side==="BUY"?"Buy":"Sell")+'</button></div>'}).join("")+
+  ord.map(i=>{const o=O[i],on=a.status==="FIRES";return '<div class="ct'+(on?'':' off')+'"><div><div class="k">'+(on?esc(o.side)+' now':'Contract IF it fires ('+esc(o.side)+')')+'</div><div class="v">'+esc(o.symbol)+'</div><div class="mut">'+rs(o.price)+' · lot '+esc(o.lot)+'</div></div>'+(on?'<button class="btn sm '+(o.side==="BUY"?"buy":"sell")+'" data-o="'+i+'">'+(o.side==="BUY"?"Buy":"Sell")+'</button>':'<span class="lock">🔒 Waits for<br>condition</span>')+'</div>'}).join("")+
   '<details class="tr"><summary><span class="ev '+(EVC[a.evidence]||"gry")+'">'+esc(a.evidence)+'</span> Full truth</summary><ul>'+(a.truth||[]).map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul>'+((a.never||[]).length?'<div class="mut"><b>Never tested:</b> '+esc(a.never.join(", "))+'</div>':'')+'</details></article>'}).join("");
  return h}
 function bindSig(){document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{flt=b.dataset.f;render()});document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>ord(+b.dataset.o))}
@@ -317,10 +355,10 @@ function hideSheet(){$("#sheet").hidden=true;$("#dim").hidden=true;document.body
 function closeSheet(){if(history.state&&history.state.sheet)history.back();else hideSheet()}
 function openSheet(){const sh=$("#sheet");$("#dim").hidden=false;sh.hidden=false;sh.scrollTop=0;document.body.style.overflow="hidden";if(!(history.state&&history.state.sheet))history.pushState({sheet:1},"");return sh}
 window.addEventListener("popstate",()=>{if(!$("#sheet").hidden)hideSheet()});$("#dim").onclick=closeSheet;
-async function ord(i){const s=window._L[i];const sh=openSheet();let lots=1;const live=!!(S.relay&&S.settings.mode==="LIVE");const B=s.side==="BUY";
+async function ord(i){const s=window._L[i];if(s.status!=="FIRES"){alert2("Condition not met today - order locked");return}const sh=openSheet();let lots=1;const live=!!(S.relay&&S.settings.mode==="LIVE");const B=s.side==="BUY";
  sh.innerHTML='<div class="shd"><button class="x" id="cx" aria-label="Cancel">✕</button><div><div class="k">'+(B?"BUY":"SELL")+' · '+esc(s.family)+'</div><b class="sym">'+esc(s.symbol)+'</b></div></div>'+
  '<div class="today">'+esc(s.prob||"")+(s.evidence?' · <span class="ev '+(EVC[s.evidence]||"gry")+'">'+esc(s.evidence)+'</span>':'')+'</div>'+
- (s.status!=="FIRES"?'<div class="err">This strategy is NOT giving a signal now. Ordering now is outside the rule.</div>':'')+
+ (s.evidence==="REJECTED"?'<div class="err"><b>REJECTED for real money</b> - it failed an audit check (edge or crash risk beyond your ₹25,000 risk budget). Read Full truth before any order.</div>':'')+
  '<label class="k">Lots (1 lot = '+esc(s.lot)+' qty)</label><div class="step"><button id="mi">−</button><input id="lt" value="1" inputmode="numeric" style="text-align:center"><button id="pl">+</button></div>'+
  '<label class="k" for="px">Limit price (₹)</label><div class="step"><input id="px" inputmode="decimal" value="'+(s.price??"")+'">'+(S.upstox.connected?'<button id="rf" style="width:auto;padding:0 12px;font-size:.85rem">Live</button>':'')+'</div><div class="mut" id="lp"></div>'+
  '<div class="g3" style="grid-template-columns:1fr 1fr"><div><label class="k" for="tg">Target (₹)</label><input id="tg" inputmode="decimal" placeholder="none" value="'+(s.target==null||s.target===0?"":s.target)+'"></div><div><label class="k" for="sl">Stop-loss (₹)</label><input id="sl" inputmode="decimal" placeholder="none" value="'+(s.stop==null?"":s.stop)+'"></div></div>'+
@@ -349,5 +387,5 @@ async function track(id,br){const sh=openSheet();sh.innerHTML='<b>Tracking '+esc
  const d=await api((br==="kotak"?"/api/kotak/history?id=":"/api/order/history?id=")+encodeURIComponent(id));
  sh.innerHTML='<b>'+br.toUpperCase()+' order '+esc(id)+'</b>'+(d.error?'<div class="err">'+esc(d.error)+'</div>':'<div class="tl">'+(d.steps||[]).map(x=>'<div><b>'+esc(x.status)+'</b> <span class="mut">'+esc(x.time)+(x.filled?' · filled '+x.filled+' @ '+rs(x.avg):'')+'</span>'+(x.msg?'<div class="mut">'+esc(x.msg)+'</div>':'')+'</div>').join("")+'</div>')+
  '<div class="mut">To modify or cancel, use the '+(br==="kotak"?"Kotak Neo":"Upstox")+' app.</div><button class="btn ghost" onclick="track(\\''+esc(id)+'\\',\\''+br+'\\')">Refresh</button><button class="btn ghost" onclick="closeSheet()">Close</button>'}
-load().then(()=>setTab(tab));
+setTimeout(()=>{const x=$("#splash");if(x){x.classList.add("gone");setTimeout(()=>x.remove(),300)}},500);load().then(()=>setTab(tab));
 </script>`;

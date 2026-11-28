@@ -103,11 +103,12 @@ def main(live=False, asof=None, refresh=True, record=None):
     import dashboard; html = dashboard.render(rep); open(d + "dashboard.html", "w").write(html); open(SYS + "output/DASHBOARD.html", "w").write(html)
     try:
         import export_signals; _sg = export_signals.write(rep, SYS + "output/")
-        if record:   # forward record for every deployed strategy (SYS-4.0): one hash-chained line per signal per day, outcomes resolved later
+        if not test_mode:   # forward record for every strategy, every run (status changes intraday are evidence too; dedup by date+id+status) (SYS-4.0): one hash-chained line per signal per day, outcomes resolved later
             import ledger as _lg
-            for o in _sg["signals"]:
-                _lg.append("strategy_signals", dict(date=rep["as_of"], id=o["id"], family=o["family"], status=o["status"], evidence=o.get("evidence"), side=o["side"], symbol=o["symbol"],
-                                                    price=o["price"], target=o["target"], stop=o["stop"], lot=o["lot"]))
+            _lg.record_strategies(_sg, common.CFG, rep["as_of"])          # SYS-4.1: all strategies + run manifest
+            try: _lg.resolve_strategies({u: common.load_daily(u) for u in ("NIFTY", "BANKNIFTY")})
+            except Exception as e2: print("strategy outcomes:", str(e2)[:120])
+            _lg.anchor(SYS + "output/LEDGER_ANCHOR.json")
     except Exception as e_: print("signals export failed:", str(e_)[:150])
     open(d + "cards.html", "w").write(card_html.render(rep)); open(SYS + "output/latest_cards.html", "w").write(card_html.render(rep)); return rep
 

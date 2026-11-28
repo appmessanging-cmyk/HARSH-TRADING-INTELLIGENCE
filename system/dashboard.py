@@ -17,7 +17,8 @@ LABEL = {"VALIDATED": "lb-val", "EXPERIMENTAL": "lb-exp", "INSUFFICIENT DATA": "
 ICON = {"VALIDATED": "✓", "EXPERIMENTAL": "◐", "INSUFFICIENT DATA": "…", "NO TRADE": "■", "DATA STALE": "⏱", "RISK WARNING": "!", "BLOCKED": "✕", "PAPER ONLY": "◐", "TRADE (PAPER)": "◐"}
 def lab(t, extra=""):
     k = t.upper()
-    return f'<span class="lb {LABEL.get(k, "lb-ins")}" title="{esc(extra)}"><i aria-hidden="true">{ICON.get(k, "•")}</i>{esc(k)}</span>'
+    shown = {"EXPERIMENTAL": "HISTORY-TESTED"}.get(k, k)     # user: a rule tested on history is applied with known risk, not an "experiment"
+    return f'<span class="lb {LABEL.get(k, "lb-ins")}" title="{esc(extra)}"><i aria-hidden="true">{ICON.get(k, "•")}</i>{esc(shown)}</span>'
 def ev_label(status):
     s = (status or "").lower()
     if s.startswith("blocked"): return lab("BLOCKED", status)
@@ -105,6 +106,7 @@ ul.plain{margin:0;padding-left:1.1rem}ul.plain li{margin:4px 0}
 .warn-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
 svg text{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
 @media (max-width:640px){.answers li{grid-template-columns:1fr;gap:2px}.kv{grid-template-columns:1fr}}
+@media (max-width:480px){.brand-in{padding-block:10px 8px;gap:6px 10px}.brand .logo{display:none}.brand h1{font-size:1.05rem!important}.brand p{font-size:.72rem;margin:2px 0 0}.td .strip{display:flex!important;flex-wrap:wrap;gap:6px}.td .strip .chip{padding:4px 9px!important;font-size:.76rem!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{font-size:13.5px;line-height:1.45}h1{font-size:1.15rem!important}h2{font-size:1.05rem!important}header.top{padding:12px 0 8px}nav.tabs a{font-size:.8rem;padding:6px 10px}.td .card{padding:11px;gap:8px}.td .prob b{font-size:1.6rem!important}}
 @media (prefers-reduced-motion:no-preference){section.view{animation:fade .18s ease-out}}@keyframes fade{from{opacity:.6}to{opacity:1}}
 </style>"""
 
@@ -136,7 +138,7 @@ def practical_sheet(u, c, lot_now):
         else: win, avg, n = h.get("win_rate"), (round(h["total_pts"] / h["sample"], 1) if h.get("sample") and h.get("total_pts") is not None else None), h.get("sample")
         legs = " + ".join(f"{'BUY' if l['side'] == 'BUY' else 'SELL'} {u} {l['strike']:.0f} {'CE' if l['type'] == 'CE' else 'PE'} @ ₹{l['mid']}" for l in g["legs"])
         entry = g["entry_range_pts"]; ml = g["max_loss_pts"]; mlr = (f"₹{ml * L:,.0f}" if isinstance(ml, float) else "unlimited")
-        st = g["evidence_status"]; verdict = ("Paper only (experimental)" if st.startswith("eligible") else "Do not trade - failed testing" if st.lower().startswith("blocked") or "(C)" in st else "Do not trade - no proven edge")
+        st = g["evidence_status"]; verdict = ("History-tested - not forward-proven" if st.startswith("eligible") else "Do not trade - failed testing" if st.lower().startswith("blocked") or "(C)" in st else "Do not trade - no proven edge")
         avg_rs = f"₹{avg * L:,.0f}" if isinstance(avg, (int, float)) else "—"
         rows.append(f"<tr><td class='l'><b>{esc(words[g['structure']])}</b></td><td class='l' style='white-space:normal;min-width:220px'>{esc(legs)}</td><td>{esc(g['expiry'])} ({g['trading_days_to_expiry']} din)</td>"
                     f"<td>{num(entry[0]) if entry else num(g['net_premium_pts'])} – {num(entry[1]) if entry else '—'}</td><td><b>{mlr}</b></td><td>{esc(', '.join(f'{b:,.0f}' for b in g['breakevens']))}</td>"
@@ -206,7 +208,7 @@ def render(rep):
                  + "</tbody></table></div>") + "</div>")
     best = [r for r in RK.get("best_options_to_buy", []) + RK.get("best_defined_risk_sells", []) if r["evidence"].startswith("eligible")]
     bf = [r for r in RK.get("best_futures_opportunities", []) if r["evidence"].startswith("eligible")]
-    o.append('<div class="panel"><h2>Best validated opportunities today</h2><p>' + ("<b>None.</b> No strategy has passed validation strongly enough to be called a validated trading signal. The candidates below are <b>experimental</b> (paper only) and each is blocked today for the reasons shown." if True else "") + "</p>")
+    o.append('<div class="panel"><h2>Best validated opportunities today</h2><p>' + ("<b>None.</b> No strategy has passed validation strongly enough to be called a validated trading signal. The candidates below are <b>history-tested (not forward-proven)</b> (paper only) and each is blocked today for the reasons shown." if True else "") + "</p>")
     rows = "".join(f"<tr><td class='l'>{esc(r['underlying'])}</td><td class='l'>{esc(r['structure'])}</td><td>{esc(r['expiry'])}</td><td class='l'>{ev_label(r['evidence'])}</td><td class='l' style='white-space:normal;min-width:280px'>{esc(next((('; '.join(c['reasons']) or c['decision']) for d in M5['decisions'] if d['underlying'] == r['underlying'] for c in d['candidates'] if c['id'].endswith('straddle')), '—'))}</td></tr>" for r in best)
     rows += "".join(f"<tr><td class='l'>{esc(r['underlying'])}</td><td class='l'>Futures {esc(r['rule'])}</td><td>near month</td><td class='l'>{ev_label(r['evidence'])}</td><td class='l'>{esc(r['today'])}</td></tr>" for r in bf)
     o.append(f'<div class="tbl"><table><thead><tr><th class="l">Index</th><th class="l">Strategy</th><th>Expiry</th><th class="l">Status</th><th class="l">Today</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
@@ -301,7 +303,7 @@ def render(rep):
         f.append(f'<article class="panel"><h2>{esc(u)} futures {lab("DATA STALE", "bhavcopy close") }</h2><div class="big">{num(br["near_price"])}</div><p class="note">Near month {esc(br["near_expiry"])} · last NSE close {esc(m3["futures_data_date"])} (live futures quote not pulled)</p>'
                  f'<dl class="kv"><dt>Basis / carry</dt><dd>{num(br["basis_pts"], 1)} pts · {num(br["annualised_carry_pct"])}% a year</dd><dt>Days to expiry</dt><dd>{br["days_to_expiry"]} {"· roll window" if br["roll_window"] else ""}</dd>'
                  f'<dt>Open interest / volume</dt><dd>OI {num(oi["near_oi"], 0)} ({num(oi["oi_change_5d_pct"])}% in 5d) · volume ×{num(oi["volume_vs_20d"])} of normal · {esc(oi["price_oi_quadrant_5d"])} (context only)</dd>'
-                 f'<dt>Trend</dt><dd>{esc(tv["f1_state"])} (trend filter is experimental)</dd><dt>Volatility</dt><dd>{num(tv["forecast_vol_pct"])}% · ATR {num(tv["atr20_pts"], 0)} pts</dd>'
+                 f'<dt>Trend</dt><dd>{esc(tv["f1_state"])} (trend filter is history-tested, not forward-proven)</dd><dt>Volatility</dt><dd>{num(tv["forecast_vol_pct"])}% · ATR {num(tv["atr20_pts"], 0)} pts</dd>'
                  f'<dt>Position size</dt><dd>{tv["suggested_lots_if_long"]} lot(s) if long (risk budget {tv["lots_by_risk_budget"]}, vol cap {tv["lots_by_vol_target"]}) · lot {tv["lot_size"]} · notional ₹{num(tv["notional_per_lot_rs"], 0)} · margin ≈ ₹{num(tv["margin_per_lot_rs_est"], 0)}</dd>'
                  f'<dt>Stop (if long)</dt><dd>{num(tv["stop_level_if_long_today"], 0)} ({num(tv["stop_distance_pts"], 0)} pts = ATR×k) · max loss ₹{num(tv["max_loss_at_stop_rs"], 0)}</dd>'
                  f'<dt>Entry / exit rules</dt><dd><ul class="plain">' + "".join(f"<li>{esc(x)}</li>" for x in tv["exit_rules"]) + f'<li>{esc(tv["roll_rule"])}</li></ul></dd></dl>'
@@ -382,7 +384,7 @@ def render(rep):
               + '<h3>Deployment gates</h3><div class="tbl"><table><thead><tr><th class="l">Component</th><th class="l">Status</th><th>Forward n / needed</th></tr></thead><tbody>'
               + "".join(f"<tr><td class='l'>{esc(k)}</td><td class='l'>{esc(v['current_status'])}</td><td>{v['forward_n']} / {v['min_n']}</td></tr>" for k, v in (SC.get("deployment_gates") or {}).items()) + "</tbody></table></div></div>")
     lim = ["Direction cannot be forecast reliably at any horizon; the system never gives a validated BUY/SELL market call.",
-           "Only the volatility forecast is fully validated. Every trade candidate is experimental and paper-only.",
+           "Only the volatility forecast is fully validated. Every trade candidate is history-tested only; if you apply it, it is at your own risk.",
            "The Jul-2024–Nov-2026 holdout and the 53 sealed instruments are used up; new claims need the forward ledger.",
            "Big-move probabilities overstate; touch probabilities and intraday ranges are not calibrated on unseen data.",
            "No live futures quote; futures prices are the last NSE close. Options quotes after 15:30 are stale.",
@@ -394,7 +396,7 @@ def render(rep):
     rs.append(f'<div class="grid2"><div class="panel"><h2>Known limitations</h2><ul class="plain">' + "".join(f"<li>{esc(x)}</li>" for x in lim) + '</ul></div>'
               f'<div class="panel"><h2>Data quality</h2><div class="tbl"><table><thead><tr><th class="l">Input</th><th class="l">Status</th><th class="l">Detail</th><th class="l">Needed</th></tr></thead><tbody>{dqrows}</tbody></table></div></div></div></details></section>')
     out += rs
-    out.append('<p class="note">Labels: VALIDATED = passed an untouched test · EXPERIMENTAL = promising, paper only · INSUFFICIENT DATA = not enough evidence · BLOCKED = failed testing · NO TRADE = stay out · DATA STALE = not live · RISK WARNING = elevated risk. Full archive: research/archive/.</p></div>')
+    out.append('<p class="note">Labels: VALIDATED = passed an untouched test · HISTORY-TESTED = worked on past data, not yet proven forward - apply at your own risk · INSUFFICIENT DATA = not enough evidence · BLOCKED = failed testing · NO TRADE = stay out · DATA STALE = not live · RISK WARNING = elevated risk. Full archive: research/archive/.</p></div>')
     out.append("""<script>
 (function(){
   function mark(){ try{ var h=(location.hash||"#v-today").replace("#v-",""); var L=document.querySelectorAll("nav.tabs a"); for(var i=0;i<L.length;i++){ if(L[i].getAttribute("data-tab")===h) L[i].setAttribute("aria-current","page"); else L[i].removeAttribute("aria-current"); } }catch(e){} }

@@ -42,7 +42,7 @@ def forecast_html(rep):
         typ = (H.get("Daily") or {}).get("expected_abs_move_pts")
         o.append(f'<article class="card"><div class="top"><div class="prob"><b style="color:var(--fp)">{n0(price)}</b><span>{e(u)}<br>last price</span></div><span class="pill" style="background:var(--fp-bg);color:var(--fp)">RANGE, NOT DIRECTION</span></div>'
                  f'{_fan(u, price, H, last)}<div class="grid">{"".join(rows)}</div>'
-                 f'<div class="why">An average day moves about <b>{n0(typ) if typ else "—"} points</b> either way (average size of the move; the Risk tab shows the larger 1-standard-deviation figure). The 1-month range is the only one that passed the untouched (sealed) test; longer ones are experimental.</div></article>')
+                 f'<div class="why">An average day moves about <b>{n0(typ) if typ else "—"} points</b> either way (average size of the move; the Risk tab shows the larger 1-standard-deviation figure). The 1-month range is the only one that passed the untouched (sealed) test; longer ones are history-tested only.</div></article>')
     o.append("</div></div>")
     return "".join(o)
 

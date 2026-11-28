@@ -74,10 +74,14 @@ for rid, f, side in [("I7", "h27_plus080_call_trades.csv", "BUY"), ("I8", "h27_p
                     not_tested=["option price at 3:20 PM vs close", "gap risk beyond the stop (stop assumed filled at the stop price)"])
 
 # ---------- BUY-80 and rare events: real-price check
-P = pd.read_parquet(_SLR + "data/opt_NIFTY.parquet", columns=["date", "type", "strike", "S", "T", "contracts"])
+_po = _SLR + "data/opt_NIFTY.parquet"
+P = pd.read_parquet(_po, columns=["date", "type", "strike", "S", "T", "contracts"])
+if P.date.min() > pd.Timestamp("2017-01-01") and _os.path.exists("/home/user/strategy-lab/data/opt_NIFTY.parquet"):   # deploy copy is trimmed (2025-06+); use the full 2016-2026 file
+    P = pd.read_parquet("/home/user/strategy-lab/data/opt_NIFTY.parquet", columns=["date", "type", "strike", "S", "T", "contracts"])
+OPT_RANGE = f"{P.date.min().date()} to {P.date.max().date()}"
 q = P[(P.type == "CE") & (P.contracts > 0) & (P["T"] > 0.4) & ((P.strike / P.S - 0.8).abs() < 0.03)]
-out["BUY-80"] = dict(status="INSUFFICIENT", real_trades_found=int(len(q)),
-                     reasons=[f"NSE data 2016-2026 has {len(q)} traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+out["BUY-80"] = dict(status="INSUFFICIENT", real_trades_found=int(len(q)), option_data_range=OPT_RANGE, max_days_to_expiry_in_data=round(float(P["T"].max() * 365)),
+                     reasons=[f"our NSE option file ({OPT_RANGE}) only contains contracts up to about {P['T'].max() * 365:.0f} days to expiry, so NIFTY calls 5+ months out are NOT in our data at all ({len(q)} rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
                               "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode", "deep in-the-money long-dated options may have no seller at a fair price"],
                      not_tested=["real fills", "bid/ask", "liquidity on the day VIX passes 25"])
 out["FOREX"] = dict(status="INSUFFICIENT", reasons=["tested on Yahoo spot FX daily bars, not on a contract you can trade on NSE", "no broker, spread, swap or lot size modelled"], not_tested=["NSE currency futures/options prices"])
@@ -87,8 +91,26 @@ out["I5"] = dict(status="CONDITIONAL", reasons=["real NSE monthly option closes 
 out["I6"] = dict(status="CONDITIONAL", reasons=["wins only 46.5% of months - most months lose; the average is carried by a few big months", "the holdout profit factor 4.3 comes from only 15 trades", "a long straddle loses steadily in calm markets"], not_tested=["bid/ask on both legs", "IV crush after events"])
 out["I11"] = dict(status="CONDITIONAL", reasons=["stock option premiums 10% out of the money are tiny, so bid/ask gaps can wipe out much of the edge", "stock options settle by delivery if in the money at expiry", "results use the 30 stocks most liquid in 2022-24 (survivors)", "same short-put crash risk as SELL-80: rare large losses"], not_tested=["real bid/ask", "earnings and corporate events", "delivery cost"])
 out["STOCK-1:2"] = dict(status="CONDITIONAL", reasons=["each stock pattern was picked from a scan of many patterns, so some winners are luck (multiple testing)", "needs at least 5 past wins and 30% win rate on both periods - small samples per stock", "stock option bid/ask can be wide; the plan assumes buying at the last traded price"], not_tested=["real bid/ask", "earnings days"])
+# ---------- Round 4 (h40) consequences: risk-budget check for naked short options (system rule: 1% of capital = Rs 25,000 per trade)
+_p40 = _SLR + "research/results/results_h40_round4.json"
+if _os.path.exists(_p40):
+    R40 = json.load(open(_p40))
+    for rid in ("SELL-80 #1", "SELL-80 #2", "SELL-80 #3"):
+        b = R40[rid]["B"]; a = R40[rid]["A"]["statistics"]; cr = b["scenarios_today"]["results"][2]
+        out[rid]["round4"] = dict(worst_open_loss_rs=b["worst_intraday_loss_rs"], worst_open_loss_close_rs=b["worst_real_mark_to_market_loss_rs"], worst_trade_entry=b["worst_trade_entry"],
+                                  crash_minus13_loss_rs=cr["loss_per_lot_rs"], times_risk_budget=cr["times_risk_budget"], p_welch=a["p_welch_mean"], bonferroni=a["bonferroni_threshold"])
+        out[rid]["status"] = "REJECTED"
+        out[rid]["reasons"] = [f"REAL-MONEY RISK CHECK FAILED: a one-day -13% crash would lose about Rs {-cr['loss_per_lot_rs']:,} per lot = {cr['times_risk_budget']}x the Rs 25,000 risk budget (1% of capital)",
+                               f"worst loss while a trade was open: Rs {-b['worst_intraday_loss_rs']:,} per lot (entered {b['worst_trade_entry']}, election-result crash next day); the trade recovered by expiry, so 'worst trade' hid it",
+                               f"vs other weeks, after correcting for the {R40['meta']['cells_searched_when_rules_were_found']:,} cells searched (needs p < {a['bonferroni_threshold']}): the higher WIN RATE is significant (p = {a['p_binomial_win']}), the higher AVERAGE PROFIT is not (p = {a['p_welch_mean']})"] + out[rid]["reasons"]
+for rid, why in (("SELL-80 #9", "a stock can fall 20-30% in days; one lot of a naked stock put can lose lakhs, far above the Rs 25,000 risk budget"),
+                 ("SELL-80 #10", "naked stock call: a 20-30% jump loses far above the Rs 25,000 risk budget"),
+                 ("SELL-80 #11", "a stock can fall 20-30% in days; one lot can lose far above the Rs 25,000 risk budget"),
+                 ("I11", "a stock can fall 20-30% in days; one lot can lose far above the Rs 25,000 risk budget"),
+                 ("LOST-NIFTY", "history worst about Rs 1.1 lakh per lot (Mar-2020) = 4.5x the Rs 25,000 risk budget")):
+    if rid in out: out[rid]["status"] = "REJECTED"; out[rid]["reasons"] = ["REAL-MONEY RISK CHECK FAILED: " + why] + out[rid]["reasons"]
 out["meta"] = dict(created=str(pd.Timestamp.now(tz="UTC")), labels={"APPROVED": "passed an untouched test and the forward record", "CONDITIONAL": "worked in history but needs the forward record; trade small or paper",
-                                                                    "REJECTED": "failed a check; shown only for information", "INSUFFICIENT": "cannot be checked with real prices"},
+                                                                    "REJECTED": "failed a check (edge or real-money risk); shown only for information", "INSUFFICIENT": "cannot be checked with real prices"},
                    approved_count=0, why_none_approved="No strategy has a forward (after 28-Nov-2026) record yet. Every number is from history that was also used to pick the rule.")
 json.dump(out, open(_SLR + "research/results/results_h39_truth.json", "w"), indent=1, default=str)
 for k_, v in out.items():

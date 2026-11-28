@@ -60,7 +60,7 @@ def build(rep):
         if t.get("slippage"): bits.append(f"win {t['rule']['win_pct']}% at the close price, {t['slippage']['1.0']['win_pct']}% if you sell Rs 1 lower")
         if t.get("crash_stress_rs"): bits.append(f"crash stress about Rs {-t['crash_stress_rs']:,}/lot")
         if t.get("win_if_fills_worse"): bits.append(f"avg {t['win_if_fills_worse']['2%']['avg_pct']:+.1f}% per trade if fills are 2% worse")
-        if key(o) == "BUY-80": bits.append("model prices - never traded in NSE data")
+        if key(o) == "BUY-80": bits.append("model prices - long-dated options are not in our NSE data")
         o["truth"] = "; ".join(bits)
     seen, uniq = set(), []
     for o in out:
@@ -76,7 +76,26 @@ def build(rep):
         ev = t.get("status", "NOT AUDITED"); tr = list(t.get("reasons") or [])
         if status == "NOT TRADABLE": ev = "NOT TRADABLE"; tr = ["NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"]
         allr.append(dict(id=i, name=name, family=fam, status=status or "WAITING", prob=prob, today=today, win=win, evidence=ev,
-                         truth=tr, never=list(t.get("not_tested") or []), has_order=i in have))
+                         truth=tr, never=list(t.get("not_tested") or []), has_order=i in have, plan=PLAN.get(i, {})))
+    try: R40 = json.load(open(__import__("common").ROOT + "research/results/results_h40_round4.json"))
+    except Exception: R40 = {}
+    PLAN = {}
+    for rid, r in R.items():
+        if r.get("target") or r.get("stop"):
+            PLAN[rid] = dict(do=(r.get("buy") or "")[:110], target=(r.get("target") or "")[:80], stop=(r.get("stop") or "")[:80], hold=(r.get("hold") or "")[:60],
+                             max_profit=(r.get("max_profit") or "")[:80], max_loss=(r.get("max_loss") or "")[:90])
+    PLAN.setdefault("I7", {})["rr"] = "risk 1 : reward 2 (-20% / +40% of premium)"
+    for rid in ("I8", "I9"): PLAN.setdefault(rid, {})["rr"] = "risk 3 : reward 1 (+60% / -20% of premium) - high win rate pays for it"
+    for x in s8.get("sell80", []):
+        b = (R40.get(x["id"]) or {}).get("B") or {}; tr_ = TR.get(x["id"]) or {}
+        PLAN[x["id"]] = dict(do=f'{x["side"]} {x["otm"]}% below price, {x["sessions"]} sessions before {"weekly" if x["und"] != "STOCKS" else "monthly"} expiry, at the close',
+                             target="keep the full premium (hold to expiry)", stop="none (stops were tested and hurt results)", hold="until expiry",
+                             rr=f'avg win {x["avg_win"]} : avg loss {x["avg_loss"]} ({x["rr"]})', max_loss="UNLIMITED in theory (naked short put)",
+                             worst_final=x["worst"], worst_open=(f'−₹{-b["worst_intraday_loss_rs"]:,}/lot while open (entered {b["worst_trade_entry"]})' if b else ""),
+                             crash=(f'−₹{-tr_["crash_stress_rs"]:,}/lot in a worst-case crash' if tr_.get("crash_stress_rs") else ""))
+    for x in s8.get("buy80", []):
+        PLAN[x["id"]] = dict(do=x.get("buy", ""), target="none - hold to expiry", stop="none", hold=f'about {x.get("days")} days', rr=f'avg win {x["avg_win"]} : avg loss {x["avg_loss"]} ({x["rr"]})',
+                             max_loss="the full premium paid", worst_final=x.get("worst", ""))
     famof = {"I1": "RARE", "I2": "RARE", "I3": "RARE", "I4": "RARE", "I12": "RARE", "I13": "RARE", "I7": "+0.80", "I8": "+0.80", "I9": "+0.80", "I10": "LOST", "I11": "LOST", "I5": "OTHER", "I6": "OTHER"}
     for rid in ["I7", "I8", "I9", "I1", "I2", "I3", "I4", "I12", "I13", "I10", "I11", "I5", "I6"]:
         r = R.get(rid)

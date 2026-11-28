@@ -40,7 +40,7 @@ def status(nifty_df, live=False):
                         price_ok=bool(ratio is not None and ratio <= 1.10), open_interest=float(r.oi))
         except Exception as e_: plan = dict(error=str(e_))
     out["contract_if_triggered"] = plan
-    out["action_today"] = ("BUY (paper, experimental) - crash trigger fired today" if triggered_today and plan and plan.get("price_ok") else
+    out["action_today"] = ("BUY (history-tested only, at your own risk) - crash trigger fired today" if triggered_today and plan and plan.get("price_ok") else
                            "Trigger fired but option price is far above fair value - do not buy" if triggered_today else
                            "In a high-VIX episode that started earlier - the one trade per crash was due on the first day" if in_episode else
                            f"No crash. Waiting: VIX {last_v:.1f} must close at or above 30.")

@@ -113,6 +113,27 @@ chk("Security", "Relay requires HMAC signature + 120 s window", "compare_digest"
 nc = subprocess.run(["node", "--check", R + "phone_app/worker.js"], capture_output=True, text=True)
 chk("Security", "Phone app script parses (node --check)", nc.returncode == 0, nc.stderr[:150])
 
+# 5c. Audit round 4 (SYS-4.1)
+try:
+    R40 = json.load(open(R + "research/results/results_h40_round4.json"))
+    chk("Round 4", "SELL-80 #1-#3 reconstructed from raw NSE file (all entries traded closes)", all(list(R40[k]["A"]["price_type_counts"].keys()) == ["traded close (official close of a traded contract)"] for k in ("SELL-80 #1", "SELL-80 #2", "SELL-80 #3")), {k: R40[k]["A"]["trades"] for k in ("SELL-80 #1", "SELL-80 #2", "SELL-80 #3")})
+    chk("Round 4", "Multiple-testing correction reported (cells searched)", R40["meta"]["cells_searched_when_rules_were_found"] > 1000, R40["meta"]["cells_searched_when_rules_were_found"])
+    chk("Round 4", "Worst open loss shown on SELL-80 #1 card", f'{-R40["SELL-80 #1"]["B"]["worst_intraday_loss_rs"]:,}' in html, R40["SELL-80 #1"]["B"]["worst_intraday_loss_rs"])
+    TR4 = json.load(open(R + "research/results/results_h39_truth.json"))
+    chk("Round 4", "Naked short-option rules failing the Rs 25,000 risk budget are REJECTED", all(TR4[k]["status"] == "REJECTED" for k in ("SELL-80 #1", "SELL-80 #2", "SELL-80 #3", "SELL-80 #9", "SELL-80 #10", "SELL-80 #11", "I11", "LOST-NIFTY")), "")
+    chk("Round 4", "BUY-80 real-price check used the full 2016-2026 option file", TR4["BUY-80"].get("option_data_range", "").startswith("2016"), TR4["BUY-80"].get("option_data_range"))
+except Exception as e_: chk("Round 4", "Round 4 results", False, str(e_)[:150])
+sg = json.load(open(OUT + "signals.json"))
+chk("Round 4", "Every strategy on the phone has target/stop/risk-reward/max-loss shown up front", all(a.get("plan") and (a["plan"].get("target") or a["plan"].get("stop")) for a in sg["all_strategies"] if a["status"] != "NOT TRADABLE" and a["id"] not in ("I6",)),
+    [a["id"] for a in sg["all_strategies"] if not (a.get("plan") and (a["plan"].get("target") or a["plan"].get("stop")))][:10] or f'{len(sg["all_strategies"])} strategies')
+chk("Round 4", "Phone: Buy/Sell button only when the strategy FIRES (client)", 'on=a.status==="FIRES"' in w and 'if(s.status!=="FIRES"){alert2' in w, "")
+chk("Round 4", "Phone: server blocks orders for non-firing / mismatched strategies", 'ok.status !== "FIRES"' in w and "does not belong to that strategy" in w, "")
+try:
+    import ledger as _L
+    vc = _L.verify_completeness(); chk("Governance", "Strategy ledger complete (every manifest id has a line)", vc["complete"] and vc["manifests"] > 0, vc)
+    an = json.load(open(OUT + "LEDGER_ANCHOR.json")); chk("Governance", "Ledger anchor written (head hashes)", bool(an.get("heads")), an.get("anchored_at_utc"))
+except Exception as e_: chk("Governance", "Ledger completeness/anchor", False, str(e_)[:150])
+
 # 6. ledger + tests
 try:
     import ledger; v = ledger.verify(); chk("Governance", "Forward ledger hash chain intact", bool(v.get("ok", v) if isinstance(v, dict) else v), str(v)[:120])

@@ -121,3 +121,58 @@ def resolve(spot):
                                     settle_spot=ST, gross_pts=round(gross, 2), net_flat200_pts=round(flat, 2), net_flat200_rs_per_lot=round(flat * cnd["lot"]), note="shadow result; realistic-cost net is recomputed in the scorecard"))
             n += 1
     return n
+
+
+# ---------------- SYS-4.1 (audit round 4): complete strategy record, run manifests, completeness check, anchor, outcomes
+def record_strategies(sig, cfg, as_of):
+    """One line per strategy (ALL strategies, incl. waiting/blocked) when its status changes for a data date, plus one manifest per run.
+    The manifest lists every strategy id:status, so a missing line is detectable (verify_completeness)."""
+    mv = model_version(cfg); allr = sig.get("all_strategies") or []
+    orders = {}
+    for o in sig.get("signals") or []: orders.setdefault(o["id"], []).append(dict(symbol=o["symbol"], side=o["side"], price=o["price"], lot=o["lot"], instrument_key=o.get("instrument_key")))
+    snap = dict(nifty=sig.get("nifty"), banknifty=sig.get("banknifty"), vix=sig.get("vix"), generated_at=sig.get("generated_at"), data_date=as_of)
+    snap_hash = hashlib.sha256(_canon(snap).encode()).hexdigest()[:16]
+    have = {(r.get("date"), r.get("id"), r.get("status"), r.get("evidence")) for r in read("strategy_signals")}
+    run_id = str(pd.Timestamp.now(tz="UTC").value); n = 0
+    for a in allr:
+        k = (as_of, a["id"], a["status"], a.get("evidence"))     # a label change (e.g. CONDITIONAL -> REJECTED) is recorded too
+        if k in have: continue
+        append("strategy_signals", dict(schema=2, run_id=run_id, date=as_of, id=a["id"], family=a["family"], status=a["status"], evidence=a.get("evidence"), reason=a.get("today"),
+                                        plan=a.get("plan"), contracts=orders.get(a["id"], []), model_version=mv, data_snapshot_hash=snap_hash)); n += 1
+    append("strategy_runs", dict(run_id=run_id, date=as_of, n_strategies=len(allr), n_new_lines=n, statuses=sorted(f'{a["id"]}={a["status"]}' for a in allr),
+                                 model_version=mv, data_snapshot=snap, data_snapshot_hash=snap_hash))
+    return n
+
+def verify_completeness():
+    """Every id=status listed in a run manifest must have a strategy_signals line for that date (schema 2)."""
+    lines = {(r.get("date"), r.get("id"), r.get("status")) for r in read("strategy_signals")}
+    missing = []
+    for m in read("strategy_runs"):
+        for st in m["statuses"]:
+            i, s_ = st.rsplit("=", 1)
+            if (m["date"], i, s_) not in lines: missing.append((m["run_id"], m["date"], st))
+    return dict(manifests=len(read("strategy_runs")), missing=missing[:20], complete=not missing)
+
+def anchor(path):
+    """Write the head hash of every ledger file; the file is committed to git and uploaded, so later rewriting of the chain is detectable outside this machine."""
+    heads = {os.path.basename(p): _last_hash(p) for p in sorted(glob.glob(LEDGER + "*.jsonl"))}
+    d = dict(anchored_at_utc=str(pd.Timestamp.now(tz="UTC")), heads=heads, verify=verify())
+    json.dump(d, open(path, "w"), indent=1); return d
+
+def resolve_strategies(spot):
+    """Outcome for every FIRES line with an index option contract, after expiry: P&L per lot at the expiry close (shadow - not a real fill)."""
+    done = {o["signal_hash"] for o in read("strategy_outcomes")}; n = 0
+    for r in read("strategy_signals"):
+        if r.get("status") != "FIRES" or r["hash"] in done: continue
+        cons = r.get("contracts") or ([dict(symbol=r.get("symbol"), side=r.get("side"), price=r.get("price"), lot=r.get("lot"))] if r.get("symbol") else [])
+        for c in cons:
+            try:
+                u, ex, k, typ = str(c["symbol"]).split()[:4]; ex = pd.Timestamp(ex); k = float(k)
+            except Exception: continue
+            df = spot.get(u)
+            if df is None or ex not in df.index or c.get("price") is None: continue
+            ST = float(df.c.loc[ex]); pay = max(ST - k, 0) if typ in ("CE", "CALL") else max(k - ST, 0)
+            pnl = (pay - c["price"]) if c["side"] == "BUY" else (c["price"] - pay)
+            append("strategy_outcomes", dict(signal_hash=r["hash"], id=r["id"], symbol=c["symbol"], side=c["side"], entry=c["price"], expiry_close=ST, payoff=round(pay, 2),
+                                             pnl_rs_per_lot=round(pnl * c["lot"] - 200), note="held to expiry, Rs 200 cost; shadow result, not a broker fill")); n += 1
+    return n

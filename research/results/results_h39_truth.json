@@ -65,8 +65,11 @@
    "signal_at_320_still_true_at_close_pct": 98.2,
    "missed_because_it_turned_true_after_320_pct": 3.1
   },
-  "status": "CONDITIONAL",
+  "status": "REJECTED",
   "reasons": [
+   "REAL-MONEY RISK CHECK FAILED: a one-day -13% crash would lose about Rs 167,362 per lot = 6.7x the Rs 25,000 risk budget (1% of capital)",
+   "worst loss while a trade was open: Rs 90,408 per lot (entered 2024-06-03, election-result crash next day); the trade recovered by expiry, so 'worst trade' hid it",
+   "vs other weeks, after correcting for the 8,578 cells searched (needs p < 5.83e-06): the higher WIN RATE is significant (p = 1.14e-07), the higher AVERAGE PROFIT is not (p = 0.0425)",
    "with Rs 1 worse fills the win rate falls to 79.6%",
    "one crash like the worst 3-session fall since 2009 (-14.9%) would lose about Rs 198,588 per lot",
    "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
@@ -76,7 +79,16 @@
    "option price at 3:20 PM vs close",
    "margin calls during a crash",
    "the 2016-2018 period (this trade file starts in 2019)"
-  ]
+  ],
+  "round4": {
+   "worst_open_loss_rs": -90408,
+   "worst_open_loss_close_rs": -50739,
+   "worst_trade_entry": "2024-06-03",
+   "crash_minus13_loss_rs": -167362,
+   "times_risk_budget": 6.7,
+   "p_welch": 0.0425,
+   "bonferroni": 5.83e-06
+  }
  },
  "SELL-80 #2": {
   "trades": 76,
@@ -131,8 +143,11 @@
    "signal_at_320_still_true_at_close_pct": 97.2,
    "missed_because_it_turned_true_after_320_pct": 5.4
   },
-  "status": "CONDITIONAL",
+  "status": "REJECTED",
   "reasons": [
+   "REAL-MONEY RISK CHECK FAILED: a one-day -13% crash would lose about Rs 167,362 per lot = 6.7x the Rs 25,000 risk budget (1% of capital)",
+   "worst loss while a trade was open: Rs 90,408 per lot (entered 2024-06-03, election-result crash next day); the trade recovered by expiry, so 'worst trade' hid it",
+   "vs other weeks, after correcting for the 8,578 cells searched (needs p < 5.83e-06): the higher WIN RATE is significant (p = 4.27e-06), the higher AVERAGE PROFIT is not (p = 0.000486)",
    "one crash like the worst 3-session fall since 2009 (-14.9%) would lose about Rs 198,588 per lot",
    "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
   ],
@@ -141,7 +156,16 @@
    "option price at 3:20 PM vs close",
    "margin calls during a crash",
    "the 2016-2018 period (this trade file starts in 2019)"
-  ]
+  ],
+  "round4": {
+   "worst_open_loss_rs": -90408,
+   "worst_open_loss_close_rs": -50739,
+   "worst_trade_entry": "2024-06-03",
+   "crash_minus13_loss_rs": -167362,
+   "times_risk_budget": 6.7,
+   "p_welch": 0.000486,
+   "bonferroni": 5.83e-06
+  }
  },
  "SELL-80 #3": {
   "trades": 76,
@@ -196,8 +220,11 @@
    "signal_at_320_still_true_at_close_pct": 97.2,
    "missed_because_it_turned_true_after_320_pct": 5.4
   },
-  "status": "CONDITIONAL",
+  "status": "REJECTED",
   "reasons": [
+   "REAL-MONEY RISK CHECK FAILED: a one-day -13% crash would lose about Rs 152,271 per lot = 6.1x the Rs 25,000 risk budget (1% of capital)",
+   "worst loss while a trade was open: Rs 79,277 per lot (entered 2024-06-03, election-result crash next day); the trade recovered by expiry, so 'worst trade' hid it",
+   "vs other weeks, after correcting for the 8,578 cells searched (needs p < 5.83e-06): the higher WIN RATE is significant (p = 2.85e-08), the higher AVERAGE PROFIT is not (p = 0.00431)",
    "with Rs 1 worse fills the win rate falls to 78.9%",
    "one crash like the worst 3-session fall since 2009 (-14.9%) would lose about Rs 181,943 per lot",
    "2023-26 was used when choosing this rule, so it is not a clean out-of-sample test; only the forward record from now on is untouched"
@@ -207,7 +234,16 @@
    "option price at 3:20 PM vs close",
    "margin calls during a crash",
    "the 2016-2018 period (this trade file starts in 2019)"
-  ]
+  ],
+  "round4": {
+   "worst_open_loss_rs": -79277,
+   "worst_open_loss_close_rs": -39731,
+   "worst_trade_entry": "2024-06-03",
+   "crash_minus13_loss_rs": -152271,
+   "times_risk_budget": 6.1,
+   "p_welch": 0.00431,
+   "bonferroni": 5.83e-06
+  }
  },
  "SELL-80 #4": {
   "trades": 129,
@@ -282,8 +318,9 @@
    "10%": 89.9,
    "20%": 87.9
   },
-  "status": "CONDITIONAL",
+  "status": "REJECTED",
   "reasons": [
+   "REAL-MONEY RISK CHECK FAILED: a stock can fall 20-30% in days; one lot of a naked stock put can lose lakhs, far above the Rs 25,000 risk budget",
    "stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
    "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
    "stock options are settled by delivery if in the money at expiry",
@@ -302,8 +339,9 @@
    "10%": 85.4,
    "20%": 82.0
   },
-  "status": "CONDITIONAL",
+  "status": "REJECTED",
   "reasons": [
+   "REAL-MONEY RISK CHECK FAILED: naked stock call: a 20-30% jump loses far above the Rs 25,000 risk budget",
    "stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
    "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
    "stock options are settled by delivery if in the money at expiry",
@@ -322,8 +360,9 @@
    "10%": 89.4,
    "20%": 86.9
   },
-  "status": "CONDITIONAL",
+  "status": "REJECTED",
   "reasons": [
+   "REAL-MONEY RISK CHECK FAILED: a stock can fall 20-30% in days; one lot can lose far above the Rs 25,000 risk budget",
    "stock option premiums this far out are tiny (about 0.2-0.4% of the share price), so bid/ask gaps can wipe out most of the edge",
    "the filter (50/200-DMA, red/green day) was chosen after a search of many combinations",
    "stock options are settled by delivery if in the money at expiry",
@@ -434,8 +473,10 @@
  "BUY-80": {
   "status": "INSUFFICIENT",
   "real_trades_found": 0,
+  "option_data_range": "2016-01-01 to 2026-11-27",
+  "max_days_to_expiry_in_data": 70,
   "reasons": [
-   "NSE data 2016-2026 has 0 traded days for NIFTY calls 5+ months out at ~80% strike, so the BUY-80 prices are model values (Black-Scholes with India VIX), not prices anyone traded",
+   "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
    "deep in-the-money long-dated options may have no seller at a fair price"
   ],
@@ -456,8 +497,9 @@
   ]
  },
  "LOST-NIFTY": {
-  "status": "CONDITIONAL",
+  "status": "REJECTED",
   "reasons": [
+   "REAL-MONEY RISK CHECK FAILED: history worst about Rs 1.1 lakh per lot (Mar-2020) = 4.5x the Rs 25,000 risk budget",
    "same structure as SELL-80: many small wins, one crash week lost -1,738 pts (about Rs 1.1 lakh per lot) in March 2020"
   ],
   "not_tested": [
@@ -501,8 +543,9 @@
   ]
  },
  "I11": {
-  "status": "CONDITIONAL",
+  "status": "REJECTED",
   "reasons": [
+   "REAL-MONEY RISK CHECK FAILED: a stock can fall 20-30% in days; one lot can lose far above the Rs 25,000 risk budget",
    "stock option premiums 10% out of the money are tiny, so bid/ask gaps can wipe out much of the edge",
    "stock options settle by delivery if in the money at expiry",
    "results use the 30 stocks most liquid in 2022-24 (survivors)",
@@ -527,11 +570,11 @@
   ]
  },
  "meta": {
-  "created": "2026-11-27 22:39:02.414923+00:00",
+  "created": "2026-11-28 06:44:33.578484+00:00",
   "labels": {
    "APPROVED": "passed an untouched test and the forward record",
    "CONDITIONAL": "worked in history but needs the forward record; trade small or paper",
-   "REJECTED": "failed a check; shown only for information",
+   "REJECTED": "failed a check (edge or real-money risk); shown only for information",
    "INSUFFICIENT": "cannot be checked with real prices"
   },
   "approved_count": 0,

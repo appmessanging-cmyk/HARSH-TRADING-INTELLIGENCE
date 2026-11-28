@@ -1,10 +1,10 @@
-# Harsh_Trading_Intelligence - System Audit (2026-11-28 11:20 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-11-28 12:16 IST)
 
-**PASS 88 · WARN 1 · FAIL 0** (last completed session: 2026-11-27)
+**PASS 98 · WARN 1 · FAIL 0** (last completed session: 2026-11-27)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
-| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-11-28 05:50 |
+| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-11-28 06:46 |
 | Data | NIFTY daily data up to last session | ✅ PASS | last 2026-11-27 vs session 2026-11-27 |
 | Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-11-27 vs session 2026-11-27 |
 | Data | India VIX up to last session | ✅ PASS | 2026-11-27 |
@@ -91,5 +91,15 @@
 | Security | Phone app never stores Kotak MPIN | ✅ PASS | no KV write contains mpin |
 | Security | Relay requires HMAC signature + 120 s window | ✅ PASS |  |
 | Security | Phone app script parses (node --check) | ✅ PASS |  |
+| Round 4 | SELL-80 #1-#3 reconstructed from raw NSE file (all entries traded closes) | ✅ PASS | {'SELL-80 #1': 225, 'SELL-80 #2': 76, 'SELL-80 #3': 76} |
+| Round 4 | Multiple-testing correction reported (cells searched) | ✅ PASS | 8578 |
+| Round 4 | Worst open loss shown on SELL-80 #1 card | ✅ PASS | -90408 |
+| Round 4 | Naked short-option rules failing the Rs 25,000 risk budget are REJECTED | ✅ PASS |  |
+| Round 4 | BUY-80 real-price check used the full 2016-2026 option file | ✅ PASS | 2016-01-01 to 2026-11-27 |
+| Round 4 | Every strategy on the phone has target/stop/risk-reward/max-loss shown up front | ✅ PASS | 29 strategies |
+| Round 4 | Phone: Buy/Sell button only when the strategy FIRES (client) | ✅ PASS |  |
+| Round 4 | Phone: server blocks orders for non-firing / mismatched strategies | ✅ PASS |  |
+| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 3, 'missing': [], 'complete': True} |
+| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-11-28 06:46:14.908871+00:00 |
 | Governance | Forward ledger hash chain intact | ✅ PASS | {'decisions.jsonl': {'records': 8, 'chain_intact': True}, 'forecasts.jsonl': {'records': 8, 'chain_intact': True}, 'outc |
-| Tests | Automated test suite | ✅ PASS | 19 passed in 38.68s |
+| Tests | Automated test suite | ✅ PASS | 22 passed in 39.08s |

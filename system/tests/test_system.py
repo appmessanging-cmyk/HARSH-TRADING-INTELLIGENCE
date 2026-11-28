@@ -164,3 +164,27 @@ def test_export_signals_carry_instrument_key_and_evidence():
 def test_futures_stop_shown_from_futures_price():
     html = open(common.ROOT + "system/output/DASHBOARD.html").read()
     assert "Risk per lot at the stop" in html and "Stop if bought at" in html and "Options look CHEAP" not in html
+
+def test_strategy_ledger_records_all_dedups_and_detects_missing(tmp_path, monkeypatch):
+    """SYS-4.1: every strategy (incl. waiting) recorded once per date+status, manifest per run, missing lines detectable."""
+    import importlib, json, ledger
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/")
+    sig = dict(nifty=1, vix=2, generated_at="x", signals=[dict(id="A", symbol="NIFTY 2026-12-08 24850 PUT", side="SELL", price=50.0, lot=65)],
+               all_strategies=[dict(id="A", family="F", status="WAITING"), dict(id="B", family="F", status="FIRES")])
+    cfg = dict(version="t")
+    assert ledger.record_strategies(sig, cfg, "2026-11-27") == 2
+    assert ledger.record_strategies(sig, cfg, "2026-11-27") == 0          # same statuses -> no duplicates
+    assert ledger.verify_completeness()["complete"]
+    p = tmp_path / "strategy_signals.jsonl"; lines = p.read_text().splitlines(); p.write_text(lines[0] + "\n")   # delete one line
+    assert not ledger.verify_completeness()["complete"]
+
+def test_round4_risk_verdicts_and_open_loss():
+    import json
+    t = json.load(open(common.ROOT + "research/results/results_h39_truth.json")); r = json.load(open(common.ROOT + "research/results/results_h40_round4.json"))
+    for k in ("SELL-80 #1", "SELL-80 #2", "SELL-80 #3"):
+        assert t[k]["status"] == "REJECTED" and r[k]["B"]["worst_intraday_loss_rs"] < -25000 and r[k]["B"]["risk_budget_check"] == "FAIL"
+        assert not r[k]["A"]["statistics"]["survives_bonferroni_mean"]      # honest: not significant after the search correction
+
+def test_phone_orders_gated_to_firing_strategies():
+    w = open(common.ROOT + "phone_app/worker.js").read()
+    assert 'ok.status !== "FIRES"' in w and 'on=a.status==="FIRES"' in w and 'if(s.status!=="FIRES"){alert2' in w

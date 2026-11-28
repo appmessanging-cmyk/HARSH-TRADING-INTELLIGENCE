@@ -1,0 +1,33 @@
+{
+ "SELL-80 #1": {
+  "trades": 225,
+  "win_pct": 93.3,
+  "avg_net_rs": 707,
+  "worst_rs": -96,
+  "traded_pct": 100.0
+ },
+ "SELL-80 #2": {
+  "trades": 77,
+  "win_pct": 100.0,
+  "avg_net_rs": 1273,
+  "worst_rs": 5,
+  "traded_pct": 100.0
+ },
+ "SELL-80 #3": {
+  "trades": 77,
+  "win_pct": 90.9,
+  "avg_net_rs": 788,
+  "worst_rs": -57,
+  "traded_pct": 100.0
+ },
+ "crash_hand_check": {
+  "spot": 25607,
+  "strike": 24850,
+  "premium_before": 8.2,
+  "option_after": 2583.0,
+  "intrinsic_after": 2571.7,
+  "loss_per_lot": -167362
+ },
+ "buy80_traded_rows": 0,
+ "buy80_rows_any_strike_5m_plus_traded": 0
+}

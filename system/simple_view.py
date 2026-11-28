@@ -80,6 +80,20 @@ def _truth():
     except Exception: return {}
 _TR = None
 _STC = {"APPROVED": ("var(--g)", "var(--g-bg)"), "CONDITIONAL": ("var(--a)", "var(--a-bg)"), "REJECTED": ("var(--r)", "var(--r-bg)"), "INSUFFICIENT": ("var(--mut)", "var(--bg2)")}
+_R40 = None
+def _r40():
+    global _R40
+    if _R40 is None:
+        try: _R40 = _json.load(open(common.ROOT + "research/results/results_h40_round4.json"))
+        except Exception: _R40 = {}
+    return _R40
+def _open_loss(rid):
+    """Round-4 finding: the worst loss WHILE a trade was open (real NSE prices), hidden by 'worst trade' because the trade recovered by expiry."""
+    b = (_r40().get(rid) or {}).get("B")
+    if not b: return ""
+    return (f'<div style="grid-column:1/-1;background:var(--r-bg);border-radius:10px;padding:8px 10px"><div class="k">Worst loss while the trade was open</div>'
+            f'<div class="v neg">−₹{-b["worst_intraday_loss_rs"]:,} / lot <small>(day low; −₹{-b["worst_real_mark_to_market_loss_rs"]:,} at close) · entered {b["worst_trade_entry"]}, election-result day crash next morning · ended as a win only because it recovered by expiry</small></div></div>')
+
 def truth_box(key):
     """Full-truth panel (SYS-4.0 audit): status, what can go wrong, what was never tested. Always visible."""
     global _TR
@@ -106,11 +120,13 @@ def truth_box(key):
     quick = []
     if t.get("rule") and t.get("slippage"):
         quick.append(f'{t["rule"]["win_pct"]:.0f}% → <b>{t["slippage"]["1.0"]["win_pct"]:.0f}%</b> if you get ₹1 less')
+    _b = (_r40().get(key) or {}).get("B")
+    if _b: quick.append(f'worst open loss <b class="neg">−₹{-_b["worst_intraday_loss_rs"] / 1e3:.0f}k</b> (Jun-2024)')
     if t.get("crash_stress_rs"): quick.append(f'crash risk <b class="neg">−₹{-t["crash_stress_rs"] / 1e5:.1f} lakh</b>/lot')
     if t.get("win_if_fill_worse_by_pct_of_premium"): quick.append(f'{t["win_if_fill_worse_by_pct_of_premium"]["20%"]:.0f}% if fill is 20% worse')
     if t.get("win_if_fills_worse"): quick.append(f'avg <b>{t["win_if_fills_worse"]["2%"]["avg_pct"]:+.1f}%</b>/trade if fills 2% worse')
     if not quick and t.get("reasons"): quick.append(e(t["reasons"][0][:90]))
-    lab = {"CONDITIONAL": "⚠️ History only", "REJECTED": "❌ Rejected", "INSUFFICIENT": "❔ Not enough real data", "APPROVED": "✅ Approved"}.get(t.get("status"), t.get("status"))
+    lab = {"CONDITIONAL": "⚠️ History only", "REJECTED": "❌ Rejected for real money", "INSUFFICIENT": "❔ Not enough real data", "APPROVED": "✅ Approved"}.get(t.get("status"), t.get("status"))
     return (f'<details style="border:1px solid {fg};background:{bg};border-radius:12px;padding:8px 12px;font-size:.84rem">'
             f'<summary style="cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;list-style:none"><b style="color:{fg}">{lab}</b><span>{" · ".join(quick)}</span><span style="margin-left:auto;color:var(--mut);font-size:.78rem">tap: full truth ▾</span></summary>'
             '<div style="display:grid;gap:6px;margin-top:8px">' + "".join(f"<div>• {x}</div>" for x in li) + (f'<div style="color:var(--mut)"><b>Never tested:</b> {nt}</div>' if nt else "") + "</div></details>")
@@ -148,7 +164,7 @@ def _s80b80(rep):
 <div class="title">{e(x["id"])} <small>· {e(x["und"])}</small></div>
 <div class="grid"><div><div class="k">When</div><div class="v">{e(x["when"])}</div></div><div><div class="k">Do</div><div class="v">{e(x["side"])} {x["otm"]}% {"below" if "PUT" in x["side"] else "above"} price</div></div>
 <div><div class="k">Entry</div><div class="v">{x["sessions"]} sessions before {"weekly" if x["und"] != "STOCKS" else "monthly"} expiry, at the close</div></div><div><div class="k">Exit</div><div class="v">Hold to expiry</div></div>
-<div><div class="k">Avg win / avg loss</div><div class="v"><span class="pos">{e(x["avg_win"]) or "—"}</span> / <span class="neg">{e(x["avg_loss"]) or "—"}</span></div></div><div><div class="k">Worst trade</div><div class="v neg">{e(x["worst"])}</div></div></div>
+<div><div class="k">Avg win / avg loss</div><div class="v"><span class="pos">{e(x["avg_win"]) or "—"}</span> / <span class="neg">{e(x["avg_loss"]) or "—"}</span></div></div><div><div class="k">Worst final result</div><div class="v neg">{e(x["worst"])}</div></div>{_open_loss(x["id"])}</div>
 <div class="tags"><span class="tag">{x["per_a"]}: <b>{x["win_a"]:.1f}%</b></span><span class="tag">{x["per_b"]}: <b>{x["win_b"]:.1f}%</b></span><span class="tag">{x["trades"]} trades</span>{f'<span class="tag">{e(x["total"])}</span>' if x.get("total") else ""}</div>{cl}{truth_box(x["id"]) if x["und"] != "BANKNIFTY" else ""}
 <div class="why">Today: {e(x.get("today", ""))}</div></article>''')
     o.append(f'</div><p class="foot"><b class="neg">Risk:</b> {e(s8.get("warning", ""))}</p></div>')
@@ -178,7 +194,7 @@ def render(rep):
 <div>• <b>No strategy is APPROVED yet.</b> Every win rate below comes from history that was also used to choose the rule. Only the forward record that starts now is a clean test. Labels: <b>CONDITIONAL</b> = worked in history, trade small or paper · <b>REJECTED</b> = failed a check · <b>INSUFFICIENT</b> = cannot be checked with real prices.</div>
 <div>• <b>Option-selling win rates depend on your fill price.</b> Premiums are small (₹8-23), so selling just ₹1 below the closing price drops SELL-80 #1 from 93% to 80% wins. Each card shows this.</div>
 <div>• <b>Losses look tiny only because no crash happened after these signals in 2019-26.</b> One crash week could cost about ₹2-3 lakh per lot. Each card shows the stress loss.</div>
-<div>• <b>BUY-80 and the 3-year rare-event calls use model prices</b> - no such option traded in NSE data 2016-26, so they cannot be checked.</div>
+<div>• <b>BUY-80 and the 3-year rare-event calls use model prices</b> - our NSE option data only goes up to about 70 days to expiry, so these long-dated options cannot be checked with real prices.</div>
 <div>• Signals use the closing price. Checking at 3:20 PM matched the close on 97-98% of days; the option price at 3:20 PM vs close was never tested.</div></div></details>''')
     o.append('<div><h2>Today at a glance</h2></div>' + _summary(rep, rb))
     # ---- +0.80 strategies (hero)
@@ -274,7 +290,7 @@ def render(rep):
         cards_ = []
         for sc, h in sorted(best.values(), key=lambda x: -x[0]):
             p = h["rr_plan"]; win = min(p["win_dev"], p["win_rec"]); live_ = str(h.get("timing", "")).startswith("LIVE"); stale = str(h.get("timing", "")).startswith("STALE")
-            cards_.append(f'''<article class="card"><div class="top"><div class="prob"><b>{win:.0f}%</b><span>chance: +{p["target_pct"]}% before -{p["stop_pct"]}%<br>risk-reward {p["rr"]}</span></div><span class="pill buy">BUY CALL</span></div>
+            cards_.append(f'''<article class="card"><div class="top"><div class="prob"><b>{win:.0f}%</b><span>chance: +{p["target_pct"]}% before -{p["stop_pct"]}%<br>risk-reward {p["rr"]}</span></div>{'<span class="pill wait">OLD - DO NOT BUY</span>' if stale else '<span class="pill buy">BUY CALL</span>'}</div>
 <div class="title">{e(h["stock"])} {h["strike"]:,.0f} CE <small>· expiry {pd.Timestamp(h["expiry"]).strftime("%d %b %Y")}</small></div>
 <div class="grid"><div><div class="k">Buy at</div><div class="v">{p2(p["buy"])}</div></div><div><div class="k">Sell at (target)</div><div class="v pos">{p2(p["sell_at"])} <small>(+{p["target_pct"]}%)</small></div></div>
 <div><div class="k">Stop-loss</div><div class="v neg">{p2(p["stop_at"])} <small>(-{p["stop_pct"]}%)</small></div></div><div><div class="k">Hold till</div><div class="v">{pd.Timestamp(p["hold_till"]).strftime("%d %b %Y")}</div></div>

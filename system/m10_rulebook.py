@@ -202,5 +202,5 @@ def build(spot, m1s, crash, patterns, dec, live):
             if r["active"]: r["today"] = "NOT EXECUTABLE today: 2028-2030 NIFTY options have no live quotes near the 80% strike. The liquid ~1-year version (Dec-2027) has only ~70% history (918 entries) - not the 90% rule."
             r["active"] = False; r["evidence_label"] = "INSUFFICIENT DATA"
     act = [r for r in R if r["active"]]
-    return tag(dict(rules=R, active_count=len(act), active_ids=[r["id"] for r in act], note="All rules are paper/experimental. Probabilities are historical frequencies, not guarantees. Model-priced rules use Black-Scholes with India VIX; live asks are checked against fair value."),
+    return tag(dict(rules=R, active_count=len(act), active_ids=[r["id"] for r in act], note="All rules are history-tested, not forward-proven. Probabilities are historical frequencies, not guarantees. Model-priced rules use Black-Scholes with India VIX; live asks are checked against fair value."),
                "D", "Rulebook of research findings H-19..H-21, H-14, H-18, P3")
