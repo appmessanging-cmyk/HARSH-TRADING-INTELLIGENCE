@@ -142,6 +142,14 @@ try:
 except Exception as e_: chk("Stars", "Star rating", False, str(e_)[:150])
 chk("Links", "Link to Harsh Gangrade Finance site in app and dashboard", "harshgangradefinance.harshgangrade100.workers.dev" in w and "harshgangradefinance.harshgangrade100.workers.dev" in html, "")
 
+try:
+    PS = json.load(open(OUT + "paper_state.json"))
+    chk("Paper", "Paper trading state written this run", PS.get("updated", "")[:10] == str(ist.date()), PS.get("updated"))
+    chk("Paper", "Every strategy has a forward scorecard line", len(PS.get("scorecard", {})) == len(sg["all_strategies"]), len(PS.get("scorecard", {})))
+    chk("Paper", "Daily audit report exists for today", os.path.exists(OUT + f"reports/{ist.date()}.json"), PS.get("reports", [])[-1:] )
+    chk("Paper", "Phone app has the Paper tab and report viewer", 'data-t="paper"' in w and "/api/report" in w, "")
+except Exception as e_: chk("Paper", "Paper trading", False, str(e_)[:150])
+
 # 6. ledger + tests
 try:
     import ledger; v = ledger.verify(); chk("Governance", "Forward ledger hash chain intact", bool(v.get("ok", v) if isinstance(v, dict) else v), str(v)[:120])

@@ -34,6 +34,7 @@ final = (now.hour, now.minute) >= (15, 35)
 run.main(live=True, refresh=True, record=final)
 print('run done', now)
 "
+"$PY" system/paper.py || echo "paper trading step failed"
 "$PY" system/audit_system.py > /dev/null 2>&1 || true; sed -n 3p system/output/SYSTEM_AUDIT.md
 
 # 4. phone-app signals + saved state to Cloudflare KV (credential injected by the cloud proxy)
@@ -41,8 +42,12 @@ curl -s -X PUT -H "Content-Type: application/json" --data-binary @system/output/
   | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('phone app signals uploaded:',d.get('success'))" || true
 curl -s -X PUT -H "Content-Type: text/html" --data-binary @system/output/DASHBOARD.html "$CF/dashboard" \
   | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('phone app dashboard uploaded:',d.get('success'))" || true
+curl -s -X PUT -H "Content-Type: application/json" --data-binary @system/output/paper_state.json "$CF/paper" \
+  | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('paper trades uploaded:',d.get('success'))" || true
+for f in $(ls -t system/output/reports/*.json 2>/dev/null | head -3); do d=$(basename "$f" .json)
+  curl -s -X PUT -H "Content-Type: application/json" --data-binary @"$f" "$CF/report_$d" > /dev/null || true; done
 curl -s -X PUT -H "Content-Type: application/json" --data-binary @system/output/LEDGER_ANCHOR.json "$CF/ledger_anchor" \
   | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('ledger anchor uploaded:',d.get('success'))" || true
-tar czf /tmp/hti_state.tgz data/*.csv data/stk data/fx data/fo ledger 2>/dev/null || true
+tar czf /tmp/hti_state.tgz data/*.csv data/stk data/fx data/fo ledger system/output/reports 2>/dev/null || true
 curl -s -X PUT -H "Content-Type: application/octet-stream" --data-binary @/tmp/hti_state.tgz "$CF/state" \
   | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('state saved:',d.get('success'))" || true

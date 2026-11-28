@@ -1,0 +1,192 @@
+"""Forward paper trading (SYS-4.3). Runs after every pipeline run (hourly in market hours + 3:20 PM + end of day).
+- OPEN: every strategy whose card says FIRES and that has a contract gets ONE paper trade of 1 lot, at the live Upstox ask (buy) or bid (sell).
+  A firing strategy without a tradable contract is logged as a skip (with the reason) - never silently ignored.
+- UPDATE: open trades are checked minute by minute with Upstox 1-minute candles since entry: target, stop-loss (both in one minute = stop,
+  the same conservative rule as the backtests), the strategy's time limit, and expiry settlement at the underlying close.
+- RECORD: entries, skips, exits and the daily audit report go into the hash-chained ledger (append-only). Marks (open P&L) live in paper_state.json.
+- REPORT: system/output/reports/<date>.json - signals, entries, exits, open trades, per-strategy forward scorecard vs history, expiry section,
+  data and ledger checks. Uploaded to the phone app by cloud_run.sh.
+Nothing here places a real order."""
+import os, sys, json, re, urllib.parse, hashlib, glob
+import pandas as pd, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import common, ledger
+from common import curl
+OUT = common.SYS + "output/"; REP = OUT + "reports/"; COST = 200.0
+IST = lambda: pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata")
+
+def _get(url):
+    try: return json.loads(curl(url) or "{}")
+    except Exception: return {}
+
+def quote(key):
+    d = _get("https://api.upstox.com/v2/market-quote/quotes?instrument_key=" + urllib.parse.quote(key))
+    q = list((d.get("data") or {}).values())
+    if not q: return {}
+    q = q[0]; dp = q.get("depth") or {}
+    bid = ((dp.get("buy") or [{}])[0] or {}).get("price") or None; ask = ((dp.get("sell") or [{}])[0] or {}).get("price") or None
+    try: t = str(pd.Timestamp(int(q["last_trade_time"]) / 1000, unit="s", tz="UTC").tz_convert("Asia/Kolkata"))
+    except Exception: t = None
+    return dict(ltp=q.get("last_price"), bid=bid if bid else None, ask=ask if ask else None, ltt=t)
+
+def candles(key, since):
+    """1-minute candles from `since` (IST timestamp) to now, oldest first: DataFrame t,o,h,l,c."""
+    k = urllib.parse.quote(key); today = IST().normalize()
+    rows = []
+    a = (since.normalize()).strftime("%Y-%m-%d"); b = (today + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    rows += (_get(f"https://api.upstox.com/v3/historical-candle/{k}/minutes/1/{b}/{a}").get("data") or {}).get("candles") or []
+    rows += (_get(f"https://api.upstox.com/v3/historical-candle/intraday/{k}/minutes/1").get("data") or {}).get("candles") or []
+    if not rows: return pd.DataFrame(columns=["t", "o", "h", "l", "c"])
+    D = pd.DataFrame([r[:5] for r in rows], columns=["t", "o", "h", "l", "c"]); D["t"] = pd.to_datetime(D.t)
+    if D.t.dt.tz is None: D["t"] = D.t.dt.tz_localize("Asia/Kolkata")
+    D = D.drop_duplicates("t").sort_values("t"); return D[D.t > since]
+
+def underlying_close(sym, day):
+    u = sym.split()[0]
+    try:
+        if u in ("NIFTY", "BANKNIFTY"): s = common.load_daily(u, allow_provisional=False).c
+        else:
+            f = common.DATA + f"stk/{u}.csv"; x = pd.read_csv(f); s = pd.Series(x.c.values, index=pd.to_datetime(x.t))
+        d = pd.Timestamp(day)
+        if d in s.index: return float(s.loc[d])
+        if len(s) and d < s.index[-1]: return float(s.asof(d))      # exchange holiday on the expiry date: last close before it
+        return None                                                    # expiry close not in the data yet - settle on a later run
+    except Exception: return None
+
+def parse(sym):
+    p = str(sym).split()
+    try: return p[0], pd.Timestamp(p[1]), float(p[2]), ("CE" if p[3] in ("CE", "CALL") else "PE")
+    except Exception: return None
+
+def state():
+    trades = ledger.read("paper_trades"); exits = {e["trade_hash"]: e for e in ledger.read("paper_exits")}
+    return trades, exits
+
+def open_new(sig, now):
+    trades, exits = state(); n = 0
+    openkey = {(t["id"], t["instrument_key"]) for t in trades if t["hash"] not in exits}
+    daykey = {(t["id"], t["instrument_key"], t["entry_date"]) for t in trades}
+    firing = [a for a in sig.get("all_strategies", []) if a["status"] == "FIRES"]
+    ords = [o for o in sig.get("signals", []) if o["status"] == "FIRES" and o.get("instrument_key")]
+    have = {o["id"] for o in ords}
+    hm = (now.hour, now.minute); market = now.weekday() < 5 and (9, 15) <= hm <= (15, 30); close_window = now.weekday() < 5 and (15, 15) <= hm <= (15, 30)
+    def allowed(o):
+        # rules are decided on the CLOSING price: enter only 3:15-3:30 PM. Stock 1:2 plans from yesterday's close are bought next session.
+        if o["family"] == "STOCK 1:2" and not str(o.get("today", "")).startswith("LIVE"): return market
+        return close_window
+    seen0 = {(s_["id"], s_["date"]) for s_ in ledger.read("paper_skips")}
+    for o in ords:
+        if not allowed(o):
+            if now.weekday() < 5 and hm > (15, 30) and (o["id"], str(now.date())) not in seen0 and (o["id"], o["instrument_key"], str(now.date())) not in daykey:
+                ledger.append("paper_skips", dict(id=o["id"], date=str(now.date()), reason="signal confirmed only after 3:30 PM - no paper entry (it could not be traded after the close)", today=o.get("today")))
+                seen0.add((o["id"], str(now.date())))
+            continue
+        k = (o["id"], o["instrument_key"])
+        if k in openkey or (o["id"], o["instrument_key"], str(now.date())) in daykey: continue
+        q = quote(o["instrument_key"]); px, basis = (q.get("ask"), "ask") if o["side"] == "BUY" else (q.get("bid"), "bid")
+        if not px: px, basis = q.get("ltp") or o.get("price"), ("last traded price (no live depth)" if q.get("ltp") else "signal price (no live quote)")
+        if not px: continue
+        ps = parse(o["symbol"]); r = next((a for a in sig["all_strategies"] if a["id"] == o["id"]), {})
+        ledger.append("paper_trades", dict(id=o["id"], name=o["name"], family=o["family"], side=o["side"], symbol=o["symbol"], instrument_key=o["instrument_key"], lot=o["lot"], qty=o["lot"],
+                                           entry=float(px), entry_basis=basis, quote=q, signal_price=o.get("price"), entry_time=str(now), entry_date=str(now.date()),
+                                           target=o.get("target") if o.get("target") not in (0, 0.0) else None, stop=o.get("stop"), hold_till=o.get("hold_till"),
+                                           expiry=str(ps[1].date()) if ps else None, stars=(r.get("rating") or {}).get("stars"), history_win=(r.get("rating") or {}).get("win"),
+                                           evidence=o.get("evidence"), model_version=ledger.model_version(common.CFG)))
+        n += 1
+    seen = {(s["id"], s["date"]) for s in ledger.read("paper_skips")}
+    for a in firing:
+        if close_window and a["id"] not in have and (a["id"], str(now.date())) not in seen:
+            ledger.append("paper_skips", dict(id=a["id"], date=str(now.date()), reason="strategy fired but no tradable contract was found (no live quote for the required strike/expiry)", today=a.get("today")))
+    return n
+
+def update(now):
+    trades, exits = state(); marks = {}; n = 0
+    for t in trades:
+        if t["hash"] in exits: continue
+        since = pd.Timestamp(t["entry_time"]); C = candles(t["instrument_key"], since); sgn = 1 if t["side"] == "BUY" else -1
+        ex = None; worst = 0.0
+        for r in C.itertuples():
+            adverse = (r.l - t["entry"]) if sgn > 0 else (t["entry"] - r.h); worst = min(worst, adverse * t["qty"])
+            hit_t = t.get("target") is not None and ((r.h >= t["target"]) if sgn > 0 else (r.l <= t["target"]))
+            hit_s = t.get("stop") is not None and ((r.l <= t["stop"]) if sgn > 0 else (r.h >= t["stop"]))
+            if hit_s: ex = dict(reason="stop-loss", price=t["stop"], time=str(r.t)); break
+            if hit_t: ex = dict(reason="target", price=t["target"], time=str(r.t)); break
+            ht = t.get("hold_till")
+            if ht and ht != "expiry" and r.t.date() >= pd.Timestamp(ht).date() and r.t.time() >= pd.Timestamp("15:29").time():
+                ex = dict(reason="time limit (hold till %s)" % ht, price=float(r.c), time=str(r.t)); break
+        if ex is None and t.get("expiry"):
+            e = pd.Timestamp(t["expiry"]).date()
+            if now.date() > e or (now.date() == e and (now.hour, now.minute) >= (15, 35)):
+                ps = parse(t["symbol"]); S = underlying_close(t["symbol"], e)
+                if ps and S is not None:
+                    pay = max(S - ps[2], 0) if ps[3] == "CE" else max(ps[2] - S, 0)
+                    ex = dict(reason="expiry settlement (underlying close %.2f)" % S, price=round(pay, 2), time=str(pd.Timestamp(e).tz_localize("Asia/Kolkata") + pd.Timedelta(hours=15, minutes=30)))
+        if ex:
+            pnl = (ex["price"] - t["entry"]) * sgn * t["qty"] - COST
+            ledger.append("paper_exits", dict(trade_hash=t["hash"], id=t["id"], symbol=t["symbol"], side=t["side"], entry=t["entry"], exit=ex["price"], reason=ex["reason"], exit_time=ex["time"],
+                                              pnl_rs=round(pnl), worst_open_rs=round(worst), win=bool(pnl > 0))); n += 1
+        else:
+            last = float(C.c.iloc[-1]) if len(C) else (quote(t["instrument_key"]).get("ltp") or t["entry"])
+            marks[t["hash"]] = dict(ltp=last, open_pnl_rs=round((last - t["entry"]) * sgn * t["qty"] - COST), worst_open_rs=round(worst), candles=len(C))
+    return n, marks
+
+def build_state(sig, marks, now):
+    trades, exits = state(); ex = exits
+    op = [dict(t, **marks.get(t["hash"], {})) for t in trades if t["hash"] not in ex]
+    cl = [dict(t, exit=ex[t["hash"]]) for t in trades if t["hash"] in ex]
+    rat = {a["id"]: a for a in sig.get("all_strategies", [])}
+    sc = {}
+    for a in sig.get("all_strategies", []):
+        mine = [c for c in cl if c["id"] == a["id"]]; o_ = [o for o in op if o["id"] == a["id"]]
+        pn = [c["exit"]["pnl_rs"] for c in mine]; w = [p for p in pn if p > 0]; l = [p for p in pn if p <= 0]
+        sl = [c["entry"] - c["signal_price"] for c in mine + o_ if c.get("signal_price")]
+        sc[a["id"]] = dict(name=a["name"], family=a["family"], stars=(a.get("rating") or {}).get("stars"), history_win=(a.get("rating") or {}).get("win"),
+                           signals=sum(1 for s in ledger.read("strategy_signals") if s.get("id") == a["id"] and s.get("status") == "FIRES"),
+                           closed=len(mine), open=len(o_), wins=len(w), win_pct=round(len(w) / len(mine) * 100, 1) if mine else None,
+                           total_pnl_rs=int(sum(pn)), avg_win_rs=round(np.mean(w)) if w else None, avg_loss_rs=round(np.mean(l)) if l else None,
+                           avg_entry_vs_signal=round(float(np.mean(sl)), 2) if sl else None,
+                           verdict=("no forward trades yet" if not mine else "too few trades to judge (%d of 30)" % len(mine) if len(mine) < 30 else
+                                    ("in line with history" if abs(len(w) / len(mine) * 100 - ((a.get("rating") or {}).get("win") or 0)) <= 10 else "differs from history by more than 10 points")))
+    allp = [c["exit"]["pnl_rs"] for c in cl]
+    reps = sorted(os.path.basename(f)[:-5] for f in glob.glob(REP + "*.json"))
+    st = dict(updated=str(now)[:16], open=op, closed=sorted(cl, key=lambda c: c["exit"]["exit_time"], reverse=True)[:200], scorecard=sc,
+              totals=dict(open=len(op), closed=len(cl), wins=sum(1 for p in allp if p > 0), win_pct=round(sum(1 for p in allp if p > 0) / len(allp) * 100, 1) if allp else None,
+                          realised_pnl_rs=int(sum(allp)), open_pnl_rs=int(sum(o.get("open_pnl_rs", 0) for o in op))),
+              skips=ledger.read("paper_skips")[-50:], reports=reps[-120:], note="Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed.")
+    json.dump(st, open(OUT + "paper_state.json", "w"), indent=1, default=str); return st
+
+def daily_report(sig, st, now, final):
+    d = str(now.date()); os.makedirs(REP, exist_ok=True)
+    runs = [m for m in ledger.read("strategy_runs") if m["date"] == sig.get("generated_at", "")[:10] or str(m.get("data_snapshot", {}).get("generated_at", ""))[:10] == d]
+    v = ledger.verify(); vc = ledger.verify_completeness()
+    ist_day = lambda u: str(pd.Timestamp(u).tz_convert("Asia/Kolkata").date()) if u else ""
+    fires = sorted({s["id"] for s in ledger.read("strategy_signals") if s.get("status") == "FIRES" and ist_day(s.get("recorded_at_utc")) == d})
+    entries = [t for t in ledger.read("paper_trades") if t["entry_date"] == d]
+    exits = [e for e in ledger.read("paper_exits") if str(e["exit_time"])[:10] == d]
+    expiring = [c for c in st["closed"] if c.get("expiry") == d] + [o for o in st["open"] if o.get("expiry") == d]
+    issues = []
+    if not all(x["chain_intact"] for x in v.values()): issues.append("ledger hash chain broken")
+    if not vc["complete"]: issues.append("strategy record incomplete: %d missing lines" % len(vc["missing"]))
+    if now.weekday() < 5 and final and len(runs) < 3: issues.append("only %d system runs recorded today (expected about 7)" % len(runs))
+    for o in st["open"]:
+        if o.get("candles", 1) == 0 and pd.Timestamp(o["entry_time"]).date() < now.date(): issues.append(f"no minute data for open trade {o['symbol']}")
+    rep = dict(date=d, final=final, generated=str(now)[:16], version=sig.get("version"), nifty=sig.get("nifty"), vix=sig.get("vix"), runs_today=len(runs),
+               fired_today=fires, entries=entries, exits=exits, open=st["open"], expiry=expiring, totals=st["totals"],
+               scorecard={k: v_ for k, v_ in st["scorecard"].items() if v_["closed"] or v_["open"] or k in fires},
+               ledger=dict(chains={k: x["chain_intact"] for k, x in v.items()}, complete=vc["complete"]), issues=issues or ["none"],
+               note="Paper trading, 1 lot per signal at the live bid/ask. History win % comes from the backtests; forward win % needs about 30 closed trades per strategy before it means much.")
+    json.dump(rep, open(REP + d + ".json", "w"), indent=1, default=str)
+    if final and not any(r.get("date") == d for r in ledger.read("audit_reports")):
+        ledger.append("audit_reports", dict(date=d, sha256=hashlib.sha256(json.dumps(rep, sort_keys=True, default=str).encode()).hexdigest(), entries=len(entries), exits=len(exits), issues=rep["issues"]))
+    return rep
+
+def main():
+    if os.environ.get("SL_TEST_MODE"): return
+    now = IST(); sig = json.load(open(OUT + "signals.json"))
+    a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
+    final = (now.hour, now.minute) >= (15, 40) or now.weekday() >= 5
+    rep = daily_report(sig, st, now, final); st = build_state(sig, marks, now)
+    ledger.anchor(OUT + "LEDGER_ANCHOR.json")
+    print(f"paper: {a} new, {b} closed, {st['totals']['open']} open, {st['totals']['closed']} closed in total; report {rep['date']} ({'final' if final else 'so far'}); issues: {rep['issues']}")
+
+if __name__ == "__main__": main()

@@ -198,3 +198,29 @@ def test_star_rating_rule_and_order():
         exp = 5 if (w >= 90 and rr >= 20 and pf >= 5) else 4 if (w >= 80 and rr >= 20 and pf >= 5) else 3 if (w >= 85 and rr >= 3 and pf >= 3) else 2 if ((w >= 80 and rr >= 3 and pf >= 3) or (rr >= 1.5 and pf >= 2)) else 1
         assert m["stars"] == exp, k
     ranks = sorted(S.values(), key=lambda m: m["rank"]); assert all(a["stars"] >= b["stars"] for a, b in zip(ranks, ranks[1:]))
+
+def test_paper_trading_cycle(tmp_path, monkeypatch):
+    """Paper engine: opens one paper trade per firing strategy, never twice, settles a short put at expiry from the underlying close, chain intact."""
+    import ledger, paper, pandas as pd
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/"); monkeypatch.setattr(paper, "quote", lambda k: dict(ltp=21.0, bid=20.0, ask=22.0))
+    monkeypatch.setattr(paper, "candles", lambda k, since: pd.DataFrame(columns=["t", "o", "h", "l", "c"]))
+    monkeypatch.setattr(paper, "underlying_close", lambda sym, day: 25349.65)
+    sig = dict(signals=[dict(id="S", name="S", family="SELL-80", status="FIRES", side="SELL", symbol="NIFTY 2026-11-24 25000 PUT", instrument_key="K", lot=65, price=21, target=0.0, stop=None, hold_till="expiry")],
+               all_strategies=[dict(id="S", family="SELL-80", status="FIRES", name="S"), dict(id="W", family="X", status="FIRES", name="W")])
+    t0 = pd.Timestamp("2026-11-19 15:20", tz="Asia/Kolkata")
+    assert paper.open_new(sig, t0) == 1 and paper.open_new(sig, t0) == 0          # one trade, no duplicate
+    t = ledger.read("paper_trades")[0]; assert t["entry"] == 20.0 and t["entry_basis"] == "bid" and t["target"] is None
+    assert ledger.read("paper_skips")[0]["id"] == "W"                               # firing without a contract is logged, not hidden
+    n, _ = paper.update(pd.Timestamp("2026-11-28 10:00", tz="Asia/Kolkata")); e = ledger.read("paper_exits")[0]
+    assert n == 1 and e["exit"] == 0 and e["pnl_rs"] == 20 * 65 - 200 and e["reason"].startswith("expiry")
+    assert all(v["chain_intact"] for v in ledger.verify().values())
+
+def test_paper_enters_only_in_closing_window(tmp_path, monkeypatch):
+    import ledger, paper, pandas as pd
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/"); monkeypatch.setattr(paper, "quote", lambda k: dict(ltp=21.0, bid=20.0, ask=22.0))
+    sig = dict(signals=[dict(id="S", name="S", family="SELL-80", status="FIRES", side="SELL", symbol="NIFTY 2026-12-08 24850 PUT", instrument_key="K", lot=65, price=21, target=0.0, stop=None, hold_till="expiry")],
+               all_strategies=[dict(id="S", family="SELL-80", status="FIRES", name="S")])
+    assert paper.open_new(sig, pd.Timestamp("2026-11-30 09:20", tz="Asia/Kolkata")) == 0      # morning: closing-price rule must not enter
+    assert paper.open_new(sig, pd.Timestamp("2026-11-30 15:47", tz="Asia/Kolkata")) == 0      # after the close: logged as missed
+    assert ledger.read("paper_skips")[0]["reason"].startswith("signal confirmed only after 3:30")
+    assert paper.open_new(sig, pd.Timestamp("2026-12-01 15:20", tz="Asia/Kolkata")) == 1      # 3:20 PM: enters

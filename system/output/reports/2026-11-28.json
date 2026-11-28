@@ -1,0 +1,38 @@
+{
+ "date": "2026-11-28",
+ "final": true,
+ "generated": "2026-11-28 16:12",
+ "version": "SYS-4.3",
+ "nifty": 25607.2,
+ "vix": 16.55,
+ "runs_today": 5,
+ "fired_today": [],
+ "entries": [],
+ "exits": [],
+ "open": [],
+ "expiry": [],
+ "totals": {
+  "open": 0,
+  "closed": 0,
+  "wins": 0,
+  "win_pct": null,
+  "realised_pnl_rs": 0,
+  "open_pnl_rs": 0
+ },
+ "scorecard": {},
+ "ledger": {
+  "chains": {
+   "audit_reports.jsonl": true,
+   "decisions.jsonl": true,
+   "forecasts.jsonl": true,
+   "outcomes.jsonl": true,
+   "strategy_runs.jsonl": true,
+   "strategy_signals.jsonl": true
+  },
+  "complete": true
+ },
+ "issues": [
+  "none"
+ ],
+ "note": "Paper trading, 1 lot per signal at the live bid/ask. History win % comes from the backtests; forward win % needs about 30 closed trades per strategy before it means much."
+}

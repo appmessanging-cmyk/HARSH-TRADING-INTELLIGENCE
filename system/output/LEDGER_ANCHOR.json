@@ -1,13 +1,18 @@
 {
- "anchored_at_utc": "2026-11-28 10:26:04.542423+00:00",
+ "anchored_at_utc": "2026-11-28 10:42:56.957423+00:00",
  "heads": {
+  "audit_reports.jsonl": "41fb66aaa2d90ef9ab6170e50080f1408871234f7485164624f2d1aeb5390b6e",
   "decisions.jsonl": "f00ade77a1aece5292c1bd94edb956b82316fcad50e076e8344d5d290bc089dc",
   "forecasts.jsonl": "87e962bd28b1954221240b261692f41155c63b5f1905f1e10fd9e32cd02ee7c2",
   "outcomes.jsonl": "1ccad6befa9f9512fe3dde46b17b9aa33108f0d8ea115bee36343d49ff394bcd",
-  "strategy_runs.jsonl": "fc2b49647a979f2f3d2e10593756864d7874152128bfa0bef31894e7a504334e",
+  "strategy_runs.jsonl": "9452f7189443963d6cab75b3fb3845ab55d7914d1ebd841d28f27f80bc930cec",
   "strategy_signals.jsonl": "a0436006bf1828639e80031cf484c04a33dd141980444c88c89d990d1fef6fcb"
  },
  "verify": {
+  "audit_reports.jsonl": {
+   "records": 1,
+   "chain_intact": true
+  },
   "decisions.jsonl": {
    "records": 10,
    "chain_intact": true
@@ -21,7 +26,7 @@
    "chain_intact": true
   },
   "strategy_runs.jsonl": {
-   "records": 4,
+   "records": 5,
    "chain_intact": true
   },
   "strategy_signals.jsonl": {

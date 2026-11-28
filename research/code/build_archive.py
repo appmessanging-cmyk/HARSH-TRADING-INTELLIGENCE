@@ -294,6 +294,9 @@ add("H41-independent", "Final independent audit (2026-11-28)", "Re-derive SELL-8
 add("H42-stars", "User request (2026-11-28)", "Star rating of all 29 strategies from historical tests only (user's rule)", "Rank strategies 5-1 star", "all deployed strategies", "various", "2006-2026", "29 strategies", "history only; win = weaker test period",
     "5 star 3 (SELL-80 #2, #5, I1) | 4 star 1 (SELL-80 #3) | 3 star 9 | 2 star 9 | 1 star 7. Inside a star: higher profit/loss first. Rating is history only; audit risk labels unchanged.", "History only; SELL-80 #5/#6 BankNifty weeklies no longer listed", "29", "n/a", "Stars on every card, best first, star filters", "No", "IMPLEMENTED (display)", "results_h42_stars.json", "positive")
 
+add("SYS43-paper", "User request (2026-11-28)", "Forward paper trading of every strategy, permanent", "Forward record vs history", "all strategies", "live", "from 2026-11-30", "ongoing", "1 lot at live Upstox bid/ask; target/stop on 1-minute candles (both in one minute = stop); expiry at underlying close; Rs 200 cost; hash-chained ledger",
+    "Engine, daily audit report, expiry section, forward scorecard vs history; entries only 3:15-3:30 PM for closing-price rules", "Paper fills assume the order fills at the quote", "n/a", "n/a", "Paper tab and daily reports in the phone app", "No", "RUNNING (paper only)", "paper_state.json, reports/", "positive")
+
 # ---------------- PART 2 categories (A strong / B promising / C failed / D insufficient)
 CAT = {
  "A04": ("B", "F1 trend state: C5 sealed full-period pass but 2021-26 fail (inconclusive); use only inside risk overlay"),
