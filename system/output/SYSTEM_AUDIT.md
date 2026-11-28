@@ -1,10 +1,10 @@
-# Harsh_Trading_Intelligence - System Audit (2026-11-28 11:17 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-11-28 11:20 IST)
 
 **PASS 88 · WARN 1 · FAIL 0** (last completed session: 2026-11-27)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
-| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-11-28 05:47 |
+| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-11-28 05:50 |
 | Data | NIFTY daily data up to last session | ✅ PASS | last 2026-11-27 vs session 2026-11-27 |
 | Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-11-27 vs session 2026-11-27 |
 | Data | India VIX up to last session | ✅ PASS | 2026-11-27 |
@@ -92,4 +92,4 @@
 | Security | Relay requires HMAC signature + 120 s window | ✅ PASS |  |
 | Security | Phone app script parses (node --check) | ✅ PASS |  |
 | Governance | Forward ledger hash chain intact | ✅ PASS | {'decisions.jsonl': {'records': 8, 'chain_intact': True}, 'forecasts.jsonl': {'records': 8, 'chain_intact': True}, 'outc |
-| Tests | Automated test suite | ✅ PASS | 19 passed in 37.18s |
+| Tests | Automated test suite | ✅ PASS | 19 passed in 38.68s |

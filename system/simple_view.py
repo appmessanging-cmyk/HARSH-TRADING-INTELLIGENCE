@@ -102,9 +102,18 @@ def truth_box(key):
         tm = t["timing"]; li.append(f"Signal at 3:20 PM was still true at the close {tm['signal_at_320_still_true_at_close_pct']}% of days (2022-26); {tm['missed_because_it_turned_true_after_320_pct']}% of signals only appeared after 3:20 PM.")
     li += [e(x) for x in t.get("reasons", []) if not x.startswith("one crash")]
     nt = ", ".join(e(x) for x in t.get("not_tested", []))
-    return (f'<div style="border:1px solid {fg};background:{bg};border-radius:12px;padding:10px 12px;display:grid;gap:6px;font-size:.84rem">'
-            f'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="color:{fg}">{e(t.get("status"))}</b><span style="color:var(--mut)">Full truth - read before trading</span></div>'
-            + "".join(f"<div>• {x}</div>" for x in li) + (f'<div style="color:var(--mut)"><b>Never tested:</b> {nt}</div>' if nt else "") + "</div>")
+    # one simple visible line (key numbers) + full detail behind a tap
+    quick = []
+    if t.get("rule") and t.get("slippage"):
+        quick.append(f'{t["rule"]["win_pct"]:.0f}% → <b>{t["slippage"]["1.0"]["win_pct"]:.0f}%</b> if you get ₹1 less')
+    if t.get("crash_stress_rs"): quick.append(f'crash risk <b class="neg">−₹{-t["crash_stress_rs"] / 1e5:.1f} lakh</b>/lot')
+    if t.get("win_if_fill_worse_by_pct_of_premium"): quick.append(f'{t["win_if_fill_worse_by_pct_of_premium"]["20%"]:.0f}% if fill is 20% worse')
+    if t.get("win_if_fills_worse"): quick.append(f'avg <b>{t["win_if_fills_worse"]["2%"]["avg_pct"]:+.1f}%</b>/trade if fills 2% worse')
+    if not quick and t.get("reasons"): quick.append(e(t["reasons"][0][:90]))
+    lab = {"CONDITIONAL": "⚠️ History only", "REJECTED": "❌ Rejected", "INSUFFICIENT": "❔ Not enough real data", "APPROVED": "✅ Approved"}.get(t.get("status"), t.get("status"))
+    return (f'<details style="border:1px solid {fg};background:{bg};border-radius:12px;padding:8px 12px;font-size:.84rem">'
+            f'<summary style="cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;list-style:none"><b style="color:{fg}">{lab}</b><span>{" · ".join(quick)}</span><span style="margin-left:auto;color:var(--mut);font-size:.78rem">tap: full truth ▾</span></summary>'
+            '<div style="display:grid;gap:6px;margin-top:8px">' + "".join(f"<div>• {x}</div>" for x in li) + (f'<div style="color:var(--mut)"><b>Never tested:</b> {nt}</div>' if nt else "") + "</div></details>")
 
 def _summary(rep, rb):
     s8 = ((rep.get("s80b80") or {}).get("value") or {}); fx = ((rep.get("forex") or {}).get("value") or {})
@@ -165,12 +174,12 @@ def render(rep):
     nif, bnk = m1.get("NIFTY", {}), m1.get("BANKNIFTY", {})
     o.append('<div class="strip">' + f'<div class="chip">NIFTY <b>{nif.get("price", 0):,.2f}</b></div><div class="chip">BANK NIFTY <b>{bnk.get("price", 0):,.2f}</b></div>'
              + f'<div class="chip">India VIX <b>{e(cw.get("vix"))}</b></div><div class="chip">{"🟢 Market open" if session.startswith("LIVE") else "⚪ Market closed — prices from last close"}</div></div>')
-    o.append('''<div style="border:2px solid var(--a);background:var(--a-bg);border-radius:16px;padding:14px 16px;display:grid;gap:6px;font-size:.9rem"><b style="font-size:1rem">Full truth about every number on this page (SYS-4.0 audit)</b>
+    o.append('''<details style="border:2px solid var(--a);background:var(--a-bg);border-radius:16px;padding:12px 16px;font-size:.9rem"><summary style="cursor:pointer;list-style:none;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b style="font-size:1rem">⚠️ No strategy is approved for real money yet</b><span>— all % are from history</span><span style="margin-left:auto;color:var(--mut);font-size:.8rem">tap: why ▾</span></summary><div style="display:grid;gap:6px;margin-top:8px">
 <div>• <b>No strategy is APPROVED yet.</b> Every win rate below comes from history that was also used to choose the rule. Only the forward record that starts now is a clean test. Labels: <b>CONDITIONAL</b> = worked in history, trade small or paper · <b>REJECTED</b> = failed a check · <b>INSUFFICIENT</b> = cannot be checked with real prices.</div>
 <div>• <b>Option-selling win rates depend on your fill price.</b> Premiums are small (₹8-23), so selling just ₹1 below the closing price drops SELL-80 #1 from 93% to 80% wins. Each card shows this.</div>
 <div>• <b>Losses look tiny only because no crash happened after these signals in 2019-26.</b> One crash week could cost about ₹2-3 lakh per lot. Each card shows the stress loss.</div>
 <div>• <b>BUY-80 and the 3-year rare-event calls use model prices</b> - no such option traded in NSE data 2016-26, so they cannot be checked.</div>
-<div>• Signals use the closing price. Checking at 3:20 PM matched the close on 97-98% of days; the option price at 3:20 PM vs close was never tested.</div></div>''')
+<div>• Signals use the closing price. Checking at 3:20 PM matched the close on 97-98% of days; the option price at 3:20 PM vs close was never tested.</div></div></details>''')
     o.append('<div><h2>Today at a glance</h2></div>' + _summary(rep, rb))
     # ---- +0.80 strategies (hero)
     import os as _os

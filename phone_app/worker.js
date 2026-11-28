@@ -68,6 +68,10 @@ export default {
       if (p.startsWith("/api/")) return J({ error: "Enter your PIN again." }, 401);
       return new Response(page(PINPAGE.replace("{{ERR}}", "")), { headers: { "content-type": "text/html; charset=utf-8" } });
     }
+    if (p === "/dash") {
+      const h = await env.KV.get("dashboard");
+      return new Response(h || page('<main><div class="card">Dashboard not uploaded yet - the next cloud update (market days) uploads it.</div></main>'), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+    }
     const redirect = url.origin + "/upstox/callback";
     if (p === "/upstox/login") {
       if (!env.UPSTOX_API_KEY) return new Response("Add UPSTOX_API_KEY and UPSTOX_API_SECRET secrets in Cloudflare first.", { status: 400 });
@@ -225,6 +229,7 @@ details.tr{border-top:1px solid var(--line);padding-top:8px}details.tr summary{c
 details.tr ul{margin:8px 0;padding-left:18px;font-size:.88rem;display:grid;gap:4px}
 .ev{font:700 .7rem Inter;padding:3px 8px;border-radius:6px;letter-spacing:.03em}.ev.amb{background:var(--abg);color:var(--a)}.ev.red{background:var(--rbg);color:var(--r)}.ev.gry{background:var(--line);color:var(--mut)}.ev.grn{background:var(--gbg);color:var(--g)}
 .shd{display:flex;gap:12px;align-items:center;position:sticky;top:-18px;background:var(--card);padding:4px 0 8px;z-index:1}.x{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 1.1rem Inter}.pos{color:var(--g)}
+iframe.dashf{position:fixed;top:0;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));width:100%;height:calc(100% - 62px - env(safe-area-inset-bottom,0px));border:0;background:var(--bg);z-index:3}
 main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 
 </style></head><body>${body}</body></html>`;
@@ -241,7 +246,7 @@ const PINPAGE = `<header><h1>Harsh_Trading_Intelligence</h1><small>Enter your PI
 {{ERR}}<button class="btn prim" type="submit">Open</button></form></main>`;
 
 const APP = `<header><div class="row"><h1>Harsh Trading<br>Intelligence</h1><span id="mode" class="mode PAPER">…</span></div><small id="sub">loading…</small>
-</header><nav class="bn"><button data-t="signals" class="on"><i>📊</i>Strategies</button><button data-t="orders"><i>🧾</i>Orders</button><button data-t="settings"><i>⚙️</i>Settings</button></nav>
+</header><nav class="bn"><button data-t="home"><i>🏠</i>Home</button><button data-t="signals"><i>💹</i>Trade</button><button data-t="orders"><i>🧾</i>Orders</button><button data-t="settings"><i>⚙️</i>Settings</button></nav>
 <main id="m"></main><div id="dim" class="dim" hidden></div><div id="sheet" class="sheet" hidden></div>
 <script>
 let flt="all";
@@ -267,9 +272,9 @@ function sigTab(){const g=S.signals||{},A=g.all_strategies||[],O=g.signals||[];w
   (a.today?'<div class="today"><b>Today:</b> '+esc(a.today)+'</div>':'')+
   ord.map(i=>{const o=O[i];return '<div class="ct"><div><div class="k">'+esc(o.side)+'</div><div class="v">'+esc(o.symbol)+'</div><div class="mut">'+rs(o.price)+' · lot '+esc(o.lot)+'</div></div><button class="btn sm '+(o.side==="BUY"?"buy":"sell")+'" data-o="'+i+'">'+(o.side==="BUY"?"Buy":"Sell")+'</button></div>'}).join("")+
   '<details class="tr"><summary><span class="ev '+(EVC[a.evidence]||"gry")+'">'+esc(a.evidence)+'</span> Full truth</summary><ul>'+(a.truth||[]).map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul>'+((a.never||[]).length?'<div class="mut"><b>Never tested:</b> '+esc(a.never.join(", "))+'</div>':'')+'</details></article>'}).join("");
- return h+'<a class="btn ghost" style="display:block;text-align:center;text-decoration:none" href="'+S.dashboard+'" target="_blank" rel="noopener">Open full dashboard (charts, all details)</a>'}
+ return h}
 function bindSig(){document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{flt=b.dataset.f;render()});document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>ord(+b.dataset.o))}
-let S=null, tab=(location.hash||"#signals").slice(1), timer=null;
+let S=null, tab=(location.hash||"#home").slice(1), timer=null;
 const $=s=>document.querySelector(s), esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])), rs=x=>x==null?"—":"₹"+Number(x).toLocaleString("en-IN",{maximumFractionDigits:2});
 async function api(p,b){const r=await fetch(p,b?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}:{});const d=await r.json().catch(()=>({error:"Network error"}));if(r.status===401&&p.startsWith("/api/"))location.reload();return d}
 async function load(){S=await api("/api/state");$("#mode").textContent=S.relay?S.settings.mode:"MANUAL ORDERS";$("#mode").className="mode "+(S.relay&&S.settings.mode==="LIVE"?"LIVE":"PAPER");const g=S.signals||{};$("#sub").textContent=(g.generated_at?"Signals "+g.generated_at:"No signals uploaded yet")+" · NIFTY "+(g.nifty?Math.round(g.nifty).toLocaleString("en-IN"):"—")+" · VIX "+(g.vix??"—");render()}
@@ -282,6 +287,8 @@ function brokers(){let h="";
 async function kLogin(){const d=await api("/kotak/login",{totp:$("#kt").value.trim(),mpin:$("#km").value.trim()});if(d.error){$("#ke").innerHTML='<div class="err">'+esc(d.error)+'</div>';return}load()}
 function ordText(s,lots,px){return s.side+" "+s.symbol+" | "+lots+" lot ("+lots*s.lot+" qty) | LIMIT "+px+" | Target "+(s.target==null?"hold to expiry":s.target===0?"let it expire":s.target)+" | Stop "+(s.stop==null?"none":s.stop)+" | "+s.id}
 async function render(){const m=$("#m");
+ $("header").hidden=(tab==="home");
+ if(tab==="home"){if(!$("#dashf"))m.innerHTML='<iframe id="dashf" class="dashf" src="/dash" title="Dashboard"></iframe>'}
  if(tab==="signals"){m.innerHTML=sigTab();bindSig()}
  if(tab==="orders"){m.innerHTML=brokers()+'<div class="card mut">Loading orders…</div>';
   const [u,k,j]=await Promise.all([S.upstox.connected?api("/api/orders"):Promise.resolve(null),S.kotak.connected?api("/api/kotak/orders"):Promise.resolve(null),api("/api/orders")]);

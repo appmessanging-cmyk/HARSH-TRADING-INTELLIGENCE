@@ -39,6 +39,8 @@ print('run done', now)
 # 4. phone-app signals + saved state to Cloudflare KV (credential injected by the cloud proxy)
 curl -s -X PUT -H "Content-Type: application/json" --data-binary @system/output/signals.json "$CF/signals" \
   | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('phone app signals uploaded:',d.get('success'))" || true
+curl -s -X PUT -H "Content-Type: text/html" --data-binary @system/output/DASHBOARD.html "$CF/dashboard" \
+  | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('phone app dashboard uploaded:',d.get('success'))" || true
 tar czf /tmp/hti_state.tgz data/*.csv data/stk data/fx data/fo ledger 2>/dev/null || true
 curl -s -X PUT -H "Content-Type: application/octet-stream" --data-binary @/tmp/hti_state.tgz "$CF/state" \
   | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('state saved:',d.get('success'))" || true
