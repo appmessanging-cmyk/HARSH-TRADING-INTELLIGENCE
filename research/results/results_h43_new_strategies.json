@@ -1,0 +1,285 @@
+{
+ "created": "2026-11-29 20:40:45.359286+00:00",
+ "cells_tested": 5950,
+ "three_star": [
+  {
+   "stars": 3,
+   "what": "BUY NIFTY CALL, strike 80% of spot, ~1250 days to expiry, when VIX>20; hold to expiry",
+   "entries": 242,
+   "win": 87.8,
+   "rr": 8.2,
+   "pf": 90.9,
+   "avg_win": 108.1,
+   "avg_loss": -13.2,
+   "worst": -34.3,
+   "prices": "model (Black-Scholes with India VIX), 2005-2024"
+  },
+  {
+   "stars": 3,
+   "what": "BUY NIFTY CALL, strike 80% of spot, ~1000 days to expiry, when below 200DMA; hold to expiry",
+   "entries": 235,
+   "win": 87.3,
+   "rr": 5.7,
+   "pf": 65.3,
+   "avg_win": 99.8,
+   "avg_loss": -17.4,
+   "worst": -60.0,
+   "prices": "model (Black-Scholes with India VIX), 2005-2024"
+  },
+  {
+   "stars": 3,
+   "what": "BUY NIFTY CALL, strike 80% of spot, ~500 days to expiry, when VIX>25; hold to expiry",
+   "entries": 110,
+   "win": 88.2,
+   "rr": 4.0,
+   "pf": 32.7,
+   "avg_win": 99.5,
+   "avg_loss": -24.8,
+   "worst": -50.8,
+   "prices": "model (Black-Scholes with India VIX), 2005-2024"
+  },
+  {
+   "stars": 3,
+   "what": "BUY BANKNIFTY CALL, strike 80% of spot, ~1250 days to expiry, when DD<=-10%; hold to expiry",
+   "entries": 220,
+   "win": 95.1,
+   "rr": 16.5,
+   "pf": 347.3,
+   "avg_win": 156.7,
+   "avg_loss": -9.5,
+   "worst": -19.2,
+   "prices": "model (Black-Scholes with India VIX), 2005-2024"
+  },
+  {
+   "stars": 3,
+   "what": "BUY BANKNIFTY CALL, strike 80% of spot, ~1250 days to expiry, when VIX>25; hold to expiry",
+   "entries": 111,
+   "win": 92.9,
+   "rr": 16.3,
+   "pf": 285.9,
+   "avg_win": 149.4,
+   "avg_loss": -9.1,
+   "worst": -22.3,
+   "prices": "model (Black-Scholes with India VIX), 2005-2024"
+  },
+  {
+   "stars": 3,
+   "what": "BUY BANKNIFTY CALL, strike 80% of spot, ~1250 days to expiry, when below 200DMA; hold to expiry",
+   "entries": 229,
+   "win": 93.1,
+   "rr": 7.4,
+   "pf": 180.8,
+   "avg_win": 144.4,
+   "avg_loss": -19.5,
+   "worst": -50.5,
+   "prices": "model (Black-Scholes with India VIX), 2005-2024"
+  }
+ ],
+ "two_star": [
+  {
+   "stars": 2,
+   "what": "BUY EICHERMOT (stock) when below lower Bollinger band; hold 120 sessions",
+   "trades": 33,
+   "win": 73.3,
+   "rr": 1.57,
+   "pf": 7.87,
+   "avg_pct": 23.43,
+   "worst_pct": -21.53,
+   "baseline_any_day": {
+    "win": 66.7,
+    "pf": 3.0
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY PHARMA (index) when India VIX above 25; hold 40 sessions",
+   "trades": 27,
+   "win": 81.8,
+   "rr": 1.69,
+   "pf": 7.63,
+   "avg_pct": 7.51,
+   "worst_pct": -11.94,
+   "baseline_any_day": {
+    "win": 56.9,
+    "pf": 1.73
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY APOLLOHOSP (stock) when below lower Bollinger band; hold 120 sessions",
+   "trades": 31,
+   "win": 75.0,
+   "rr": 2.52,
+   "pf": 7.56,
+   "avg_pct": 13.65,
+   "worst_pct": -16.67,
+   "baseline_any_day": {
+    "win": 57.1,
+    "pf": 4.43
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY METAL (index) when India VIX above 25; hold 40 sessions",
+   "trades": 27,
+   "win": 72.7,
+   "rr": 2.34,
+   "pf": 6.43,
+   "avg_pct": 14.25,
+   "worst_pct": -23.03,
+   "baseline_any_day": {
+    "win": 41.0,
+    "pf": 1.27
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY RELIANCE (stock) when 20-day low & above 200DMA; hold 120 sessions",
+   "trades": 25,
+   "win": 80.0,
+   "rr": 1.58,
+   "pf": 6.34,
+   "avg_pct": 10.9,
+   "worst_pct": -19.96,
+   "baseline_any_day": {
+    "win": 47.6,
+    "pf": 2.61
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY DIVISLAB (stock) when closed near day low (IBS<0.1) & above 200DMA; hold 60 sessions",
+   "trades": 35,
+   "win": 68.2,
+   "rr": 2.82,
+   "pf": 6.04,
+   "avg_pct": 8.81,
+   "worst_pct": -16.57,
+   "baseline_any_day": {
+    "win": 58.5,
+    "pf": 2.88
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY TCS (stock) when below lower Bollinger & above 200DMA; hold 40 sessions",
+   "trades": 35,
+   "win": 73.7,
+   "rr": 2.15,
+   "pf": 6.02,
+   "avg_pct": 5.79,
+   "worst_pct": -6.26,
+   "baseline_any_day": {
+    "win": 57.8,
+    "pf": 1.44
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY BEL (stock) when 10% below 52w high (first day); hold 120 sessions",
+   "trades": 25,
+   "win": 70.0,
+   "rr": 2.12,
+   "pf": 5.83,
+   "avg_pct": 18.06,
+   "worst_pct": -40.49,
+   "baseline_any_day": {
+    "win": 52.4,
+    "pf": 2.44
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY FMCG (index) when India VIX above 25; hold 20 sessions",
+   "trades": 43,
+   "win": 71.4,
+   "rr": 2.04,
+   "pf": 5.1,
+   "avg_pct": 3.33,
+   "worst_pct": -6.34,
+   "baseline_any_day": {
+    "win": 55.9,
+    "pf": 1.42
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY AUTO (index) when India VIX above 25; hold 40 sessions",
+   "trades": 27,
+   "win": 72.7,
+   "rr": 1.56,
+   "pf": 4.16,
+   "avg_pct": 10.34,
+   "worst_pct": -20.59,
+   "baseline_any_day": {
+    "win": 60.7,
+    "pf": 1.88
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY INFRA (index) when India VIX above 25; hold 40 sessions",
+   "trades": 27,
+   "win": 68.8,
+   "rr": 1.68,
+   "pf": 3.71,
+   "avg_pct": 8.0,
+   "worst_pct": -13.71,
+   "baseline_any_day": {
+    "win": 52.5,
+    "pf": 1.21
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY INFRA (index) when 20-day low & above 200DMA; hold 60 sessions",
+   "trades": 36,
+   "win": 60.0,
+   "rr": 1.94,
+   "pf": 3.23,
+   "avg_pct": 3.59,
+   "worst_pct": -8.97,
+   "baseline_any_day": {
+    "win": 48.8,
+    "pf": 1.33
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY PHARMA (index) when VIX above 25 & market green; hold 5 sessions",
+   "trades": 90,
+   "win": 63.2,
+   "rr": 1.68,
+   "pf": 3.09,
+   "avg_pct": 1.18,
+   "worst_pct": -4.45,
+   "baseline_any_day": {
+    "win": 52.6,
+    "pf": 1.12
+   }
+  },
+  {
+   "stars": 2,
+   "what": "BUY INFRA (index) when below lower Bollinger & above 200DMA; hold 60 sessions",
+   "trades": 28,
+   "win": 53.8,
+   "rr": 2.37,
+   "pf": 2.77,
+   "avg_pct": 5.0,
+   "worst_pct": -12.66,
+   "baseline_any_day": {
+    "win": 48.8,
+    "pf": 1.33
+   }
+  }
+ ],
+ "notes": [
+  "history only (2006-2026 spot; 2005-2024 option model)",
+  "win = weaker of 2006-15 / 2016-26",
+  "2-star picks: work at 2+ holding periods, at least 25 non-overlapping trades, and beat buying the same instrument on any day (win +5 pts, profit/loss x1.5)",
+  "5,950 combinations were tested: some winners can be luck",
+  "VIX>25 rules on different sectors share the same ~13 fear episodes",
+  "sector indices have no F&O: trade through sector ETFs",
+  "3-star picks are model-priced long-dated calls; NIFTY long-dated options are listed, BANKNIFTY long-dated availability must be checked"
+ ]
+}

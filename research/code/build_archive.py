@@ -297,6 +297,9 @@ add("H42-stars", "User request (2026-11-28)", "Star rating of all 29 strategies 
 add("SYS43-paper", "User request (2026-11-28)", "Forward paper trading of every strategy, permanent", "Forward record vs history", "all strategies", "live", "from 2026-11-30", "ongoing", "1 lot at live Upstox bid/ask; target/stop on 1-minute candles (both in one minute = stop); expiry at underlying close; Rs 200 cost; hash-chained ledger",
     "Engine, daily audit report, expiry section, forward scorecard vs history; entries only 3:15-3:30 PM for closing-price rules", "Paper fills assume the order fills at the quote", "n/a", "n/a", "Paper tab and daily reports in the phone app", "No", "RUNNING (paper only)", "paper_state.json, reports/", "positive")
 
+add("H43-new-stars", "User request (2026-11-29)", "Search for 20 new strategies meeting the user's star rule on 20 years of data", "New 2/3-star strategies", "15 indices + 49 stocks; NIFTY/BANKNIFTY long-dated calls", "daily", "2006-2026", "5,950 cells", "two periods (2006-15 / 2016-26), non-overlapping trades, 0.10% cost, robustness across holds, baseline (any-day entry) comparison",
+    "No spot/futures rule reached 3 star (85% win). 383 cells 2-star; 14 robust picks beat their baseline. 3-star only from model-priced long-dated index calls (6 picks). Research only - not deployed.", "Multiple testing (5,950); VIX episodes shared; model prices for options; sector indices need ETFs", "5950", "n/a", "Not deployed", "No", "RESEARCH ONLY", "results_h43_new_strategies.json, h43_star_search.csv", "positive")
+
 # ---------------- PART 2 categories (A strong / B promising / C failed / D insufficient)
 CAT = {
  "A04": ("B", "F1 trend state: C5 sealed full-period pass but 2021-26 fail (inconclusive); use only inside risk overlay"),
