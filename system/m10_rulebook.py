@@ -133,7 +133,7 @@ def build(spot, m1s, crash, patterns, dec, live):
             ch = _dfo.live_chain("NIFTY", str(wk.date())); S0 = float(ch.S.iloc[0]); pe = ch[(ch.type == "PE") & ch.bid.notna() & (ch.bid > 0)]
             r = pe.iloc[(pe.strike - S0 * 0.96).abs().argmin()]; L = common.lot("NIFTY", t0); b = float(r.bid)
             c10 = dict(contract=f"NIFTY {wk.date()} {r.strike:.0f} PE", expiry=str(wk.date()), strike=float(r.strike), spot=S0, entry=b, lot=L, premium_rs_per_lot=round(b * L),
-                       breakeven=round(float(r.strike) - b, 1), loss_if_nifty_minus8=round(max(float(r.strike) - S0 * 0.92, 0) - b, 1), sessions_to_expiry=ses)
+                       breakeven=round(float(r.strike) - b, 1), loss_if_nifty_minus8=round(max(float(r.strike) - S0 * 0.92, 0) - b, 1), sessions_to_expiry=ses, instrument_key=r.get("instrument_key"))
         except Exception as e_: c10 = dict(error=str(e_)[:100])
     _h29 = {}
     try:

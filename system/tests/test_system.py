@@ -224,3 +224,12 @@ def test_paper_enters_only_in_closing_window(tmp_path, monkeypatch):
     assert paper.open_new(sig, pd.Timestamp("2026-11-30 15:47", tz="Asia/Kolkata")) == 0      # after the close: logged as missed
     assert ledger.read("paper_skips")[0]["reason"].startswith("signal confirmed only after 3:30")
     assert paper.open_new(sig, pd.Timestamp("2026-12-01 15:20", tz="Asia/Kolkata")) == 1      # 3:20 PM: enters
+
+def test_paper_manual_morning_request(tmp_path, monkeypatch):
+    import ledger, paper, json, pandas as pd, common
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/"); monkeypatch.setattr(paper, "quote", lambda k: dict(ltp=27.0, bid=26.5, ask=27.5))
+    monkeypatch.setattr(common, "SYS", str(tmp_path) + "/"); json.dump([dict(id="S", date="2026-12-01")], open(str(tmp_path) + "/paper_requests.json", "w"))
+    sig = dict(signals=[dict(id="S", name="S", family="LOST", status="FIRES", side="SELL", symbol="NIFTY 2026-12-08 24600 PE", instrument_key="K", lot=65, price=27, target=None, stop=None, hold_till="expiry")],
+               all_strategies=[dict(id="S", family="LOST", status="FIRES", name="S")])
+    assert paper.open_new(sig, pd.Timestamp("2026-12-01 09:20", tz="Asia/Kolkata")) == 1
+    t = ledger.read("paper_trades")[0]; assert t["manual"] is True and t["entry"] == 26.5

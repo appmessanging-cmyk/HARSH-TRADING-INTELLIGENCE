@@ -74,9 +74,13 @@ def open_new(sig, now):
         # rules are decided on the CLOSING price: enter only 3:15-3:30 PM. Stock 1:2 plans from yesterday's close are bought next session.
         if o["family"] == "STOCK 1:2" and not str(o.get("today", "")).startswith("LIVE"): return market
         return close_window
+    try: REQ = json.load(open(common.SYS + "paper_requests.json"))      # one-off entries the user asked for (outside the rule's own entry time)
+    except Exception: REQ = []
+    req = {(r_["id"], r_["date"]) for r_ in REQ}
     seen0 = {(s_["id"], s_["date"]) for s_ in ledger.read("paper_skips")}
     for o in ords:
-        if not allowed(o):
+        manual = (o["id"], str(now.date())) in req and market
+        if not allowed(o) and not manual:
             if now.weekday() < 5 and hm > (15, 30) and (o["id"], str(now.date())) not in seen0 and (o["id"], o["instrument_key"], str(now.date())) not in daykey:
                 ledger.append("paper_skips", dict(id=o["id"], date=str(now.date()), reason="signal confirmed only after 3:30 PM - no paper entry (it could not be traded after the close)", today=o.get("today")))
                 seen0.add((o["id"], str(now.date())))
@@ -91,7 +95,8 @@ def open_new(sig, now):
                                            entry=float(px), entry_basis=basis, quote=q, signal_price=o.get("price"), entry_time=str(now), entry_date=str(now.date()),
                                            target=o.get("target") if o.get("target") not in (0, 0.0) else None, stop=o.get("stop"), hold_till=o.get("hold_till"),
                                            expiry=str(ps[1].date()) if ps else None, stars=(r.get("rating") or {}).get("stars"), history_win=(r.get("rating") or {}).get("win"),
-                                           evidence=o.get("evidence"), model_version=ledger.model_version(common.CFG)))
+                                           evidence=o.get("evidence"), model_version=ledger.model_version(common.CFG),
+                                           manual=bool(manual and not allowed(o)), note=("user-requested morning entry; the rule itself enters at the close - kept out of the forward win %" if manual and not allowed(o) else None)))
         n += 1
     seen = {(s["id"], s["date"]) for s in ledger.read("paper_skips")}
     for a in firing:
@@ -137,7 +142,7 @@ def build_state(sig, marks, now):
     rat = {a["id"]: a for a in sig.get("all_strategies", [])}
     sc = {}
     for a in sig.get("all_strategies", []):
-        mine = [c for c in cl if c["id"] == a["id"]]; o_ = [o for o in op if o["id"] == a["id"]]
+        mine = [c for c in cl if c["id"] == a["id"] and not c.get("manual")]; o_ = [o for o in op if o["id"] == a["id"]]
         pn = [c["exit"]["pnl_rs"] for c in mine]; w = [p for p in pn if p > 0]; l = [p for p in pn if p <= 0]
         sl = [c["entry"] - c["signal_price"] for c in mine + o_ if c.get("signal_price")]
         sc[a["id"]] = dict(name=a["name"], family=a["family"], stars=(a.get("rating") or {}).get("stars"), history_win=(a.get("rating") or {}).get("win"),

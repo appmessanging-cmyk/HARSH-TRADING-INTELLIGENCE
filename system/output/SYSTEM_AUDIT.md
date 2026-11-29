@@ -1,10 +1,10 @@
-# Harsh_Trading_Intelligence - System Audit (2026-11-30 03:15 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-11-30 03:19 IST)
 
 **PASS 109 · WARN 1 · FAIL 0** (last completed session: 2026-11-27)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
-| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-11-29 21:45 |
+| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-11-29 21:49 |
 | Data | NIFTY daily data up to last session | ✅ PASS | last 2026-11-27 vs session 2026-11-27 |
 | Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-11-27 vs session 2026-11-27 |
 | Data | India VIX up to last session | ✅ PASS | 2026-11-27 |
@@ -86,7 +86,7 @@
 | Truth | SELL-80 #3 card shows the Rs 1 worse-fill win rate | ✅ PASS | 78.9% |
 | Truth | SELL-80 #4 card shows the Rs 1 worse-fill win rate | ✅ PASS | 86.0% |
 | Truth | Every card shows 'Never tested' list | ✅ PASS | 28 |
-| Truth | Every phone-app signal carries an evidence label | ✅ PASS | 9 signals |
+| Truth | Every phone-app signal carries an evidence label | ✅ PASS | 10 signals |
 | Truth | Futures stop is computed from the futures price (not spot) | ✅ PASS | tabs_simple futures card |
 | Security | Phone app PIN lockout after wrong tries | ✅ PASS |  |
 | Security | Phone app never stores Kotak MPIN | ✅ PASS | no KV write contains mpin |
@@ -100,17 +100,17 @@
 | Round 4 | Every strategy on the phone has target/stop/risk-reward/max-loss shown up front | ✅ PASS | 31 strategies |
 | Round 4 | Phone: Buy/Sell button only when the strategy FIRES (client) | ✅ PASS |  |
 | Round 4 | Phone: server blocks orders for non-firing / mismatched strategies | ✅ PASS |  |
-| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 13, 'missing': [], 'complete': True} |
-| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-11-29 21:45:52.412016+00:00 |
+| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 14, 'missing': [], 'complete': True} |
+| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-11-29 21:49:51.685916+00:00 |
 | Stars | Star rating covers every strategy | ✅ PASS | {'5': 3, '4': 1, '3': 11, '2': 9, '1': 7} |
 | Stars | Audited 2-star swing strategy present with its audit (SWING #1, H-46) | ✅ PASS |  |
 | Stars | I13 shown as NOT TRADABLE (BANKNIFTY options listed ~10 months) | ✅ PASS |  |
 | Stars | Every phone strategy carries its rating | ✅ PASS |  |
 | Stars | Dashboard shows stars and sorts best first | ✅ PASS | 31 |
 | Links | Link to Harsh Gangrade Finance site in app and dashboard | ✅ PASS |  |
-| Paper | Paper trading state written this run | ✅ PASS | 2026-11-30 03:15 |
+| Paper | Paper trading state written this run | ✅ PASS | 2026-11-30 03:19 |
 | Paper | Every strategy has a forward scorecard line | ✅ PASS | 31 |
 | Paper | Daily audit report exists for today | ✅ PASS | ['2026-11-30'] |
 | Paper | Phone app has the Paper tab and report viewer | ✅ PASS |  |
 | Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 1, 'chain_intact': True}, 'decisions.jsonl': {'records': 10, 'chain_intact': True},  |
-| Tests | Automated test suite | ✅ PASS | 25 passed in 31.34s |
+| Tests | Automated test suite | ✅ PASS | 26 passed in 32.27s |
