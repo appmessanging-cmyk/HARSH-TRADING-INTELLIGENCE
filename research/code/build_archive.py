@@ -300,6 +300,9 @@ add("SYS43-paper", "User request (2026-11-28)", "Forward paper trading of every 
 add("H43-new-stars", "User request (2026-11-29)", "Search for 20 new strategies meeting the user's star rule on 20 years of data", "New 2/3-star strategies", "15 indices + 49 stocks; NIFTY/BANKNIFTY long-dated calls", "daily", "2006-2026", "5,950 cells", "two periods (2006-15 / 2016-26), non-overlapping trades, 0.10% cost, robustness across holds, baseline (any-day entry) comparison",
     "No spot/futures rule reached 3 star (85% win). 383 cells 2-star; 14 robust picks beat their baseline. 3-star only from model-priced long-dated index calls (6 picks). Research only - not deployed.", "Multiple testing (5,950); VIX episodes shared; model prices for options; sector indices need ETFs", "5950", "n/a", "Not deployed", "No", "RESEARCH ONLY", "results_h43_new_strategies.json, h43_star_search.csv", "positive")
 
+add("H44-atlas", "User request (2026-11-29)", "Pattern Atlas: every market habit with 65%+ win, 20 years, long and short", "Patterns with >=65% win that beat any-day entry", "15 indices + 40 stocks", "daily", "2006-2026", "45,877 cells", "two decades, non-overlapping, costs, baseline any-day entry, neighbour-exit robustness, binomial + Benjamini-Hochberg",
+    "246 cells 65%+ in both decades; 80 beat any-day entry; 18 robust (16 = buying after India VIX fear); 0 short patterns; 0 pass the multiple-testing correction. Long options (model) 77 tradable rows 65%+ beating any-day (4 three-star). Research only.", "Few trades per cell; shared fear episodes; survivors; model option prices", "45877", "n/a", "Published Pattern Atlas page", "No", "RESEARCH ONLY", "h44_atlas_all.csv, h44_atlas_patterns.csv, h44_long_options_65.csv", "positive")
+
 # ---------------- PART 2 categories (A strong / B promising / C failed / D insufficient)
 CAT = {
  "A04": ("B", "F1 trend state: C5 sealed full-period pass but 2021-26 fail (inconclusive); use only inside risk overlay"),
