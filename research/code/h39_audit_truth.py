@@ -109,6 +109,7 @@ for rid, why in (("SELL-80 #9", "a stock can fall 20-30% in days; one lot of a n
                  ("I11", "a stock can fall 20-30% in days; one lot can lose far above the Rs 25,000 risk budget"),
                  ("LOST-NIFTY", "history worst about Rs 1.1 lakh per lot (Mar-2020) = 4.5x the Rs 25,000 risk budget")):
     if rid in out: out[rid]["status"] = "REJECTED"; out[rid]["reasons"] = ["REAL-MONEY RISK CHECK FAILED: " + why] + out[rid]["reasons"]
+out["SWING #1"] = dict(status="CONDITIONAL", reasons=["35 trades over 15 years - a small sample", "Divi's Lab is a long-term winner that is in today's F&O list, which favours survivors", "no stop: a 60-session hold can lose what the stock falls (worst -16.6%)", "passed the H-46 audit: double costs and next-day entry still 2-star, better than buying on any day"], not_tested=["earnings-day gaps on their own", "futures roll costs"])
 out["meta"] = dict(created=str(pd.Timestamp.now(tz="UTC")), labels={"APPROVED": "passed an untouched test and the forward record", "CONDITIONAL": "worked in history but needs the forward record; trade small or paper",
                                                                     "REJECTED": "failed a check (edge or real-money risk); shown only for information", "INSUFFICIENT": "cannot be checked with real prices"},
                    approved_count=0, why_none_approved="No strategy has a forward (after 28-Nov-2026) record yet. Every number is from history that was also used to pick the rule.")

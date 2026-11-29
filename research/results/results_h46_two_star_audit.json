@@ -1,0 +1,632 @@
+{
+ "EICHERMOT | below lower Bollinger band | hold 120": {
+  "instrument": "EICHERMOT",
+  "kind": "stock",
+  "pattern": "below lower Bollinger band",
+  "hold": 120,
+  "recount": {
+   "win": 73.33333333333333,
+   "rr": 1.5627372596270102,
+   "pf": 7.8136862981350514,
+   "win_a": 73.33333333333333,
+   "win_b": 83.33333333333334,
+   "n": 33,
+   "years": 21
+  },
+  "search_win": 73.33333333333333,
+  "hard": {
+   "win": 73.33333333333333,
+   "rr": 1.4522955439342613,
+   "pf": 7.261477719671308,
+   "win_a": 73.33333333333333,
+   "win_b": 83.33333333333334,
+   "n": 33,
+   "years": 21
+  },
+  "any_day_hard": {
+   "win": 66.66666666666666,
+   "rr": 1.4447754134582098,
+   "pf": 2.8895508269164196,
+   "win_a": 85.71428571428571,
+   "win_b": 66.66666666666666,
+   "n": 42,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": false,
+   "C_beats_any_day": false,
+   "D_20_trades_8_years": true,
+   "E_tradable": true
+  },
+  "passed": false
+ },
+ "PHARMA | India VIX above 25 | hold 40": {
+  "instrument": "PHARMA",
+  "kind": "index",
+  "pattern": "India VIX above 25",
+  "hold": 40,
+  "recount": {
+   "win": 81.81818181818183,
+   "rr": 1.6945286317219594,
+   "pf": 7.625378842748818,
+   "win_a": 87.5,
+   "win_b": 81.81818181818183,
+   "n": 27,
+   "years": 14
+  },
+  "search_win": 81.81818181818183,
+  "hard": {
+   "win": 63.63636363636363,
+   "rr": 3.4282364577718694,
+   "pf": 5.999413801100771,
+   "win_a": 87.5,
+   "win_b": 63.63636363636363,
+   "n": 27,
+   "years": 14
+  },
+  "any_day_hard": {
+   "win": 53.84615384615385,
+   "rr": 1.0137854658006982,
+   "pf": 1.5867717853302972,
+   "win_a": 67.21311475409836,
+   "win_b": 53.84615384615385,
+   "n": 126,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": true,
+   "C_beats_any_day": true,
+   "D_20_trades_8_years": true,
+   "E_tradable": false
+  },
+  "passed": false
+ },
+ "APOLLOHOSP | below lower Bollinger band | hold 120": {
+  "instrument": "APOLLOHOSP",
+  "kind": "stock",
+  "pattern": "below lower Bollinger band",
+  "hold": 120,
+  "recount": {
+   "win": 75.0,
+   "rr": 2.499527773661494,
+   "pf": 7.498583320984482,
+   "win_a": 75.0,
+   "win_b": 80.0,
+   "n": 31,
+   "years": 21
+  },
+  "search_win": 75.0,
+  "hard": {
+   "win": 68.75,
+   "rr": 3.24355605364194,
+   "pf": 7.135823318012267,
+   "win_a": 68.75,
+   "win_b": 73.33333333333333,
+   "n": 31,
+   "years": 21
+  },
+  "any_day_hard": {
+   "win": 57.14285714285714,
+   "rr": 1.655528588514438,
+   "pf": 4.138821471286095,
+   "win_a": 71.42857142857143,
+   "win_b": 57.14285714285714,
+   "n": 42,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": true,
+   "C_beats_any_day": false,
+   "D_20_trades_8_years": true,
+   "E_tradable": true
+  },
+  "passed": false
+ },
+ "METAL | India VIX above 25 | hold 40": {
+  "instrument": "METAL",
+  "kind": "index",
+  "pattern": "India VIX above 25",
+  "hold": 40,
+  "recount": {
+   "win": 72.72727272727273,
+   "rr": 2.337321401358042,
+   "pf": 6.425050222968516,
+   "win_a": 75.0,
+   "win_b": 72.72727272727273,
+   "n": 27,
+   "years": 14
+  },
+  "search_win": 72.72727272727273,
+  "hard": {
+   "win": 72.72727272727273,
+   "rr": 2.0792890132884936,
+   "pf": 5.5447707021026496,
+   "win_a": 75.0,
+   "win_b": 72.72727272727273,
+   "n": 27,
+   "years": 14
+  },
+  "any_day_hard": {
+   "win": 40.98360655737705,
+   "rr": 1.0181388832961447,
+   "pf": 1.2039144906642707,
+   "win_a": 40.98360655737705,
+   "win_b": 69.23076923076923,
+   "n": 126,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": true,
+   "C_beats_any_day": false,
+   "D_20_trades_8_years": true,
+   "E_tradable": false
+  },
+  "passed": false
+ },
+ "RELIANCE | 20-day low & above 200DMA | hold 120": {
+  "instrument": "RELIANCE",
+  "kind": "stock",
+  "pattern": "20-day low & above 200DMA",
+  "hold": 120,
+  "recount": {
+   "win": 80.0,
+   "rr": 1.5693352008780266,
+   "pf": 6.277340803512107,
+   "win_a": 80.0,
+   "win_b": 80.0,
+   "n": 25,
+   "years": 18
+  },
+  "search_win": 80.0,
+  "hard": {
+   "win": 80.0,
+   "rr": 1.4532968657050813,
+   "pf": 5.813187462820325,
+   "win_a": 80.0,
+   "win_b": 80.0,
+   "n": 25,
+   "years": 18
+  },
+  "any_day_hard": {
+   "win": 47.61904761904761,
+   "rr": 2.1975291867443167,
+   "pf": 2.470228571462405,
+   "win_a": 47.61904761904761,
+   "win_b": 71.42857142857143,
+   "n": 42,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": false,
+   "C_beats_any_day": true,
+   "D_20_trades_8_years": true,
+   "E_tradable": true
+  },
+  "passed": false
+ },
+ "DIVISLAB | closed near day low (IBS<0.1) & above 200DMA | hold 60": {
+  "instrument": "DIVISLAB",
+  "kind": "stock",
+  "pattern": "closed near day low (IBS<0.1) & above 200DMA",
+  "hold": 60,
+  "recount": {
+   "win": 68.18181818181817,
+   "rr": 2.7699284587346815,
+   "pf": 5.935560983002889,
+   "win_a": 69.23076923076923,
+   "win_b": 68.18181818181817,
+   "n": 35,
+   "years": 15
+  },
+  "search_win": 68.18181818181817,
+  "hard": {
+   "win": 68.18181818181817,
+   "rr": 2.4722236817333894,
+   "pf": 5.297622175142977,
+   "win_a": 69.23076923076923,
+   "win_b": 68.18181818181817,
+   "n": 35,
+   "years": 15
+  },
+  "any_day_hard": {
+   "win": 58.536585365853654,
+   "rr": 1.7121750272698861,
+   "pf": 2.618620629942179,
+   "win_a": 58.536585365853654,
+   "win_b": 60.46511627906976,
+   "n": 84,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": true,
+   "C_beats_any_day": true,
+   "D_20_trades_8_years": true,
+   "E_tradable": true
+  },
+  "passed": true
+ },
+ "TCS | below lower Bollinger & above 200DMA | hold 40": {
+  "instrument": "TCS",
+  "kind": "stock",
+  "pattern": "below lower Bollinger & above 200DMA",
+  "hold": 40,
+  "recount": {
+   "win": 68.75,
+   "rr": 2.1095334407784025,
+   "pf": 5.906693634179526,
+   "win_a": 68.75,
+   "win_b": 73.68421052631578,
+   "n": 35,
+   "years": 15
+  },
+  "search_win": 73.68421052631578,
+  "hard": {
+   "win": 68.75,
+   "rr": 1.8989846010627458,
+   "pf": 5.270810784144282,
+   "win_a": 68.75,
+   "win_b": 73.68421052631578,
+   "n": 35,
+   "years": 15
+  },
+  "any_day_hard": {
+   "win": 59.375,
+   "rr": 0.9206848139819843,
+   "pf": 1.345616266589054,
+   "win_a": 60.65573770491803,
+   "win_b": 59.375,
+   "n": 125,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": false,
+   "B_2star_double_cost_next_open": true,
+   "C_beats_any_day": true,
+   "D_20_trades_8_years": true,
+   "E_tradable": true
+  },
+  "passed": false
+ },
+ "BEL | 10% below 52w high (first day) | hold 120": {
+  "instrument": "BEL",
+  "kind": "stock",
+  "pattern": "10% below 52w high (first day)",
+  "hold": 120,
+  "recount": {
+   "win": 70.0,
+   "rr": 2.108137428690788,
+   "pf": 5.7973779288996665,
+   "win_a": 70.0,
+   "win_b": 73.33333333333333,
+   "n": 25,
+   "years": 18
+  },
+  "search_win": 70.0,
+  "hard": {
+   "win": 60.0,
+   "rr": 2.015805965072682,
+   "pf": 5.543466403949876,
+   "win_a": 60.0,
+   "win_b": 73.33333333333333,
+   "n": 25,
+   "years": 18
+  },
+  "any_day_hard": {
+   "win": 52.38095238095239,
+   "rr": 1.3708773268639713,
+   "pf": 2.3282778643828372,
+   "win_a": 52.38095238095239,
+   "win_b": 71.42857142857143,
+   "n": 42,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": true,
+   "C_beats_any_day": false,
+   "D_20_trades_8_years": true,
+   "E_tradable": true
+  },
+  "passed": false
+ },
+ "FMCG | India VIX above 25 | hold 20": {
+  "instrument": "FMCG",
+  "kind": "index",
+  "pattern": "India VIX above 25",
+  "hold": 20,
+  "recount": {
+   "win": 71.42857142857143,
+   "rr": 2.0411970049439208,
+   "pf": 5.102992512359802,
+   "win_a": 75.86206896551724,
+   "win_b": 71.42857142857143,
+   "n": 43,
+   "years": 14
+  },
+  "search_win": 71.42857142857143,
+  "hard": {
+   "win": 64.28571428571429,
+   "rr": 1.5628866767718228,
+   "pf": 3.309138395730892,
+   "win_a": 82.75862068965517,
+   "win_b": 64.28571428571429,
+   "n": 43,
+   "years": 14
+  },
+  "any_day_hard": {
+   "win": 54.330708661417326,
+   "rr": 1.101625235595744,
+   "pf": 1.3105541595880403,
+   "win_a": 59.66386554621849,
+   "win_b": 54.330708661417326,
+   "n": 246,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": true,
+   "C_beats_any_day": true,
+   "D_20_trades_8_years": true,
+   "E_tradable": false
+  },
+  "passed": false
+ },
+ "AUTO | India VIX above 25 | hold 40": {
+  "instrument": "AUTO",
+  "kind": "index",
+  "pattern": "India VIX above 25",
+  "hold": 40,
+  "recount": {
+   "win": 72.72727272727273,
+   "rr": 1.5604819871635711,
+   "pf": 4.161285299102857,
+   "win_a": 93.75,
+   "win_b": 72.72727272727273,
+   "n": 27,
+   "years": 14
+  },
+  "search_win": 72.72727272727273,
+  "hard": {
+   "win": 63.63636363636363,
+   "rr": 2.031771680577959,
+   "pf": 3.5556004410114275,
+   "win_a": 93.75,
+   "win_b": 63.63636363636363,
+   "n": 27,
+   "years": 14
+  },
+  "any_day_hard": {
+   "win": 59.01639344262295,
+   "rr": 1.1210549739537579,
+   "pf": 1.744608463341849,
+   "win_a": 59.01639344262295,
+   "win_b": 63.07692307692307,
+   "n": 126,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": true,
+   "C_beats_any_day": false,
+   "D_20_trades_8_years": true,
+   "E_tradable": false
+  },
+  "passed": false
+ },
+ "INFRA | India VIX above 25 | hold 40": {
+  "instrument": "INFRA",
+  "kind": "index",
+  "pattern": "India VIX above 25",
+  "hold": 40,
+  "recount": {
+   "win": 68.75,
+   "rr": 1.6846644276148413,
+   "pf": 3.706261740752651,
+   "win_a": 68.75,
+   "win_b": 81.81818181818183,
+   "n": 27,
+   "years": 14
+  },
+  "search_win": 68.75,
+  "hard": {
+   "win": 68.75,
+   "rr": 1.6608286506068781,
+   "pf": 3.84123293206603,
+   "win_a": 68.75,
+   "win_b": 81.81818181818183,
+   "n": 27,
+   "years": 14
+  },
+  "any_day_hard": {
+   "win": 50.81967213114754,
+   "rr": 1.0914454035589212,
+   "pf": 1.1278269170108852,
+   "win_a": 50.81967213114754,
+   "win_b": 60.317460317460316,
+   "n": 124,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": true,
+   "C_beats_any_day": true,
+   "D_20_trades_8_years": true,
+   "E_tradable": false
+  },
+  "passed": false
+ },
+ "INFRA | 20-day low & above 200DMA | hold 60": {
+  "instrument": "INFRA",
+  "kind": "index",
+  "pattern": "20-day low & above 200DMA",
+  "hold": 60,
+  "recount": {
+   "win": 60.0,
+   "rr": 1.936859603485103,
+   "pf": 3.228099339141838,
+   "win_a": 62.5,
+   "win_b": 60.0,
+   "n": 36,
+   "years": 18
+  },
+  "search_win": 60.0,
+  "hard": {
+   "win": 60.0,
+   "rr": 1.7326965466404718,
+   "pf": 2.88782757773412,
+   "win_a": 62.5,
+   "win_b": 60.0,
+   "n": 36,
+   "years": 18
+  },
+  "any_day_hard": {
+   "win": 48.78048780487805,
+   "rr": 1.304069908550228,
+   "pf": 1.2419713414764078,
+   "win_a": 48.78048780487805,
+   "win_b": 64.28571428571429,
+   "n": 83,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": true,
+   "C_beats_any_day": false,
+   "D_20_trades_8_years": true,
+   "E_tradable": false
+  },
+  "passed": false
+ },
+ "PHARMA | VIX above 25 & market green | hold 5": {
+  "instrument": "PHARMA",
+  "kind": "index",
+  "pattern": "VIX above 25 & market green",
+  "hold": 5,
+  "recount": {
+   "win": 63.1578947368421,
+   "rr": 1.6780523691621174,
+   "pf": 3.087616359258296,
+   "win_a": 64.7887323943662,
+   "win_b": 63.1578947368421,
+   "n": 90,
+   "years": 12
+  },
+  "search_win": 63.1578947368421,
+  "hard": {
+   "win": 47.368421052631575,
+   "rr": 1.6218783739852185,
+   "pf": 1.9766642682944853,
+   "win_a": 54.929577464788736,
+   "win_b": 47.368421052631575,
+   "n": 90,
+   "years": 12
+  },
+  "any_day_hard": {
+   "win": 51.224944320712694,
+   "rr": 0.8449570894423432,
+   "pf": 0.8873978564919586,
+   "win_a": 53.62318840579711,
+   "win_b": 51.224944320712694,
+   "n": 863,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": false,
+   "C_beats_any_day": false,
+   "D_20_trades_8_years": true,
+   "E_tradable": false
+  },
+  "passed": false
+ },
+ "INFRA | below lower Bollinger & above 200DMA | hold 60": {
+  "instrument": "INFRA",
+  "kind": "index",
+  "pattern": "below lower Bollinger & above 200DMA",
+  "hold": 60,
+  "recount": {
+   "win": 53.84615384615385,
+   "rr": 2.370419325753617,
+   "pf": 2.7654892133792197,
+   "win_a": 53.84615384615385,
+   "win_b": 66.66666666666666,
+   "n": 28,
+   "years": 18
+  },
+  "search_win": 53.84615384615385,
+  "hard": {
+   "win": 53.84615384615385,
+   "rr": 3.1490324525037985,
+   "pf": 3.729244462831849,
+   "win_a": 53.84615384615385,
+   "win_b": 66.66666666666666,
+   "n": 28,
+   "years": 18
+  },
+  "any_day_hard": {
+   "win": 48.78048780487805,
+   "rr": 1.304069908550228,
+   "pf": 1.2419713414764078,
+   "win_a": 48.78048780487805,
+   "win_b": 64.28571428571429,
+   "n": 83,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": true,
+   "C_beats_any_day": false,
+   "D_20_trades_8_years": true,
+   "E_tradable": false
+  },
+  "passed": false
+ },
+ "MID100 | India VIX above 20 | hold 60": {
+  "instrument": "MID100",
+  "kind": "index",
+  "pattern": "India VIX above 20",
+  "hold": 60,
+  "recount": {
+   "win": 70.0,
+   "rr": 1.6720655835214369,
+   "pf": 4.187309238629999,
+   "win_a": 70.0,
+   "win_b": 76.47058823529412,
+   "n": 37,
+   "years": 16
+  },
+  "search_win": null,
+  "hard": {
+   "win": 70.0,
+   "rr": 1.4981881083110151,
+   "pf": 4.017644960773962,
+   "win_a": 70.0,
+   "win_b": 76.47058823529412,
+   "n": 37,
+   "years": 16
+  },
+  "any_day_hard": {
+   "win": 60.97560975609756,
+   "rr": 1.122515196169727,
+   "pf": 1.7539299940151984,
+   "win_a": 60.97560975609756,
+   "win_b": 67.44186046511628,
+   "n": 84,
+   "years": 21
+  },
+  "checks": {
+   "A_recount": true,
+   "B_2star_double_cost_next_open": false,
+   "C_beats_any_day": true,
+   "D_20_trades_8_years": true,
+   "E_tradable": false
+  },
+  "passed": false
+ }
+}

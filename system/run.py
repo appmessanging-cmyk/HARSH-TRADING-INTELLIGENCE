@@ -1,7 +1,7 @@
 """One integrated daily run: refresh data -> M1..M4 -> M5 decision -> report + paper log.
 Usage: python run.py [--live] [--asof YYYY-MM-DD]"""
 import argparse, json, os, numpy as np, pandas as pd
-import common, data_fo, data_quality, m7_horizons, m8_crash_watch, m9_pattern_scanner, m10_rulebook, m11_fx, m12_predict, m13_s80b80, m1_market, m2_options, m3_futures, m4_risk, m5_selector, card, card_html, m6_ranking, ledger, scorecard
+import common, data_fo, data_quality, m7_horizons, m8_crash_watch, m9_pattern_scanner, m10_rulebook, m11_fx, m12_predict, m13_s80b80, m14_swing, m1_market, m2_options, m3_futures, m4_risk, m5_selector, card, card_html, m6_ranking, ledger, scorecard
 from common import CFG, SYS
 LOG = SYS + "output/paper_log.csv"
 COLS = ["entry_date", "id", "underlying", "kind", "expiry", "legs", "entry_pts", "lots", "lot", "max_loss_rs", "status", "exit_date", "exit_pts", "pnl_rs", "note"]
@@ -83,6 +83,8 @@ def main(live=False, asof=None, refresh=True, record=None):
     rulebook = m10_rulebook.build(spot, m1s, crash, patterns, dec, live)
     try: s80 = m13_s80b80.build(spot, live)
     except Exception as e_: s80 = common.tag(dict(sell80=[], buy80=[], error=str(e_)[:160]), "INSUFFICIENT DATA", "sell80/buy80")
+    try: swing = m14_swing.build(live and not os.environ.get("SL_TEST_MODE"))
+    except Exception as e: swing = dict(value=dict(swing=[], error=str(e)[:150]))
     try: pred95 = m12_predict.build(spot)
     except Exception as e_: pred95 = common.tag(dict(predictions=[], error=str(e_)[:120]), "INSUFFICIENT DATA", "predict95")
     try: fx = m11_fx.scan(refresh_data=refresh)
@@ -95,7 +97,7 @@ def main(live=False, asof=None, refresh=True, record=None):
     wrote = ledger.record_run(dict(module3_futures=m3s, crash_watch=crash), m1s, cards, CFG, live) if record and not test_mode else []
     sc = scorecard.build()
     rep = clean(dict(version=CFG["version"], run_at=str(pd.Timestamp.now()), as_of=str(asof.date()), live_chain=live, data_added=added,
-                     module1_market=m1s, module2_options=m2s, module3_futures=m3s, module4_risk=m4, module5_decision=dec, decision_cards=cards, opportunity_ranking=ranking, forecast_horizons=horizons, crash_watch=crash, pattern_scanner=patterns, rulebook=rulebook, forex=fx, predict95=pred95, s80b80=s80, data_quality=dq, risk_extra=risk_extra, provisional_daily=dict(common.PROVISIONAL), paper_log=dict(settled=settled, logged=logged), ledger=dict(new_records=len(wrote), outcomes_resolved=resolved), forward_scorecard=sc))
+                     module1_market=m1s, module2_options=m2s, module3_futures=m3s, module4_risk=m4, module5_decision=dec, decision_cards=cards, opportunity_ranking=ranking, forecast_horizons=horizons, crash_watch=crash, pattern_scanner=patterns, rulebook=rulebook, forex=fx, predict95=pred95, s80b80=s80, swing=swing, data_quality=dq, risk_extra=risk_extra, provisional_daily=dict(common.PROVISIONAL), paper_log=dict(settled=settled, logged=logged), ledger=dict(new_records=len(wrote), outcomes_resolved=resolved), forward_scorecard=sc))
     if os.environ.get("SL_TEST_MODE"): return rep          # tests never overwrite the real outputs
     d = SYS + f"output/{pd.Timestamp(t_eval).date()}/"; os.makedirs(d, exist_ok=True)
     json.dump(rep, open(d + "decision.json", "w"), indent=1, default=str)

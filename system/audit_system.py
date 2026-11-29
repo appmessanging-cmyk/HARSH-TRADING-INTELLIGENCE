@@ -31,7 +31,7 @@ for rid in ["I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8", "I9", "I10", "I11", 
 s8 = dec.get("s80b80", {}).get("value", {})
 for x in s8.get("sell80", []) + s8.get("buy80", []):
     chk("Strategies", f"{x['id']} evaluated", x.get("status") in ("FIRES", "WAITING", "NOT TRADABLE") and bool(x.get("today")), f"{x.get('status')} - {x.get('today', '')[:90]}")
-chk("Strategies", "SELL-80 count = 11, BUY-80 count = 5", len(s8.get("sell80", [])) == 11 and len(s8.get("buy80", [])) == 5, f"{len(s8.get('sell80', []))} / {len(s8.get('buy80', []))}")
+chk("Strategies", "SELL-80 count = 11, BUY-80 count = 6", len(s8.get("sell80", [])) == 11 and len(s8.get("buy80", [])) == 6, f"{len(s8.get('sell80', []))} / {len(s8.get('buy80', []))}")
 pr = dec.get("predict95", {}).get("value", {}).get("predictions", [])
 chk("Strategies", "95% predictions: indices (24) + 30 stocks (60)", len(pr) >= 80, f"{len(pr)} predictions")
 chk("Strategies", "Forex scanner ran", "firing" in dec.get("forex", {}).get("value", {}), f"{len(dec['forex']['value'].get('firing', []))} signals; refreshed {dec['forex']['value'].get('refreshed')}")
@@ -136,7 +136,9 @@ except Exception as e_: chk("Governance", "Ledger completeness/anchor", False, s
 
 try:
     ST = json.load(open(R + "research/results/results_h42_stars.json"))
-    chk("Stars", "Star rating covers all 29 strategies", len(ST["strategies"]) == 29, ST["counts"])
+    chk("Stars", "Star rating covers every strategy", set(ST["strategies"]) >= {a["id"] for a in sg["all_strategies"]}, ST["counts"])
+    chk("Stars", "Audited 2-star swing strategy present with its audit (SWING #1, H-46)", any(a["id"] == "SWING #1" for a in sg["all_strategies"]) and json.load(open(R + "research/results/results_h46_two_star_audit.json"))["DIVISLAB | closed near day low (IBS<0.1) & above 200DMA | hold 60"]["passed"], "")
+    chk("Stars", "I13 shown as NOT TRADABLE (BANKNIFTY options listed ~10 months)", next(a for a in sg["all_strategies"] if a["id"] == "I13")["status"] == "NOT TRADABLE", "")
     chk("Stars", "Every phone strategy carries its rating", all(a.get("rating") for a in sg["all_strategies"]), "")
     chk("Stars", "Dashboard shows stars and sorts best first", html.count('class="stars"') >= 20, html.count('class="stars"'))
 except Exception as e_: chk("Stars", "Star rating", False, str(e_)[:150])

@@ -1,0 +1,376 @@
+{
+ "HCLTECH": {
+  "rule": "BUY HCLTECH CALL strike 80% of spot, ~90 days, when VIX>25",
+  "recount": {
+   "win": 76.0,
+   "rr": 5.3210773330046095,
+   "pf": 19.954039998767286,
+   "n": 114
+  },
+  "table_win": 76.0,
+  "hard": {
+   "win": 68.0,
+   "rr": 4.021600537588311,
+   "pf": 11.260481505247268,
+   "n": 114
+  },
+  "any_day": {
+   "win": 56.79513184584179,
+   "rr": 1.4000703517364428,
+   "pf": 1.9995685608576326,
+   "n": 913
+  },
+  "episodes": 10,
+  "live": {
+   "error": "'HCLTECH'"
+  },
+  "checks": {
+   "A_recount": 1.0,
+   "B_2star_10pct_worse": 1.0,
+   "C_beats_any_day": 1.0,
+   "D_8_episodes": true,
+   "E_live_contract": false
+  },
+  "passed": false
+ },
+ "WIPRO": {
+  "rule": "BUY WIPRO CALL strike 80% of spot, ~90 days, when VIX>25",
+  "recount": {
+   "win": 76.0,
+   "rr": 2.303670321401354,
+   "pf": 12.286241714140552,
+   "n": 114
+  },
+  "table_win": 76.0,
+  "hard": {
+   "win": 76.0,
+   "rr": 2.557575402704968,
+   "pf": 8.65640905530912,
+   "n": 114
+  },
+  "any_day": {
+   "win": 51.115618661257614,
+   "rr": 1.2993867979354667,
+   "pf": 1.4467709486272209,
+   "n": 913
+  },
+  "episodes": 10,
+  "live": {
+   "error": "'WIPRO'"
+  },
+  "checks": {
+   "A_recount": 1.0,
+   "B_2star_10pct_worse": 1.0,
+   "C_beats_any_day": 1.0,
+   "D_8_episodes": true,
+   "E_live_contract": false
+  },
+  "passed": false
+ },
+ "ASIANPAINT": {
+  "rule": "BUY ASIANPAINT CALL strike 80% of spot, ~90 days, when VIX>25",
+  "recount": {
+   "win": 72.0,
+   "rr": 2.338026655258185,
+   "pf": 9.250453288195429,
+   "n": 114
+  },
+  "table_win": 72.0,
+  "hard": {
+   "win": 72.0,
+   "rr": 1.6445317356820248,
+   "pf": 6.506625562915837,
+   "n": 114
+  },
+  "any_day": {
+   "win": 59.523809523809526,
+   "rr": 1.3780829377626564,
+   "pf": 2.59096981358531,
+   "n": 913
+  },
+  "episodes": 10,
+  "live": {
+   "error": "'ASIANPAINT'"
+  },
+  "checks": {
+   "A_recount": 1.0,
+   "B_2star_10pct_worse": 1.0,
+   "C_beats_any_day": 1.0,
+   "D_8_episodes": true,
+   "E_live_contract": false
+  },
+  "passed": false
+ },
+ "M&M": {
+  "rule": "BUY M&M CALL strike 80% of spot, ~90 days, when VIX>25",
+  "recount": {
+   "win": 75.28089887640449,
+   "rr": 2.5886913543514707,
+   "pf": 8.341338808465851,
+   "n": 114
+  },
+  "table_win": 75.28089887640449,
+  "hard": {
+   "win": 66.29213483146067,
+   "rr": 2.5953761813596348,
+   "pf": 5.8581348093546035,
+   "n": 114
+  },
+  "any_day": {
+   "win": 53.9553752535497,
+   "rr": 1.5060279539004993,
+   "pf": 1.864078717450373,
+   "n": 913
+  },
+  "episodes": 10,
+  "live": {
+   "error": "'M&M'"
+  },
+  "checks": {
+   "A_recount": 1.0,
+   "B_2star_10pct_worse": 1.0,
+   "C_beats_any_day": 1.0,
+   "D_8_episodes": true,
+   "E_live_contract": false
+  },
+  "passed": false
+ },
+ "INFY": {
+  "rule": "BUY INFY CALL strike 80% of spot, ~90 days, when VIX>25",
+  "recount": {
+   "win": 84.0,
+   "rr": 1.5454987447750939,
+   "pf": 8.242659972133835,
+   "n": 114
+  },
+  "table_win": 84.0,
+  "hard": {
+   "win": 76.40449438202246,
+   "rr": 1.5944468293364384,
+   "pf": 5.676230712437721,
+   "n": 114
+  },
+  "any_day": {
+   "win": 57.606490872210955,
+   "rr": 1.1553253664203862,
+   "pf": 1.5702871905352018,
+   "n": 913
+  },
+  "episodes": 10,
+  "live": {
+   "error": "'INFY'"
+  },
+  "checks": {
+   "A_recount": 1.0,
+   "B_2star_10pct_worse": 1.0,
+   "C_beats_any_day": 1.0,
+   "D_8_episodes": true,
+   "E_live_contract": false
+  },
+  "passed": false
+ },
+ "POWERGRID": {
+  "rule": "BUY POWERGRID CALL strike 80% of spot, ~90 days, when DD<=-15%",
+  "recount": {
+   "win": 74.07407407407408,
+   "rr": 1.9109458477331827,
+   "pf": 7.006801441688336,
+   "n": 84
+  },
+  "table_win": 74.07407407407408,
+  "hard": {
+   "win": 70.37037037037037,
+   "rr": 1.5274817143122037,
+   "pf": 3.818704285780509,
+   "n": 84
+  },
+  "any_day": {
+   "win": 49.71910112359551,
+   "rr": 1.3960940343671224,
+   "pf": 1.8968207700975797,
+   "n": 776
+  },
+  "episodes": 7,
+  "live": {
+   "error": "'POWERGRID'"
+  },
+  "checks": {
+   "A_recount": 1.0,
+   "B_2star_10pct_worse": 1.0,
+   "C_beats_any_day": 1.0,
+   "D_8_episodes": false,
+   "E_live_contract": false
+  },
+  "passed": false
+ },
+ "SUNPHARMA": {
+  "rule": "BUY SUNPHARMA CALL strike 80% of spot, ~90 days, when VIX>25",
+  "recount": {
+   "win": 72.0,
+   "rr": 1.681713760130697,
+   "pf": 5.418855449310024,
+   "n": 114
+  },
+  "table_win": 72.0,
+  "hard": {
+   "win": 66.29213483146067,
+   "rr": 1.5085930861578205,
+   "pf": 3.139504530652762,
+   "n": 114
+  },
+  "any_day": {
+   "win": 58.333333333333336,
+   "rr": 1.153166650245342,
+   "pf": 2.19983064807949,
+   "n": 913
+  },
+  "episodes": 10,
+  "live": {
+   "error": "'SUNPHARMA'"
+  },
+  "checks": {
+   "A_recount": 1.0,
+   "B_2star_10pct_worse": 1.0,
+   "C_beats_any_day": 1.0,
+   "D_8_episodes": true,
+   "E_live_contract": false
+  },
+  "passed": false
+ },
+ "HINDALCO": {
+  "rule": "BUY HINDALCO CALL strike 80% of spot, ~90 days, when VIX>25",
+  "recount": {
+   "win": 68.0,
+   "rr": 1.9571923343741477,
+   "pf": 5.240224637195299,
+   "n": 114
+  },
+  "table_win": 68.0,
+  "hard": {
+   "win": 68.0,
+   "rr": 1.827979510373855,
+   "pf": 3.960622272476686,
+   "n": 114
+  },
+  "any_day": {
+   "win": 41.58215010141988,
+   "rr": 1.3807235172561647,
+   "pf": 1.464875966389159,
+   "n": 913
+  },
+  "episodes": 10,
+  "live": {
+   "error": "'HINDALCO'"
+  },
+  "checks": {
+   "A_recount": 1.0,
+   "B_2star_10pct_worse": 1.0,
+   "C_beats_any_day": 1.0,
+   "D_8_episodes": true,
+   "E_live_contract": false
+  },
+  "passed": false
+ },
+ "TECHM": {
+  "rule": "BUY TECHM CALL strike 80% of spot, ~90 days, when VIX>25",
+  "recount": {
+   "win": 65.38461538461539,
+   "rr": 2.495104746863244,
+   "pf": 5.0576447571552245,
+   "n": 112
+  },
+  "table_win": 65.38461538461539,
+  "hard": {
+   "win": 58.139534883720934,
+   "rr": 2.7211724314909587,
+   "pf": 3.9042908799652882,
+   "n": 112
+  },
+  "any_day": {
+   "win": 50.96618357487923,
+   "rr": 1.4471343992251748,
+   "pf": 1.7457494339859252,
+   "n": 834
+  },
+  "episodes": 11,
+  "live": {
+   "error": "'TECHM'"
+  },
+  "checks": {
+   "A_recount": 1.0,
+   "B_2star_10pct_worse": 1.0,
+   "C_beats_any_day": 1.0,
+   "D_8_episodes": true,
+   "E_live_contract": false
+  },
+  "passed": false
+ },
+ "TATASTEEL": {
+  "rule": "BUY TATASTEEL CALL strike 80% of spot, ~90 days, when VIX>25",
+  "recount": {
+   "win": 68.53932584269663,
+   "rr": 2.044577061216271,
+   "pf": 4.810769555802991,
+   "n": 114
+  },
+  "table_win": 68.53932584269663,
+  "hard": {
+   "win": 62.92134831460674,
+   "rr": 1.993882715837886,
+   "pf": 3.688683024300089,
+   "n": 114
+  },
+  "any_day": {
+   "win": 41.17647058823529,
+   "rr": 1.4604914240309257,
+   "pf": 1.5225704778487952,
+   "n": 913
+  },
+  "episodes": 10,
+  "live": {
+   "error": "'TATASTEEL'"
+  },
+  "checks": {
+   "A_recount": 1.0,
+   "B_2star_10pct_worse": 1.0,
+   "C_beats_any_day": 1.0,
+   "D_8_episodes": true,
+   "E_live_contract": false
+  },
+  "passed": false
+ },
+ "TITAN": {
+  "rule": "BUY TITAN CALL strike 80% of spot, ~90 days, when VIX>20",
+  "recount": {
+   "win": 70.3030303030303,
+   "rr": 1.889702735155795,
+   "pf": 4.530109296606358,
+   "n": 248
+  },
+  "table_win": 70.3030303030303,
+  "hard": {
+   "win": 65.45454545454545,
+   "rr": 1.6284192848708094,
+   "pf": 3.2372190602853443,
+   "n": 248
+  },
+  "any_day": {
+   "win": 55.57809330628803,
+   "rr": 1.584112606195265,
+   "pf": 2.411176922689478,
+   "n": 913
+  },
+  "episodes": 11,
+  "live": {
+   "error": "'TITAN'"
+  },
+  "checks": {
+   "A_recount": 1.0,
+   "B_2star_10pct_worse": 1.0,
+   "C_beats_any_day": 1.0,
+   "D_8_episodes": true,
+   "E_live_contract": false
+  },
+  "passed": false
+ }
+}

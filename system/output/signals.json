@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-30 02:53 IST",
- "version": "SYS-4.3",
+ "generated_at": "2026-11-30 03:05 IST",
+ "version": "SYS-4.6",
  "nifty": 25607.2,
  "banknifty": 63040.9,
  "vix": 16.55,
@@ -157,6 +157,25 @@
    "today": "VIX 16.6 (needs 30)",
    "evidence": "INSUFFICIENT",
    "truth": ""
+  },
+  {
+   "id": "SWING #1",
+   "name": "SWING #1 \u00b7 DIVISLAB: closes near the day's low (bottom 10% of the day's range) while above its 200-day average",
+   "family": "SWING",
+   "status": "WAITING",
+   "side": "BUY",
+   "symbol": "DIVISLAB EQ",
+   "instrument_key": "NSE_EQ|INE361B01024",
+   "lot": 100,
+   "price": 11560.0,
+   "target": null,
+   "stop": null,
+   "hold_till": "2027-02-19",
+   "product": "D",
+   "prob": "68% won \u00b7 R:R 2.8 : 1",
+   "today": "DIVISLAB close 11560.0 on 2026-11-27: day-range position 15% (needs < 10%), above 200-DMA 7770",
+   "evidence": "CONDITIONAL",
+   "truth": ""
   }
  ],
  "all_strategies": [
@@ -190,7 +209,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 25,
+    "rank": 27,
     "trades": 165,
     "win": 45.5,
     "rr": 2.0,
@@ -228,7 +247,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 24,
+    "rank": 26,
     "trades": 233,
     "win": 83.8,
     "rr": 0.33,
@@ -266,7 +285,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 26,
+    "rank": 28,
     "trades": 266,
     "win": 80.0,
     "rr": 0.34,
@@ -341,7 +360,7 @@
    },
    "rating": {
     "stars": 2,
-    "rank": 22,
+    "rank": 23,
     "trades": 867,
     "win": 84.1,
     "rr": 2.49,
@@ -378,13 +397,13 @@
     "max_loss": "full premium; worst history -60%"
    },
    "rating": {
-    "stars": 2,
-    "rank": 21,
+    "stars": 3,
+    "rank": 10,
     "trades": 235,
-    "win": 83.3,
-    "rr": 3.08,
-    "pf": 15.42,
-    "basis": "weaker of before-2016 / 2016-on all three; model prices (long-dated options not in NSE data)"
+    "win": 87.3,
+    "rr": 5.74,
+    "pf": 65.25,
+    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
    }
   },
   {
@@ -417,7 +436,7 @@
    },
    "rating": {
     "stars": 3,
-    "rank": 13,
+    "rank": 15,
     "trades": 8,
     "win": 87.5,
     "rr": 3.56,
@@ -467,15 +486,13 @@
    "id": "I13",
    "name": "Deep Fall 3Y: NIFTY 15% down -> 3.4-year BANKNIFTY call",
    "family": "RARE",
-   "status": "WAITING",
+   "status": "NOT TRADABLE",
    "prob": "93.8% profitable (92.3% before 2016, 100% after); average win +161.6% vs average loss -8.7% = 18.5 : 1 (129 entry days)",
-   "today": "NIFTY -2.7% from its 1-year high (needs -15%)",
+   "today": "NOT TRADABLE: NSE lists BANKNIFTY options only up to 2027-09-28, so a 3.4-year BANKNIFTY call does not exist. (NIFTY -2.7% from its 1-year high)",
    "win": 93.8,
-   "evidence": "INSUFFICIENT",
+   "evidence": "NOT TRADABLE",
    "truth": [
-    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
-    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
-    "deep in-the-money long-dated options may have no seller at a fair price"
+    "NSE lists BANKNIFTY options only about 10 months ahead, so a 3.4-year BANKNIFTY call does not exist; shown for history only"
    ],
    "never": [
     "real fills",
@@ -484,7 +501,7 @@
    ],
    "has_order": false,
    "plan": {
-    "do": "BANKNIFTY CALL, strike ~80% of spot, expiry ~1,250 days",
+    "do": "BANKNIFTY CALL, strike ~80% of spot, expiry ~1,250 days (not listed on NSE)",
     "target": "none; hold to expiry",
     "stop": "none",
     "hold": "~1,250 days, until expiry",
@@ -528,7 +545,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 27,
+    "rank": 29,
     "trades": 408,
     "win": 92.2,
     "rr": 0.09,
@@ -568,7 +585,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 23,
+    "rank": 25,
     "trades": 2337,
     "win": 94.8,
     "rr": 0.11,
@@ -605,7 +622,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 29,
+    "rank": 31,
     "trades": 431,
     "win": 76.6,
     "rr": 0.29,
@@ -642,7 +659,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 28,
+    "rank": 30,
     "trades": 127,
     "win": 42.6,
     "rr": 1.54,
@@ -818,7 +835,7 @@
    },
    "rating": {
     "stars": 3,
-    "rank": 10,
+    "rank": 11,
     "trades": 130,
     "win": 91.7,
     "rr": 4.0,
@@ -923,7 +940,7 @@
    },
    "rating": {
     "stars": 2,
-    "rank": 17,
+    "rank": 19,
     "trades": 83,
     "win": 84.4,
     "rr": 4.92,
@@ -958,7 +975,7 @@
    },
    "rating": {
     "stars": 2,
-    "rank": 20,
+    "rank": 22,
     "trades": 140,
     "win": 80.6,
     "rr": 4.68,
@@ -1044,7 +1061,7 @@
    },
    "rating": {
     "stars": 2,
-    "rank": 14,
+    "rank": 16,
     "trades": 391,
     "win": 84.3,
     "rr": 3.99,
@@ -1087,7 +1104,7 @@
    },
    "rating": {
     "stars": 2,
-    "rank": 15,
+    "rank": 17,
     "trades": 339,
     "win": 81.8,
     "rr": 3.16,
@@ -1122,11 +1139,12 @@
     "hold": "about 215 days",
     "rr": "avg win +76% : avg loss -15% (5 : 1)",
     "max_loss": "the full premium paid",
-    "worst_final": "-40%"
+    "worst_final": "-40%",
+    "audit": ""
    },
    "rating": {
     "stars": 3,
-    "rank": 11,
+    "rank": 13,
     "trades": 110,
     "win": 85.9,
     "rr": 5.04,
@@ -1161,11 +1179,12 @@
     "hold": "about 190 days",
     "rr": "avg win +71% : avg loss -14% (5 : 1)",
     "max_loss": "the full premium paid",
-    "worst_final": "-41%"
+    "worst_final": "-41%",
+    "audit": ""
    },
    "rating": {
     "stars": 2,
-    "rank": 16,
+    "rank": 18,
     "trades": 110,
     "win": 83.5,
     "rr": 5.09,
@@ -1200,11 +1219,12 @@
     "hold": "about 365 days",
     "rr": "avg win +99% : avg loss -30% (3.4 : 1)",
     "max_loss": "the full premium paid",
-    "worst_final": "-100%"
+    "worst_final": "-100%",
+    "audit": ""
    },
    "rating": {
     "stars": 2,
-    "rank": 19,
+    "rank": 21,
     "trades": 110,
     "win": 84.0,
     "rr": 3.36,
@@ -1239,11 +1259,12 @@
     "hold": "about 255 days",
     "rr": "avg win +119% : avg loss -32% (3.7 : 1)",
     "max_loss": "the full premium paid",
-    "worst_final": "-89%"
+    "worst_final": "-89%",
+    "audit": ""
    },
    "rating": {
     "stars": 3,
-    "rank": 12,
+    "rank": 14,
     "trades": 111,
     "win": 85.9,
     "rr": 3.73,
@@ -1278,16 +1299,99 @@
     "hold": "about 90 days",
     "rr": "avg win +86% : avg loss -19% (4.5 : 1)",
     "max_loss": "the full premium paid",
-    "worst_final": "-47%"
+    "worst_final": "-47%",
+    "audit": ""
    },
    "rating": {
     "stars": 2,
-    "rank": 18,
+    "rank": 20,
     "trades": 114,
     "win": 84.0,
     "rr": 4.48,
     "pf": 25.58,
     "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+   }
+  },
+  {
+   "id": "BUY-80 #6",
+   "name": "BUY-80 #6 \u00b7 India VIX closes above 25",
+   "family": "BUY-80",
+   "status": "WAITING",
+   "prob": "88%+ won \u00b7 win:loss 4 : 1 \u00b7 110 trades",
+   "today": "India VIX 16.6 (needs above 25)",
+   "win": 88.0,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "AUDIT PASSED: Added 30-Nov-2026 after the H-45 audit (5/5): recount matches; at 10% above model price 82% / 3.6 : 1; any-day entry only 60%; 10 episodes; NSE contract listed. At 20% above model the win falls to 72%, at 25% to 67% - buy only near the fair price.",
+    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
+    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+    "deep in-the-money long-dated options may have no seller at a fair price"
+   ],
+   "never": [
+    "real fills",
+    "bid/ask",
+    "liquidity on the day VIX passes 25"
+   ],
+   "has_order": false,
+   "plan": {
+    "do": "NIFTY CALL, strike \u2248 80% of spot, expiry \u2248 500 days, hold to expiry (no stop)",
+    "target": "none - hold to expiry",
+    "stop": "none",
+    "hold": "about 500 days",
+    "rr": "avg win +99% : avg loss -25% (4 : 1)",
+    "max_loss": "the full premium paid",
+    "worst_final": "-51%",
+    "audit": "Added 30-Nov-2026 after the H-45 audit (5/5): recount matches; at 10% above model price 82% / 3.6 : 1; any-day entry only 60%; 10 episodes; NSE contract listed. At 20% above model the win falls to 72%, at 25% to 67% - buy only near the fair price."
+   },
+   "rating": {
+    "stars": 3,
+    "rank": 12,
+    "trades": 110,
+    "win": 88.2,
+    "rr": 4.01,
+    "pf": 32.74,
+    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+   }
+  },
+  {
+   "id": "SWING #1",
+   "name": "SWING #1 \u00b7 DIVISLAB: closes near the day's low (bottom 10% of the day's range) while above its 200-day average",
+   "family": "SWING",
+   "status": "WAITING",
+   "prob": "68% won \u00b7 R:R 2.8 : 1 \u00b7 35 trades",
+   "today": "DIVISLAB close 11560.0 on 2026-11-27: day-range position 15% (needs < 10%), above 200-DMA 7770",
+   "win": 68.0,
+   "evidence": "CONDITIONAL",
+   "truth": [
+    "AUDIT PASSED: H-46 audit passed 5/5: independent recount matches (68.2%); with double costs and entry at the NEXT day's open still 68.2%, R:R 2.5, profit/loss 5.3x; any-day entry only 58.5% / 60.5%; 35 trades over 15 years; NSE stock (cash or futures).",
+    "35 trades over 15 years - a small sample",
+    "Divi's Lab is a long-term winner that is in today's F&O list, which favours survivors",
+    "no stop: a 60-session hold can lose what the stock falls (worst -16.6%)",
+    "passed the H-46 audit: double costs and next-day entry still 2-star, better than buying on any day"
+   ],
+   "never": [
+    "earnings-day gaps on their own",
+    "futures roll costs"
+   ],
+   "has_order": true,
+   "plan": {
+    "do": "BUY DIVISLAB shares (or 1 futures lot = 100 shares) at the close; sell after 60 sessions; no stop",
+    "target": "none - sell after 60 sessions",
+    "stop": "none (tested without a stop)",
+    "hold": "60 sessions",
+    "rr": "2.8 : 1 (profit/loss 6.0x)",
+    "max_loss": "what the stock falls in 60 sessions (worst so far -16.6%)",
+    "worst_final": "-16.6%",
+    "audit": "H-46 audit passed 5/5: independent recount matches (68.2%); with double costs and entry at the NEXT day's open still 68.2%, R:R 2.5, profit/loss 5.3x; any-day entry only 58.5% / 60.5%; 35 trades over 15 years; NSE stock (cash or futures)."
+   },
+   "rating": {
+    "stars": 2,
+    "rank": 24,
+    "trades": 35,
+    "win": 68.2,
+    "rr": 2.82,
+    "pf": 6.04,
+    "basis": "weaker of 2006-15 / 2016-26, NSE daily prices, 0.15% cost; passed the H-46 audit"
    }
   }
  ]

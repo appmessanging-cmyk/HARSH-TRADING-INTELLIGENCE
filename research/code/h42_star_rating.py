@@ -45,7 +45,7 @@ def lb(u, d, sk, c, basis):
     return dict(n=int(r.n), win=float(min(r.win_pre2016, r.win_2016on)), rr=float(r.rr), pf=float(w * r.avg_win / ((1 - w) * -r.avg_loss)) if w < 1 else float("inf"), basis=basis)
 BB = "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
 for k, a in {"BUY-80 #1": ("NIFTY", 215, "80%", "VIX>25"), "BUY-80 #2": ("NIFTY", 190, "80%", "VIX>25"), "BUY-80 #3": ("NIFTY", 365, "90%", "VIX>25"),
-             "BUY-80 #4": ("BANKNIFTY", 255, "80%", "VIX>25"), "BUY-80 #5": ("TCS", 90, "80%", "VIX>25"), "I12": ("NIFTY", 1250, "80%", "VIX>25"), "I13": ("BANKNIFTY", 1250, "80%", "DD<=-15%")}.items():
+             "BUY-80 #4": ("BANKNIFTY", 255, "80%", "VIX>25"), "BUY-80 #5": ("TCS", 90, "80%", "VIX>25"), "BUY-80 #6": ("NIFTY", 500, "80%", "VIX>25"), "I12": ("NIFTY", 1250, "80%", "VIX>25"), "I13": ("BANKNIFTY", 1250, "80%", "DD<=-15%")}.items():
     M[k] = lb(*a, BB)
 for f, k in [("h27_plus080_call_trades.csv", "I7"), ("h27_plus080_sellput_trades.csv", "I8"), ("h27_plus080_bn_sellput_either_trades.csv", "I9")]:
     x = pd.read_csv(res(f), parse_dates=["date"]); cut = x.date.quantile(.5)
@@ -55,7 +55,7 @@ M["I11"] = two(x[x.entry < "2023"].short_pnl_pct_spot, x[x.entry >= "2023"].shor
 t = pd.read_parquet(res("h17_long_option_trades.parquet")); t["date"] = pd.to_datetime(t.date)
 g = t[(t.und == "NIFTY") & (t.type == "CALL") & (t.mny == 0.8) & (t.days == 1250)]
 M["I2"] = two(g[g.date < "2016"].ret, g[g.date >= "2016"].ret, g.ret, BB.replace("win; R:R and profit/loss all years", "all three"))
-g3 = g[g.nifty_up200 == False]; M["I3"] = two(g3[g3.date < "2016"].ret, g3[g3.date >= "2016"].ret, g3.ret, BB.replace("win; R:R and profit/loss all years", "all three"))
+M["I3"] = lb("NIFTY", 1000, "80%", "below 200DMA", BB)        # the I3 card buys a ~1,000-day call (was rated on 1,250 days before 30-Nov-2026: corrected)
 d = pd.read_csv(res("h20_crash_trade_detail.csv")); d = d[(d.strike_pct == 80) & (d.days == 215)]
 M["I1"] = dict(st(d.final_ret), basis="8 crash episodes 2009-2022, model prices")
 h = pd.read_csv(res("h19_crash_table.csv")).query("und == 'NIFTY' and days == 90 and mny == 0.8 and ratio == 1.0 and cond == 'DD <= -15% AND VIX >= 25'").iloc[0]
@@ -63,6 +63,8 @@ nw = round(h.episodes * h.win / 100); nl = int(h.episodes - nw); aw = (h.episode
 M["I4"] = dict(n=int(h.episodes), win=float(h.win), rr=float(aw / -h.worst) if nl else float("inf"), pf=float(nw * aw / (nl * -h.worst)) if nl else float("inf"), basis="8 episodes 2000-2022, model prices; the single loss is the worst episode")
 x = pd.read_csv(res("p6_trades_with_regimes.csv"), parse_dates=["t0"]); x = x[x.strat == "BANKNIFTY|Long straddle (ATM)"]
 M["I6"] = two(x[x.t0 < "2021"].pnl_flat, x[x.t0 >= "2021"].pnl_flat, x.pnl_flat, "weaker of 2016-20 / 2021-26, real NSE prices, Rs 200 cost")
+H43_ = pd.read_csv(res("h43_star_search.csv")); _r = H43_[(H43_.instrument == "DIVISLAB") & (H43_.signal == "closed near day low (IBS<0.1) & above 200DMA") & (H43_.hold == 60)].iloc[0]
+M["SWING #1"] = dict(n=int(_r.trades), win=float(_r.win), rr=float(_r.rr), pf=float(_r.pf), basis="weaker of 2006-15 / 2016-26, NSE daily prices, 0.15% cost; passed the H-46 audit")
 M["I5"] = dict(n=431, win=76.6, rr=20 / 70, pf=0.766 * 20 / (0.234 * 70), basis="rule statistics (target +20% before stop -70%, 431 trades 2016-24, real NSE prices); trade file not in this repo")
 
 def stars(m):

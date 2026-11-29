@@ -1,11 +1,11 @@
 {
  "date": "2026-11-30",
  "final": false,
- "generated": "2026-11-30 02:53",
- "version": "SYS-4.3",
+ "generated": "2026-11-30 03:05",
+ "version": "SYS-4.6",
  "nifty": 25607.2,
  "vix": 16.55,
- "runs_today": 5,
+ "runs_today": 7,
  "fired_today": [
   "I10"
  ],

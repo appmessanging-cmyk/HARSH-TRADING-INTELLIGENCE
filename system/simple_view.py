@@ -193,7 +193,7 @@ def _s80b80(rep):
 <div class="grid"><div><div class="k">When</div><div class="v">{e(x["when"])}</div></div><div><div class="k">Buy</div><div class="v">CALL, strike {int(x["strike"] * 100)}% of spot</div></div>
 <div><div class="k">Expiry</div><div class="v">≈ {x["days"]} days</div></div><div><div class="k">Exit</div><div class="v">Hold to expiry, no stop</div></div>
 <div><div class="k">Avg win / avg loss</div><div class="v"><span class="pos">{e(x["avg_win"])}</span> / <span class="neg">{e(x["avg_loss"])}</span></div></div><div><div class="k">Worst trade</div><div class="v neg">{e(x["worst"])}</div></div></div>
-<div class="tags"><span class="tag">before 2016: <b>{x["win_a"]:.1f}%</b></span><span class="tag">2016 on: <b>{x["win_b"]:.1f}%</b></span><span class="tag">{x["trades"]} entry days</span></div>{truth_box("BUY-80")}
+<div class="tags"><span class="tag">before 2016: <b>{x["win_a"]:.1f}%</b></span><span class="tag">2016 on: <b>{x["win_b"]:.1f}%</b></span><span class="tag">{x["trades"]} entry days</span></div>{('<div class="why" style="color:var(--g)"><b>✓ Audit passed:</b> ' + e(x["audit"]) + '</div>') if x.get("audit") else ""}{truth_box("BUY-80")}
 {f'<div class="why" style="border:0;padding:0">Buy <b>{e(c["contract"])}</b> at {p2(c["ask"])} · {rs(c["cost_per_lot"])}/lot</div>' if c else ""}
 <div class="why">Today: {e(x.get("today", ""))}</div></article>''')
     o.append("</div></div>")
@@ -336,6 +336,20 @@ def render(rep):
 {f'<div class="tags"><span class="tag">How often: <b>{e(r["freq"])}</b></span><span class="tag">{e(r["probability"][:150])}</span></div>' if r.get("rare") else ''}{truth_box("BUY-80") if r["id"] in ("I2", "I3", "I4", "I12", "I13") else truth_box(r["id"]) if r["id"] in ("I1", "I5", "I6") else ""}
 <div class="why">Today: {e(r["today"])}</div></article>''')
       o.append("</div></div>")
+    # ---- 2-star stock swing (audited)
+    sw = ((rep.get("swing") or {}).get("value") or {}).get("swing", [])
+    if sw:
+        o.append('<div class="fam" style="--fc:var(--fx);--fbg:var(--fx-bg)"><div class="famhead"><span class="famchip">STOCK SWING</span><p>2-star stock rules from the 20-year research that passed a 5-check audit (recount, double costs + next-day entry, beats any-day entry, 20+ trades over 8+ years, tradable). History only.</p></div><div class="cards">')
+        for x in sw:
+            pcls = "buy" if x["status"] == "FIRES" else "wait"
+            o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{min(x["win_a"], x["win_b"]):.0f}%</b><span>trades won<br>R:R {e(x["rr"])}</span></div><span class="pill {pcls}">{"BUY NOW" if x["status"] == "FIRES" else "WAITING"}</span></div>
+<div class="title">{e(x["id"])} <small>· {e(x["sym"])}</small></div>{star_html(x["id"])}
+<div class="grid"><div><div class="k">When</div><div class="v">{e(x["pattern"])}</div></div><div><div class="k">Do</div><div class="v">Buy shares at the close, sell after {x["hold"]} sessions (no stop)</div></div>
+<div><div class="k">Profit ÷ loss</div><div class="v pos">{e(x["pf"])}</div></div><div><div class="k">Worst trade</div><div class="v neg">{e(x["worst"])}</div></div></div>
+<div class="tags"><span class="tag">2006-15: <b>{x["win_a"]:.1f}%</b></span><span class="tag">2016-26: <b>{x["win_b"]:.1f}%</b></span><span class="tag">{x["trades"]} trades</span><span class="tag">avg {e(x["avg"])}</span></div>
+<div class="why" style="color:var(--g)"><b>✓ Audit passed:</b> {e(x["audit"])}</div>{truth_box(x["id"])}
+<div class="why">Today: {e(x["today"])}</div></article>''')
+        o.append("</div></div>")
     # ---- forex
     fx = (rep.get("forex") or {}).get("value") or {}
     o.append(truth_box("FOREX"))

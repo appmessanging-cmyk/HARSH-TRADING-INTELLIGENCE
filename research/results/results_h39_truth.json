@@ -569,8 +569,21 @@
    "earnings days"
   ]
  },
+ "SWING #1": {
+  "status": "CONDITIONAL",
+  "reasons": [
+   "35 trades over 15 years - a small sample",
+   "Divi's Lab is a long-term winner that is in today's F&O list, which favours survivors",
+   "no stop: a 60-session hold can lose what the stock falls (worst -16.6%)",
+   "passed the H-46 audit: double costs and next-day entry still 2-star, better than buying on any day"
+  ],
+  "not_tested": [
+   "earnings-day gaps on their own",
+   "futures roll costs"
+  ]
+ },
  "meta": {
-  "created": "2026-11-28 06:44:33.578484+00:00",
+  "created": "2026-11-29 21:34:21.409644+00:00",
   "labels": {
    "APPROVED": "passed an untouched test and the forward record",
    "CONDITIONAL": "worked in history but needs the forward record; trade small or paper",
