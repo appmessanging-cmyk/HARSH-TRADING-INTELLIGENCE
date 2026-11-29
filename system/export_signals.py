@@ -36,7 +36,7 @@ def build(rep):
         r = R.get(rid); c = (r or {}).get("contract") or {}
         if not r or not isinstance(c, dict) or c.get("error"): continue
         side = "SELL" if rid == "I10" else "BUY"
-        add(id=rid, name=r["name"], family="NEW" if r.get("later") else ("RARE" if r.get("rare") else "LOST"), status="FIRES" if r["active"] else "WAITING", side=side, symbol=c.get("contract"), instrument_key=c.get("instrument_key"),
+        add(id=rid, name=r["name"], family="RARE" if r.get("rare") else "LOST", status="FIRES" if r["active"] else "WAITING", side=side, symbol=c.get("contract"), instrument_key=c.get("instrument_key"),
             lot=c.get("lot"), price=_num(c.get("entry") if side == "SELL" else c.get("ask")), target=None, stop=None, hold_till="expiry", product="D", prob=(r.get("probability") or "")[:120], today=r.get("today"))
     # stock 1:2 plans
     for h in ((rep.get("pattern_scanner") or {}).get("value") or {}).get("firing", []):
@@ -74,10 +74,7 @@ def build(rep):
         m_ = _re.search(r"(\d+(?:\.\d+)?)%", prob or ""); f_ = _re.search(r"(\d+)/(\d+)", prob or "")
         win = float(m_.group(1)) if m_ else (round(100 * int(f_.group(1)) / int(f_.group(2)), 1) if f_ and int(f_.group(2)) else None)
         ev = t.get("status", "NOT AUDITED"); tr = list(t.get("reasons") or [])
-        if (PLAN.get(i) or {}).get("audit"): tr = ["AUDIT PASSED: " + PLAN[i]["audit"]] + tr
-        if status == "NOT TRADABLE":
-            ev = "NOT TRADABLE"
-            tr = ["NSE lists BANKNIFTY options only about 10 months ahead, so a 3.4-year BANKNIFTY call does not exist; shown for history only"] if i == "I13" else ["NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"]
+        if status == "NOT TRADABLE": ev = "NOT TRADABLE"; tr = ["NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"]
         allr.append(dict(id=i, name=name, family=fam, status=status or "WAITING", prob=prob, today=today, win=win, evidence=ev,
                          truth=tr, never=list(t.get("not_tested") or []), has_order=i in have, plan=PLAN.get(i, {}), rating=STARS.get(i)))
     try: STARS = json.load(open(__import__("common").ROOT + "research/results/results_h42_stars.json"))["strategies"]
@@ -100,11 +97,11 @@ def build(rep):
                              crash=(f'−₹{-tr_["crash_stress_rs"]:,}/lot in a worst-case crash' if tr_.get("crash_stress_rs") else ""))
     for x in s8.get("buy80", []):
         PLAN[x["id"]] = dict(do=x.get("buy", ""), target="none - hold to expiry", stop="none", hold=f'about {x.get("days")} days', rr=f'avg win {x["avg_win"]} : avg loss {x["avg_loss"]} ({x["rr"]})',
-                             max_loss="the full premium paid", worst_final=x.get("worst", ""), audit=x.get("audit", ""))
+                             max_loss="the full premium paid", worst_final=x.get("worst", ""))
     famof = {"I1": "RARE", "I2": "RARE", "I3": "RARE", "I4": "RARE", "I12": "RARE", "I13": "RARE", "I7": "+0.80", "I8": "+0.80", "I9": "+0.80", "I10": "LOST", "I11": "LOST", "I5": "OTHER", "I6": "OTHER"}
     for rid in ["I7", "I8", "I9", "I1", "I2", "I3", "I4", "I12", "I13", "I10", "I11", "I5", "I6"]:
         r = R.get(rid)
-        if r: info(rid, r["name"], famof[rid], "FIRES" if r.get("active") else ("NOT TRADABLE" if r.get("tradable") is False else ("NOT AVAILABLE" if r.get("available") is False else "WAITING")), (r.get("probability") or "")[:140], r.get("today"))
+        if r: info(rid, r["name"], famof[rid], "FIRES" if r.get("active") else ("NOT AVAILABLE" if r.get("available") is False else "WAITING"), (r.get("probability") or "")[:140], r.get("today"))
     for x in s8.get("sell80", []) + s8.get("buy80", []):
         info(x["id"], f'{x["id"]} · {x["when"]}', "SELL-80" if x["id"].startswith("SELL") else "BUY-80", x.get("status"), f'{min(x["win_a"], x["win_b"]):.0f}%+ won · win:loss {x["rr"]} · {x.get("trades", "")} trades', x.get("today"))
     m1 = rep.get("module1_market", {})

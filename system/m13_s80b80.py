@@ -36,8 +36,6 @@ BUY = [
  dict(id="BUY-80 #3", und="NIFTY", strike=0.90, days=365, trades=110, win_a=88.2, win_b=84.0, avg_win="+99%", avg_loss="-30%", rr="3.4 : 1", worst="-100%"),
  dict(id="BUY-80 #4", und="BANKNIFTY", strike=0.80, days=255, trades=111, win_a=85.9, win_b=96.2, avg_win="+119%", avg_loss="-32%", rr="3.7 : 1", worst="-89%"),
  dict(id="BUY-80 #5", und="TCS", strike=0.80, days=90, trades=114, win_a=85.4, win_b=84.0, avg_win="+86%", avg_loss="-19%", rr="4.5 : 1", worst="-47%"),
- dict(id="BUY-80 #6", und="NIFTY", strike=0.80, days=500, trades=110, win_a=88.2, win_b=92.0, avg_win="+99%", avg_loss="-25%", rr="4 : 1", worst="-51%",
-      audit="Added 30-Nov-2026 after the H-45 audit (5/5): recount matches; at 10% above model price 82% / 3.6 : 1; any-day entry only 60%; 10 episodes; NSE contract listed. At 20% above model the win falls to 72%, at 25% to 67% - buy only near the fair price."),
 ]
 
 def _sessions_to(expiry, t0):

@@ -31,7 +31,7 @@ for rid in ["I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8", "I9", "I10", "I11", 
 s8 = dec.get("s80b80", {}).get("value", {})
 for x in s8.get("sell80", []) + s8.get("buy80", []):
     chk("Strategies", f"{x['id']} evaluated", x.get("status") in ("FIRES", "WAITING", "NOT TRADABLE") and bool(x.get("today")), f"{x.get('status')} - {x.get('today', '')[:90]}")
-chk("Strategies", "SELL-80 count = 11, BUY-80 count = 6", len(s8.get("sell80", [])) == 11 and len(s8.get("buy80", [])) == 6, f"{len(s8.get('sell80', []))} / {len(s8.get('buy80', []))}")
+chk("Strategies", "SELL-80 count = 11, BUY-80 count = 5", len(s8.get("sell80", [])) == 11 and len(s8.get("buy80", [])) == 5, f"{len(s8.get('sell80', []))} / {len(s8.get('buy80', []))}")
 pr = dec.get("predict95", {}).get("value", {}).get("predictions", [])
 chk("Strategies", "95% predictions: indices (24) + 30 stocks (60)", len(pr) >= 80, f"{len(pr)} predictions")
 chk("Strategies", "Forex scanner ran", "firing" in dec.get("forex", {}).get("value", {}), f"{len(dec['forex']['value'].get('firing', []))} signals; refreshed {dec['forex']['value'].get('refreshed')}")
@@ -136,12 +136,10 @@ except Exception as e_: chk("Governance", "Ledger completeness/anchor", False, s
 
 try:
     ST = json.load(open(R + "research/results/results_h42_stars.json"))
-    chk("Stars", "Star rating covers every strategy (incl. Later)", set(ST["strategies"]) >= {a["id"] for a in sg["all_strategies"]}, ST["counts"])
+    chk("Stars", "Star rating covers all 29 strategies", len(ST["strategies"]) == 29, ST["counts"])
     chk("Stars", "Every phone strategy carries its rating", all(a.get("rating") for a in sg["all_strategies"]), "")
     chk("Stars", "Dashboard shows stars and sorts best first", html.count('class="stars"') >= 20, html.count('class="stars"'))
 except Exception as e_: chk("Stars", "Star rating", False, str(e_)[:150])
-A45 = json.load(open(R + "research/results/results_h45_later_audit.json"))
-chk("New strategies", "Audit-passing new strategy added where its criteria match (BUY-80 #6 = audited L2; L3 = existing BUY-80 #3 also passed; L1/L4/L5 failed and are absent)", A45["L2"]["passed"] and A45["L3"]["passed"] and not A45["L1"]["passed"] and "BUY-80 #6" in {a["id"] for a in sg["all_strategies"]} and not ({"L1", "N1", "N2"} & {a["id"] for a in sg["all_strategies"]}), "")
 chk("Links", "Link to Harsh Gangrade Finance site in app and dashboard", "harshgangradefinance.harshgangrade100.workers.dev" in w and "harshgangradefinance.harshgangrade100.workers.dev" in html, "")
 
 try:

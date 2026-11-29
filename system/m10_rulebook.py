@@ -170,11 +170,9 @@ def build(spot, m1s, crash, patterns, dec, live):
          contract=_contract("NIFTY", 1250, 0.80, live, ivn, (6, 12)) if v25 else None, entry="at the close of a VIX>25 day", target="none; hold to expiry", stop="none", hold="~1,250 days, until expiry",
          max_profit="unlimited (average win +100%)", max_loss="full premium; average loss -7.6%, worst -14%",
          probability="95.5% profitable (94.1% before 2016, 100% after); average win +100.5% vs average loss -7.6% = 13 : 1 (110 entry days, ~13 episodes)", n="110 days / ~13 episodes", worst="-14%")
-    try: bn_last = max(data_fo.live_expiries("BANKNIFTY")) if live else "about 10 months ahead"
-    except Exception: bn_last = "about 10 months ahead"
     card(id="I13", scope="INDEX", rare=True, freq="about once in 1-2 years (Nifty 15% below its 1-year high)", name="Deep Fall 3Y: NIFTY 15% down -> 3.4-year BANKNIFTY call",
-         trigger="NIFTY closes 15% or more below its 1-year high", today=f"NOT TRADABLE: NSE lists BANKNIFTY options only up to {bn_last}, so a 3.4-year BANKNIFTY call does not exist. (NIFTY {dd * 100:.1f}% from its 1-year high)", active=False, buy="BANKNIFTY CALL, strike ~80% of spot, expiry ~1,250 days (not listed on NSE)",
-         contract=None, tradable=False, entry="at the close", target="none; hold to expiry", stop="none", hold="~1,250 days, until expiry",
+         trigger="NIFTY closes 15% or more below its 1-year high", today=f"NIFTY {dd * 100:.1f}% from its 1-year high (needs -15%)", active=bool(dd15), buy="BANKNIFTY CALL, strike ~80% of spot, expiry ~1,250 days",
+         contract=_contract("BANKNIFTY", 1250, 0.80, live, ivn * 1.25, (6, 12)) if dd15 else None, entry="at the close", target="none; hold to expiry", stop="none", hold="~1,250 days, until expiry",
          max_profit="unlimited (average win +162%)", max_loss="full premium; average loss -8.7%, worst -16.7%",
          probability="93.8% profitable (92.3% before 2016, 100% after); average win +161.6% vs average loss -8.7% = 18.5 : 1 (129 entry days)", n="129 days", worst="-16.7%")
     for _r in R:

@@ -193,7 +193,7 @@ def _s80b80(rep):
 <div class="grid"><div><div class="k">When</div><div class="v">{e(x["when"])}</div></div><div><div class="k">Buy</div><div class="v">CALL, strike {int(x["strike"] * 100)}% of spot</div></div>
 <div><div class="k">Expiry</div><div class="v">≈ {x["days"]} days</div></div><div><div class="k">Exit</div><div class="v">Hold to expiry, no stop</div></div>
 <div><div class="k">Avg win / avg loss</div><div class="v"><span class="pos">{e(x["avg_win"])}</span> / <span class="neg">{e(x["avg_loss"])}</span></div></div><div><div class="k">Worst trade</div><div class="v neg">{e(x["worst"])}</div></div></div>
-<div class="tags"><span class="tag">before 2016: <b>{x["win_a"]:.1f}%</b></span><span class="tag">2016 on: <b>{x["win_b"]:.1f}%</b></span><span class="tag">{x["trades"]} entry days</span></div>{('<div class="why" style="color:var(--g)"><b>✓ Audit passed:</b> ' + e(x["audit"]) + '</div>') if x.get("audit") else ""}{truth_box("BUY-80")}
+<div class="tags"><span class="tag">before 2016: <b>{x["win_a"]:.1f}%</b></span><span class="tag">2016 on: <b>{x["win_b"]:.1f}%</b></span><span class="tag">{x["trades"]} entry days</span></div>{truth_box("BUY-80")}
 {f'<div class="why" style="border:0;padding:0">Buy <b>{e(c["contract"])}</b> at {p2(c["ask"])} · {rs(c["cost_per_lot"])}/lot</div>' if c else ""}
 <div class="why">Today: {e(x.get("today", ""))}</div></article>''')
     o.append("</div></div>")
@@ -319,8 +319,7 @@ def render(rep):
     # ---- big setups (index)
     for grp, ttl, sub, fam in [("rare", "RARE EVENTS", "Once-in-a-while setups with 88-100% history and large reward : risk. Long-dated calls; prices modelled from India VIX. Wait for the trigger, then hold to expiry.", ("--fl", "--fl-bg")),
                                ("other", "OTHER NIFTY SETUPS", "Tested setups that are not rare events and do not meet the SELL-80 / BUY-80 bar.", ("--fx", "--fx-bg"))]:
-      if grp == "later": sel = [x for x in rb["rules"] if x.get("later")]
-      else: sel = [x for x in rb["rules"] if x["scope"] == "INDEX" and not x.get("later") and x["id"] not in ("I7", "I8", "I9", "I10") and bool(x.get("rare")) == (grp == "rare")]
+      sel = [x for x in rb["rules"] if x["scope"] == "INDEX" and x["id"] not in ("I7", "I8", "I9", "I10") and bool(x.get("rare")) == (grp == "rare")]
       o.append(f'<div class="fam" style="--fc:var({fam[0]});--fbg:var({fam[1]})"><div class="famhead"><span class="famchip">{ttl}</span><p>{sub}</p></div><div class="cards">')
       for r in sorted(sel, key=lambda x: _rank(x["id"])):
         c = r.get("contract") if isinstance(r.get("contract"), dict) and not r["contract"].get("error") else None

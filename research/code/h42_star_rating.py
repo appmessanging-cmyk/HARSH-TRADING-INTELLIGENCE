@@ -3,8 +3,8 @@ For each strategy: win % = the WEAKER of the two test periods, R:R = average win
 profit/loss = total profit / total loss (weaker period where both exist).
   5 star: win >= 90, R:R >= 20, profit/loss >= 5
   4 star: win >= 80, R:R >= 20, profit/loss >= 5
-  3 star: win >= 80, R:R >= 3,  profit/loss >= 3   (user's table rule, 30-Nov-2026)
-  2 star: R:R >= 1.5 and profit/loss >= 2
+  3 star: win >= 85, R:R >= 3,  profit/loss >= 3
+  2 star: (win >= 80, R:R >= 3, profit/loss >= 3) or (R:R >= 1.5 and profit/loss >= 2)
   1 star: the rest
 Inside a star: higher profit/loss first, then higher win %.  Writes research/results/results_h42_stars.json."""
 import os as _os
@@ -45,7 +45,7 @@ def lb(u, d, sk, c, basis):
     return dict(n=int(r.n), win=float(min(r.win_pre2016, r.win_2016on)), rr=float(r.rr), pf=float(w * r.avg_win / ((1 - w) * -r.avg_loss)) if w < 1 else float("inf"), basis=basis)
 BB = "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
 for k, a in {"BUY-80 #1": ("NIFTY", 215, "80%", "VIX>25"), "BUY-80 #2": ("NIFTY", 190, "80%", "VIX>25"), "BUY-80 #3": ("NIFTY", 365, "90%", "VIX>25"),
-             "BUY-80 #4": ("BANKNIFTY", 255, "80%", "VIX>25"), "BUY-80 #5": ("TCS", 90, "80%", "VIX>25"), "BUY-80 #6": ("NIFTY", 500, "80%", "VIX>25"), "I12": ("NIFTY", 1250, "80%", "VIX>25"), "I13": ("BANKNIFTY", 1250, "80%", "DD<=-15%")}.items():
+             "BUY-80 #4": ("BANKNIFTY", 255, "80%", "VIX>25"), "BUY-80 #5": ("TCS", 90, "80%", "VIX>25"), "I12": ("NIFTY", 1250, "80%", "VIX>25"), "I13": ("BANKNIFTY", 1250, "80%", "DD<=-15%")}.items():
     M[k] = lb(*a, BB)
 for f, k in [("h27_plus080_call_trades.csv", "I7"), ("h27_plus080_sellput_trades.csv", "I8"), ("h27_plus080_bn_sellput_either_trades.csv", "I9")]:
     x = pd.read_csv(res(f), parse_dates=["date"]); cut = x.date.quantile(.5)
@@ -55,7 +55,7 @@ M["I11"] = two(x[x.entry < "2023"].short_pnl_pct_spot, x[x.entry >= "2023"].shor
 t = pd.read_parquet(res("h17_long_option_trades.parquet")); t["date"] = pd.to_datetime(t.date)
 g = t[(t.und == "NIFTY") & (t.type == "CALL") & (t.mny == 0.8) & (t.days == 1250)]
 M["I2"] = two(g[g.date < "2016"].ret, g[g.date >= "2016"].ret, g.ret, BB.replace("win; R:R and profit/loss all years", "all three"))
-M["I3"] = lb("NIFTY", 1000, "80%", "below 200DMA", BB)        # the I3 card buys a ~1,000-day call (was rated on 1,250 days before 29-Nov-2026: corrected)
+g3 = g[g.nifty_up200 == False]; M["I3"] = two(g3[g3.date < "2016"].ret, g3[g3.date >= "2016"].ret, g3.ret, BB.replace("win; R:R and profit/loss all years", "all three"))
 d = pd.read_csv(res("h20_crash_trade_detail.csv")); d = d[(d.strike_pct == 80) & (d.days == 215)]
 M["I1"] = dict(st(d.final_ret), basis="8 crash episodes 2009-2022, model prices")
 h = pd.read_csv(res("h19_crash_table.csv")).query("und == 'NIFTY' and days == 90 and mny == 0.8 and ratio == 1.0 and cond == 'DD <= -15% AND VIX >= 25'").iloc[0]
@@ -69,14 +69,14 @@ def stars(m):
     w, rr, pf = m["win"], m["rr"], m["pf"]
     if w >= 90 and rr >= 20 and pf >= 5: return 5
     if w >= 80 and rr >= 20 and pf >= 5: return 4
-    if w >= 80 and rr >= 3 and pf >= 3: return 3          # user's table rule (30-Nov-2026): 3 star = win >= 80%
-    if rr >= 1.5 and pf >= 2: return 2
+    if w >= 85 and rr >= 3 and pf >= 3: return 3
+    if (w >= 80 and rr >= 3 and pf >= 3) or (rr >= 1.5 and pf >= 2): return 2
     return 1
 for k, m in M.items(): m["stars"] = stars(m)
 order = sorted(M, key=lambda k: (-M[k]["stars"], -min(M[k]["pf"], 1e9), -M[k]["win"]))
 for i, k in enumerate(order, 1): M[k]["rank"] = i
 fmt = lambda v: None if v == float("inf") else round(v, 2)
-out = dict(rule="5: win>=90, R:R>=20, profit/loss>=5 | 4: win>=80, R:R>=20, P/L>=5 | 3: win>=80, R:R>=3, P/L>=3 | 2: R:R>=1.5, P/L>=2 | 1: rest. Win = weaker test period. Inside a star: higher profit/loss first.",
+out = dict(rule="5: win>=90, R:R>=20, profit/loss>=5 | 4: win>=80, R:R>=20, P/L>=5 | 3: win>=85, R:R>=3, P/L>=3 | 2: (win>=80, R:R>=3, P/L>=3) or (R:R>=1.5, P/L>=2) | 1: rest. Win = weaker test period. Inside a star: higher profit/loss first.",
            created=str(pd.Timestamp.now(tz="UTC")), counts={s: sum(1 for m in M.values() if m["stars"] == s) for s in (5, 4, 3, 2, 1)},
            strategies={k: dict(stars=M[k]["stars"], rank=M[k]["rank"], trades=M[k]["n"], win=round(M[k]["win"], 1), rr=fmt(M[k]["rr"]), pf=fmt(M[k]["pf"]), basis=M[k]["basis"]) for k in order})
 json.dump(out, open(_SLR + "research/results/results_h42_stars.json", "w"), indent=1)
