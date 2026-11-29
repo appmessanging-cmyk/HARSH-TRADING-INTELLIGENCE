@@ -1,0 +1,233 @@
+{
+ "L1": {
+  "rule": "BUY NIFTY CALL strike 80% of spot, ~1250 days, when VIX>20",
+  "recount": {
+   "win": 87.8048780487805,
+   "rr": 8.193072337122729,
+   "pf": 90.94310294206228,
+   "n": 242,
+   "win_pre2016": 87.8048780487805,
+   "win_2016on": 100.0
+  },
+  "table_win": 87.8,
+  "price_10pct_worse": {
+   "win": 78.04878048780488,
+   "rr": 6.876626059558156,
+   "pf": 39.34958245191611,
+   "n": 242,
+   "win_pre2016": 78.04878048780488,
+   "win_2016on": 100.0
+  },
+  "any_day": {
+   "win": 84.10462776659959,
+   "rr": 3.046961603942867,
+   "pf": 27.670662938132317,
+   "n": 867,
+   "win_pre2016": 84.10462776659959,
+   "win_2016on": 98.1081081081081
+  },
+  "episodes": 10,
+  "worst_pct": -34.3,
+  "live_contract": {
+   "error": "no live two-sided quote near the required strike/expiry"
+  },
+  "checks": {
+   "A_recount_matches": true,
+   "B_3star_at_10pct_worse_price": false,
+   "C_beats_any_day": false,
+   "D_8plus_episodes": true,
+   "E_listed_contract_with_ask": false
+  },
+  "passed": false
+ },
+ "L2": {
+  "rule": "BUY NIFTY CALL strike 80% of spot, ~500 days, when VIX>25",
+  "recount": {
+   "win": 88.23529411764706,
+   "rr": 4.008376902830359,
+   "pf": 32.735078039781264,
+   "n": 110,
+   "win_pre2016": 88.23529411764706,
+   "win_2016on": 92.0
+  },
+  "table_win": 88.2,
+  "price_10pct_worse": {
+   "win": 82.35294117647058,
+   "rr": 3.58202354119288,
+   "pf": 19.595775842996343,
+   "n": 110,
+   "win_pre2016": 82.35294117647058,
+   "win_2016on": 92.0
+  },
+  "any_day": {
+   "win": 59.95975855130785,
+   "rr": 1.6437509530156214,
+   "pf": 4.176015934688335,
+   "n": 917,
+   "win_pre2016": 59.95975855130785,
+   "win_2016on": 85.71428571428571
+  },
+  "episodes": 10,
+  "worst_pct": -50.8,
+  "live_contract": {
+   "contract": "NIFTY 2027-12-28 21000 CE",
+   "expiry": "2027-12-28",
+   "days_to_expiry": 394,
+   "strike": 21000.0,
+   "spot": 25607.2,
+   "ask": 7700.0,
+   "bid": 5250.4,
+   "fair_model": 5830.0,
+   "ask_over_fair": 1.321,
+   "lot": 65,
+   "cost_per_lot": 500500,
+   "oi": 0.0,
+   "instrument_key": "NSE_FO|53613",
+   "spread_pct": 37.83
+  },
+  "checks": {
+   "A_recount_matches": true,
+   "B_3star_at_10pct_worse_price": true,
+   "C_beats_any_day": true,
+   "D_8plus_episodes": true,
+   "E_listed_contract_with_ask": true
+  },
+  "passed": true
+ },
+ "L3": {
+  "rule": "BUY NIFTY CALL strike 90% of spot, ~365 days, when VIX>25",
+  "recount": {
+   "win": 84.0,
+   "rr": 3.356730323507421,
+   "pf": 23.017579361193746,
+   "n": 110,
+   "win_pre2016": 88.23529411764706,
+   "win_2016on": 84.0
+  },
+  "table_win": 84.0,
+  "price_10pct_worse": {
+   "win": 80.0,
+   "rr": 3.370895887440426,
+   "pf": 14.28617780867609,
+   "n": 110,
+   "win_pre2016": 80.0,
+   "win_2016on": 84.0
+  },
+  "any_day": {
+   "win": 57.947686116700204,
+   "rr": 1.7129400194685243,
+   "pf": 3.1957037238209653,
+   "n": 917,
+   "win_pre2016": 57.947686116700204,
+   "win_2016on": 73.57142857142858
+  },
+  "episodes": 10,
+  "worst_pct": -100.0,
+  "live_contract": {
+   "contract": "NIFTY 2027-12-28 22500 CE",
+   "expiry": "2027-12-28",
+   "days_to_expiry": 394,
+   "strike": 22500.0,
+   "spot": 25607.2,
+   "ask": 4662.35,
+   "bid": 4610.0,
+   "fair_model": 4605.5,
+   "ask_over_fair": 1.012,
+   "lot": 65,
+   "cost_per_lot": 303053,
+   "oi": 32500.0,
+   "instrument_key": "NSE_FO|55424",
+   "spread_pct": 1.13
+  },
+  "checks": {
+   "A_recount_matches": true,
+   "B_3star_at_10pct_worse_price": true,
+   "C_beats_any_day": true,
+   "D_8plus_episodes": true,
+   "E_listed_contract_with_ask": true
+  },
+  "passed": true
+ },
+ "L4": {
+  "rule": "BUY NIFTY CALL strike 80% of spot, ~1250 days, when DD<=-10%",
+  "recount": {
+   "win": 81.437125748503,
+   "rr": 3.2490391503059217,
+   "pf": 19.913465759939523,
+   "n": 221,
+   "win_pre2016": 81.437125748503,
+   "win_2016on": 100.0
+  },
+  "table_win": 81.4,
+  "price_10pct_worse": {
+   "win": 80.23952095808383,
+   "rr": 2.5661280743450647,
+   "pf": 14.113704408897856,
+   "n": 221,
+   "win_pre2016": 80.23952095808383,
+   "win_2016on": 98.14814814814815
+  },
+  "any_day": {
+   "win": 84.10462776659959,
+   "rr": 3.046961603942867,
+   "pf": 27.670662938132317,
+   "n": 867,
+   "win_pre2016": 84.10462776659959,
+   "win_2016on": 98.1081081081081
+  },
+  "episodes": 13,
+  "worst_pct": -69.4,
+  "live_contract": {
+   "error": "no live two-sided quote near the required strike/expiry"
+  },
+  "checks": {
+   "A_recount_matches": true,
+   "B_3star_at_10pct_worse_price": false,
+   "C_beats_any_day": false,
+   "D_8plus_episodes": true,
+   "E_listed_contract_with_ask": false
+  },
+  "passed": false
+ },
+ "L5": {
+  "rule": "BUY NIFTY CALL strike 80% of spot, ~1250 days, when below 200DMA",
+  "recount": {
+   "win": 83.33333333333334,
+   "rr": 3.687940630566691,
+   "pf": 28.410801894735993,
+   "n": 235,
+   "win_pre2016": 83.33333333333334,
+   "win_2016on": 97.6470588235294
+  },
+  "table_win": 83.3,
+  "price_10pct_worse": {
+   "win": 82.66666666666667,
+   "rr": 2.944617121049056,
+   "pf": 19.37748040948411,
+   "n": 235,
+   "win_pre2016": 82.66666666666667,
+   "win_2016on": 94.11764705882352
+  },
+  "any_day": {
+   "win": 84.10462776659959,
+   "rr": 3.046961603942867,
+   "pf": 27.670662938132317,
+   "n": 867,
+   "win_pre2016": 84.10462776659959,
+   "win_2016on": 98.1081081081081
+  },
+  "episodes": 14,
+  "worst_pct": -65.8,
+  "live_contract": {
+   "error": "no live two-sided quote near the required strike/expiry"
+  },
+  "checks": {
+   "A_recount_matches": true,
+   "B_3star_at_10pct_worse_price": false,
+   "C_beats_any_day": false,
+   "D_8plus_episodes": true,
+   "E_listed_contract_with_ask": false
+  },
+  "passed": false
+ }
+}

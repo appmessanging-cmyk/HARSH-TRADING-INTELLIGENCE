@@ -170,18 +170,6 @@ def build(spot, m1s, crash, patterns, dec, live):
          contract=_contract("NIFTY", 1250, 0.80, live, ivn, (6, 12)) if v25 else None, entry="at the close of a VIX>25 day", target="none; hold to expiry", stop="none", hold="~1,250 days, until expiry",
          max_profit="unlimited (average win +100%)", max_loss="full premium; average loss -7.6%, worst -14%",
          probability="95.5% profitable (94.1% before 2016, 100% after); average win +100.5% vs average loss -7.6% = 13 : 1 (110 entry days, ~13 episodes)", n="110 days / ~13 episodes", worst="-14%")
-    # ---------- LATER strategies (H-43/H-44 research, 3 star, NIFTY only: BANKNIFTY options are listed only ~10 months out)
-    v20 = vix > 20
-    card(id="L1", scope="INDEX", later=True, name="Fear Call 3.4Y: VIX above 20 -> 3.4-year NIFTY call (Later)", trigger="India VIX closes above 20",
-         today=f"VIX {vix:.1f} (needs above 20)", active=bool(v20), buy="NIFTY CALL, strike ~80% of spot, expiry ~1,250 days (longest listed Jun/Dec expiry)",
-         contract=_contract("NIFTY", 1250, 0.80, live, ivn, (6, 12)) if v20 else None, entry="at the close of a VIX>20 day", target="none; hold to expiry", stop="none", hold="~1,250 days, until expiry",
-         max_profit="unlimited (average win +108%)", max_loss="full premium; average loss -13%, worst -34%",
-         probability="87.8% profitable in the weaker period (before 2016 / 2016 on); average win +108% vs average loss -13% = 8.2 : 1 (242 entry days, model prices)", n="242 days", worst="-34%", evidence_label="EXPERIMENTAL")
-    card(id="L2", scope="INDEX", later=True, name="Fear Call 1.4Y: VIX above 25 -> ~500-day NIFTY call (Later)", trigger="India VIX closes above 25",
-         today=f"VIX {vix:.1f} (needs above 25)", active=bool(v25), buy="NIFTY CALL, strike ~80% of spot, expiry ~500 days",
-         contract=_contract("NIFTY", 500, 0.80, live, ivn) if v25 else None, entry="at the close of a VIX>25 day", target="none; hold to expiry", stop="none", hold="~500 days, until expiry",
-         max_profit="unlimited (average win +100%)", max_loss="full premium; average loss -25%, worst -51%",
-         probability="88.2% profitable in the weaker period; average win +100% vs average loss -25% = 4 : 1 (110 entry days, ~13 episodes, model prices)", n="110 days", worst="-51%", evidence_label="EXPERIMENTAL")
     try: bn_last = max(data_fo.live_expiries("BANKNIFTY")) if live else "about 10 months ahead"
     except Exception: bn_last = "about 10 months ahead"
     card(id="I13", scope="INDEX", rare=True, freq="about once in 1-2 years (Nifty 15% below its 1-year high)", name="Deep Fall 3Y: NIFTY 15% down -> 3.4-year BANKNIFTY call",

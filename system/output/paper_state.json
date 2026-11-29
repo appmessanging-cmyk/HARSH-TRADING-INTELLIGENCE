@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 02:36",
+ "updated": "2026-11-30 02:50",
  "open": [],
  "closed": [],
  "scorecard": {
@@ -211,38 +211,6 @@
    "avg_entry_vs_signal": null,
    "verdict": "no forward trades yet"
   },
-  "L1": {
-   "name": "Fear Call 3.4Y: VIX above 20 -> 3.4-year NIFTY call (Later)",
-   "family": "LATER",
-   "stars": 3,
-   "history_win": 87.8,
-   "signals": 0,
-   "closed": 0,
-   "open": 0,
-   "wins": 0,
-   "win_pct": null,
-   "total_pnl_rs": 0,
-   "avg_win_rs": null,
-   "avg_loss_rs": null,
-   "avg_entry_vs_signal": null,
-   "verdict": "no forward trades yet"
-  },
-  "L2": {
-   "name": "Fear Call 1.4Y: VIX above 25 -> ~500-day NIFTY call (Later)",
-   "family": "LATER",
-   "stars": 3,
-   "history_win": 88.2,
-   "signals": 0,
-   "closed": 0,
-   "open": 0,
-   "wins": 0,
-   "win_pct": null,
-   "total_pnl_rs": 0,
-   "avg_win_rs": null,
-   "avg_loss_rs": null,
-   "avg_entry_vs_signal": null,
-   "verdict": "no forward trades yet"
-  },
   "SELL-80 #1": {
    "name": "SELL-80 #1 \u00b7 NIFTY closes green (above yesterday's close)",
    "family": "SELL-80",
@@ -342,7 +310,7 @@
   "SELL-80 #7": {
    "name": "SELL-80 #7 \u00b7 NIFTY 20-day volatility below 15% AND green close",
    "family": "SELL-80",
-   "stars": 2,
+   "stars": 3,
    "history_win": 84.4,
    "signals": 0,
    "closed": 0,
@@ -358,7 +326,7 @@
   "SELL-80 #8": {
    "name": "SELL-80 #8 \u00b7 India VIX below 18 AND NIFTY above 50-DMA",
    "family": "SELL-80",
-   "stars": 2,
+   "stars": 3,
    "history_win": 80.6,
    "signals": 0,
    "closed": 0,
@@ -390,7 +358,7 @@
   "SELL-80 #10": {
    "name": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
    "family": "SELL-80",
-   "stars": 2,
+   "stars": 3,
    "history_win": 84.3,
    "signals": 0,
    "closed": 0,
@@ -406,7 +374,7 @@
   "SELL-80 #11": {
    "name": "SELL-80 #11 \u00b7 Stock below its 50-DMA but above its 200-DMA",
    "family": "SELL-80",
-   "stars": 2,
+   "stars": 3,
    "history_win": 81.8,
    "signals": 0,
    "closed": 0,
@@ -438,7 +406,7 @@
   "BUY-80 #2": {
    "name": "BUY-80 #2 \u00b7 India VIX closes above 25",
    "family": "BUY-80",
-   "stars": 2,
+   "stars": 3,
    "history_win": 83.5,
    "signals": 0,
    "closed": 0,
@@ -454,7 +422,7 @@
   "BUY-80 #3": {
    "name": "BUY-80 #3 \u00b7 India VIX closes above 25",
    "family": "BUY-80",
-   "stars": 2,
+   "stars": 3,
    "history_win": 84.0,
    "signals": 0,
    "closed": 0,
@@ -486,8 +454,24 @@
   "BUY-80 #5": {
    "name": "BUY-80 #5 \u00b7 India VIX closes above 25",
    "family": "BUY-80",
-   "stars": 2,
+   "stars": 3,
    "history_win": 84.0,
+   "signals": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_pct": null,
+   "total_pnl_rs": 0,
+   "avg_win_rs": null,
+   "avg_loss_rs": null,
+   "avg_entry_vs_signal": null,
+   "verdict": "no forward trades yet"
+  },
+  "BUY-80 #6": {
+   "name": "BUY-80 #6 \u00b7 India VIX closes above 25",
+   "family": "BUY-80",
+   "stars": 3,
+   "history_win": 88.2,
    "signals": 0,
    "closed": 0,
    "open": 0,

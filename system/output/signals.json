@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-30 02:36 IST",
- "version": "SYS-4.4",
+ "generated_at": "2026-11-30 02:50 IST",
+ "version": "SYS-4.5",
  "nifty": 25607.2,
  "banknifty": 63040.9,
  "vix": 16.55,
@@ -190,7 +190,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 27,
+    "rank": 26,
     "trades": 165,
     "win": 45.5,
     "rr": 2.0,
@@ -228,7 +228,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 26,
+    "rank": 25,
     "trades": 233,
     "win": 83.8,
     "rr": 0.33,
@@ -266,7 +266,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 28,
+    "rank": 27,
     "trades": 266,
     "win": 80.0,
     "rr": 0.34,
@@ -341,7 +341,7 @@
    },
    "rating": {
     "stars": 2,
-    "rank": 24,
+    "rank": 23,
     "trades": 867,
     "win": 84.1,
     "rr": 2.49,
@@ -417,7 +417,7 @@
    },
    "rating": {
     "stars": 3,
-    "rank": 16,
+    "rank": 20,
     "trades": 8,
     "win": 87.5,
     "rr": 3.56,
@@ -526,7 +526,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 29,
+    "rank": 28,
     "trades": 408,
     "win": 92.2,
     "rr": 0.09,
@@ -566,7 +566,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 25,
+    "rank": 24,
     "trades": 2337,
     "win": 94.8,
     "rr": 0.11,
@@ -603,7 +603,7 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 31,
+    "rank": 30,
     "trades": 431,
     "win": 76.6,
     "rr": 0.29,
@@ -640,88 +640,12 @@
    },
    "rating": {
     "stars": 1,
-    "rank": 30,
+    "rank": 29,
     "trades": 127,
     "win": 42.6,
     "rr": 1.54,
     "pf": 1.14,
     "basis": "weaker of 2016-20 / 2021-26, real NSE prices, Rs 200 cost"
-   }
-  },
-  {
-   "id": "L1",
-   "name": "Fear Call 3.4Y: VIX above 20 -> 3.4-year NIFTY call (Later)",
-   "family": "LATER",
-   "status": "WAITING",
-   "prob": "87.8% profitable in the weaker period (before 2016 / 2016 on); average win +108% vs average loss -13% = 8.2 : 1 (242 entry days, model price",
-   "today": "VIX 16.6 (needs above 20)",
-   "win": 87.8,
-   "evidence": "INSUFFICIENT",
-   "truth": [
-    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
-    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
-    "deep in-the-money long-dated options may have no seller at a fair price"
-   ],
-   "never": [
-    "real fills",
-    "bid/ask",
-    "liquidity on the day VIX passes 25"
-   ],
-   "has_order": false,
-   "plan": {
-    "do": "NIFTY CALL, strike ~80% of spot, expiry ~1,250 days (longest listed Jun/Dec expiry)",
-    "target": "none; hold to expiry",
-    "stop": "none",
-    "hold": "~1,250 days, until expiry",
-    "max_profit": "unlimited (average win +108%)",
-    "max_loss": "full premium; average loss -13%, worst -34%"
-   },
-   "rating": {
-    "stars": 3,
-    "rank": 10,
-    "trades": 242,
-    "win": 87.8,
-    "rr": 8.19,
-    "pf": 90.94,
-    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
-   }
-  },
-  {
-   "id": "L2",
-   "name": "Fear Call 1.4Y: VIX above 25 -> ~500-day NIFTY call (Later)",
-   "family": "LATER",
-   "status": "WAITING",
-   "prob": "88.2% profitable in the weaker period; average win +100% vs average loss -25% = 4 : 1 (110 entry days, ~13 episodes, model prices)",
-   "today": "VIX 16.6 (needs above 25)",
-   "win": 88.2,
-   "evidence": "INSUFFICIENT",
-   "truth": [
-    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
-    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
-    "deep in-the-money long-dated options may have no seller at a fair price"
-   ],
-   "never": [
-    "real fills",
-    "bid/ask",
-    "liquidity on the day VIX passes 25"
-   ],
-   "has_order": false,
-   "plan": {
-    "do": "NIFTY CALL, strike ~80% of spot, expiry ~500 days",
-    "target": "none; hold to expiry",
-    "stop": "none",
-    "hold": "~500 days, until expiry",
-    "max_profit": "unlimited (average win +100%)",
-    "max_loss": "full premium; average loss -25%, worst -51%"
-   },
-   "rating": {
-    "stars": 3,
-    "rank": 13,
-    "trades": 110,
-    "win": 88.2,
-    "rr": 4.01,
-    "pf": 32.74,
-    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
    }
   },
   {
@@ -996,8 +920,8 @@
     "crash": ""
    },
    "rating": {
-    "stars": 2,
-    "rank": 20,
+    "stars": 3,
+    "rank": 18,
     "trades": 83,
     "win": 84.4,
     "rr": 4.92,
@@ -1031,8 +955,8 @@
     "crash": ""
    },
    "rating": {
-    "stars": 2,
-    "rank": 23,
+    "stars": 3,
+    "rank": 22,
     "trades": 140,
     "win": 80.6,
     "rr": 4.68,
@@ -1117,8 +1041,8 @@
     "crash": ""
    },
    "rating": {
-    "stars": 2,
-    "rank": 17,
+    "stars": 3,
+    "rank": 10,
     "trades": 391,
     "win": 84.3,
     "rr": 3.99,
@@ -1160,8 +1084,8 @@
     "crash": ""
    },
    "rating": {
-    "stars": 2,
-    "rank": 18,
+    "stars": 3,
+    "rank": 13,
     "trades": 339,
     "win": 81.8,
     "rr": 3.16,
@@ -1196,11 +1120,12 @@
     "hold": "about 215 days",
     "rr": "avg win +76% : avg loss -15% (5 : 1)",
     "max_loss": "the full premium paid",
-    "worst_final": "-40%"
+    "worst_final": "-40%",
+    "audit": ""
    },
    "rating": {
     "stars": 3,
-    "rank": 14,
+    "rank": 15,
     "trades": 110,
     "win": 85.9,
     "rr": 5.04,
@@ -1235,11 +1160,12 @@
     "hold": "about 190 days",
     "rr": "avg win +71% : avg loss -14% (5 : 1)",
     "max_loss": "the full premium paid",
-    "worst_final": "-41%"
+    "worst_final": "-41%",
+    "audit": ""
    },
    "rating": {
-    "stars": 2,
-    "rank": 19,
+    "stars": 3,
+    "rank": 16,
     "trades": 110,
     "win": 83.5,
     "rr": 5.09,
@@ -1274,11 +1200,12 @@
     "hold": "about 365 days",
     "rr": "avg win +99% : avg loss -30% (3.4 : 1)",
     "max_loss": "the full premium paid",
-    "worst_final": "-100%"
+    "worst_final": "-100%",
+    "audit": ""
    },
    "rating": {
-    "stars": 2,
-    "rank": 22,
+    "stars": 3,
+    "rank": 21,
     "trades": 110,
     "win": 84.0,
     "rr": 3.36,
@@ -1313,11 +1240,12 @@
     "hold": "about 255 days",
     "rr": "avg win +119% : avg loss -32% (3.7 : 1)",
     "max_loss": "the full premium paid",
-    "worst_final": "-89%"
+    "worst_final": "-89%",
+    "audit": ""
    },
    "rating": {
     "stars": 3,
-    "rank": 15,
+    "rank": 17,
     "trades": 111,
     "win": 85.9,
     "rr": 3.73,
@@ -1352,15 +1280,57 @@
     "hold": "about 90 days",
     "rr": "avg win +86% : avg loss -19% (4.5 : 1)",
     "max_loss": "the full premium paid",
-    "worst_final": "-47%"
+    "worst_final": "-47%",
+    "audit": ""
    },
    "rating": {
-    "stars": 2,
-    "rank": 21,
+    "stars": 3,
+    "rank": 19,
     "trades": 114,
     "win": 84.0,
     "rr": 4.48,
     "pf": 25.58,
+    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+   }
+  },
+  {
+   "id": "BUY-80 #6",
+   "name": "BUY-80 #6 \u00b7 India VIX closes above 25",
+   "family": "BUY-80",
+   "status": "WAITING",
+   "prob": "88%+ won \u00b7 win:loss 4 : 1 \u00b7 110 trades",
+   "today": "India VIX 16.6 (needs above 25)",
+   "win": 88.0,
+   "evidence": "INSUFFICIENT",
+   "truth": [
+    "AUDIT PASSED: Added 30-Nov-2026 after the H-45 audit (5/5): recount matches; at 10% above model price 82% / 3.6 : 1; any-day entry only 60%; 10 episodes; NSE contract listed. At 20% above model the win falls to 72%, at 25% to 67% - buy only near the fair price.",
+    "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
+    "about 13 separate fear episodes 2009-2022; many entry days belong to the same episode",
+    "deep in-the-money long-dated options may have no seller at a fair price"
+   ],
+   "never": [
+    "real fills",
+    "bid/ask",
+    "liquidity on the day VIX passes 25"
+   ],
+   "has_order": false,
+   "plan": {
+    "do": "NIFTY CALL, strike \u2248 80% of spot, expiry \u2248 500 days, hold to expiry (no stop)",
+    "target": "none - hold to expiry",
+    "stop": "none",
+    "hold": "about 500 days",
+    "rr": "avg win +99% : avg loss -25% (4 : 1)",
+    "max_loss": "the full premium paid",
+    "worst_final": "-51%",
+    "audit": "Added 30-Nov-2026 after the H-45 audit (5/5): recount matches; at 10% above model price 82% / 3.6 : 1; any-day entry only 60%; 10 episodes; NSE contract listed. At 20% above model the win falls to 72%, at 25% to 67% - buy only near the fair price."
+   },
+   "rating": {
+    "stars": 3,
+    "rank": 14,
+    "trades": 110,
+    "win": 88.2,
+    "rr": 4.01,
+    "pf": 32.74,
     "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
    }
   }
