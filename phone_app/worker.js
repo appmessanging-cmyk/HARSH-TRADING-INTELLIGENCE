@@ -353,6 +353,7 @@ iframe.dashf{bottom:0!important;height:100%!important}
 .sm3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sm3 .stripN{font-size:17px}.sm3 .mut{font-size:12px;line-height:1.25}
 .hbtn{flex:none;width:44px;height:44px;border-radius:50%;background:var(--surface);color:var(--muted);display:grid;place-items:center}.lnk{display:flex!important;flex-direction:row;justify-content:space-between;align-items:center;text-decoration:none;color:var(--text)}.lnk svg{color:var(--amber)}
 h3.sec{font:600 17px "Space Grotesk",sans-serif;margin:8px 0 0}.pos{color:var(--gain)}.neg{color:var(--loss)}nav.bn button{min-width:56px}
+.herotap{background:none;border:0;color:inherit;text-align:left;padding:0;cursor:pointer;width:100%}.tapme{display:block;font-size:13px;color:var(--gain);font-weight:600;margin-top:4px}
 header.hd small{font-size:12px}.hrow h1{flex:1;min-width:0}.mode{white-space:nowrap;flex:none}
 .sheet .note{display:block}.sheet .note b{color:var(--amber)}
 .sheet .card{background:var(--bg)}
@@ -432,7 +433,7 @@ async function openReport(d){const sh=openSheet();sh.innerHTML='<div class="shd"
   '<button class="btn ghost" id="cx2">Close</button>';$("#cx").onclick=closeSheet;$("#cx2").onclick=closeSheet}
 function sigTab(){const g=S.signals||{},A=g.all_strategies||[],O=g.signals||[];window._L=O;
  const fires=A.filter(a=>a.status==="FIRES").length;
- let h='<section class="hero"><div class="mut" style="font-size:15px">Today</div><div class="heroRow"><div class="heroN num cu" data-v="'+fires+'">'+fires+'</div><div class="heroT">'+(fires===1?"strategy":"strategies")+'<br>firing now</div></div>'+
+ let h='<section class="hero"><div class="mut" style="font-size:15px">Today</div><button class="heroRow herotap" id="heroFire" aria-label="Show the strategies firing now"><div class="heroN num cu" data-v="'+fires+'">'+fires+'</div><div class="heroT">'+(fires===1?"strategy":"strategies")+'<br>firing now<span class="tapme">'+(fires?"tap to see ›":"none right now")+'</span></div></button>'+
   '<div class="heroTiles"><div class="strip"><div class="num cu stripN" data-v="'+A.length+'">'+A.length+'</div><div class="mut">being watched</div></div><div class="strip"><div class="num cu stripN" style="color:var(--amber)" data-v="0">0</div><div class="mut">approved for real money</div></div></div></section>';
  h+='<div class="note">'+ICW+'<div>No strategy is approved for real money yet. Every % is from history. Tap <b>Full truth</b> on a card before trading.</div></div>';
  h+='<div class="chips" id="chips"><span class="chipbg" id="chipbg" aria-hidden="true"></span>'+FAM.map(f=>{const n=f[0]==="all"?A.length:f[0]==="now"?fires:f[0].startsWith("s")?A.filter(a=>(a.rating||{}).stars===+f[0].slice(1)).length:A.filter(a=>a.family===f[0]).length;return '<button class="chip'+(flt===f[0]?" on":"")+'" data-f="'+f[0]+'">'+f[1]+' <span>'+n+'</span></button>'}).join("")+'</div>';
@@ -440,7 +441,7 @@ function sigTab(){const g=S.signals||{},A=g.all_strategies||[],O=g.signals||[];w
  return h+'<div id="lst" class="lst">'+cards()+'</div>'}
 function moveChip(anim){const on=document.querySelector(".chip.on"),bg=$("#chipbg");if(!on||!bg)return;bg.style.transition=anim?"":"none";bg.style.width=on.offsetWidth+"px";bg.style.transform="translateX("+on.offsetLeft+"px)";if(anim)on.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}
 function bindList(){document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{buzz();ord(+b.dataset.o)});rings()}
-function bindSig(){document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{flt=b.dataset.f;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));moveChip(true);$("#lst").innerHTML=cards();bindList()});
+function bindSig(){const hf=$("#heroFire");if(hf)hf.onclick=()=>{buzz();flt="now";document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f==="now"));moveChip(true);$("#lst").innerHTML=cards();bindList();$("#chips").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})};document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{flt=b.dataset.f;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));moveChip(true);$("#lst").innerHTML=cards();bindList()});
  requestAnimationFrame(()=>moveChip(false));bindList();if(firstSig){countUps();firstSig=false}}
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function buzz(){try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}}

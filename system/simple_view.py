@@ -58,6 +58,7 @@ CSS = """
 .td .bar{height:6px;background:var(--bg2);border-radius:6px;overflow:hidden}.td .bar i{display:block;height:100%;background:var(--a)}
 .td .foot{color:var(--mut);font-size:.8rem}
 .td .stars{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.td .st{color:#F5B544;font-size:1.05rem;letter-spacing:1px}.td .st0{color:var(--line)}.td .stx{font-size:.8rem;color:var(--mut)}
+.td a.act{text-decoration:none;color:inherit;cursor:pointer}.td a.act:hover,.td a.act:focus-visible{outline:2px solid var(--g);outline-offset:2px}.td .go{display:block;font-size:.78rem;color:var(--g);font-weight:600;margin-top:2px}.td .firelist a{text-decoration:none;display:inline-block;background:var(--g-bg);color:var(--g);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.85rem}.td .firelist a:hover{filter:brightness(1.1)}.td article.card:target{outline:3px solid var(--g);outline-offset:3px;scroll-margin-top:16px}.td #firing{scroll-margin-top:16px}
 .td .empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:18px;color:var(--mut)}
 </style>"""
 def _details(r, sell):
@@ -148,21 +149,27 @@ def truth_box(key):
             f'<summary style="cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;list-style:none"><b style="color:{fg}">{lab}</b><span>{" · ".join(quick)}</span><span style="margin-left:auto;color:var(--mut);font-size:.78rem">tap: full truth ▾</span></summary>'
             '<div style="display:grid;gap:6px;margin-top:8px">' + "".join(f"<div>• {x}</div>" for x in li) + (f'<div style="color:var(--mut)"><b>Never tested:</b> {nt}</div>' if nt else "") + "</div></details>")
 
+import re as _re
+def _cid(i): return "c-" + _re.sub(r"[^A-Za-z0-9]+", "-", str(i)).strip("-")
+
 def _summary(rep, rb):
     s8 = ((rep.get("s80b80") or {}).get("value") or {}); fx = ((rep.get("forex") or {}).get("value") or {})
     rules = rb.get("rules", []); allc = [(r["id"], r["name"], r["active"]) for r in rules if r.get("scope") in ("INDEX", "STOCK") and not r["id"].startswith("S")]
     allc += [(x["id"], x["id"] + " · " + x.get("when", ""), x.get("status") == "FIRES") for x in s8.get("sell80", []) + s8.get("buy80", [])]
     allc += [("FX", f["pair"] + " " + f["rule"], True) for f in fx.get("firing", [])]
     ps = [h for h in ((rep.get("pattern_scanner") or {}).get("value") or {}).get("firing", []) if h.get("rr_plan") and not str(h.get("timing", "")).startswith("STALE")]
-    fire = [n for _, n, a in allc if a] + sorted({f"{h['stock']} 1:2 call" for h in ps})
-    tot = len(allc) + 0
+    fire = [(i, n) for i, n, a in allc if a] + sorted({("S-" + h["stock"], f"{h['stock']} 1:2 call") for h in ps})
+    fire = [(("FX-" + n.split()[0]) if i == "FX" else i, n) for i, n in fire]
+    sw = [x for x in ((rep.get("swing") or {}).get("value") or {}).get("swing", []) if x.get("status") == "FIRES"]
+    fire += [(x["id"], x["id"] + " · " + x["sym"]) for x in sw]
+    tot = len(allc) + len(((rep.get("swing") or {}).get("value") or {}).get("swing", []))
     nt = sum(1 for x in s8.get("sell80", []) if x.get("status") == "NOT TRADABLE")
     o = ['<div class="actions">',
-         f'<div class="act"><span class="n" style="color:var(--g)">{len(fire)}</span><span class="l">strategies firing today</span></div>',
+         f'<a class="act tap" href="#firing" title="Show the strategies firing today"><span class="n" style="color:var(--g)">{len(fire)}</span><span class="l">strategies firing today <b class="go">tap to see ›</b></span></a>',
          f'<div class="act"><span class="n" style="color:var(--a)">{tot - len(fire) - nt}</span><span class="l">waiting for their trigger</span></div>',
          f'<div class="act"><span class="n" style="color:var(--fs)">{len(s8.get("sell80", []))}</span><span class="l">SELL-80 rules watched</span></div>',
          f'<div class="act"><span class="n" style="color:var(--fb)">{len(s8.get("buy80", []))}</span><span class="l">BUY-80 rules watched</span></div></div>']
-    o.append('<div class="firelist">' + ("".join(f"<span>✔ {e(n)}</span>" for n in fire) if fire else '<span style="background:var(--bg2);color:var(--mut)">Nothing fires today. Each card below shows what it is waiting for.</span>') + "</div>")
+    o.append('<div class="firelist" id="firing">' + ("".join(f'<a href="#{_cid(i)}">✔ {e(n)} ›</a>' for i, n in fire) if fire else '<span style="background:var(--bg2);color:var(--mut)">Nothing fires today. Each card below shows what it is waiting for.</span>') + "</div>")
     return "".join(o)
 
 def _s80b80(rep):
@@ -177,7 +184,7 @@ def _s80b80(rep):
         if c: cl = f'<div class="why" style="border:0;padding:0">{"Example (next entry): " if x.get("contract_is_example") else ("Sell now: " if x.get("status") == "FIRES" else "If it fires: ")}<b>{e(c["contract"])}</b> at {p2(c["sell_at"])} · you receive {rs(c["receive_rs"])}/lot · break-even {c["breakeven"]:,.0f}</div>'
         if x.get("contracts"): cl = "".join(f'<div class="why" style="border:0;padding:0">Sell <b>{e(k.get("contract", k.get("error", "")))}</b> at {p2(k.get("sell_at"))} · receive {rs(k.get("receive_rs"))}/lot</div>' for k in x["contracts"])
         wmin = min(x["win_a"], x["win_b"])
-        o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{wmin:.0f}%+</b><span>trades won<br>win : loss {e(x["rr"])}</span></div><span class="pill {pc[0]}">{pc[1]}</span></div>
+        o.append(f'''<article class="card" id="{_cid(x["id"])}"><div class="top"><div class="prob"><b>{wmin:.0f}%+</b><span>trades won<br>win : loss {e(x["rr"])}</span></div><span class="pill {pc[0]}">{pc[1]}</span></div>
 <div class="title">{e(x["id"])} <small>· {e(x["und"])}</small></div>{star_html(x["id"])}
 <div class="grid"><div><div class="k">When</div><div class="v">{e(x["when"])}</div></div><div><div class="k">Do</div><div class="v">{e(x["side"])} {x["otm"]}% {"below" if "PUT" in x["side"] else "above"} price</div></div>
 <div><div class="k">Entry</div><div class="v">{x["sessions"]} sessions before {"weekly" if x["und"] != "STOCKS" else "monthly"} expiry, at the close</div></div><div><div class="k">Exit</div><div class="v">Hold to expiry</div></div>
@@ -188,7 +195,7 @@ def _s80b80(rep):
     o.append(f'''<div class="fam" style="--fc:var(--fb);--fbg:var(--fb-bg)"><div class="famhead"><span class="famchip">BUY-80</span><p>Option-buying rules (long-dated calls bought when fear is high) that won at least 80% with the average win at least 3× the average loss, before and after 2016. Prices are modelled from India VIX; ~13 separate fear episodes 2009-2022.</p></div><div class="cards">''')
     for x in sorted(s8["buy80"], key=lambda x: _rank(x["id"])):
         pc = pill(x.get("status")); c = x.get("contract") if isinstance(x.get("contract"), dict) and not x["contract"].get("error") else None
-        o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{min(x["win_a"], x["win_b"]):.0f}%+</b><span>trades won<br>win : loss {e(x["rr"])}</span></div><span class="pill {pc[0]}">{pc[1]}</span></div>
+        o.append(f'''<article class="card" id="{_cid(x["id"])}"><div class="top"><div class="prob"><b>{min(x["win_a"], x["win_b"]):.0f}%+</b><span>trades won<br>win : loss {e(x["rr"])}</span></div><span class="pill {pc[0]}">{pc[1]}</span></div>
 <div class="title">{e(x["id"])} <small>· {e(x["und"])}</small></div>{star_html(x["id"])}
 <div class="grid"><div><div class="k">When</div><div class="v">{e(x["when"])}</div></div><div><div class="k">Buy</div><div class="v">CALL, strike {int(x["strike"] * 100)}% of spot</div></div>
 <div><div class="k">Expiry</div><div class="v">≈ {x["days"]} days</div></div><div><div class="k">Exit</div><div class="v">Hold to expiry, no stop</div></div>
@@ -236,7 +243,7 @@ def render(rep):
                 f'<tr><td>{t.date}</td><td>{("BankNifty %+.2f%%" % t.banknifty_move_pct) if getattr(t, "trigger", "").startswith("BankNifty") else ("Nifty %+.2f%%" % t.nifty_move_pct)}</td><td>{e(t.outcome)}</td><td class="{"pos" if t.result_pct > 0 else "neg"}">{t.result_pct:+.0f}%</td></tr>' for t in T_.itertuples()) + "</table></div></details>"
         yrs = " ".join(f'<span class="tag">{y}: <b class="{"pos" if v_ > 0 else "neg"}">{v_:+.0f}%</b></span>' for y, v_ in (r.get("by_year") or {}).items())
         cline = (f'<b>{e(c["contract"].replace(" CE", " CALL").replace(" PE", " PUT"))}</b>' if c else "contract shown when the live chain is available")
-        o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{r.get("prob_pct", 0):.0f}%</b><span>{"trades profitable" if sell else "hit +40% before -20%"}<br>avg {r.get("avg_pct", 0):+.1f}% / trade</span></div><span class="pill {pill[0]}">{pill[1]}</span></div>
+        o.append(f'''<article class="card" id="{_cid(rid)}"><div class="top"><div class="prob"><b>{r.get("prob_pct", 0):.0f}%</b><span>{"trades profitable" if sell else "hit +40% before -20%"}<br>avg {r.get("avg_pct", 0):+.1f}% / trade</span></div><span class="pill {pill[0]}">{pill[1]}</span></div>
 <div class="title">{e(r["name"])}</div>{star_html(r["id"])}
 <div class="why" style="border:0;padding:0">{"SELL" if sell else "BUY"}: {cline}</div>
 <div class="grid"><div><div class="k">{"Sell at" if sell else "Buy at"}</div><div class="v">{p2(c["entry"]) if c else "—"}</div></div><div><div class="k">Target ({"buy back" if sell else "sell"})</div><div class="v pos">{p2(c["target_price"]) if c else "—"} <small>({"-20%" if sell else "+40%"})</small></div></div>
@@ -256,7 +263,7 @@ def render(rep):
         o.append(f'''<article class="card"><div class="top"><div class="prob"><b class="neg" style="color:var(--r)">{s.get("long_loss_pct", 96.6):.1f}%</b><span>of trades LOST<br>(the worst strategy)</span></div><span class="pill na">DO NOT DO</span></div>
 <div class="title">Lost Strategy: BUY a NIFTY PUT 4% below spot, 7 sessions before weekly expiry, hold to expiry</div>
 <div class="why">Lost in {s.get("long_loss_pct", 96.6):.1f}% of {int(s.get("n", 408))} weeks. Why: NIFTY rarely falls 4% in 7 sessions, so the put expires worthless.</div></article>''')
-        o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{s.get("short_win_pct", 94.9):.1f}%</b><span>trades profitable<br>after ₹200 cost</span></div><span class="pill {"buy" if r10["active"] else "wait"}">{"SELL PUT - ENTRY WINDOW" if r10["active"] else "WAITING"}</span></div>
+        o.append(f'''<article class="card" id="{_cid("I10")}"><div class="top"><div class="prob"><b>{s.get("short_win_pct", 94.9):.1f}%</b><span>trades profitable<br>after ₹200 cost</span></div><span class="pill {"buy" if r10["active"] else "wait"}">{"SELL PUT - ENTRY WINDOW" if r10["active"] else "WAITING"}</span></div>
 <div class="title">Lost Strategy opposite: SELL that NIFTY PUT (hold to expiry)</div>{star_html("I10")}
 <div class="why" style="border:0;padding:0">SELL: <b>{e(c["contract"].replace(" PE", " PUT")) if c else "contract shown when the live chain is available"}</b></div>
 <div class="grid"><div><div class="k">Sell at</div><div class="v">{p2(c["entry"]) if c else "—"}</div></div><div><div class="k">You receive</div><div class="v pos">{rs(c["premium_rs_per_lot"]) + " / lot" if c else "—"}</div></div>
@@ -268,7 +275,7 @@ def render(rep):
     r11 = next((x for x in rb["rules"] if x["id"] == "I11"), None)
     if r11:
         s3 = r11.get("stats31") or {}
-        o.append(f'''<div class="cards"><article class="card"><div class="top"><div class="prob"><b>{s3.get("short_win_pct", 95.3):.1f}%</b><span>trades profitable<br>(stocks, after costs)</span></div><span class="pill {"buy" if r11["active"] else "wait"}">{"ENTRY WINDOW" if r11["active"] else "WAITING"}</span></div>
+        o.append(f'''<div class="cards"><article class="card" id="{_cid("I11")}"><div class="top"><div class="prob"><b>{s3.get("short_win_pct", 95.3):.1f}%</b><span>trades profitable<br>(stocks, after costs)</span></div><span class="pill {"buy" if r11["active"] else "wait"}">{"ENTRY WINDOW" if r11["active"] else "WAITING"}</span></div>
 <div class="title">Lost Strategy opposite - STOCKS: SELL a stock PUT 10% below price</div>{star_html("I11")}
 <div class="grid"><div><div class="k">Lost Strategy (buy) lost</div><div class="v neg">{s3.get("long_loss_pct", 97.5)}%</div></div><div><div class="k">Opposite (sell) won</div><div class="v pos">{s3.get("short_win_pct", 95.3)}%</div></div>
 <div><div class="k">When</div><div class="v">10 sessions before monthly expiry</div></div><div><div class="k">Hold</div><div class="v">to expiry</div></div>
@@ -307,7 +314,7 @@ def render(rep):
         cards_ = []
         for sc, h in sorted(best.values(), key=lambda x: -x[0]):
             p = h["rr_plan"]; win = min(p["win_dev"], p["win_rec"]); live_ = str(h.get("timing", "")).startswith("LIVE"); stale = str(h.get("timing", "")).startswith("STALE")
-            cards_.append(f'''<article class="card"><div class="top"><div class="prob"><b>{win:.0f}%</b><span>chance: +{p["target_pct"]}% before -{p["stop_pct"]}%<br>risk-reward {p["rr"]}</span></div>{'<span class="pill wait">OLD - DO NOT BUY</span>' if stale else '<span class="pill buy">BUY CALL</span>'}</div>
+            cards_.append(f'''<article class="card" id="{_cid("S-" + h["stock"])}"><div class="top"><div class="prob"><b>{win:.0f}%</b><span>chance: +{p["target_pct"]}% before -{p["stop_pct"]}%<br>risk-reward {p["rr"]}</span></div>{'<span class="pill wait">OLD - DO NOT BUY</span>' if stale else '<span class="pill buy">BUY CALL</span>'}</div>
 <div class="title">{e(h["stock"])} {h["strike"]:,.0f} CE <small>· expiry {pd.Timestamp(h["expiry"]).strftime("%d %b %Y")}</small></div>
 <div class="grid"><div><div class="k">Buy at</div><div class="v">{p2(p["buy"])}</div></div><div><div class="k">Sell at (target)</div><div class="v pos">{p2(p["sell_at"])} <small>(+{p["target_pct"]}%)</small></div></div>
 <div><div class="k">Stop-loss</div><div class="v neg">{p2(p["stop_at"])} <small>(-{p["stop_pct"]}%)</small></div></div><div><div class="k">Hold till</div><div class="v">{pd.Timestamp(p["hold_till"]).strftime("%d %b %Y")}</div></div>
@@ -327,7 +334,7 @@ def render(rep):
         pnum = {"I1": "100%", "I2": "90%", "I3": "92%", "I4": "88%", "I5": "77%", "I6": "47%", "I12": "96%", "I13": "94%"}.get(r["id"], "")
         bar = ""
         if r["id"] == "I1" and cw.get("vix"): bar = f'<div><div class="k">VIX {cw["vix"]} of 30 needed</div><div class="bar"><i style="width:{min(100, cw["vix"] / 30 * 100):.0f}%"></i></div></div>'
-        o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{pnum}</b><span>history<br>{e(r["n"])}</span></div><span class="pill {status[0]}">{status[1]}</span></div>
+        o.append(f'''<article class="card" id="{_cid(r["id"])}"><div class="top"><div class="prob"><b>{pnum}</b><span>history<br>{e(r["n"])}</span></div><span class="pill {status[0]}">{status[1]}</span></div>
 <div class="title">{e(r["name"])}</div>{star_html(r["id"])}{bar}
 <div class="grid"><div><div class="k">Buy</div><div class="v">{e(r["buy"])}</div></div><div><div class="k">When</div><div class="v">{e(r["trigger"])}</div></div>
 <div><div class="k">Stop-loss</div><div class="v">{e(r["stop"].split(" - ")[0])}</div></div><div><div class="k">Hold</div><div class="v">{e(r["hold"])}</div></div>
@@ -342,7 +349,7 @@ def render(rep):
         o.append('<div class="fam" style="--fc:var(--fx);--fbg:var(--fx-bg)"><div class="famhead"><span class="famchip">STOCK SWING</span><p>2-star stock rules from the 20-year research that passed a 5-check audit (recount, double costs + next-day entry, beats any-day entry, 20+ trades over 8+ years, tradable). History only.</p></div><div class="cards">')
         for x in sw:
             pcls = "buy" if x["status"] == "FIRES" else "wait"
-            o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{min(x["win_a"], x["win_b"]):.0f}%</b><span>trades won<br>R:R {e(x["rr"])}</span></div><span class="pill {pcls}">{"BUY NOW" if x["status"] == "FIRES" else "WAITING"}</span></div>
+            o.append(f'''<article class="card" id="{_cid(x["id"])}"><div class="top"><div class="prob"><b>{min(x["win_a"], x["win_b"]):.0f}%</b><span>trades won<br>R:R {e(x["rr"])}</span></div><span class="pill {pcls}">{"BUY NOW" if x["status"] == "FIRES" else "WAITING"}</span></div>
 <div class="title">{e(x["id"])} <small>· {e(x["sym"])}</small></div>{star_html(x["id"])}
 <div class="grid"><div><div class="k">When</div><div class="v">{e(x["pattern"])}</div></div><div><div class="k">Do</div><div class="v">Buy shares at the close, sell after {x["hold"]} sessions (no stop)</div></div>
 <div><div class="k">Profit ÷ loss</div><div class="v pos">{e(x["pf"])}</div></div><div><div class="k">Worst trade</div><div class="v neg">{e(x["worst"])}</div></div></div>
@@ -356,7 +363,7 @@ def render(rep):
     o.append('<div><h2>Forex (11 pairs)</h2><p class="sub">Tested on 22 years of daily data (2004-2026). Risk-reward 1:1 and 1:2. 99% was not found with RR 1:1 or better.</p></div><div class="cards">')
     if fx.get("firing"):
         for f in fx["firing"]:
-            o.append(f'''<article class="card"><div class="top"><div class="prob"><b>{f["prob"]:.0f}%</b><span>target before stop<br>RR {f["rr"]}</span></div><span class="pill {'buy' if f['side'] == 'BUY' else 'wait'}">{f["side"]}</span></div>
+            o.append(f'''<article class="card" id="{_cid("FX-" + f["pair"])}"><div class="top"><div class="prob"><b>{f["prob"]:.0f}%</b><span>target before stop<br>RR {f["rr"]}</span></div><span class="pill {'buy' if f['side'] == 'BUY' else 'wait'}">{f["side"]}</span></div>
 <div class="title">{e(f["pair"])} <small>· rule {e(f["rule"])}</small></div>
 <div class="grid"><div><div class="k">Entry</div><div class="v">{f["entry"]}</div></div><div><div class="k">Target</div><div class="v pos">{f["target"]}</div></div>
 <div><div class="k">Stop-loss</div><div class="v neg">{f["stop"]}</div></div><div><div class="k">Hold till</div><div class="v">{pd.Timestamp(f["hold_till"]).strftime("%d %b %Y")}</div></div>
