@@ -1,0 +1,23 @@
+{
+ "spot_cells": 770,
+ "spot_frequent": 610,
+ "spot_frequent_2star": 0,
+ "spot_best_frequent": {
+  "rule": "any of 40 stocks: 5-day return 5% worse than NIFTY, hold 20",
+  "trades_per_year": 178,
+  "win": 55.1,
+  "rr": 1.25,
+  "pf": 1.59,
+  "any_day_pf": "1.46-1.56"
+ },
+ "option_frequent_cells_rr15": 15056,
+ "option_frequent_2star": 0,
+ "option_best_frequent": {
+  "rule": "stock calls after India VIX>25, +60% / -20%, 20 sessions",
+  "per_year": 75,
+  "win": "32.6 / 34.4",
+  "pf": 1.45
+ },
+ "relaxed_15_per_year_option_2star": 0,
+ "conclusion": "No strategy that fires 30+ days a year reaches 2 stars (R:R>=1.5 and profit/loss>=2) in both periods, in spot (2006-2026) or real NSE option buying (2016-2026)."
+}
