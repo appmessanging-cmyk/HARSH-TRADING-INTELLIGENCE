@@ -1,11 +1,11 @@
 {
  "rule": "5: win>=90, R:R>=20, profit/loss>=5 | 4: win>=80, R:R>=20, P/L>=5 | 3: win>=85, R:R>=3, P/L>=3 | 2: (win>=80, R:R>=3, P/L>=3) or (R:R>=1.5, P/L>=2) | 1: rest. Win = weaker test period. Inside a star: higher profit/loss first.",
- "created": "2026-11-28 10:18:51.854703+00:00",
+ "created": "2026-11-29 21:05:30.691732+00:00",
  "counts": {
   "5": 3,
   "4": 1,
-  "3": 9,
-  "2": 9,
+  "3": 12,
+  "2": 8,
   "1": 7
  },
  "strategies": {
@@ -90,18 +90,45 @@
    "pf": 190.74,
    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
   },
-  "SELL-80 #4": {
+  "L1": {
    "stars": 3,
    "rank": 10,
+   "trades": 242,
+   "win": 87.8,
+   "rr": 8.19,
+   "pf": 90.94,
+   "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+  },
+  "I3": {
+   "stars": 3,
+   "rank": 11,
+   "trades": 235,
+   "win": 87.3,
+   "rr": 5.74,
+   "pf": 65.25,
+   "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+  },
+  "SELL-80 #4": {
+   "stars": 3,
+   "rank": 12,
    "trades": 130,
    "win": 91.7,
    "rr": 4.0,
    "pf": 44.04,
    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
   },
+  "L2": {
+   "stars": 3,
+   "rank": 13,
+   "trades": 110,
+   "win": 88.2,
+   "rr": 4.01,
+   "pf": 32.74,
+   "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
+  },
   "BUY-80 #1": {
    "stars": 3,
-   "rank": 11,
+   "rank": 14,
    "trades": 110,
    "win": 85.9,
    "rr": 5.04,
@@ -110,7 +137,7 @@
   },
   "BUY-80 #4": {
    "stars": 3,
-   "rank": 12,
+   "rank": 15,
    "trades": 111,
    "win": 85.9,
    "rr": 3.73,
@@ -119,7 +146,7 @@
   },
   "I4": {
    "stars": 3,
-   "rank": 13,
+   "rank": 16,
    "trades": 8,
    "win": 87.5,
    "rr": 3.56,
@@ -128,7 +155,7 @@
   },
   "SELL-80 #10": {
    "stars": 2,
-   "rank": 14,
+   "rank": 17,
    "trades": 391,
    "win": 84.3,
    "rr": 3.99,
@@ -137,7 +164,7 @@
   },
   "SELL-80 #11": {
    "stars": 2,
-   "rank": 15,
+   "rank": 18,
    "trades": 339,
    "win": 81.8,
    "rr": 3.16,
@@ -146,7 +173,7 @@
   },
   "BUY-80 #2": {
    "stars": 2,
-   "rank": 16,
+   "rank": 19,
    "trades": 110,
    "win": 83.5,
    "rr": 5.09,
@@ -155,7 +182,7 @@
   },
   "SELL-80 #7": {
    "stars": 2,
-   "rank": 17,
+   "rank": 20,
    "trades": 83,
    "win": 84.4,
    "rr": 4.92,
@@ -164,7 +191,7 @@
   },
   "BUY-80 #5": {
    "stars": 2,
-   "rank": 18,
+   "rank": 21,
    "trades": 114,
    "win": 84.0,
    "rr": 4.48,
@@ -173,7 +200,7 @@
   },
   "BUY-80 #3": {
    "stars": 2,
-   "rank": 19,
+   "rank": 22,
    "trades": 110,
    "win": 84.0,
    "rr": 3.36,
@@ -182,25 +209,16 @@
   },
   "SELL-80 #8": {
    "stars": 2,
-   "rank": 20,
+   "rank": 23,
    "trades": 140,
    "win": 80.6,
    "rr": 4.68,
    "pf": 19.4,
    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
   },
-  "I3": {
-   "stars": 2,
-   "rank": 21,
-   "trades": 235,
-   "win": 83.3,
-   "rr": 3.08,
-   "pf": 15.42,
-   "basis": "weaker of before-2016 / 2016-on all three; model prices (long-dated options not in NSE data)"
-  },
   "I2": {
    "stars": 2,
-   "rank": 22,
+   "rank": 24,
    "trades": 867,
    "win": 84.1,
    "rr": 2.49,
@@ -209,7 +227,7 @@
   },
   "I11": {
    "stars": 1,
-   "rank": 23,
+   "rank": 25,
    "trades": 2337,
    "win": 94.8,
    "rr": 0.11,
@@ -218,7 +236,7 @@
   },
   "I8": {
    "stars": 1,
-   "rank": 24,
+   "rank": 26,
    "trades": 233,
    "win": 83.8,
    "rr": 0.33,
@@ -227,7 +245,7 @@
   },
   "I7": {
    "stars": 1,
-   "rank": 25,
+   "rank": 27,
    "trades": 165,
    "win": 45.5,
    "rr": 2.0,
@@ -236,7 +254,7 @@
   },
   "I9": {
    "stars": 1,
-   "rank": 26,
+   "rank": 28,
    "trades": 266,
    "win": 80.0,
    "rr": 0.34,
@@ -245,7 +263,7 @@
   },
   "I10": {
    "stars": 1,
-   "rank": 27,
+   "rank": 29,
    "trades": 408,
    "win": 92.2,
    "rr": 0.09,
@@ -254,7 +272,7 @@
   },
   "I6": {
    "stars": 1,
-   "rank": 28,
+   "rank": 30,
    "trades": 127,
    "win": 42.6,
    "rr": 1.54,
@@ -263,7 +281,7 @@
   },
   "I5": {
    "stars": 1,
-   "rank": 29,
+   "rank": 31,
    "trades": 431,
    "win": 76.6,
    "rr": 0.29,

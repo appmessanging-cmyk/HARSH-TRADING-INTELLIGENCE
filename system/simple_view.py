@@ -318,8 +318,10 @@ def render(rep):
         o.append('<div class="cards">' + "".join(cards_) + "</div>")
     # ---- big setups (index)
     for grp, ttl, sub, fam in [("rare", "RARE EVENTS", "Once-in-a-while setups with 88-100% history and large reward : risk. Long-dated calls; prices modelled from India VIX. Wait for the trigger, then hold to expiry.", ("--fl", "--fl-bg")),
-                               ("other", "OTHER NIFTY SETUPS", "Tested setups that are not rare events and do not meet the SELL-80 / BUY-80 bar.", ("--fx", "--fx-bg"))]:
-      sel = [x for x in rb["rules"] if x["scope"] == "INDEX" and x["id"] not in ("I7", "I8", "I9", "I10") and bool(x.get("rare")) == (grp == "rare")]
+                               ("other", "OTHER NIFTY SETUPS", "Tested setups that are not rare events and do not meet the SELL-80 / BUY-80 bar.", ("--fx", "--fx-bg")),
+                               ("later", "LATER STRATEGIES", "Added later from the 20-year Pattern Atlas research: 3-star NIFTY long-dated calls bought when India VIX is high. Model prices; history only.", ("--fb", "--fb-bg"))]:
+      if grp == "later": sel = [x for x in rb["rules"] if x.get("later")]
+      else: sel = [x for x in rb["rules"] if x["scope"] == "INDEX" and not x.get("later") and x["id"] not in ("I7", "I8", "I9", "I10") and bool(x.get("rare")) == (grp == "rare")]
       o.append(f'<div class="fam" style="--fc:var({fam[0]});--fbg:var({fam[1]})"><div class="famhead"><span class="famchip">{ttl}</span><p>{sub}</p></div><div class="cards">')
       for r in sorted(sel, key=lambda x: _rank(x["id"])):
         c = r.get("contract") if isinstance(r.get("contract"), dict) and not r["contract"].get("error") else None
@@ -333,7 +335,7 @@ def render(rep):
 <div><div class="k">Stop-loss</div><div class="v">{e(r["stop"].split(" - ")[0])}</div></div><div><div class="k">Hold</div><div class="v">{e(r["hold"])}</div></div>
 <div><div class="k">Max profit</div><div class="v pos">{e(r["max_profit"].split(" (")[0])}</div></div><div><div class="k">Max loss</div><div class="v neg">{e(r["max_loss"].split(";")[0])}</div></div></div>
 {f'<div class="why">Contract if it fires: <b>{e(c.get("contract"))}</b> · ask {p2(c.get("ask"))} · {rs(c.get("cost_per_lot"))}/lot</div>' if c else ''}
-{f'<div class="tags"><span class="tag">How often: <b>{e(r["freq"])}</b></span><span class="tag">{e(r["probability"][:150])}</span></div>' if r.get("rare") else ''}{truth_box("BUY-80") if r["id"] in ("I2", "I3", "I4", "I12", "I13") else truth_box(r["id"]) if r["id"] in ("I1", "I5", "I6") else ""}
+{f'<div class="tags"><span class="tag">How often: <b>{e(r["freq"])}</b></span><span class="tag">{e(r["probability"][:150])}</span></div>' if r.get("rare") else ''}{truth_box("BUY-80") if r["id"] in ("I2", "I3", "I4", "I12", "I13", "L1", "L2") else truth_box(r["id"]) if r["id"] in ("I1", "I5", "I6") else ""}
 <div class="why">Today: {e(r["today"])}</div></article>''')
       o.append("</div></div>")
     # ---- forex

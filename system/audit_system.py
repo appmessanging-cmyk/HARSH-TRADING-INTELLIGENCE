@@ -136,7 +136,7 @@ except Exception as e_: chk("Governance", "Ledger completeness/anchor", False, s
 
 try:
     ST = json.load(open(R + "research/results/results_h42_stars.json"))
-    chk("Stars", "Star rating covers all 29 strategies", len(ST["strategies"]) == 29, ST["counts"])
+    chk("Stars", "Star rating covers every strategy (incl. Later)", set(ST["strategies"]) >= {a["id"] for a in sg["all_strategies"]}, ST["counts"])
     chk("Stars", "Every phone strategy carries its rating", all(a.get("rating") for a in sg["all_strategies"]), "")
     chk("Stars", "Dashboard shows stars and sorts best first", html.count('class="stars"') >= 20, html.count('class="stars"'))
 except Exception as e_: chk("Stars", "Star rating", False, str(e_)[:150])

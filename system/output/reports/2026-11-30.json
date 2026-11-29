@@ -1,0 +1,57 @@
+{
+ "date": "2026-11-30",
+ "final": false,
+ "generated": "2026-11-30 02:36",
+ "version": "SYS-4.4",
+ "nifty": 25607.2,
+ "vix": 16.55,
+ "runs_today": 1,
+ "fired_today": [
+  "I10"
+ ],
+ "entries": [],
+ "exits": [],
+ "open": [],
+ "expiry": [],
+ "totals": {
+  "open": 0,
+  "closed": 0,
+  "wins": 0,
+  "win_pct": null,
+  "realised_pnl_rs": 0,
+  "open_pnl_rs": 0
+ },
+ "scorecard": {
+  "I10": {
+   "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "family": "LOST",
+   "stars": 1,
+   "history_win": 92.2,
+   "signals": 1,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_pct": null,
+   "total_pnl_rs": 0,
+   "avg_win_rs": null,
+   "avg_loss_rs": null,
+   "avg_entry_vs_signal": null,
+   "verdict": "no forward trades yet"
+  }
+ },
+ "ledger": {
+  "chains": {
+   "audit_reports.jsonl": true,
+   "decisions.jsonl": true,
+   "forecasts.jsonl": true,
+   "outcomes.jsonl": true,
+   "strategy_runs.jsonl": true,
+   "strategy_signals.jsonl": true
+  },
+  "complete": true
+ },
+ "issues": [
+  "none"
+ ],
+ "note": "Paper trading, 1 lot per signal at the live bid/ask. History win % comes from the backtests; forward win % needs about 30 closed trades per strategy before it means much."
+}

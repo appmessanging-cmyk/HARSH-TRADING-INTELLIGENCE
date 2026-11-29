@@ -375,7 +375,7 @@ const APP = `<header class="hd"><div class="hrow"><h1>Harsh Trading Intelligence
 <div id="splash" hidden><div class="sp-in"><div class="sp-logo"><i></i><i></i><i></i><i></i></div><b>Harsh Trading Intelligence</b><span>Calm, research-backed signals. Welcome.</span></div></div><div id="ptr" aria-hidden="true"><i></i></div><main id="m"><div class="skel"></div><div class="skel s2"></div><div class="skel s2"></div></main><div id="dim" class="dim" hidden></div><div id="sheet" class="sheet" hidden></div>
 <script>
 let flt="all";
-const FAM=[["all","All"],["now","Signal now"],["s5","★★★★★"],["s4","★★★★"],["s3","★★★"],["s2","★★"],["s1","★"],["+0.80","+0.80"],["SELL-80","SELL-80"],["BUY-80","BUY-80"],["RARE","Rare events"],["LOST","Lost"],["OTHER","Other"]];
+const FAM=[["all","All"],["now","Signal now"],["s5","★★★★★"],["s4","★★★★"],["s3","★★★"],["s2","★★"],["s1","★"],["+0.80","+0.80"],["SELL-80","SELL-80"],["BUY-80","BUY-80"],["RARE","Rare events"],["LATER","Later"],["LOST","Lost"],["OTHER","Other"]];
 const FCOL={"+0.80":"#e07b00","SELL-80":"#5a46d8","BUY-80":"#0a9b6b","RARE":"#d8433a","LOST":"#14213d","OTHER":"#2b7bd8"};
 const EVC={CONDITIONAL:"amb",REJECTED:"red",INSUFFICIENT:"gry","NOT TRADABLE":"gry","NOT AUDITED":"gry",APPROVED:"grn"};
 function stLabel(x){return x==="FIRES"?"SIGNAL NOW":x}

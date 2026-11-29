@@ -1,4 +1,4 @@
-# Data-Quality Report — 2026-11-28 16:12 IST
+# Data-Quality Report — 2026-11-30 02:36 IST
 
 Overall: **WARN** (expected last trading day 2026-11-27)
 
@@ -9,7 +9,7 @@ Overall: **WARN** (expected last trading day 2026-11-27)
 | BANKNIFTY daily candles | PASS | last 2026-11-27; expected 2026-11-27; 0 trading day(s) behind (NSE holidays count as lag) |  |
 | BANKNIFTY candle integrity | PASS | OHLC violations 0, duplicates 0, gaps > 6 days in last year 0 |  |
 | NIFTY option bhavcopy panel (IV history) | PASS | last 2026-11-27 |  |
-| NIFTY live option chain | WARN | 4 expiries, 1196 quotes; IV solved 84%; two-sided bid/ask 97%; market CLOSED - post-close snapshot | re-run during market hours (9:15-15:30 IST) |
+| NIFTY live option chain | WARN | 4 expiries, 1196 quotes; IV solved 83%; two-sided bid/ask 97%; market CLOSED - post-close snapshot | re-run during market hours (9:15-15:30 IST) |
 | BANKNIFTY option bhavcopy panel (IV history) | PASS | last 2026-11-27 |  |
 | BANKNIFTY live option chain | WARN | 2 expiries, 898 quotes; IV solved 74%; two-sided bid/ask 87%; market CLOSED - post-close snapshot | re-run during market hours (9:15-15:30 IST) |
 | Index futures (bhavcopy) | PASS | last 2026-11-27; live futures quote not pulled - forward implied from option chain | optional: Upstox market-quote for live futures |

@@ -55,7 +55,8 @@ M["I11"] = two(x[x.entry < "2023"].short_pnl_pct_spot, x[x.entry >= "2023"].shor
 t = pd.read_parquet(res("h17_long_option_trades.parquet")); t["date"] = pd.to_datetime(t.date)
 g = t[(t.und == "NIFTY") & (t.type == "CALL") & (t.mny == 0.8) & (t.days == 1250)]
 M["I2"] = two(g[g.date < "2016"].ret, g[g.date >= "2016"].ret, g.ret, BB.replace("win; R:R and profit/loss all years", "all three"))
-g3 = g[g.nifty_up200 == False]; M["I3"] = two(g3[g3.date < "2016"].ret, g3[g3.date >= "2016"].ret, g3.ret, BB.replace("win; R:R and profit/loss all years", "all three"))
+M["I3"] = lb("NIFTY", 1000, "80%", "below 200DMA", BB)        # the I3 card buys a ~1,000-day call (was rated on 1,250 days before 29-Nov-2026: corrected)
+M["L1"] = lb("NIFTY", 1250, "80%", "VIX>20", BB); M["L2"] = lb("NIFTY", 500, "80%", "VIX>25", BB)
 d = pd.read_csv(res("h20_crash_trade_detail.csv")); d = d[(d.strike_pct == 80) & (d.days == 215)]
 M["I1"] = dict(st(d.final_ret), basis="8 crash episodes 2009-2022, model prices")
 h = pd.read_csv(res("h19_crash_table.csv")).query("und == 'NIFTY' and days == 90 and mny == 0.8 and ratio == 1.0 and cond == 'DD <= -15% AND VIX >= 25'").iloc[0]

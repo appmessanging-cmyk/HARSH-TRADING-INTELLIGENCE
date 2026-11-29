@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28 16:12",
+ "updated": "2026-11-30 02:36",
  "open": [],
  "closed": [],
  "scorecard": {
@@ -86,8 +86,8 @@
   "I3": {
    "name": "Nifty below 200-DMA: long-term deep ITM call",
    "family": "RARE",
-   "stars": 2,
-   "history_win": 83.3,
+   "stars": 3,
+   "history_win": 87.3,
    "signals": 0,
    "closed": 0,
    "open": 0,
@@ -152,7 +152,7 @@
    "family": "LOST",
    "stars": 1,
    "history_win": 92.2,
-   "signals": 0,
+   "signals": 1,
    "closed": 0,
    "open": 0,
    "wins": 0,
@@ -200,6 +200,38 @@
    "family": "OTHER",
    "stars": 1,
    "history_win": 42.6,
+   "signals": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_pct": null,
+   "total_pnl_rs": 0,
+   "avg_win_rs": null,
+   "avg_loss_rs": null,
+   "avg_entry_vs_signal": null,
+   "verdict": "no forward trades yet"
+  },
+  "L1": {
+   "name": "Fear Call 3.4Y: VIX above 20 -> 3.4-year NIFTY call (Later)",
+   "family": "LATER",
+   "stars": 3,
+   "history_win": 87.8,
+   "signals": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_pct": null,
+   "total_pnl_rs": 0,
+   "avg_win_rs": null,
+   "avg_loss_rs": null,
+   "avg_entry_vs_signal": null,
+   "verdict": "no forward trades yet"
+  },
+  "L2": {
+   "name": "Fear Call 1.4Y: VIX above 25 -> ~500-day NIFTY call (Later)",
+   "family": "LATER",
+   "stars": 3,
+   "history_win": 88.2,
    "signals": 0,
    "closed": 0,
    "open": 0,
@@ -478,7 +510,8 @@
  },
  "skips": [],
  "reports": [
-  "2026-11-28"
+  "2026-11-28",
+  "2026-11-30"
  ],
  "note": "Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed."
 }
