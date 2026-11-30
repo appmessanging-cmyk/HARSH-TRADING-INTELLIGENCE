@@ -74,6 +74,23 @@ def void_duplicates(now):
         else: seen.add(k)
     return n
 
+def correct_skips():
+    """Skip lines written in error (30-Nov-2026 bug: the strategy WAS entered that day, or it is a next-session stock buy) get an appended
+    correction line; build_state and the report then ignore the original."""
+    trades = ledger.read("paper_trades"); done = {(t["id"], t["entry_date"]) for t in trades}
+    sk = ledger.read("paper_skips"); fixed = {x.get("corrects") for x in sk if x.get("corrects")}; n = 0
+    for x in sk:
+        if x.get("corrects") or x["hash"] in fixed: continue
+        wrong = (x["id"], x["date"]) in done and "after 3:30" in x.get("reason", "")
+        wrong = wrong or (x["id"].startswith("S-") and "after 3:30" in x.get("reason", ""))
+        if wrong:
+            ledger.append("paper_skips", dict(id=x["id"], date=x["date"], corrects=x["hash"], reason="CORRECTION: the skip above was logged in error (the strategy was entered that day, or it is a next-session stock buy)")); n += 1
+    return n
+
+def _live_skips():
+    sk = ledger.read("paper_skips"); bad = {x.get("corrects") for x in sk if x.get("corrects")}
+    return [x for x in sk if not x.get("corrects") and x["hash"] not in bad]
+
 def state():
     trades = ledger.read("paper_trades"); exits = {e["trade_hash"]: e for e in ledger.read("paper_exits")}
     return trades, exits
@@ -97,7 +114,9 @@ def open_new(sig, now):
     for o in ords:
         manual = (o["id"], str(now.date())) in req and market
         if not allowed(o) and not manual:
-            if now.weekday() < 5 and hm > (15, 30) and (o["id"], str(now.date())) not in seen0 and (o["id"], o["instrument_key"], str(now.date())) not in daykey:
+            stock_next = o["family"] == "STOCK 1:2" and not str(o.get("today", "")).startswith("LIVE")
+            if (now.weekday() < 5 and hm > (15, 30) and not stock_next and (o["id"], str(now.date())) not in seen0
+                    and (o["id"], _und(o["symbol"]), str(now.date())) not in daykey and (o["id"], _und(o["symbol"])) not in openkey):
                 ledger.append("paper_skips", dict(id=o["id"], date=str(now.date()), reason="signal confirmed only after 3:30 PM - no paper entry (it could not be traded after the close)", today=o.get("today")))
                 seen0.add((o["id"], str(now.date())))
             continue
@@ -192,7 +211,7 @@ def build_state(sig, marks, now):
     st = dict(updated=str(now)[:16], open=op, closed=sorted(cl_all, key=lambda c: c["exit"]["exit_time"], reverse=True)[:200], scorecard=sc,
               totals=dict(open=len(op), closed=len(cl), wins=sum(1 for p in allp if p > 0), win_pct=round(sum(1 for p in allp if p > 0) / len(allp) * 100, 1) if allp else None,
                           realised_pnl_rs=int(sum(allp)), open_pnl_rs=int(sum(o.get("open_pnl_rs", 0) for o in op))),
-              skips=ledger.read("paper_skips")[-50:], reports=reps[-120:], pending=pending_entries(sig, now), note="Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed.")
+              skips=_live_skips()[-50:], reports=reps[-120:], pending=pending_entries(sig, now), note="Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed.")
     json.dump(st, open(OUT + "paper_state.json", "w"), indent=1, default=str); return st
 
 def daily_report(sig, st, now, final):
@@ -223,7 +242,7 @@ def daily_report(sig, st, now, final):
 def main():
     if os.environ.get("SL_TEST_MODE"): return
     now = IST(); sig = json.load(open(OUT + "signals.json"))
-    v = void_duplicates(now); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
+    v = void_duplicates(now); correct_skips(); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
     final = (now.hour, now.minute) >= (15, 40) or now.weekday() >= 5
     rep = daily_report(sig, st, now, final); st = build_state(sig, marks, now)
     ledger.anchor(OUT + "LEDGER_ANCHOR.json")

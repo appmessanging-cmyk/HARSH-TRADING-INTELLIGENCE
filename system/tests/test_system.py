@@ -245,3 +245,14 @@ def test_paper_one_trade_per_strategy_even_if_strike_changes(tmp_path, monkeypat
     ledger.append("paper_trades", dict(id="I10", symbol="NIFTY 2026-12-08 24850 PE", instrument_key="K2", side="SELL", entry=14.15, qty=65, entry_time="2026-11-30 12:22:00+05:30", entry_date="2026-11-30"))
     assert paper.void_duplicates(pd.Timestamp("2026-11-30 13:20", tz="Asia/Kolkata")) == 1
     e = ledger.read("paper_exits")[0]; assert e["void"] and e["pnl_rs"] == 0 and "24850" in e["symbol"]
+
+def test_paper_no_false_skip_after_close(tmp_path, monkeypatch):
+    import ledger, paper, pandas as pd
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/"); monkeypatch.setattr(paper, "quote", lambda k: dict(ltp=500.0, bid=499.0, ask=501.0))
+    sig = dict(signals=[dict(id="I7", name="I7", family="+0.80", status="FIRES", side="BUY", symbol="NIFTY 2026-12-29 25950 CE", instrument_key="K1", lot=65, price=500, target=700, stop=400, hold_till="2026-12-11"),
+                        dict(id="S-TCS", name="S", family="STOCK 1:2", status="FIRES", side="BUY", symbol="TCS 2026-12-29 2600 CE", instrument_key="K3", lot=175, price=96, target=192, stop=48, hold_till="2026-12-28", today="close -> buy next session")],
+               all_strategies=[dict(id="I7", family="+0.80", status="FIRES", name="I7"), dict(id="S-TCS", family="STOCK 1:2", status="FIRES", name="S")])
+    assert paper.open_new(sig, pd.Timestamp("2026-11-30 15:22", tz="Asia/Kolkata")) == 2
+    sig["signals"][0]["symbol"] = "NIFTY 2026-12-29 26150 CE"; sig["signals"][0]["instrument_key"] = "K2"      # strike moved by 3:47 PM
+    paper.open_new(sig, pd.Timestamp("2026-11-30 15:47", tz="Asia/Kolkata"))
+    assert ledger.read("paper_skips") == []                                                                    # no false "after 3:30" skips
