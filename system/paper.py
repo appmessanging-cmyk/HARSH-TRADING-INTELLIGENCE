@@ -135,6 +135,24 @@ def update(now):
             marks[t["hash"]] = dict(ltp=last, open_pnl_rs=round((last - t["entry"]) * sgn * t["qty"] - COST), worst_open_rs=round(worst), candles=len(C))
     return n, marks
 
+def pending_entries(sig, now):
+    """Firing signals that are NOT yet a paper trade, with the reason (shown in the app so nothing looks missing)."""
+    trades, exits = state(); hm = (now.hour, now.minute)
+    openkey = {(t["id"], t["instrument_key"]) for t in trades if t["hash"] not in exits}
+    today = {(t["id"], t["entry_date"]) for t in trades}
+    out = []
+    for o in sig.get("signals", []):
+        if o["status"] != "FIRES" or not o.get("instrument_key"): continue
+        if (o["id"], o["instrument_key"]) in openkey or (o["id"], str(now.date())) in today: continue
+        stock_next = o["family"] == "STOCK 1:2" and not str(o.get("today", "")).startswith("LIVE")
+        if now.weekday() >= 5: why = "market closed"
+        elif stock_next: why = "buys in the next market-hours run" if hm < (15, 30) else "buys in the next session's first run"
+        elif hm < (15, 15): why = "closing-price rule: paper entry in the 3:20 PM run if the signal is still true then"
+        elif hm <= (15, 30): why = "entering in this 3:15-3:30 PM window"
+        else: why = "signal confirmed after 3:30 PM - not traded (cannot trade after the close)"
+        out.append(dict(id=o["id"], name=o["name"], family=o["family"], side=o["side"], symbol=o["symbol"], price=o.get("price"), reason=why))
+    return out
+
 def build_state(sig, marks, now):
     trades, exits = state(); ex = exits
     op = [dict(t, **marks.get(t["hash"], {})) for t in trades if t["hash"] not in ex]
@@ -157,7 +175,7 @@ def build_state(sig, marks, now):
     st = dict(updated=str(now)[:16], open=op, closed=sorted(cl, key=lambda c: c["exit"]["exit_time"], reverse=True)[:200], scorecard=sc,
               totals=dict(open=len(op), closed=len(cl), wins=sum(1 for p in allp if p > 0), win_pct=round(sum(1 for p in allp if p > 0) / len(allp) * 100, 1) if allp else None,
                           realised_pnl_rs=int(sum(allp)), open_pnl_rs=int(sum(o.get("open_pnl_rs", 0) for o in op))),
-              skips=ledger.read("paper_skips")[-50:], reports=reps[-120:], note="Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed.")
+              skips=ledger.read("paper_skips")[-50:], reports=reps[-120:], pending=pending_entries(sig, now), note="Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed.")
     json.dump(st, open(OUT + "paper_state.json", "w"), indent=1, default=str); return st
 
 def daily_report(sig, st, now, final):

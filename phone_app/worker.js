@@ -379,7 +379,9 @@ let flt="all";
 const FAM=[["all","All"],["now","Signal now"],["s5","★★★★★"],["s4","★★★★"],["s3","★★★"],["s2","★★"],["s1","★"],["+0.80","+0.80"],["SELL-80","SELL-80"],["BUY-80","BUY-80"],["RARE","Rare events"],["SWING","Stock swing"],["LOST","Lost"],["OTHER","Other"]];
 const FCOL={"+0.80":"#e07b00","SELL-80":"#5a46d8","BUY-80":"#0a9b6b","RARE":"#d8433a","LOST":"#14213d","OTHER":"#2b7bd8"};
 const EVC={CONDITIONAL:"amb",REJECTED:"red",INSUFFICIENT:"gry","NOT TRADABLE":"gry","NOT AUDITED":"gry",APPROVED:"grn"};
-function stLabel(x){return x==="FIRES"?"SIGNAL NOW":x}
+function istHM(){const d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000);return d.getHours()*60+d.getMinutes()}
+function provisional(a){const m=istHM(),wd=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000).getDay();return a&&a.status==="FIRES"&&wd>0&&wd<6&&m>=555&&m<915&&a.family!=="STOCK 1:2"}
+function stLabel(x,a){return x==="FIRES"?(provisional(a)?"Signal (provisional)":"SIGNAL NOW"):x}
 function stCls(x){return x==="FIRES"?"FIRES":(x==="WAITING"?"WAITING":"OFF")}
 function planH(p){if(!p||!Object.keys(p).length)return "";const c=(k,v,cl)=>v?'<div class="pc"><div class="k">'+k+'</div><div class="pv '+(cl||"")+'">'+esc(v)+'</div></div>':"";
  return (p.do?'<div class="pdo">'+esc(p.do)+'</div>':'')+'<div class="pg">'+c("Target",p.target,"g")+c("Stop-loss",p.stop,"r")+c("Risk : reward",p.rr)+c("Max loss",p.max_loss,"r")+c("Hold",p.hold)+c("Worst final result",p.worst_final,"r")+'</div>'+
@@ -391,7 +393,7 @@ function cards(){const g=S.signals||{},A=g.all_strategies||[],O=g.signals||[];co
  const rk=a=>(a.rating||{}).rank||999;let L=A.filter(a=>flt==="all"||(flt==="now"?a.status==="FIRES":flt.startsWith("s")?((a.rating||{}).stars===+flt.slice(1)):a.family===flt));L=L.slice().sort((x,y)=>rk(x)-rk(y));
  if(!L.length)return '<div class="card mut">Nothing here right now.</div>';
  return L.map((a,k)=>{const ord=(byId[a.id]||[]);
-  return '<article class="sc'+(firstSig?' rise':'')+'" style="animation-delay:'+(k*40)+'ms"><div class="row"><span class="fam">'+esc(a.family)+'</span><span class="pill '+stCls(a.status)+'">'+esc(stLabel(a.status))+'</span></div>'+
+  return '<article class="sc'+(firstSig?' rise':'')+'" style="animation-delay:'+(k*40)+'ms"><div class="row"><span class="fam">'+esc(a.family)+'</span><span class="pill '+stCls(a.status)+'">'+esc(stLabel(a.status,a))+'</span></div>'+(provisional(a)?'<div class="note" style="padding:8px 12px">'+ICW+'<div>Closing-price rule: the signal must still be true at 3:15-3:30 PM. Paper trade (and any real order) only then.</div></div>':'')+
   '<div class="scTop"><div class="nm">'+esc(a.name)+'</div>'+(a.win!=null?'<div class="ring" data-p="'+Math.round(a.win)+'" style="--p:0"><div class="ring-in">'+Math.round(a.win)+'%</div></div>':'')+'</div>'+
   starH(a.rating)+planH(a.plan||{})+
   (a.today?'<div class="today"><b>Today:</b> '+esc(a.today)+'</div>':'')+
@@ -407,6 +409,7 @@ function paperTab(P){const T=P.totals||{};if(!P.updated)return '<div class="note
   '<div class="sm3"><div class="strip"><div class="num stripN">'+(T.open||0)+'</div><div class="mut">open trades</div></div><div class="strip"><div class="num stripN">'+(T.closed||0)+'</div><div class="mut">closed</div></div><div class="strip"><div class="num stripN">'+(T.win_pct==null?"—":T.win_pct+"%")+'</div><div class="mut">won</div></div></div>'+
   '<div class="mut">Open trades now: <b class="'+pc(T.open_pnl_rs)+'">'+inr(T.open_pnl_rs)+'</b> · updated '+esc(P.updated)+'</div></section>';
  h+='<div class="note">'+ICW+'<div>Paper only: 1 lot per signal at the live bid/ask, ₹200 cost. No real order is placed. A forward win % means something after about 30 closed trades per strategy.</div></div>';
+ if((P.pending||[]).length)h+='<h3 class="sec">Waiting to enter</h3><div class="card">'+P.pending.map(x=>'<div class="row" style="border-bottom:1px solid var(--line);padding:8px 0;align-items:flex-start"><div style="min-width:0"><b>'+esc(x.id)+'</b> · '+esc(x.side)+' '+esc(x.symbol)+'<div class="mut">'+esc(x.reason)+'</div></div><span class="pill WAITING">Pending</span></div>').join("")+'</div>';
  h+='<h3 class="sec">Open paper trades</h3>'+((P.open||[]).length?(P.open.map(o=>'<article class="sc"><div class="row"><span class="fam">'+esc(o.family)+'</span><span class="pill WAITING">'+(o.manual?"Open · manual":"Open")+'</span></div>'+(o.manual?'<div class="mut">Manual entry at your request (the rule enters at the close) - not counted in the forward win %</div>':'')+'<div class="nm">'+esc(o.id)+' · '+esc(o.side)+' '+esc(o.symbol)+'</div>'+
   '<div class="sm3"><div class="strip"><div class="num stripN">'+esc(o.entry)+'</div><div class="mut">entry ('+esc(o.entry_basis)+')</div></div><div class="strip"><div class="num stripN">'+esc(o.ltp??"—")+'</div><div class="mut">now</div></div><div class="strip"><div class="num stripN '+pc(o.open_pnl_rs)+'">'+inr(o.open_pnl_rs)+'</div><div class="mut">open P&amp;L</div></div></div>'+
   '<div class="pg"><div class="pc"><div class="k">Target</div><div class="pv g">'+esc(o.target??"expiry")+'</div></div><div class="pc"><div class="k">Stop-loss</div><div class="pv r">'+esc(o.stop??"none")+'</div></div><div class="pc"><div class="k">Worst so far</div><div class="pv r">'+inr(o.worst_open_rs)+'</div></div><div class="pc"><div class="k">Entered</div><div class="pv">'+esc(String(o.entry_time).slice(0,16))+'</div></div></div></article>').join("")):'<div class="card mut">No open paper trade.</div>');
