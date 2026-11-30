@@ -233,3 +233,15 @@ def test_paper_manual_morning_request(tmp_path, monkeypatch):
                all_strategies=[dict(id="S", family="LOST", status="FIRES", name="S")])
     assert paper.open_new(sig, pd.Timestamp("2026-12-01 09:20", tz="Asia/Kolkata")) == 1
     t = ledger.read("paper_trades")[0]; assert t["manual"] is True and t["entry"] == 26.5
+
+def test_paper_one_trade_per_strategy_even_if_strike_changes(tmp_path, monkeypatch):
+    import ledger, paper, json, pandas as pd, common
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/"); monkeypatch.setattr(paper, "quote", lambda k: dict(ltp=18.0, bid=18.0, ask=19.0))
+    monkeypatch.setattr(common, "SYS", str(tmp_path) + "/"); json.dump([dict(id="I10", date="2026-11-30")], open(str(tmp_path) + "/paper_requests.json", "w"))
+    mk = lambda k, sym: dict(signals=[dict(id="I10", name="I10", family="LOST", status="FIRES", side="SELL", symbol=sym, instrument_key=k, lot=65, price=18, target=None, stop=None, hold_till="expiry")],
+                             all_strategies=[dict(id="I10", family="LOST", status="FIRES", name="I10")])
+    assert paper.open_new(mk("K1", "NIFTY 2026-12-08 24800 PE"), pd.Timestamp("2026-11-30 09:22", tz="Asia/Kolkata")) == 1
+    assert paper.open_new(mk("K2", "NIFTY 2026-12-08 24850 PE"), pd.Timestamp("2026-11-30 12:22", tz="Asia/Kolkata")) == 0   # new strike, same strategy: no second trade
+    ledger.append("paper_trades", dict(id="I10", symbol="NIFTY 2026-12-08 24850 PE", instrument_key="K2", side="SELL", entry=14.15, qty=65, entry_time="2026-11-30 12:22:00+05:30", entry_date="2026-11-30"))
+    assert paper.void_duplicates(pd.Timestamp("2026-11-30 13:20", tz="Asia/Kolkata")) == 1
+    e = ledger.read("paper_exits")[0]; assert e["void"] and e["pnl_rs"] == 0 and "24850" in e["symbol"]

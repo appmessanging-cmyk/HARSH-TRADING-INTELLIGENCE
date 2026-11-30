@@ -58,14 +58,30 @@ def parse(sym):
     try: return p[0], pd.Timestamp(p[1]), float(p[2]), ("CE" if p[3] in ("CE", "CALL") else "PE")
     except Exception: return None
 
+def _und(sym): return str(sym).split()[0] if sym else ""
+
+def void_duplicates(now):
+    """Correction for the 30-Nov-2026 bug (a new strike for the same strategy opened a second trade): keep the first open trade per
+    strategy + underlying + entry day; close every later duplicate as VOID at its entry price (P&L 0, excluded from all totals).
+    The ledger is append-only, so the duplicate stays visible together with this correction."""
+    trades, exits = state(); seen = set(); n = 0
+    for t in sorted(trades, key=lambda x: x["entry_time"]):
+        if t["hash"] in exits: continue
+        k = (t["id"], _und(t["symbol"]), t["entry_date"])
+        if k in seen:
+            ledger.append("paper_exits", dict(trade_hash=t["hash"], id=t["id"], symbol=t["symbol"], side=t["side"], entry=t["entry"], exit=t["entry"], reason="VOID - duplicate entry (system bug: same strategy, new strike); excluded from all totals",
+                                              exit_time=str(now), pnl_rs=0, worst_open_rs=0, win=False, void=True)); n += 1
+        else: seen.add(k)
+    return n
+
 def state():
     trades = ledger.read("paper_trades"); exits = {e["trade_hash"]: e for e in ledger.read("paper_exits")}
     return trades, exits
 
 def open_new(sig, now):
     trades, exits = state(); n = 0
-    openkey = {(t["id"], t["instrument_key"]) for t in trades if t["hash"] not in exits}
-    daykey = {(t["id"], t["instrument_key"], t["entry_date"]) for t in trades}
+    openkey = {(t["id"], _und(t["symbol"])) for t in trades if t["hash"] not in exits}
+    daykey = {(t["id"], _und(t["symbol"]), t["entry_date"]) for t in trades}
     firing = [a for a in sig.get("all_strategies", []) if a["status"] == "FIRES"]
     ords = [o for o in sig.get("signals", []) if o["status"] == "FIRES" and o.get("instrument_key")]
     have = {o["id"] for o in ords}
@@ -85,8 +101,8 @@ def open_new(sig, now):
                 ledger.append("paper_skips", dict(id=o["id"], date=str(now.date()), reason="signal confirmed only after 3:30 PM - no paper entry (it could not be traded after the close)", today=o.get("today")))
                 seen0.add((o["id"], str(now.date())))
             continue
-        k = (o["id"], o["instrument_key"])
-        if k in openkey or (o["id"], o["instrument_key"], str(now.date())) in daykey: continue
+        k = (o["id"], _und(o["symbol"]))
+        if k in openkey or (o["id"], _und(o["symbol"]), str(now.date())) in daykey: continue
         q = quote(o["instrument_key"]); px, basis = (q.get("ask"), "ask") if o["side"] == "BUY" else (q.get("bid"), "bid")
         if not px: px, basis = q.get("ltp") or o.get("price"), ("last traded price (no live depth)" if q.get("ltp") else "signal price (no live quote)")
         if not px: continue
@@ -138,12 +154,12 @@ def update(now):
 def pending_entries(sig, now):
     """Firing signals that are NOT yet a paper trade, with the reason (shown in the app so nothing looks missing)."""
     trades, exits = state(); hm = (now.hour, now.minute)
-    openkey = {(t["id"], t["instrument_key"]) for t in trades if t["hash"] not in exits}
+    openkey = {(t["id"], _und(t["symbol"])) for t in trades if t["hash"] not in exits}
     today = {(t["id"], t["entry_date"]) for t in trades}
     out = []
     for o in sig.get("signals", []):
         if o["status"] != "FIRES" or not o.get("instrument_key"): continue
-        if (o["id"], o["instrument_key"]) in openkey or (o["id"], str(now.date())) in today: continue
+        if (o["id"], _und(o["symbol"])) in openkey or (o["id"], str(now.date())) in today: continue
         stock_next = o["family"] == "STOCK 1:2" and not str(o.get("today", "")).startswith("LIVE")
         if now.weekday() >= 5: why = "market closed"
         elif stock_next: why = "buys in the next market-hours run" if hm < (15, 30) else "buys in the next session's first run"
@@ -156,7 +172,8 @@ def pending_entries(sig, now):
 def build_state(sig, marks, now):
     trades, exits = state(); ex = exits
     op = [dict(t, **marks.get(t["hash"], {})) for t in trades if t["hash"] not in ex]
-    cl = [dict(t, exit=ex[t["hash"]]) for t in trades if t["hash"] in ex]
+    cl_all = [dict(t, exit=ex[t["hash"]]) for t in trades if t["hash"] in ex]
+    cl = [c for c in cl_all if not c["exit"].get("void")]
     rat = {a["id"]: a for a in sig.get("all_strategies", [])}
     sc = {}
     for a in sig.get("all_strategies", []):
@@ -172,7 +189,7 @@ def build_state(sig, marks, now):
                                     ("in line with history" if abs(len(w) / len(mine) * 100 - ((a.get("rating") or {}).get("win") or 0)) <= 10 else "differs from history by more than 10 points")))
     allp = [c["exit"]["pnl_rs"] for c in cl]
     reps = sorted(os.path.basename(f)[:-5] for f in glob.glob(REP + "*.json"))
-    st = dict(updated=str(now)[:16], open=op, closed=sorted(cl, key=lambda c: c["exit"]["exit_time"], reverse=True)[:200], scorecard=sc,
+    st = dict(updated=str(now)[:16], open=op, closed=sorted(cl_all, key=lambda c: c["exit"]["exit_time"], reverse=True)[:200], scorecard=sc,
               totals=dict(open=len(op), closed=len(cl), wins=sum(1 for p in allp if p > 0), win_pct=round(sum(1 for p in allp if p > 0) / len(allp) * 100, 1) if allp else None,
                           realised_pnl_rs=int(sum(allp)), open_pnl_rs=int(sum(o.get("open_pnl_rs", 0) for o in op))),
               skips=ledger.read("paper_skips")[-50:], reports=reps[-120:], pending=pending_entries(sig, now), note="Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed.")
@@ -206,7 +223,7 @@ def daily_report(sig, st, now, final):
 def main():
     if os.environ.get("SL_TEST_MODE"): return
     now = IST(); sig = json.load(open(OUT + "signals.json"))
-    a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
+    v = void_duplicates(now); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
     final = (now.hour, now.minute) >= (15, 40) or now.weekday() >= 5
     rep = daily_report(sig, st, now, final); st = build_state(sig, marks, now)
     ledger.anchor(OUT + "LEDGER_ANCHOR.json")

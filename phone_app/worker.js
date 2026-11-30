@@ -1,4 +1,4 @@
-// Harsh_Trading_Intelligence phone app (Cloudflare Worker, no server, no laptop).
+(c.exit.void?'<span class="pill OFF">Void</span></div>':</div>')// Harsh_Trading_Intelligence phone app (Cloudflare Worker, no server, no laptop).
 // Signals: uploaded by the hourly cloud run into KV key "signals".
 // Orders: placed on the user's own Upstox account with a daily Upstox login (OAuth). Default mode is PAPER (nothing is sent).
 // Secrets (set by the owner in the Cloudflare dashboard, never in code): APP_PIN (required); UPSTOX_API_KEY, UPSTOX_API_SECRET (Upstox order tracking);
