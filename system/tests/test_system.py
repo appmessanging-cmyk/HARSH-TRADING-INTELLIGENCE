@@ -258,3 +258,12 @@ def test_paper_no_false_skip_after_close(tmp_path, monkeypatch):
     paper.open_new(sig, pd.Timestamp("2026-11-30 15:47", tz="Asia/Kolkata"))
     assert [x["id"] for x in ledger.read("paper_skips")] == ["S-INFY"]          # entered ones: no false skip; a stock signal confirmed after the close: real skip
     assert paper.open_new(sig, pd.Timestamp("2026-12-01 09:20", tz="Asia/Kolkata")) == 0                     # no next-morning entry
+
+def test_paper_capital_and_margin(monkeypatch):
+    """BUY = premium paid; SELL = Upstox margin calculator; API down = labelled 9%-of-strike estimate."""
+    import paper, json
+    assert paper.margin("K", 65, "BUY", "NIFTY 2026-12-29 25950 CE", 503.6) == (32734, "premium paid (entry x qty)")
+    monkeypatch.setattr(paper, "curl", lambda *a, **k: json.dumps(dict(status="success", data=dict(margins=[dict(span_margin=80000, exposure_margin=33000, total_margin=113000)]))))
+    m, b = paper.margin("K", 65, "SELL", "NIFTY 2026-12-08 24800 PE", 18.6); assert m == 113000 and "Upstox" in b
+    monkeypatch.setattr(paper, "curl", lambda *a, **k: "")
+    m, b = paper.margin("K", 65, "SELL", "NIFTY 2026-12-08 24800 PE", 18.6); assert m == round((0.09 * 24800 + 18.6) * 65) and "estimate" in b

@@ -22,8 +22,9 @@ def upstox_token():
     p = ROOT + "secrets/upstox_token.txt"
     if not t and os.path.exists(p): t = open(p).read().strip()
     return t
-def curl(url, timeout=40):
+def curl(url, timeout=40, data=None):
     cmd = ["curl", "-s", "-m", str(timeout), "-A", UA, "-H", "Accept: application/json"]
+    if data is not None: cmd += ["-X", "POST", "-H", "Content-Type: application/json", "--data-binary", data]
     if "api.upstox.com" in url and upstox_token(): cmd += ["-H", "Authorization: Bearer " + upstox_token()]
     return subprocess.run(cmd + [url], capture_output=True, text=True).stdout
 

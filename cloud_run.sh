@@ -48,6 +48,6 @@ for f in $(ls -t system/output/reports/*.json 2>/dev/null | head -3); do d=$(bas
   curl -s -X PUT -H "Content-Type: application/json" --data-binary @"$f" "$CF/report_$d" > /dev/null || true; done
 curl -s -X PUT -H "Content-Type: application/json" --data-binary @system/output/LEDGER_ANCHOR.json "$CF/ledger_anchor" \
   | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('ledger anchor uploaded:',d.get('success'))" || true
-tar czf /tmp/hti_state.tgz data/*.csv data/stk data/fx data/fo ledger system/output/reports 2>/dev/null || true
+tar czf /tmp/hti_state.tgz data/*.csv data/stk data/fx data/fo ledger system/output/reports system/output/paper_capital.json 2>/dev/null || true
 curl -s -X PUT -H "Content-Type: application/octet-stream" --data-binary @/tmp/hti_state.tgz "$CF/state" \
   | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('state saved:',d.get('success'))" || true

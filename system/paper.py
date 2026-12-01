@@ -60,6 +60,20 @@ def parse(sym):
 
 def _und(sym): return str(sym).split()[0] if sym else ""
 
+def margin(key, qty, side, symbol=None, entry=None):
+    """Money blocked for one open trade. BUY = premium paid (entry x qty). SELL = Upstox margin calculator
+    (POST /v2/charges/margin: SPAN + exposure, the same number the broker blocks). If the API fails: SPAN-style estimate
+    = 9% of strike x qty (close to SPAN + exposure seen on NIFTY options, Dec-2026) + premium; labelled 'estimate'."""
+    if side == "BUY": return (round(float(entry or 0) * qty), "premium paid (entry x qty)")
+    try:
+        d = json.loads(curl("https://api.upstox.com/v2/charges/margin", data=json.dumps(dict(instruments=[dict(instrument_key=key, quantity=int(qty), transaction_type="SELL", product="D")]))) or "{}")
+        m = (d.get("data") or {}).get("margins") or []
+        if m and m[0].get("total_margin"): return (round(float(m[0]["total_margin"])), "Upstox margin calculator: SPAN %d + exposure %d" % (m[0].get("span_margin", 0), m[0].get("exposure_margin", 0)))
+    except Exception: pass
+    pz = parse(symbol)
+    if pz: return (round((0.09 * pz[2] + float(entry or 0)) * qty), "estimate (API down): 9% of strike x qty + premium")
+    return (None, "margin unavailable")
+
 def void_duplicates(now):
     """Correction for the 30-Nov-2026 bug (a new strike for the same strategy opened a second trade): keep the first open trade per
     strategy + underlying + entry day; close every later duplicate as VOID at its entry price (P&L 0, excluded from all totals).
@@ -201,6 +215,22 @@ def build_state(sig, marks, now):
     op = [dict(t, **marks.get(t["hash"], {})) for t in trades if t["hash"] not in ex]
     cl_all = [dict(t, exit=ex[t["hash"]]) for t in trades if t["hash"] in ex]
     cl = [c for c in cl_all if not c["exit"].get("void")]
+    cf = OUT + "paper_capital.json"   # capital at entry: measured the first time a trade is seen, then kept (return % uses it)
+    try: cap = json.load(open(cf))
+    except Exception: cap = {}
+    for o in op:
+        o["capital_rs"], o["capital_basis"] = margin(o["instrument_key"], o["qty"], o["side"], o.get("symbol"), o.get("entry"))
+        if o["capital_rs"] and o["hash"] not in cap: cap[o["hash"]] = dict(rs=o["capital_rs"], basis=o["capital_basis"], measured=str(now)[:16])
+        if o["hash"] in cap: o["capital_at_entry_rs"] = cap[o["hash"]]["rs"]
+    for c in cl_all:
+        if c["exit"].get("void"): continue
+        if c["hash"] not in cap:
+            r, b = margin(c["instrument_key"], c["qty"], c["side"], c.get("symbol"), c.get("entry"))
+            cap[c["hash"]] = dict(rs=r, basis=b + " (measured after the trade closed)", measured=str(now)[:16])
+        c["capital_rs"] = cap[c["hash"]]["rs"]; c["capital_basis"] = cap[c["hash"]]["basis"]
+        c["return_pct"] = round(c["exit"]["pnl_rs"] / c["capital_rs"] * 100, 2) if c["capital_rs"] else None
+    json.dump(cap, open(cf, "w"), indent=1)
+    prem = sum(o["capital_rs"] or 0 for o in op if o["side"] == "BUY"); mrg = sum(o["capital_rs"] or 0 for o in op if o["side"] == "SELL")
     rat = {a["id"]: a for a in sig.get("all_strategies", [])}
     sc = {}
     for a in sig.get("all_strategies", []):
@@ -210,7 +240,8 @@ def build_state(sig, marks, now):
         sc[a["id"]] = dict(name=a["name"], family=a["family"], stars=(a.get("rating") or {}).get("stars"), history_win=(a.get("rating") or {}).get("win"),
                            signals=sum(1 for s in ledger.read("strategy_signals") if s.get("id") == a["id"] and s.get("status") == "FIRES"),
                            closed=len(mine), open=len(o_), wins=len(w), win_pct=round(len(w) / len(mine) * 100, 1) if mine else None,
-                           total_pnl_rs=int(sum(pn)), avg_win_rs=round(np.mean(w)) if w else None, avg_loss_rs=round(np.mean(l)) if l else None,
+                           total_pnl_rs=int(sum(pn)), capital_used_rs=int(sum(c.get("capital_rs") or 0 for c in mine)),
+                           return_on_capital_pct=round(sum(pn) / sum(c.get("capital_rs") or 0 for c in mine) * 100, 2) if sum(c.get("capital_rs") or 0 for c in mine) else None, avg_win_rs=round(np.mean(w)) if w else None, avg_loss_rs=round(np.mean(l)) if l else None,
                            avg_entry_vs_signal=round(float(np.mean(sl)), 2) if sl else None,
                            verdict=("no forward trades yet" if not mine else "too few trades to judge (%d of 30)" % len(mine) if len(mine) < 30 else
                                     ("in line with history" if abs(len(w) / len(mine) * 100 - ((a.get("rating") or {}).get("win") or 0)) <= 10 else "differs from history by more than 10 points")))
@@ -218,7 +249,11 @@ def build_state(sig, marks, now):
     reps = sorted(os.path.basename(f)[:-5] for f in glob.glob(REP + "*.json"))
     st = dict(updated=str(now)[:16], open=op, closed=sorted(cl_all, key=lambda c: c["exit"]["exit_time"], reverse=True)[:200], scorecard=sc,
               totals=dict(open=len(op), closed=len(cl), wins=sum(1 for p in allp if p > 0), win_pct=round(sum(1 for p in allp if p > 0) / len(allp) * 100, 1) if allp else None,
-                          realised_pnl_rs=int(sum(allp)), open_pnl_rs=int(sum(o.get("open_pnl_rs", 0) for o in op))),
+                          realised_pnl_rs=int(sum(allp)), open_pnl_rs=int(sum(o.get("open_pnl_rs", 0) for o in op)),
+                          invested_premium_rs=int(prem), margin_blocked_rs=int(mrg), capital_in_use_rs=int(prem + mrg),
+                          premium_received_rs=int(sum(o["entry"] * o["qty"] for o in op if o["side"] == "SELL")),
+                          closed_capital_rs=int(sum(c.get("capital_rs") or 0 for c in cl)),
+                          return_on_capital_pct=round(sum(allp) / sum(c.get("capital_rs") or 0 for c in cl) * 100, 2) if sum(c.get("capital_rs") or 0 for c in cl) else None),
               skips=_live_skips()[-50:], reports=reps[-120:], pending=pending_entries(sig, now), note="Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed.")
     json.dump(st, open(OUT + "paper_state.json", "w"), indent=1, default=str); return st
 
