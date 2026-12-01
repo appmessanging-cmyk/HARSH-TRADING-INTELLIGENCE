@@ -1,0 +1,250 @@
+{
+ "hypothesis": "H-2026-12-01-49",
+ "created": "2026-12-01 11:58:59.966263+00:00",
+ "cells": 108,
+ "passed": 0,
+ "passing": [],
+ "best_by_pf": [
+  {
+   "index": "BANK",
+   "gap": "-1.5%",
+   "vix": "any VIX",
+   "trade": "fade",
+   "n_2006_15": 90,
+   "n_2016_26": 59,
+   "win_a": 53.3,
+   "win_b": 47.5,
+   "rr": 1.01,
+   "pf": 1.16,
+   "stars": 1,
+   "hard_stars": 1,
+   "base_win_a": 46.3,
+   "base_win_b": 42.9,
+   "avg_b": 0.194,
+   "passed": false
+  },
+  {
+   "index": "NIFTY",
+   "gap": "+1%",
+   "vix": "VIX >= 20",
+   "trade": "fade",
+   "n_2006_15": 40,
+   "n_2016_26": 61,
+   "win_a": 57.5,
+   "win_b": 45.9,
+   "rr": 0.82,
+   "pf": 1.11,
+   "stars": 1,
+   "hard_stars": 1,
+   "base_win_a": 45.7,
+   "base_win_b": 45.9,
+   "avg_b": 0.14,
+   "passed": false
+  },
+  {
+   "index": "NIFTY",
+   "gap": "-0.75%",
+   "vix": "VIX >= 20",
+   "trade": "fade",
+   "n_2006_15": 42,
+   "n_2016_26": 54,
+   "win_a": 59.5,
+   "win_b": 46.3,
+   "rr": 1.05,
+   "pf": 1.08,
+   "stars": 1,
+   "hard_stars": 1,
+   "base_win_a": 45.8,
+   "base_win_b": 40.9,
+   "avg_b": 0.052,
+   "passed": false
+  },
+  {
+   "index": "BANK",
+   "gap": "-1%",
+   "vix": "any VIX",
+   "trade": "fade",
+   "n_2006_15": 171,
+   "n_2016_26": 137,
+   "win_a": 53.2,
+   "win_b": 48.9,
+   "rr": 0.94,
+   "pf": 1.07,
+   "stars": 1,
+   "hard_stars": 1,
+   "base_win_a": 46.3,
+   "base_win_b": 42.9,
+   "avg_b": 0.109,
+   "passed": false
+  },
+  {
+   "index": "NIFTY",
+   "gap": "-1.5%",
+   "vix": "any VIX",
+   "trade": "fade",
+   "n_2006_15": 12,
+   "n_2016_26": 43,
+   "win_a": 66.7,
+   "win_b": 46.5,
+   "rr": 0.57,
+   "pf": 1.04,
+   "stars": 1,
+   "hard_stars": 1,
+   "base_win_a": 45.8,
+   "base_win_b": 40.9,
+   "avg_b": 0.026,
+   "passed": false
+  },
+  {
+   "index": "BANK",
+   "gap": "-1%",
+   "vix": "VIX >= 20",
+   "trade": "fade",
+   "n_2006_15": 54,
+   "n_2016_26": 55,
+   "win_a": 63.0,
+   "win_b": 47.3,
+   "rr": 1.02,
+   "pf": 1.04,
+   "stars": 1,
+   "hard_stars": 1,
+   "base_win_a": 46.3,
+   "base_win_b": 42.9,
+   "avg_b": 0.042,
+   "passed": false
+  },
+  {
+   "index": "BANK",
+   "gap": "-1.5%",
+   "vix": "VIX >= 20",
+   "trade": "fade",
+   "n_2006_15": 24,
+   "n_2016_26": 31,
+   "win_a": 62.5,
+   "win_b": 41.9,
+   "rr": 1.1,
+   "pf": 1.03,
+   "stars": 1,
+   "hard_stars": 1,
+   "base_win_a": 46.3,
+   "base_win_b": 42.9,
+   "avg_b": 0.034,
+   "passed": false
+  },
+  {
+   "index": "NIFTY",
+   "gap": "+1.5%",
+   "vix": "any VIX",
+   "trade": "fade",
+   "n_2006_15": 20,
+   "n_2016_26": 34,
+   "win_a": 55.0,
+   "win_b": 50.0,
+   "rr": 1.02,
+   "pf": 1.02,
+   "stars": 1,
+   "hard_stars": 1,
+   "base_win_a": 45.7,
+   "base_win_b": 45.9,
+   "avg_b": 0.009,
+   "passed": false
+  },
+  {
+   "index": "NIFTY",
+   "gap": "+1.5%",
+   "vix": "VIX >= 20",
+   "trade": "fade",
+   "n_2006_15": 15,
+   "n_2016_26": 27,
+   "win_a": 53.3,
+   "win_b": 55.6,
+   "rr": 0.81,
+   "pf": 1.02,
+   "stars": 1,
+   "hard_stars": 1,
+   "base_win_a": 45.7,
+   "base_win_b": 45.9,
+   "avg_b": 0.011,
+   "passed": false
+  },
+  {
+   "index": "NIFTY",
+   "gap": "-1%",
+   "vix": "any VIX",
+   "trade": "fade",
+   "n_2006_15": 38,
+   "n_2016_26": 80,
+   "win_a": 60.5,
+   "win_b": 51.2,
+   "rr": 0.9,
+   "pf": 1.01,
+   "stars": 1,
+   "hard_stars": 1,
+   "base_win_a": 45.8,
+   "base_win_b": 40.9,
+   "avg_b": 0.006,
+   "passed": false
+  }
+ ],
+ "cas_auction_jump": {
+  "NIFTY": {
+   "sessions": 79,
+   "mean_abs_jump_pct": 0.155,
+   "max_abs_jump_pct": 0.817,
+   "days_jump_over_0_3pct": 11,
+   "corr_jump_vs_next_gap": -0.146,
+   "biggest": [
+    {
+     "date": "2026-08-03",
+     "jump_pct": 0.82
+    },
+    {
+     "date": "2026-08-04",
+     "jump_pct": 0.62
+    },
+    {
+     "date": "2026-11-11",
+     "jump_pct": 0.51
+    },
+    {
+     "date": "2026-11-02",
+     "jump_pct": 0.47
+    },
+    {
+     "date": "2026-09-10",
+     "jump_pct": 0.38
+    }
+   ]
+  },
+  "BANKNIFTY": {
+   "sessions": 79,
+   "mean_abs_jump_pct": 0.16,
+   "max_abs_jump_pct": 1.084,
+   "days_jump_over_0_3pct": 9,
+   "corr_jump_vs_next_gap": -0.176,
+   "biggest": [
+    {
+     "date": "2026-08-31",
+     "jump_pct": 1.08
+    },
+    {
+     "date": "2026-08-03",
+     "jump_pct": 0.98
+    },
+    {
+     "date": "2026-08-04",
+     "jump_pct": 0.72
+    },
+    {
+     "date": "2026-11-11",
+     "jump_pct": 0.43
+    },
+    {
+     "date": "2026-09-10",
+     "jump_pct": 0.38
+    }
+   ]
+  }
+ },
+ "verdict": "FAILED: no gap rule passed (Category C); CAS jump study is descriptive (Category D, ~80 sessions)"
+}
