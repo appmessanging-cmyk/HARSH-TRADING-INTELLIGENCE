@@ -254,5 +254,7 @@ def test_paper_no_false_skip_after_close(tmp_path, monkeypatch):
                all_strategies=[dict(id="I7", family="+0.80", status="FIRES", name="I7"), dict(id="S-TCS", family="STOCK 1:2", status="FIRES", name="S")])
     assert paper.open_new(sig, pd.Timestamp("2026-11-30 15:22", tz="Asia/Kolkata")) == 2
     sig["signals"][0]["symbol"] = "NIFTY 2026-12-29 26150 CE"; sig["signals"][0]["instrument_key"] = "K2"      # strike moved by 3:47 PM
+    sig["signals"].append(dict(id="S-INFY", name="S", family="STOCK 1:2", status="FIRES", side="BUY", symbol="INFY 2026-12-29 1180 CE", instrument_key="K4", lot=400, price=45, target=90, stop=22.5, hold_till="2026-12-28"))
     paper.open_new(sig, pd.Timestamp("2026-11-30 15:47", tz="Asia/Kolkata"))
-    assert ledger.read("paper_skips") == []                                                                    # no false "after 3:30" skips
+    assert [x["id"] for x in ledger.read("paper_skips")] == ["S-INFY"]          # entered ones: no false skip; a stock signal confirmed after the close: real skip
+    assert paper.open_new(sig, pd.Timestamp("2026-12-01 09:20", tz="Asia/Kolkata")) == 0                     # no next-morning entry

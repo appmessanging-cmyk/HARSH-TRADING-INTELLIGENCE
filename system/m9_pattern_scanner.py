@@ -125,7 +125,7 @@ def scan(live=False, refresh=True):
                 r["live_agreement_pct"] = _ag
                 r["timing"] = f"LIVE (candle not closed; {_ag if _ag is not None else '?'}% of such live signals were still valid at the close in 2022-26): signal on today's running candle - can disappear by 3:30 PM; history tested at the close, so buy near 3:15-3:25 PM if still firing"; r.pop("key", None); rows.append(r); continue
             lag = int(np.busday_count(pd.Timestamp(r["date"]).date(), pd.Timestamp.today().date()))
-            r["timing"] = "fresh: signal on the latest close - buy at today's close / next open" if lag <= 1 else f"STALE: signal from {r['date']} ({lag} sessions ago) - tested entry was that day's close; do not chase"
+            if not r.get("provisional"): r["timing"] = "fresh: signal on the latest close - buy at today's close / next open" if lag <= 1 else f"STALE: signal from {r['date']} ({lag} sessions ago) - tested entry was that day's close; do not chase"
             r.pop("key", None); rows.append(r)
         H = rows
     else: H = []

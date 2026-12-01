@@ -82,14 +82,26 @@ def correct_skips():
     for x in sk:
         if x.get("corrects") or x["hash"] in fixed: continue
         wrong = (x["id"], x["date"]) in done and "after 3:30" in x.get("reason", "")
-        wrong = wrong or (x["id"].startswith("S-") and "after 3:30" in x.get("reason", ""))
         if wrong:
             ledger.append("paper_skips", dict(id=x["id"], date=x["date"], corrects=x["hash"], reason="CORRECTION: the skip above was logged in error (the strategy was entered that day, or it is a next-session stock buy)")); n += 1
     return n
 
+def reinstate_skips():
+    """1-Dec-2026: the 30-Nov correction wrongly voided after-close skips of STOCK 1:2 signals (they enter at the signal day's close, so a
+    signal confirmed after 3:30 PM is a real skip). Append a reinstatement for every such correction; nothing is deleted."""
+    sk = ledger.read("paper_skips"); done = {(t["id"], t["entry_date"]) for t in ledger.read("paper_trades")}
+    orig = {x["hash"]: x for x in sk}; reinst = {x.get("reinstates") for x in sk if x.get("reinstates")}; n = 0
+    for c in sk:
+        if not c.get("corrects") or c["hash"] in reinst: continue
+        o = orig.get(c["corrects"])
+        if o and (o["id"], o["date"]) not in done:
+            ledger.append("paper_skips", dict(id=o["id"], date=o["date"], reinstates=c["hash"], reason="REINSTATED: the correction above was itself wrong - this rule enters at the signal day's close, so a signal confirmed after 3:30 PM is a real skip")); n += 1
+    return n
+
 def _live_skips():
-    sk = ledger.read("paper_skips"); bad = {x.get("corrects") for x in sk if x.get("corrects")}
-    return [x for x in sk if not x.get("corrects") and x["hash"] not in bad]
+    sk = ledger.read("paper_skips"); reinst = {x.get("reinstates") for x in sk if x.get("reinstates")}
+    bad = {x.get("corrects") for x in sk if x.get("corrects") and x["hash"] not in reinst}
+    return [x for x in sk if not x.get("corrects") and not x.get("reinstates") and x["hash"] not in bad]
 
 def state():
     trades = ledger.read("paper_trades"); exits = {e["trade_hash"]: e for e in ledger.read("paper_exits")}
@@ -105,8 +117,7 @@ def open_new(sig, now):
     hm = (now.hour, now.minute); market = now.weekday() < 5 and (9, 15) <= hm <= (15, 30); close_window = now.weekday() < 5 and (15, 15) <= hm <= (15, 30)
     def allowed(o):
         # rules are decided on the CLOSING price: enter only 3:15-3:30 PM. Stock 1:2 plans from yesterday's close are bought next session.
-        if o["family"] == "STOCK 1:2" and not str(o.get("today", "")).startswith("LIVE"): return market
-        return close_window
+        return close_window          # every rule incl. STOCK 1:2 was tested with entry at the signal day's close (fixed 1-Dec-2026)
     try: REQ = json.load(open(common.SYS + "paper_requests.json"))      # one-off entries the user asked for (outside the rule's own entry time)
     except Exception: REQ = []
     req = {(r_["id"], r_["date"]) for r_ in REQ}
@@ -114,8 +125,7 @@ def open_new(sig, now):
     for o in ords:
         manual = (o["id"], str(now.date())) in req and market
         if not allowed(o) and not manual:
-            stock_next = o["family"] == "STOCK 1:2" and not str(o.get("today", "")).startswith("LIVE")
-            if (now.weekday() < 5 and hm > (15, 30) and not stock_next and (o["id"], str(now.date())) not in seen0
+            if (now.weekday() < 5 and hm > (15, 30) and (o["id"], str(now.date())) not in seen0
                     and (o["id"], _und(o["symbol"]), str(now.date())) not in daykey and (o["id"], _und(o["symbol"])) not in openkey):
                 ledger.append("paper_skips", dict(id=o["id"], date=str(now.date()), reason="signal confirmed only after 3:30 PM - no paper entry (it could not be traded after the close)", today=o.get("today")))
                 seen0.add((o["id"], str(now.date())))
@@ -179,9 +189,7 @@ def pending_entries(sig, now):
     for o in sig.get("signals", []):
         if o["status"] != "FIRES" or not o.get("instrument_key"): continue
         if (o["id"], _und(o["symbol"])) in openkey or (o["id"], str(now.date())) in today: continue
-        stock_next = o["family"] == "STOCK 1:2" and not str(o.get("today", "")).startswith("LIVE")
         if now.weekday() >= 5: why = "market closed"
-        elif stock_next: why = "buys in the next market-hours run" if hm < (15, 30) else "buys in the next session's first run"
         elif hm < (15, 15): why = "closing-price rule: paper entry in the 3:20 PM run if the signal is still true then"
         elif hm <= (15, 30): why = "entering in this 3:15-3:30 PM window"
         else: why = "signal confirmed after 3:30 PM - not traded (cannot trade after the close)"
@@ -242,7 +250,7 @@ def daily_report(sig, st, now, final):
 def main():
     if os.environ.get("SL_TEST_MODE"): return
     now = IST(); sig = json.load(open(OUT + "signals.json"))
-    v = void_duplicates(now); correct_skips(); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
+    v = void_duplicates(now); correct_skips(); reinstate_skips(); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
     final = (now.hour, now.minute) >= (15, 40) or now.weekday() >= 5
     rep = daily_report(sig, st, now, final); st = build_state(sig, marks, now)
     ledger.anchor(OUT + "LEDGER_ANCHOR.json")
