@@ -287,3 +287,13 @@ def test_why_moved_split_adds_up():
     w = paper.why_moved(t, 25971.55, 25893.25, now)
     assert abs(w["move_rs"] + w["time_rs"] + w["iv_rs"] - (459.0 - 503.6) * 65) < 5 and w["move_rs"] < 0 and w["time_rs"] < 0
     s = dict(t, side="SELL"); ws = paper.why_moved(s, 25971.55, 25893.25, now); assert ws["move_rs"] == -w["move_rs"]
+
+def test_worker_cas_lock_and_meter_present():
+    """App: stock-option orders are locked during the closing auction (client + server); real-market meter shown."""
+    w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
+    assert w.count("if (casLock(b.symbol))") == 2 and "casLockC(s.symbol)" in w and "meterBox(g.market_meter)" in w and '"2026-12-07" ? [930, 940] : [915, 930]' in w
+
+def test_fut_key_for_index_option_only():
+    import paper
+    assert paper.fut_key("ADANIENT 2026-12-29 2700 CE") is None
+    k = paper.fut_key("NIFTY 2026-12-29 25950 CE"); assert k is None or k.startswith("NSE_FO|")

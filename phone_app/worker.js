@@ -23,6 +23,15 @@ async function authed(req, env) {
 }
 const J = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const istDate = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+// Closing auction (CAS) lock for STOCK options: while the stock is in the auction its price is hidden and the option can jump
+// (ADANIENT 30-Nov-2026: CE 119 -> 88 in 7 minutes). Phase 1 (to 4-Dec-2026): 3:15-3:30 PM; from 7-Dec-2026: 3:30-3:40 PM.
+const IDXU = ["NIFTY", "BANKNIFTY", "SENSEX", "FINNIFTY", "MIDCPNIFTY", "BANKEX"];
+function casLock(symbol) {
+  const d = new Date(Date.now() + 5.5 * 3600e3), wd = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes();
+  if (wd === 0 || wd === 6 || IDXU.includes(String(symbol || "").split(" ")[0])) return null;
+  const [a, b] = d.toISOString().slice(0, 10) >= "2026-12-07" ? [930, 940] : [915, 930];
+  return m >= a && m < b ? "Closing auction running (" + (a === 915 ? "3:15-3:30" : "3:30-3:40") + " PM): the stock price is hidden and its option can jump. Stock-option orders are locked until the official close is out." : null;
+}
 
 async function getJSON(env, key, dflt) { try { const v = await env.KV.get(key); return v ? JSON.parse(v) : dflt; } catch { return dflt; } }
 async function settings(env) { return Object.assign({ mode: "PAPER", max_lots: 1, max_orders_per_day: 5 }, await getJSON(env, "settings", {})); }
@@ -121,6 +130,7 @@ export default {
       const b = await req.json(); const s = await settings(env);
       const lots = Number(b.lots) | 0, lot = Number(b.lot) | 0, price = Math.round(Number(b.price) * 20) / 20;
       if (!b.symbol || !lot || lots < 1 || !(price > 0) || !["BUY", "SELL"].includes(b.side)) return J({ error: "Order details are incomplete." }, 400);
+      if (casLock(b.symbol)) return J({ error: casLock(b.symbol) }, 400);
       if (lots > s.max_lots) return J({ error: `Limit is ${s.max_lots} lot(s) per order (change it in Settings).` }, 400);
       const rec = { id: "P" + Date.now(), date: istDate(), time: new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(11, 19), symbol: b.symbol, side: b.side, lots, qty: lots * lot, price, strategy: b.strategy, target: b.target, stop: b.stop,
                     status: b.kind === "manual" ? "Your note: placed by you in the " + (b.broker || "broker") + " app (this app sent nothing)" : "Paper trade - nothing sent" };
@@ -130,6 +140,7 @@ export default {
     if (p === "/api/live/order" && req.method === "POST") {
       const b = await req.json(); const s = await settings(env);
       if (s.mode !== "LIVE") return J({ error: "Switch to LIVE in Settings first." }, 400);
+      if (casLock(b.symbol)) return J({ error: casLock(b.symbol) }, 400);
       const lots = Number(b.lots) | 0, lot = Number(b.lot) | 0;
       if (lots < 1 || lots > s.max_lots) return J({ error: `Lots must be 1-${s.max_lots} (change the limit in Settings).` }, 400);
       const sg = await getJSON(env, "signals", { signals: [] });
@@ -404,8 +415,12 @@ function starH(r){if(!r)return "";const rr=r.rr==null?"no loss":"1:"+(+r.rr).toF
  '<div class="sm3"><div class="strip"><div class="num stripN">'+Math.round(r.win)+'%</div><div class="mut">win (weaker period)</div></div><div class="strip"><div class="num stripN">'+rr+'</div><div class="mut">risk : reward</div></div><div class="strip"><div class="num stripN">'+pf+'</div><div class="mut">profit ÷ loss</div></div></div>'}
 function inr(x){return x==null?"—":(x<0?"−":"")+"₹"+Math.abs(Math.round(x)).toLocaleString("en-IN")}
 function pc(x){return x==null?"":(x>0?"pos":x<0?"neg":"")}
+function meterBox(M){M=M||{};const ks=Object.keys(M).filter(k=>M[k]&&M[k].official_chg_pct!=null);if(!ks.length)return "";
+ const sg=x=>x==null?"—":(x>0?"+":"")+x+"%";
+ return '<section class="card"><div class="mut" style="font-size:15px"><b>Real market meter</b> · options follow the futures, not the auction close</div>'+ks.map(k=>{const r=M[k];return '<div class="sm3" style="margin-top:8px"><div class="strip"><div class="num stripN '+pc(r.official_chg_pct)+'">'+sg(r.official_chg_pct)+'</div><div class="mut">'+esc(k)+' index (official)</div></div><div class="strip"><div class="num stripN '+pc(r.future_chg_pct)+'">'+sg(r.future_chg_pct)+'</div><div class="mut">'+esc(k)+' futures = real market</div></div><div class="strip"><div class="num stripN '+pc(r.prev_auction_jump_pts)+'">'+(r.prev_auction_jump_pts==null?"—":(r.prev_auction_jump_pts>0?"+":"")+Math.round(r.prev_auction_jump_pts)+" pts")+'</div><div class="mut">last close auction jump</div></div></div>'+(r.frozen_now?'<div class="note" style="padding:8px 12px">'+ICW+'<div>Closing auction now: the index is frozen, futures and options keep trading.</div></div>':'')+'<div class="mut">'+esc(r.explain||"")+'</div>'}).join("")+'</section>'}
+function casBanner(){const m=istHM(),wd=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000).getDay();return wd>0&&wd<6&&m>=915&&m<940?'<div class="note" style="border-color:var(--red,#e5484d)">'+ICW+'<div><b>Closing auction (CAS) time.</b> Stock prices are frozen while the auction runs; stock options can jump when the close comes out. Stock-option orders are locked; index options still trade.</div></div>':""}
 function whyBox(o){const w=o.why,u=String(o.symbol||"").split(" ")[0];if(!w&&o.underlying_today_pct==null)return "";
- let h='<div class="card" style="margin-top:8px"><div class="mut" style="font-size:15px"><b>Why did it move?</b> '+esc(u)+(o.underlying_today_pct!=null?' today <b class="'+pc(o.underlying_today_pct)+'">'+(o.underlying_today_pct>0?"+":"")+o.underlying_today_pct+'%</b>':'')+(w?' · since entry <b class="'+pc(w.underlying_move_pct)+'">'+(w.underlying_move_pct>0?"+":"")+w.underlying_move_pct+'%</b> ('+w.underlying_entry+' → '+w.underlying_now+')':'')+'</div>';
+ let h='<div class="card" style="margin-top:8px"><div class="mut" style="font-size:15px"><b>Why did it move?</b> '+esc(u)+(o.underlying_today_pct!=null?' index today <b class="'+pc(o.underlying_today_pct)+'">'+(o.underlying_today_pct>0?"+":"")+o.underlying_today_pct+'%</b>':'')+(o.future_today_pct!=null?' · futures (real market) today <b class="'+pc(o.future_today_pct)+'">'+(o.future_today_pct>0?"+":"")+o.future_today_pct+'%</b>':'')+(w?' · since entry <b class="'+pc(w.underlying_move_pct)+'">'+(w.underlying_move_pct>0?"+":"")+w.underlying_move_pct+'%</b> ('+(w.future_entry?'futures '+w.future_entry+' → '+w.future_now:w.underlying_entry+' → '+w.underlying_now)+')':'')+'</div>';
  if(w)h+='<div class="sm3"><div class="strip"><div class="num stripN '+pc(w.move_rs)+'">'+inr(w.move_rs)+'</div><div class="mut">market move</div></div><div class="strip"><div class="num stripN '+pc(w.time_rs)+'">'+inr(w.time_rs)+'</div><div class="mut">time decay</div></div><div class="strip"><div class="num stripN '+pc(w.iv_rs)+'">'+inr(w.iv_rs)+'</div><div class="mut">volatility (IV '+w.iv_entry+'% → '+w.iv_now+'%)</div></div></div><div class="mut">'+(o.side==="SELL"?"Sold option: you gain when its price falls. ":"Bought option: you gain when its price rises. ")+'An option price moves with the market, with time left and with volatility - so the market can fall while one of your trades still gains. '+esc(w.note)+'</div>';
  return h+'</div>'}
 function paperTab(P){const T=P.totals||{};if(!P.updated)return '<div class="note">'+ICW+'<div>Paper trading starts with the next market-hours update. Every firing strategy gets one paper trade of 1 lot at the live bid/ask; results and a daily audit report appear here.</div></div>';
@@ -414,6 +429,7 @@ function paperTab(P){const T=P.totals||{};if(!P.updated)return '<div class="note
   (T.closed_capital_rs?'<div class="today">Closed trades used '+inr(T.closed_capital_rs)+' → booked '+inr(T.realised_pnl_rs)+' = <b class="'+pc(T.return_on_capital_pct)+'">'+T.return_on_capital_pct+'% return on money used</b></div>':'')+
   '<div class="mut">Open trades now: <b class="'+pc(T.open_pnl_rs)+'">'+inr(T.open_pnl_rs)+'</b> · updated '+esc(P.updated)+'</div></section>'+
   (T.capital_in_use_rs!=null?'<section class="card"><div class="mut" style="font-size:15px">Money needed for the open trades (1 lot each)</div><div class="heroN num" style="font-size:40px">'+inr(T.capital_in_use_rs)+'</div><div class="sm3"><div class="strip"><div class="num stripN">'+inr(T.invested_premium_rs)+'</div><div class="mut">premium paid (BUY)</div></div><div class="strip"><div class="num stripN">'+inr(T.margin_blocked_rs)+'</div><div class="mut">margin blocked (SELL)</div></div><div class="strip"><div class="num stripN pos">'+inr(T.premium_received_rs)+'</div><div class="mut">premium received (SELL)</div></div></div><div class="mut">SELL margin = Upstox margin calculator (SPAN + exposure, the amount the broker blocks). If the API is down a 9%-of-strike estimate is shown and labelled.</div></section>':'');
+ h+=meterBox((S.signals||{}).market_meter);
  h+='<div class="note">'+ICW+'<div>Paper only: 1 lot per signal at the live bid/ask, ₹200 cost. No real order is placed. A forward win % means something after about 30 closed trades per strategy.</div></div>';
  if((P.pending||[]).length)h+='<h3 class="sec">Waiting to enter</h3><div class="card">'+P.pending.map(x=>'<div class="row" style="border-bottom:1px solid var(--line);padding:8px 0;align-items:flex-start"><div style="min-width:0"><b>'+esc(x.id)+'</b> · '+esc(x.side)+' '+esc(x.symbol)+'<div class="mut">'+esc(x.reason)+'</div></div><span class="pill WAITING">Pending</span></div>').join("")+'</div>';
  h+='<h3 class="sec">Open paper trades</h3>'+((P.open||[]).length?(P.open.map(o=>'<article class="sc"><div class="row"><span class="fam">'+esc(o.family)+'</span><span class="pill WAITING">'+(o.manual?"Open · manual":"Open")+'</span></div>'+(o.manual?'<div class="mut">Manual entry at your request (the rule enters at the close) - not counted in the forward win %</div>':'')+'<div class="nm">'+esc(o.id)+' · '+esc(o.side)+' '+esc(o.symbol)+'</div>'+
@@ -444,6 +460,7 @@ function sigTab(){const g=S.signals||{},A=g.all_strategies||[],O=g.signals||[];w
  const fires=A.filter(a=>a.status==="FIRES").length;
  let h='<section class="hero"><div class="mut" style="font-size:15px">Today</div><button class="heroRow herotap" id="heroFire" aria-label="Show the strategies firing now"><div class="heroN num cu" data-v="'+fires+'">'+fires+'</div><div class="heroT">'+(fires===1?"strategy":"strategies")+'<br>firing now<span class="tapme">'+(fires?"tap to see ›":"none right now")+'</span></div></button>'+
   '<div class="heroTiles"><div class="strip"><div class="num cu stripN" data-v="'+A.length+'">'+A.length+'</div><div class="mut">being watched</div></div><div class="strip"><div class="num cu stripN" style="color:var(--amber)" data-v="0">0</div><div class="mut">approved for real money</div></div></div></section>';
+ h+=casBanner()+meterBox(g.market_meter);
  h+='<div class="note">'+ICW+'<div>No strategy is approved for real money yet. Every % is from history. Tap <b>Full truth</b> on a card before trading.</div></div>';
  h+='<div class="chips" id="chips"><span class="chipbg" id="chipbg" aria-hidden="true"></span>'+FAM.map(f=>{const n=f[0]==="all"?A.length:f[0]==="now"?fires:f[0].startsWith("s")?A.filter(a=>(a.rating||{}).stars===+f[0].slice(1)).length:A.filter(a=>a.family===f[0]).length;return '<button class="chip'+(flt===f[0]?" on":"")+'" data-f="'+f[0]+'">'+f[1]+' <span>'+n+'</span></button>'}).join("")+'</div>';
  if(!A.length)return h+'<div class="card">No data yet. The cloud update uploads it on market days.</div>';
@@ -505,7 +522,8 @@ function hideSheet(){$("#sheet").hidden=true;$("#dim").hidden=true;document.body
 function closeSheet(){if(history.state&&history.state.sheet)history.back();else hideSheet()}
 function openSheet(){const sh=$("#sheet");$("#dim").hidden=false;sh.hidden=false;sh.scrollTop=0;document.body.style.overflow="hidden";if(!(history.state&&history.state.sheet))history.pushState({sheet:1},"");return sh}
 window.addEventListener("popstate",()=>{if(!$("#sheet").hidden)hideSheet()});$("#dim").onclick=closeSheet;
-async function ord(i){const s=window._L[i];if(s.status!=="FIRES"){alert2("Condition not met today - order locked");return}const sh=openSheet();let lots=1;const live=!!(S.relay&&S.settings.mode==="LIVE");const B=s.side==="BUY";
+function casLockC(sym){const d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),wd=d.getDay(),m=d.getHours()*60+d.getMinutes();if(wd===0||wd===6||["NIFTY","BANKNIFTY","SENSEX","FINNIFTY","MIDCPNIFTY","BANKEX"].includes(String(sym||"").split(" ")[0]))return null;const ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const [a,b]=ds>="2026-12-07"?[930,940]:[915,930];return m>=a&&m<b?"Closing auction running: the stock price is hidden and its option can jump (ADANIENT 30-Nov: ₹119 → ₹88 in 7 minutes). Stock-option orders unlock when the official close is out.":null}
+async function ord(i){const s=window._L[i];if(s.status!=="FIRES"){alert2("Condition not met today - order locked");return}if(casLockC(s.symbol)){alert2(casLockC(s.symbol));return}const sh=openSheet();let lots=1;const live=!!(S.relay&&S.settings.mode==="LIVE");const B=s.side==="BUY";
  sh.innerHTML='<div class="shd"><button class="x" id="cx" aria-label="Cancel">✕</button><div><div class="k">'+(B?"BUY":"SELL")+' · '+esc(s.family)+'</div><b class="sym">'+esc(s.symbol)+'</b></div></div>'+
  '<div class="today">'+esc(s.prob||"")+(s.evidence?' · <span class="ev '+(EVC[s.evidence]||"gry")+'">'+esc(s.evidence)+'</span>':'')+'</div>'+
  (s.evidence==="REJECTED"?'<div class="err"><b>REJECTED for real money</b> - it failed an audit check (edge or crash risk beyond your ₹25,000 risk budget). Read Full truth before any order.</div>':'')+

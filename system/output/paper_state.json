@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 17:25",
+ "updated": "2026-12-01 17:43",
  "open": [
   {
    "entry": 18.6,
@@ -46,16 +46,20 @@
    "capital_basis": "Upstox margin calculator: SPAN 79857 + exposure 33668",
    "capital_at_entry_rs": 113525,
    "underlying_today_pct": -0.98,
+   "future_today_pct": -0.26,
    "why": {
-    "underlying_entry": 25803.4,
-    "underlying_now": 25893.25,
-    "underlying_move_pct": 0.35,
-    "move_rs": 316,
-    "time_rs": 319,
-    "iv_rs": 227,
-    "iv_entry": 17.9,
-    "iv_now": 16.4,
-    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+    "underlying_entry": 25853.36,
+    "underlying_now": 26033.96,
+    "underlying_move_pct": 0.7,
+    "move_rs": 545,
+    "time_rs": 260,
+    "iv_rs": 56,
+    "iv_entry": 18.5,
+    "iv_now": 18.1,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
+    "basis": "futures (continuous market, carry removed)",
+    "future_entry": 25891.4,
+    "future_now": 26066.0
    }
   },
   {
@@ -103,16 +107,20 @@
    "capital_basis": "premium paid (entry x qty)",
    "capital_at_entry_rs": 32734,
    "underlying_today_pct": -0.98,
+   "future_today_pct": -0.26,
    "why": {
-    "underlying_entry": 25971.55,
-    "underlying_now": 25893.25,
-    "underlying_move_pct": -0.3,
-    "move_rs": -2809,
-    "time_rs": -684,
-    "iv_rs": 594,
-    "iv_entry": 14.5,
-    "iv_now": 14.8,
-    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+    "underlying_entry": 25992.2,
+    "underlying_now": 25936.78,
+    "underlying_move_pct": -0.21,
+    "move_rs": -2036,
+    "time_rs": -681,
+    "iv_rs": -182,
+    "iv_entry": 14.1,
+    "iv_now": 14.0,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
+    "basis": "futures (continuous market, carry removed)",
+    "future_entry": 26126.8,
+    "future_now": 26066.0
    }
   },
   {
@@ -160,16 +168,20 @@
    "capital_basis": "Upstox margin calculator: SPAN 137937 + exposure 34102",
    "capital_at_entry_rs": 172039,
    "underlying_today_pct": -0.98,
+   "future_today_pct": -0.26,
    "why": {
-    "underlying_entry": 25971.55,
-    "underlying_now": 25893.25,
-    "underlying_move_pct": -0.3,
-    "move_rs": -2271,
-    "time_rs": 333,
-    "iv_rs": 1138,
-    "iv_entry": 13.7,
-    "iv_now": 13.1,
-    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+    "underlying_entry": 25992.2,
+    "underlying_now": 25936.78,
+    "underlying_move_pct": -0.21,
+    "move_rs": -1566,
+    "time_rs": 352,
+    "iv_rs": 414,
+    "iv_entry": 14.0,
+    "iv_now": 13.8,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
+    "basis": "futures (continuous market, carry removed)",
+    "future_entry": 26126.8,
+    "future_now": 26066.0
    }
   },
   {
@@ -222,8 +234,8 @@
     "underlying_now": 2618.0,
     "underlying_move_pct": -3.82,
     "move_rs": -15827,
-    "time_rs": -610,
-    "iv_rs": 1265,
+    "time_rs": -617,
+    "iv_rs": 1272,
     "iv_entry": 32.9,
     "iv_now": 34.4,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"

@@ -119,7 +119,7 @@ def build(rep):
     for x in ((rep.get("swing") or {}).get("value") or {}).get("swing", []):
         info(x["id"], f'{x["id"]} · {x["sym"]}: {x["pattern"]}', "SWING", x["status"], f'{min(x["win_a"], x["win_b"]):.0f}% won · R:R {x["rr"]} · {x["trades"]} trades', x.get("today"))
     m1 = rep.get("module1_market", {})
-    return dict(generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"),
+    return dict(generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
                 nifty=_num((m1.get("NIFTY") or {}).get("price")), banknifty=_num((m1.get("BANKNIFTY") or {}).get("price")), vix=_num(s8.get("vix")),
                 firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq, all_strategies=allr)
 

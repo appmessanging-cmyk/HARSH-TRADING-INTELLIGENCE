@@ -61,6 +61,18 @@ def parse(sym):
 def _und(sym): return str(sym).split()[0] if sym else ""
 
 _UK = {"NIFTY": "NSE_INDEX|Nifty 50", "BANKNIFTY": "NSE_INDEX|Nifty Bank", "SENSEX": "BSE_INDEX|SENSEX", "FINNIFTY": "NSE_INDEX|Nifty Fin Service"}
+def fut_key(sym):
+    """Future of the same underlying and expiry month as an index option (None for stocks or if not listed)."""
+    pz = parse(sym)
+    if not pz or pz[0] not in _UK: return None
+    if not hasattr(fut_key, "m"):
+        try:
+            import gzip; fut_key.m = [x for x in json.load(gzip.open(common.DATA + "nse.json.gz")) if x.get("instrument_type") == "FUT"]
+        except Exception: fut_key.m = []
+    c = [x for x in fut_key.m if str(x.get("trading_symbol", "")).startswith(pz[0] + " FUT")
+         and pd.Timestamp(int(x["expiry"]), unit="ms", tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m") == pz[1].strftime("%Y-%m")]
+    return c[0]["instrument_key"] if c else None
+
 def und_key(sym):
     """Upstox key of the option's underlying (index, or the NSE stock)."""
     u = _und(sym)
@@ -273,6 +285,18 @@ def build_state(sig, marks, now):
         uk = und_key(o.get("symbol")); uq = quote(uk) if uk else {}
         if uq.get("ltp") and uq.get("chg") is not None:
             o["underlying_today_pct"] = round(uq["chg"] / (uq["ltp"] - uq["chg"]) * 100, 2) if uq["ltp"] != uq["chg"] else None
+        fk = fut_key(o.get("symbol"))       # index options: use the same-expiry FUTURE (trades continuously; the index freezes in the auction)
+        if fk:
+            fq = quote(fk); pz = parse(o["symbol"])
+            if fq.get("ltp") and fq.get("chg") is not None: o["future_today_pct"] = round(fq["chg"] / (fq["ltp"] - fq["chg"]) * 100, 2)
+            try:
+                c0 = candles(fk, pd.Timestamp(o["entry_time"])); F0 = float(c0.c.iloc[0]) if len(c0) else None
+                T_ = lambda ts: max((pd.Timestamp(str(pz[1].date()) + " 15:30", tz="Asia/Kolkata") - pd.Timestamp(ts)).total_seconds() / 31536000, 0)
+                S0 = F0 * np.exp(-0.065 * T_(o["entry_time"])) if F0 else None; S1 = fq["ltp"] * np.exp(-0.065 * T_(now)) if fq.get("ltp") else None
+                o["why"] = why_moved(o, S0, S1, now)
+                if o["why"]: o["why"]["basis"] = "futures (continuous market, carry removed)"; o["why"]["future_entry"] = F0; o["why"]["future_now"] = fq.get("ltp")
+                continue
+            except Exception: pass
         S0 = o.get("underlying_at_entry")
         if not S0 and uk:
             try: c0 = candles(uk, pd.Timestamp(o["entry_time"])); S0 = float(c0.c.iloc[0]) if len(c0) else None

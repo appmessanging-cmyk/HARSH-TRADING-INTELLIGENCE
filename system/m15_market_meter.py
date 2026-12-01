@@ -1,0 +1,75 @@
+"""'True market' meter (SYS-4.9, 1-Dec-2026). Since the closing auction (CAS) the official NIFTY/BANKNIFTY close carries an auction
+jump: on 30-Nov NIFTY was frozen at 25,971.55 from 3:15 PM but closed officially at 26,150.55, so the next day's 'index % change'
+looked 0.7% worse than the real market. Options follow the FUTURES (which trade continuously), not the auction close.
+For each index this module reports: official change, futures change (same-expiry front month vs its previous close), the previous
+session's auction jump (official close vs the last free 3:14 PM price) and, during the auction, whether the index is frozen.
+Also records one raw quote of an F&O stock during the auction (to learn whether Upstox shows an indicative auction price)."""
+import json, gzip, os, urllib.parse, pandas as pd
+import common
+from common import curl
+IDX = {"NIFTY": "NSE_INDEX|Nifty 50", "BANKNIFTY": "NSE_INDEX|Nifty Bank"}
+PROBE = "NSE_EQ|INE002A01018"        # RELIANCE (an F&O stock in the closing auction)
+
+def _j(url):
+    try: return json.loads(curl(url) or "{}")
+    except Exception: return {}
+def _quote(k):
+    q = list((_j("https://api.upstox.com/v2/market-quote/quotes?instrument_key=" + urllib.parse.quote(k)).get("data") or {}).values())
+    return q[0] if q else {}
+def _mins(k, day):
+    u = urllib.parse.quote(k); now = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata")
+    url = (f"https://api.upstox.com/v3/historical-candle/intraday/{u}/minutes/1" if str(day) == str(now.date())
+           else f"https://api.upstox.com/v3/historical-candle/{u}/minutes/1/{day}/{day}")
+    r = (_j(url).get("data") or {}).get("candles") or []
+    if not r: return pd.Series(dtype=float)
+    d = pd.DataFrame([x[:5] for x in r], columns=["t", "o", "h", "l", "c"]); d["t"] = pd.to_datetime(d.t)
+    return d.set_index("t").c.sort_index()
+def front_future(name, today):
+    try: M = json.load(gzip.open(common.DATA + "nse.json.gz"))
+    except Exception: return None
+    f = [x for x in M if x.get("instrument_type") == "FUT" and str(x.get("trading_symbol", "")).startswith(name + " FUT")]
+    f = [x for x in f if pd.Timestamp(int(x["expiry"]), unit="ms", tz="UTC").tz_convert("Asia/Kolkata").date() >= today]
+    return min(f, key=lambda x: int(x["expiry"]))["instrument_key"] if f else None
+
+def build(live):
+    now = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata"); out = {}
+    if not live: return dict(value=dict(meter={}, note="not live"))
+    C_ = common.cas(now.date()); hm = (now.hour, now.minute)
+    for n, k in IDX.items():
+        r = dict(name=n)
+        try:
+            q = _quote(k); ltp, chg = q.get("last_price"), q.get("net_change")
+            r["official"] = ltp; r["official_chg_pct"] = round(chg / (ltp - chg) * 100, 2) if ltp and chg is not None and ltp != chg else None
+            fk = front_future(n, now.date()); fq = _quote(fk) if fk else {}
+            if fq.get("last_price") and fq.get("net_change") is not None:
+                r["future"] = fq["last_price"]; r["future_chg_pct"] = round(fq["net_change"] / (fq["last_price"] - fq["net_change"]) * 100, 2)
+            # previous session's auction jump: official close vs the last free price at 3:14 PM
+            prev = pd.bdate_range(end=now.normalize().tz_localize(None) - pd.Timedelta(days=1), periods=6)[::-1]
+            for d in prev:
+                s = _mins(k, str(d.date()))
+                if len(s):
+                    free = s[s.index.strftime("%H:%M") <= "15:14"]
+                    if len(free) and ltp and chg is not None:
+                        pc = ltp - chg; r["prev_day"] = str(d.date()); r["prev_free_314"] = float(free.iloc[-1]); r["prev_official_close"] = round(pc, 2)
+                        r["prev_auction_jump_pts"] = round(pc - float(free.iloc[-1]), 2); r["prev_auction_jump_pct"] = round((pc / float(free.iloc[-1]) - 1) * 100, 2)
+                    break
+            r["frozen_now"] = bool(now.weekday() < 5 and (15, 15) <= hm < C_["close_known"] and C_["close_known"] == (15, 30))
+            if r.get("official_chg_pct") is not None and r.get("future_chg_pct") is not None:
+                gap = r["official_chg_pct"] - r["future_chg_pct"]
+                r["explain"] = (f"Real market (futures) {r['future_chg_pct']:+.2f}% vs index {r['official_chg_pct']:+.2f}%. "
+                                + (f"Yesterday's auction moved the official close {r['prev_auction_jump_pts']:+.0f} points from the 3:14 PM price, so today's index % is distorted. " if abs(r.get("prev_auction_jump_pct") or 0) >= 0.2 else "")
+                                + ("Options follow the futures." if abs(gap) >= 0.2 else "Index and futures agree today."))
+        except Exception as e: r["error"] = str(e)[:120]
+        out[n] = r
+    probe = None
+    if now.weekday() < 5 and (15, 15) <= hm <= (15, 41):          # learn what Upstox shows during the auction
+        try:
+            probe = dict(time=str(now)[:19], quote=_quote(PROBE))
+            os.makedirs(common.SYS + "output/reports/", exist_ok=True)
+            fn = common.SYS + f"output/reports/cas_probe_{now.date()}.json"
+            old = json.load(open(fn)) if os.path.exists(fn) else []
+            json.dump(old + [probe], open(fn, "w"), indent=1, default=str)
+        except Exception: pass
+    return dict(value=dict(meter=out, cas=C_["rule"], probe_saved=bool(probe)))
+
+if __name__ == "__main__": print(json.dumps(build(True), indent=1, default=str))

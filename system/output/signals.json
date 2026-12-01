@@ -1,6 +1,36 @@
 {
- "generated_at": "2026-12-01 17:27 IST",
+ "generated_at": "2026-12-01 17:45 IST",
  "version": "SYS-4.6",
+ "market_meter": {
+  "NIFTY": {
+   "name": "NIFTY",
+   "official": 25893.25,
+   "official_chg_pct": -0.98,
+   "future": 26066.0,
+   "future_chg_pct": -0.26,
+   "prev_day": "2026-11-30",
+   "prev_free_314": 25971.6,
+   "prev_official_close": 26150.55,
+   "prev_auction_jump_pts": 178.95,
+   "prev_auction_jump_pct": 0.69,
+   "frozen_now": false,
+   "explain": "Real market (futures) -0.26% vs index -0.98%. Yesterday's auction moved the official close +179 points from the 3:14 PM price, so today's index % is distorted. Options follow the futures."
+  },
+  "BANKNIFTY": {
+   "name": "BANKNIFTY",
+   "official": 64168.05,
+   "official_chg_pct": -0.96,
+   "future": 64533.0,
+   "future_chg_pct": 0.22,
+   "prev_day": "2026-11-30",
+   "prev_free_314": 64115.0,
+   "prev_official_close": 64787.15,
+   "prev_auction_jump_pts": 672.15,
+   "prev_auction_jump_pct": 1.05,
+   "frozen_now": false,
+   "explain": "Real market (futures) +0.22% vs index -0.96%. Yesterday's auction moved the official close +672 points from the 3:14 PM price, so today's index % is distorted. Options follow the futures."
+  }
+ },
  "nifty": 25893.25,
  "banknifty": 64168.05,
  "vix": 16.16,
