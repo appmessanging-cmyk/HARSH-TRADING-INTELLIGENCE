@@ -29,7 +29,7 @@ def check(spot, chains=None, live=False, futs=None):
         elif not ch: add(f"{u} live option chain", "FAIL", "empty response", "check Upstox token / network")
         else:
             allc = pd.concat(ch.values()); ivc = float(allc.iv.notna().mean() * 100); ba = float(((allc.get("bid", pd.Series(dtype=float)) > 0) & (allc.get("ask", pd.Series(dtype=float)) > 0)).mean() * 100)
-            in_s = now.weekday() < 5 and (9, 15) <= (now.hour, now.minute) <= (15, 30)
+            in_s = now.weekday() < 5 and (9, 15) <= (now.hour, now.minute) < common.cas(now.date())["close_known"]
             st = "PASS" if ivc > 60 and ba > 60 and in_s else "WARN" if ivc > 40 else "FAIL"
             add(f"{u} live option chain", st, f"{len(ch)} expiries, {len(allc)} quotes; IV solved {ivc:.0f}%; two-sided bid/ask {ba:.0f}%; {'market open' if in_s else 'market CLOSED - post-close snapshot'}",
                 None if st == "PASS" else ("re-run during market hours (9:15-15:30 IST)" if not in_s else "illiquid chain"))

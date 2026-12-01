@@ -68,7 +68,7 @@ def main(live=False, asof=None, refresh=True, record=None):
         m3s[u] = m3_futures.analyse(u, spot[u], futs, m1s[u], asof, CFG["capital_rs"])
         iv30 = (m2s[u]['implied_vol']['value']['iv30_pct'] or 0) / 100
         m1s[u]['_regimes'] = RG.flags(spot[u][spot[u].index <= asof], m1s[u]['_fc20'], iv30); m1s[u]['regimes'] = dict(value={k: v for k, v in m1s[u]['_regimes'].items()}, evidence_category='B', evidence='H-2026-11-26-04 definitions'); m1s[u]['regime_matrix'] = RG.matrix(u, m1s[u]['_regimes'])
-    now_ist = pd.Timestamp.now(tz='UTC').tz_convert('Asia/Kolkata'); in_session = now_ist.weekday() < 5 and (9, 15) <= (now_ist.hour, now_ist.minute) <= (15, 30)
+    now_ist = pd.Timestamp.now(tz='UTC').tz_convert('Asia/Kolkata'); in_session = now_ist.weekday() < 5 and (9, 15) <= (now_ist.hour, now_ist.minute) < common.cas(now_ist.date())["close_known"]
     horizons = {u: m7_horizons.horizons(u, spot[u], asof, m1s[u], live and in_session) for u in U}
     patterns = m9_pattern_scanner.scan(live=live, refresh=refresh)
     crash = m8_crash_watch.status(spot['NIFTY'][spot['NIFTY'].index <= asof], live)

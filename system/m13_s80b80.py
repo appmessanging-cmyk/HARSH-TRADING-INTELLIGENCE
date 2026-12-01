@@ -71,7 +71,7 @@ def build(spot, live):
     live_note = "last close"
     if live:
         now = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata")
-        if now.weekday() < 5 and (9, 15) <= (now.hour, now.minute) <= (15, 30) and nif.index[-1] < pd.Timestamp(now.date()):
+        if now.weekday() < 5 and (9, 15) <= (now.hour, now.minute) < common.cas(now.date())["close_known"] and nif.index[-1] < pd.Timestamp(now.date()):
             try:
                 q = json.loads(common.curl("https://api.upstox.com/v2/market-quote/ltp?instrument_key=" + urllib.parse.quote("NSE_INDEX|Nifty 50,NSE_INDEX|India VIX", safe=",")))["data"]
                 for k_, v_ in q.items():

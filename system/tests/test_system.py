@@ -207,7 +207,7 @@ def test_paper_trading_cycle(tmp_path, monkeypatch):
     monkeypatch.setattr(paper, "underlying_close", lambda sym, day: 25349.65)
     sig = dict(signals=[dict(id="S", name="S", family="SELL-80", status="FIRES", side="SELL", symbol="NIFTY 2026-11-24 25000 PUT", instrument_key="K", lot=65, price=21, target=0.0, stop=None, hold_till="expiry")],
                all_strategies=[dict(id="S", family="SELL-80", status="FIRES", name="S"), dict(id="W", family="X", status="FIRES", name="W")])
-    t0 = pd.Timestamp("2026-11-19 15:20", tz="Asia/Kolkata")
+    t0 = pd.Timestamp("2026-11-19 15:34", tz="Asia/Kolkata")
     assert paper.open_new(sig, t0) == 1 and paper.open_new(sig, t0) == 0          # one trade, no duplicate
     t = ledger.read("paper_trades")[0]; assert t["entry"] == 20.0 and t["entry_basis"] == "bid" and t["target"] is None
     assert ledger.read("paper_skips")[0]["id"] == "W"                               # firing without a contract is logged, not hidden
@@ -221,9 +221,20 @@ def test_paper_enters_only_in_closing_window(tmp_path, monkeypatch):
     sig = dict(signals=[dict(id="S", name="S", family="SELL-80", status="FIRES", side="SELL", symbol="NIFTY 2026-12-08 24850 PUT", instrument_key="K", lot=65, price=21, target=0.0, stop=None, hold_till="expiry")],
                all_strategies=[dict(id="S", family="SELL-80", status="FIRES", name="S")])
     assert paper.open_new(sig, pd.Timestamp("2026-11-30 09:20", tz="Asia/Kolkata")) == 0      # morning: closing-price rule must not enter
-    assert paper.open_new(sig, pd.Timestamp("2026-11-30 15:47", tz="Asia/Kolkata")) == 0      # after the close: logged as missed
-    assert ledger.read("paper_skips")[0]["reason"].startswith("signal confirmed only after 3:30")
-    assert paper.open_new(sig, pd.Timestamp("2026-12-01 15:20", tz="Asia/Kolkata")) == 1      # 3:20 PM: enters
+    assert paper.open_new(sig, pd.Timestamp("2026-11-30 15:20", tz="Asia/Kolkata")) == 0      # 3:20 PM: prices frozen by the closing auction - no entry
+    assert paper.open_new(sig, pd.Timestamp("2026-11-30 15:47", tz="Asia/Kolkata")) == 0      # after options stop trading: logged as missed
+    assert ledger.read("paper_skips")[0]["reason"].startswith("signal still firing after options stopped")
+    assert paper.open_new(sig, pd.Timestamp("2026-12-01 15:34", tz="Asia/Kolkata")) == 1      # 3:34 PM: official close known, options trading: enters
+
+def test_cas_timetable_and_stale_option_quote(tmp_path, monkeypatch):
+    """Closing auction (Aug-2026): entry only after the official close and only while the option still trades."""
+    import ledger, paper, common, pandas as pd
+    assert common.cas("2026-12-01")["close_known"] == (15, 30) and common.cas("2026-12-08")["deriv_close"] == (15, 44) and common.cas("2026-07-01")["close_known"] == (15, 15)
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/")
+    monkeypatch.setattr(paper, "quote", lambda k: dict(ltp=21.0, bid=20.0, ask=22.0, ltt="2026-12-01 15:20:00+05:30"))
+    sig = dict(signals=[dict(id="S", name="S", family="SELL-80", status="FIRES", side="SELL", symbol="NIFTY 2026-12-08 24850 PUT", instrument_key="K", lot=65, price=21, target=0.0, stop=None, hold_till="expiry")],
+               all_strategies=[dict(id="S", family="SELL-80", status="FIRES", name="S")])
+    assert paper.open_new(sig, pd.Timestamp("2026-12-01 15:34", tz="Asia/Kolkata")) == 0      # last option trade 14 min old: no fill
 
 def test_paper_manual_morning_request(tmp_path, monkeypatch):
     import ledger, paper, json, pandas as pd, common
@@ -252,7 +263,7 @@ def test_paper_no_false_skip_after_close(tmp_path, monkeypatch):
     sig = dict(signals=[dict(id="I7", name="I7", family="+0.80", status="FIRES", side="BUY", symbol="NIFTY 2026-12-29 25950 CE", instrument_key="K1", lot=65, price=500, target=700, stop=400, hold_till="2026-12-11"),
                         dict(id="S-TCS", name="S", family="STOCK 1:2", status="FIRES", side="BUY", symbol="TCS 2026-12-29 2600 CE", instrument_key="K3", lot=175, price=96, target=192, stop=48, hold_till="2026-12-28", today="close -> buy next session")],
                all_strategies=[dict(id="I7", family="+0.80", status="FIRES", name="I7"), dict(id="S-TCS", family="STOCK 1:2", status="FIRES", name="S")])
-    assert paper.open_new(sig, pd.Timestamp("2026-11-30 15:22", tz="Asia/Kolkata")) == 2
+    assert paper.open_new(sig, pd.Timestamp("2026-11-30 15:33", tz="Asia/Kolkata")) == 2
     sig["signals"][0]["symbol"] = "NIFTY 2026-12-29 26150 CE"; sig["signals"][0]["instrument_key"] = "K2"      # strike moved by 3:47 PM
     sig["signals"].append(dict(id="S-INFY", name="S", family="STOCK 1:2", status="FIRES", side="BUY", symbol="INFY 2026-12-29 1180 CE", instrument_key="K4", lot=400, price=45, target=90, stop=22.5, hold_till="2026-12-28"))
     paper.open_new(sig, pd.Timestamp("2026-11-30 15:47", tz="Asia/Kolkata"))
@@ -267,3 +278,12 @@ def test_paper_capital_and_margin(monkeypatch):
     m, b = paper.margin("K", 65, "SELL", "NIFTY 2026-12-08 24800 PE", 18.6); assert m == 113000 and "Upstox" in b
     monkeypatch.setattr(paper, "curl", lambda *a, **k: "")
     m, b = paper.margin("K", 65, "SELL", "NIFTY 2026-12-08 24800 PE", 18.6); assert m == round((0.09 * 24800 + 18.6) * 65) and "estimate" in b
+
+def test_why_moved_split_adds_up():
+    """Black-Scholes split of an option trade: market move + time decay + IV change = price change x qty (sign by side)."""
+    import paper, pandas as pd
+    t = dict(symbol="NIFTY 2026-12-29 25950 CE", side="BUY", qty=65, entry=503.6, entry_time="2026-11-30 15:22:00+05:30")
+    now = pd.Timestamp("2026-12-01 15:30", tz="Asia/Kolkata"); t["ltp"] = 459.0
+    w = paper.why_moved(t, 25971.55, 25893.25, now)
+    assert abs(w["move_rs"] + w["time_rs"] + w["iv_rs"] - (459.0 - 503.6) * 65) < 5 and w["move_rs"] < 0 and w["time_rs"] < 0
+    s = dict(t, side="SELL"); ws = paper.why_moved(s, 25971.55, 25893.25, now); assert ws["move_rs"] == -w["move_rs"]

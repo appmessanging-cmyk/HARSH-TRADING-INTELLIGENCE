@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 17:06",
+ "updated": "2026-12-01 17:25",
  "open": [
   {
    "entry": 18.6,
@@ -44,7 +44,19 @@
    "candles": 762,
    "capital_rs": 113525,
    "capital_basis": "Upstox margin calculator: SPAN 79857 + exposure 33668",
-   "capital_at_entry_rs": 113525
+   "capital_at_entry_rs": 113525,
+   "underlying_today_pct": -0.98,
+   "why": {
+    "underlying_entry": 25803.4,
+    "underlying_now": 25893.25,
+    "underlying_move_pct": 0.35,
+    "move_rs": 316,
+    "time_rs": 319,
+    "iv_rs": 227,
+    "iv_entry": 17.9,
+    "iv_now": 16.4,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+   }
   },
   {
    "entry": 503.6,
@@ -89,7 +101,19 @@
    "candles": 402,
    "capital_rs": 32734,
    "capital_basis": "premium paid (entry x qty)",
-   "capital_at_entry_rs": 32734
+   "capital_at_entry_rs": 32734,
+   "underlying_today_pct": -0.98,
+   "why": {
+    "underlying_entry": 25971.55,
+    "underlying_now": 25893.25,
+    "underlying_move_pct": -0.3,
+    "move_rs": -2809,
+    "time_rs": -684,
+    "iv_rs": 594,
+    "iv_entry": 14.5,
+    "iv_now": 14.8,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+   }
   },
   {
    "entry": 326.8,
@@ -134,7 +158,19 @@
    "candles": 402,
    "capital_rs": 172039,
    "capital_basis": "Upstox margin calculator: SPAN 137937 + exposure 34102",
-   "capital_at_entry_rs": 172039
+   "capital_at_entry_rs": 172039,
+   "underlying_today_pct": -0.98,
+   "why": {
+    "underlying_entry": 25971.55,
+    "underlying_now": 25893.25,
+    "underlying_move_pct": -0.3,
+    "move_rs": -2271,
+    "time_rs": 333,
+    "iv_rs": 1138,
+    "iv_entry": 13.7,
+    "iv_now": 13.1,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+   }
   },
   {
    "entry": 119.1,
@@ -179,7 +215,19 @@
    "candles": 402,
    "capital_rs": 36802,
    "capital_basis": "premium paid (entry x qty)",
-   "capital_at_entry_rs": 36802
+   "capital_at_entry_rs": 36802,
+   "underlying_today_pct": -0.8,
+   "why": {
+    "underlying_entry": 2722.0,
+    "underlying_now": 2618.0,
+    "underlying_move_pct": -3.82,
+    "move_rs": -15827,
+    "time_rs": -610,
+    "iv_rs": 1265,
+    "iv_entry": 32.9,
+    "iv_now": 34.4,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+   }
   }
  ],
  "closed": [

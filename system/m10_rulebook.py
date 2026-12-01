@@ -61,7 +61,7 @@ def build(spot, m1s, crash, patterns, dec, live):
         try:
             import json as _j, urllib.parse as _u
             now = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata")
-            if now.weekday() < 5 and (9, 15) <= (now.hour, now.minute) <= (15, 30) and nif.index[-1] < pd.Timestamp(now.date()):
+            if now.weekday() < 5 and (9, 15) <= (now.hour, now.minute) < common.cas(now.date())["close_known"] and nif.index[-1] < pd.Timestamp(now.date()):
                 ltp = float(list(_j.loads(common.curl("https://api.upstox.com/v2/market-quote/ltp?instrument_key=" + _u.quote("NSE_INDEX|Nifty 50", safe="")))["data"].values())[0]["last_price"])
                 chg = ltp / float(nif.iloc[-1]) - 1; live_note = f"LIVE {now:%H:%M} (candle not closed - confirm near 3:15-3:25 PM)"
         except Exception: pass

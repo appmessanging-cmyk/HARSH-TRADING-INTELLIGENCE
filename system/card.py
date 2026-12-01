@@ -3,6 +3,7 @@ Every number comes from live/fresh data or from Modules 1-5; anything missing is
 import os as _os
 _SLR = (_os.environ.get("STRATEGY_LAB_ROOT") or _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), ".."))).replace("\\", "/").rstrip("/") + "/"
 import json, numpy as np, pandas as pd
+import common
 from common import CFG, guard, option_leg_cost, flat_cost_pts, lot
 from m2_options import m1_paths
 TR = pd.read_csv(_SLR + "research/results/s3_trades.csv").rename(columns={"Unnamed: 0": "strat"}); TR["t0"] = pd.to_datetime(TR.t0)
@@ -96,7 +97,7 @@ def build_cards(m1s, m2s, m3s, m4, dec, t_eval, live, chain_time):
     for d in dec["decisions"]:
         u = d["underlying"]; m1, m2 = m1s[u], m2s[u]; chains = m2["_chains"]; t = pd.Timestamp(t_eval)
         S0 = float(next(iter(chains.values())).S.iloc[0]); missing = []
-        now_ist = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata"); in_session = now_ist.weekday() < 5 and (now_ist.hour, now_ist.minute) >= (9, 15) and (now_ist.hour, now_ist.minute) <= (15, 30)
+        now_ist = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata"); in_session = now_ist.weekday() < 5 and (now_ist.hour, now_ist.minute) >= (9, 15) and (now_ist.hour, now_ist.minute) < common.cas(now_ist.date())["close_known"]
         session = ("LIVE (market open)" if in_session else "AFTER-HOURS SNAPSHOT (market closed; bid/ask may be stale - re-check at open)") if live else "END-OF-DAY"
         if not live: missing.append("live bid/ask (using end-of-day bhavcopy close) - contract recommendation withheld")
         if live and not in_session: missing.append("market closed: quotes are a post-close snapshot, not executable prices")

@@ -27,7 +27,7 @@ def quote(key):
     bid = ((dp.get("buy") or [{}])[0] or {}).get("price") or None; ask = ((dp.get("sell") or [{}])[0] or {}).get("price") or None
     try: t = str(pd.Timestamp(int(q["last_trade_time"]) / 1000, unit="s", tz="UTC").tz_convert("Asia/Kolkata"))
     except Exception: t = None
-    return dict(ltp=q.get("last_price"), bid=bid if bid else None, ask=ask if ask else None, ltt=t)
+    return dict(ltp=q.get("last_price"), bid=bid if bid else None, ask=ask if ask else None, ltt=t, chg=q.get("net_change"))
 
 def candles(key, since):
     """1-minute candles from `since` (IST timestamp) to now, oldest first: DataFrame t,o,h,l,c."""
@@ -59,6 +59,40 @@ def parse(sym):
     except Exception: return None
 
 def _und(sym): return str(sym).split()[0] if sym else ""
+
+_UK = {"NIFTY": "NSE_INDEX|Nifty 50", "BANKNIFTY": "NSE_INDEX|Nifty Bank", "SENSEX": "BSE_INDEX|SENSEX", "FINNIFTY": "NSE_INDEX|Nifty Fin Service"}
+def und_key(sym):
+    """Upstox key of the option's underlying (index, or the NSE stock)."""
+    u = _und(sym)
+    if u in _UK: return _UK[u]
+    if not hasattr(und_key, "m"):
+        try:
+            import gzip; und_key.m = {x["trading_symbol"]: x["instrument_key"] for x in json.load(gzip.open(common.DATA + "nse.json.gz")) if x.get("segment") == "NSE_EQ" and x.get("instrument_type") == "EQ"}
+        except Exception: und_key.m = {}
+    return und_key.m.get(u)
+
+def _bs(S, K, T, v, cp, r=0.065):
+    from scipy.stats import norm
+    if T <= 0 or v <= 0: return max(0.0, (S - K) if cp == "CE" else (K - S))
+    d1 = (np.log(S / K) + (r + v * v / 2) * T) / (v * np.sqrt(T)); d2 = d1 - v * np.sqrt(T)
+    return S * norm.cdf(d1) - K * np.exp(-r * T) * norm.cdf(d2) if cp == "CE" else K * np.exp(-r * T) * norm.cdf(-d2) - S * norm.cdf(-d1)
+def _iv(px, S, K, T, cp):
+    from scipy.optimize import brentq
+    try: return brentq(lambda v: _bs(S, K, T, v, cp) - px, 0.005, 5.0)
+    except Exception: return None
+def why_moved(t, S0, S1, now):
+    """Split an open option trade's P&L into: underlying move, time decay, volatility (IV) change - Black-Scholes, approximate.
+    Returns rupees for the position (sign already applied for BUY/SELL)."""
+    pz = parse(t.get("symbol")); px1 = t.get("ltp")
+    if not pz or not S0 or not S1 or px1 is None: return None
+    _, exp, K, cp = pz; T_ = lambda ts: max((pd.Timestamp(str(exp.date()) + " 15:30", tz="Asia/Kolkata") - pd.Timestamp(ts)).total_seconds() / 31536000, 1e-6)
+    T0, T1 = T_(t["entry_time"]), T_(now); v0, v1 = _iv(t["entry"], S0, K, T0, cp), _iv(px1, S1, K, T1, cp)
+    if not v0 or not v1: return None
+    sg = (1 if t["side"] == "BUY" else -1) * t["qty"]
+    d = (_bs(S1, K, T0, v0, cp) - _bs(S0, K, T0, v0, cp)) * sg; tm = (_bs(S1, K, T1, v0, cp) - _bs(S1, K, T0, v0, cp)) * sg; iv = (_bs(S1, K, T1, v1, cp) - _bs(S1, K, T1, v0, cp)) * sg
+    return dict(underlying_entry=round(S0, 2), underlying_now=round(S1, 2), underlying_move_pct=round((S1 / S0 - 1) * 100, 2),
+                move_rs=int(round(d)), time_rs=int(round(tm)), iv_rs=int(round(iv)), iv_entry=round(v0 * 100, 1), iv_now=round(v1 * 100, 1),
+                note="Black-Scholes split, approximate; P&L before the Rs 200 cost")
 
 def margin(key, qty, side, symbol=None, entry=None):
     """Money blocked for one open trade. BUY = premium paid (entry x qty). SELL = Upstox margin calculator
@@ -128,10 +162,12 @@ def open_new(sig, now):
     firing = [a for a in sig.get("all_strategies", []) if a["status"] == "FIRES"]
     ords = [o for o in sig.get("signals", []) if o["status"] == "FIRES" and o.get("instrument_key")]
     have = {o["id"] for o in ords}
-    hm = (now.hour, now.minute); market = now.weekday() < 5 and (9, 15) <= hm <= (15, 30); close_window = now.weekday() < 5 and (15, 15) <= hm <= (15, 30)
+    hm = (now.hour, now.minute); C_ = common.cas(now.date()); market = now.weekday() < 5 and (9, 15) <= hm <= C_["deriv_close"]
+    close_window = now.weekday() < 5 and C_["close_known"] <= hm <= C_["deriv_close"]
     def allowed(o):
-        # rules are decided on the CLOSING price: enter only 3:15-3:30 PM. Stock 1:2 plans from yesterday's close are bought next session.
-        return close_window          # every rule incl. STOCK 1:2 was tested with entry at the signal day's close (fixed 1-Dec-2026)
+        # rules are decided on the official CLOSING price. Since the closing auction (CAS, Aug-2026) that price is known only after the
+        # auction, so paper entries are made after it, while options still trade (fixed 1-Dec-2026; before: 3:15-3:30 on frozen prices)
+        return close_window
     try: REQ = json.load(open(common.SYS + "paper_requests.json"))      # one-off entries the user asked for (outside the rule's own entry time)
     except Exception: REQ = []
     req = {(r_["id"], r_["date"]) for r_ in REQ}
@@ -139,14 +175,16 @@ def open_new(sig, now):
     for o in ords:
         manual = (o["id"], str(now.date())) in req and market
         if not allowed(o) and not manual:
-            if (now.weekday() < 5 and hm > (15, 30) and (o["id"], str(now.date())) not in seen0
+            if (now.weekday() < 5 and hm > C_["deriv_close"] and (o["id"], str(now.date())) not in seen0
                     and (o["id"], _und(o["symbol"]), str(now.date())) not in daykey and (o["id"], _und(o["symbol"])) not in openkey):
-                ledger.append("paper_skips", dict(id=o["id"], date=str(now.date()), reason="signal confirmed only after 3:30 PM - no paper entry (it could not be traded after the close)", today=o.get("today")))
+                ledger.append("paper_skips", dict(id=o["id"], date=str(now.date()), reason="signal still firing after options stopped trading (%d:%02d PM) - no paper entry was possible" % (C_["deriv_close"][0] - 12, C_["deriv_close"][1] + 1), today=o.get("today")))
                 seen0.add((o["id"], str(now.date())))
             continue
         k = (o["id"], _und(o["symbol"]))
         if k in openkey or (o["id"], _und(o["symbol"]), str(now.date())) in daykey: continue
         q = quote(o["instrument_key"]); px, basis = (q.get("ask"), "ask") if o["side"] == "BUY" else (q.get("bid"), "bid")
+        if q.get("ltt") and not manual and (now - pd.Timestamp(q["ltt"])).total_seconds() > 180: continue   # option not trading right now: no fill
+        uq = quote(und_key(o["symbol"])) if und_key(o["symbol"]) else {}
         if not px: px, basis = q.get("ltp") or o.get("price"), ("last traded price (no live depth)" if q.get("ltp") else "signal price (no live quote)")
         if not px: continue
         ps = parse(o["symbol"]); r = next((a for a in sig["all_strategies"] if a["id"] == o["id"]), {})
@@ -154,7 +192,8 @@ def open_new(sig, now):
                                            entry=float(px), entry_basis=basis, quote=q, signal_price=o.get("price"), entry_time=str(now), entry_date=str(now.date()),
                                            target=o.get("target") if o.get("target") not in (0, 0.0) else None, stop=o.get("stop"), hold_till=o.get("hold_till"),
                                            expiry=str(ps[1].date()) if ps else None, stars=(r.get("rating") or {}).get("stars"), history_win=(r.get("rating") or {}).get("win"),
-                                           evidence=o.get("evidence"), model_version=ledger.model_version(common.CFG),
+                                           evidence=o.get("evidence"), model_version=ledger.model_version(common.CFG), cas=C_["rule"],
+                                           underlying_at_entry=uq.get("ltp"), underlying_time=uq.get("ltt"),
                                            manual=bool(manual and not allowed(o)), note=("user-requested morning entry; the rule itself enters at the close - kept out of the forward win %" if manual and not allowed(o) else None)))
         n += 1
     seen = {(s["id"], s["date"]) for s in ledger.read("paper_skips")}
@@ -204,9 +243,9 @@ def pending_entries(sig, now):
         if o["status"] != "FIRES" or not o.get("instrument_key"): continue
         if (o["id"], _und(o["symbol"])) in openkey or (o["id"], str(now.date())) in today: continue
         if now.weekday() >= 5: why = "market closed"
-        elif hm < (15, 15): why = "closing-price rule: paper entry in the 3:20 PM run if the signal is still true then"
-        elif hm <= (15, 30): why = "entering in this 3:15-3:30 PM window"
-        else: why = "signal confirmed after 3:30 PM - not traded (cannot trade after the close)"
+        elif hm < common.cas(now.date())["close_known"]: why = "closing-price rule: paper entry right after the official close (closing auction), in the 3:33 PM run, if the signal is still true on the close"
+        elif hm <= common.cas(now.date())["deriv_close"]: why = "entering now: official close known, options still trading"
+        else: why = "signal still firing after options stopped trading - not traded"
         out.append(dict(id=o["id"], name=o["name"], family=o["family"], side=o["side"], symbol=o["symbol"], price=o.get("price"), reason=why))
     return out
 
@@ -230,6 +269,16 @@ def build_state(sig, marks, now):
         c["capital_rs"] = cap[c["hash"]]["rs"]; c["capital_basis"] = cap[c["hash"]]["basis"]
         c["return_pct"] = round(c["exit"]["pnl_rs"] / c["capital_rs"] * 100, 2) if c["capital_rs"] else None
     json.dump(cap, open(cf, "w"), indent=1)
+    for o in op:          # why did it move? (underlying / time decay / IV) + today's underlying move
+        uk = und_key(o.get("symbol")); uq = quote(uk) if uk else {}
+        if uq.get("ltp") and uq.get("chg") is not None:
+            o["underlying_today_pct"] = round(uq["chg"] / (uq["ltp"] - uq["chg"]) * 100, 2) if uq["ltp"] != uq["chg"] else None
+        S0 = o.get("underlying_at_entry")
+        if not S0 and uk:
+            try: c0 = candles(uk, pd.Timestamp(o["entry_time"])); S0 = float(c0.c.iloc[0]) if len(c0) else None
+            except Exception: S0 = None
+        try: o["why"] = why_moved(o, S0, uq.get("ltp"), now)
+        except Exception: o["why"] = None
     prem = sum(o["capital_rs"] or 0 for o in op if o["side"] == "BUY"); mrg = sum(o["capital_rs"] or 0 for o in op if o["side"] == "SELL")
     rat = {a["id"]: a for a in sig.get("all_strategies", [])}
     sc = {}
@@ -270,6 +319,12 @@ def daily_report(sig, st, now, final):
     if not all(x["chain_intact"] for x in v.values()): issues.append("ledger hash chain broken")
     if not vc["complete"]: issues.append("strategy record incomplete: %d missing lines" % len(vc["missing"]))
     if now.weekday() < 5 and final and len(runs) < 3: issues.append("only %d system runs recorded today (expected about 7)" % len(runs))
+    if final:      # closing auction check: was each closing-rule entry made on the official close?
+        for t in entries:
+            if t.get("underlying_at_entry") and not t.get("manual"):
+                c_ = underlying_close(t["symbol"], d)
+                if c_ and abs(t["underlying_at_entry"] / c_ - 1) > 0.0015:
+                    issues.append(f"{t['id']} entered with {_und(t['symbol'])} at {t['underlying_at_entry']} but the official close was {c_} - entry was not on the closing price")
     for o in st["open"]:
         if o.get("candles", 1) == 0 and pd.Timestamp(o["entry_time"]).date() < now.date(): issues.append(f"no minute data for open trade {o['symbol']}")
     rep = dict(date=d, final=final, generated=str(now)[:16], version=sig.get("version"), nifty=sig.get("nifty"), vix=sig.get("vix"), runs_today=len(runs),

@@ -28,6 +28,19 @@ def curl(url, timeout=40, data=None):
     if "api.upstox.com" in url and upstox_token(): cmd += ["-H", "Authorization: Bearer " + upstox_token()]
     return subprocess.run(cmd + [url], capture_output=True, text=True).stdout
 
+# ---------------- NSE closing auction session (CAS)
+def cas(day):
+    """Closing timetable for a trading day. From 3-Aug-2026 F&O stocks stop normal trading at 3:15 PM and their close comes from the
+    closing auction; NIFTY/BANKNIFTY then stay frozen at the 3:15 value until the official close is printed (seen on 30-Nov-2026:
+    NIFTY 25,971.55 frozen 3:15-3:29, official close 26,150.55; ADANIENT 2,722 frozen, auction close 2,639.1). Index/stock options
+    keep trading until 3:40 PM (Upstox 1-minute candles to 3:39). Reported SEBI revision from 7-Dec-2026: auction 3:30-3:40 PM,
+    derivatives to 3:45 PM (one press source; not confirmed from the circular - the paper engine also checks that the option is
+    still trading). close_known = first minute the official close can be used; deriv_close = last minute options trade."""
+    d = pd.Timestamp(str(day)[:10])
+    if d >= pd.Timestamp("2026-12-07"): return dict(close_known=(15, 40), deriv_close=(15, 44), rule="CAS revised (reported): auction 3:30-3:40, options to 3:45")
+    if d >= pd.Timestamp("2026-08-03"): return dict(close_known=(15, 30), deriv_close=(15, 39), rule="CAS: F&O stocks auction 3:15-3:30, options to 3:40")
+    return dict(close_known=(15, 15), deriv_close=(15, 30), rule="pre-CAS: normal trading to 3:30")
+
 # ---------------- daily data
 PROVISIONAL = {}
 def load_daily(u, allow_provisional=True):

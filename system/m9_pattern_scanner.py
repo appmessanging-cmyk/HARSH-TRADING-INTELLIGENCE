@@ -75,7 +75,7 @@ def live_quotes(K):
             if s in K and q.get("ohlc"):
                 try: td = pd.Timestamp(int(q["last_trade_time"]) / 1000, unit="s", tz="UTC").tz_convert("Asia/Kolkata")
                 except Exception: td = now
-                closed = td.date() < now.date() or (now.hour, now.minute) >= (15, 30)
+                closed = td.date() < now.date() or (now.hour, now.minute) >= common.cas(now.date())["close_known"]
                 out[s] = dict(t=pd.Timestamp(td.date()), o=q["ohlc"]["open"], h=q["ohlc"]["high"], l=q["ohlc"]["low"], c=q["last_price"], v=q.get("volume", 0), closed=closed)
         n = json.loads(curl("https://api.upstox.com/v2/market-quote/ltp?instrument_key=" + urllib.parse.quote("NSE_INDEX|Nifty 50", safe="")))["data"]
         out["_NIFTY"] = float(list(n.values())[0]["last_price"])
