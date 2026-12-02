@@ -297,3 +297,16 @@ def test_fut_key_for_index_option_only():
     import paper
     assert paper.fut_key("ADANIENT 2026-12-29 2700 CE") is None
     k = paper.fut_key("NIFTY 2026-12-29 25950 CE"); assert k is None or k.startswith("NSE_FO|")
+
+def test_stop_gap_fills_at_open_and_correction(tmp_path, monkeypatch):
+    """A gap through the stop fills at the minute's open; an old exit booked at the stop gets an appended correction."""
+    import ledger, paper, pandas as pd
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/")
+    C = pd.DataFrame(dict(t=[pd.Timestamp("2026-12-02 09:15", tz="Asia/Kolkata")], o=[385.0], h=[417.25], l=[320.9], c=[325.75]))
+    monkeypatch.setattr(paper, "candles", lambda k, since: C)
+    ledger.append("paper_trades", dict(id="I7", symbol="NIFTY 2026-12-29 25950 CE", instrument_key="K", side="BUY", entry=503.6, qty=65, stop=400.68, target=700,
+                                       entry_time="2026-11-30 15:22:00+05:30", entry_date="2026-11-30", expiry="2026-12-29"))
+    t = ledger.read("paper_trades")[0]
+    ledger.append("paper_exits", dict(trade_hash=t["hash"], id="I7", symbol=t["symbol"], side="BUY", entry=503.6, exit=400.68, reason="stop-loss", exit_time="2026-12-02 09:15:00+05:30", pnl_rs=-6890))
+    assert paper.correct_gap_fills() == 1 and paper.correct_gap_fills() == 0
+    _, ex = paper.state(); e = ex[t["hash"]]; assert e["exit"] == 385.0 and e["pnl_rs"] == round((385.0 - 503.6) * 65 - 200)

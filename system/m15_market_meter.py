@@ -8,7 +8,10 @@ import json, gzip, os, urllib.parse, pandas as pd
 import common
 from common import curl
 IDX = {"NIFTY": "NSE_INDEX|Nifty 50", "BANKNIFTY": "NSE_INDEX|Nifty Bank"}
-PROBE = "NSE_EQ|INE002A01018"        # RELIANCE (an F&O stock in the closing auction)
+PROBE = {"RELIANCE": "NSE_EQ|INE002A01018", "HDFCBANK": "NSE_EQ|INE040A01034", "ICICIBANK": "NSE_EQ|INE090A01021", "INFY": "NSE_EQ|INE009A01021", "ADANIENT": "NSE_EQ|INE423A01024"}
+# 2-Dec-2026 finding: during the auction Upstox shows NO indicative price, but the depth shows auction MARKET orders at the circuit
+# limits (buy at the upper, sell at the lower) - RELIANCE 3:22 PM: 198,307 buy vs 18,172 sell -> close +0.42% above the frozen price.
+# Recorded for several stocks to measure whether this imbalance predicts the auction close (descriptive; not a strategy yet).
 
 def _j(url):
     try: return json.loads(curl(url) or "{}")
@@ -64,7 +67,7 @@ def build(live):
     probe = None
     if now.weekday() < 5 and (15, 15) <= hm <= (15, 41):          # learn what Upstox shows during the auction
         try:
-            probe = dict(time=str(now)[:19], quote=_quote(PROBE))
+            probe = dict(time=str(now)[:19], quotes={n: _quote(k) for n, k in PROBE.items()})
             os.makedirs(common.SYS + "output/reports/", exist_ok=True)
             fn = common.SYS + f"output/reports/cas_probe_{now.date()}.json"
             old = json.load(open(fn)) if os.path.exists(fn) else []

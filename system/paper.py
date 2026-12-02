@@ -134,6 +134,25 @@ def void_duplicates(now):
         else: seen.add(k)
     return n
 
+def correct_gap_fills():
+    """Stop-loss exits booked at the stop price although the minute OPENED beyond the stop (2-Dec-2026: I7 gapped down to 385.0 at
+    9:15 but was booked at its stop 400.68). An appended correction exit with the open price replaces it (ledger stays append-only)."""
+    trades = {t["hash"]: t for t in ledger.read("paper_trades")}; ex = ledger.read("paper_exits")
+    done = {e.get("corrects") for e in ex if e.get("corrects")}; n = 0
+    for e in ex:
+        if e.get("corrects") or e["hash"] in done or e.get("reason") != "stop-loss": continue
+        t = trades.get(e["trade_hash"]); 
+        if not t or t.get("stop") is None: continue
+        et = pd.Timestamp(e["exit_time"]); C = candles(t["instrument_key"], et - pd.Timedelta(minutes=1)); C = C[C.t == et]
+        if not len(C): continue
+        o = float(C.o.iloc[0]); sgn = 1 if t["side"] == "BUY" else -1
+        if (o <= t["stop"]) if sgn > 0 else (o >= t["stop"]):
+            pnl = (o - t["entry"]) * sgn * t["qty"] - COST
+            ledger.append("paper_exits", dict(trade_hash=t["hash"], id=t["id"], symbol=t["symbol"], side=t["side"], entry=t["entry"], exit=o, exit_time=e["exit_time"], corrects=e["hash"],
+                                              reason="stop-loss (gapped through the stop: filled at the open) - CORRECTION of the exit above, which used the stop price %s" % t["stop"],
+                                              pnl_rs=round(pnl), worst_open_rs=e.get("worst_open_rs"), win=bool(pnl > 0))); n += 1
+    return n
+
 def correct_skips():
     """Skip lines written in error (30-Nov-2026 bug: the strategy WAS entered that day, or it is a next-session stock buy) get an appended
     correction line; build_state and the report then ignore the original."""
@@ -224,7 +243,9 @@ def update(now):
             adverse = (r.l - t["entry"]) if sgn > 0 else (t["entry"] - r.h); worst = min(worst, adverse * t["qty"])
             hit_t = t.get("target") is not None and ((r.h >= t["target"]) if sgn > 0 else (r.l <= t["target"]))
             hit_s = t.get("stop") is not None and ((r.l <= t["stop"]) if sgn > 0 else (r.h >= t["stop"]))
-            if hit_s: ex = dict(reason="stop-loss", price=t["stop"], time=str(r.t)); break
+            if hit_s:      # a gap through the stop fills at the minute's OPEN (worse than the stop), not at the stop (fixed 2-Dec-2026)
+                gap = (r.o <= t["stop"]) if sgn > 0 else (r.o >= t["stop"])
+                ex = dict(reason="stop-loss" + (" (gapped through the stop: filled at the open)" if gap else ""), price=float(r.o) if gap else t["stop"], time=str(r.t)); break
             if hit_t: ex = dict(reason="target", price=t["target"], time=str(r.t)); break
             ht = t.get("hold_till")
             if ht and ht != "expiry" and r.t.date() >= pd.Timestamp(ht).date() and r.t.time() >= pd.Timestamp("15:29").time():
@@ -364,7 +385,7 @@ def daily_report(sig, st, now, final):
 def main():
     if os.environ.get("SL_TEST_MODE"): return
     now = IST(); sig = json.load(open(OUT + "signals.json"))
-    v = void_duplicates(now); correct_skips(); reinstate_skips(); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
+    v = void_duplicates(now); correct_gap_fills(); correct_skips(); reinstate_skips(); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
     final = (now.hour, now.minute) >= (15, 40) or now.weekday() >= 5
     rep = daily_report(sig, st, now, final); st = build_state(sig, marks, now)
     ledger.anchor(OUT + "LEDGER_ANCHOR.json")
