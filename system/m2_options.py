@@ -52,7 +52,10 @@ def analyse(u, chains, P_hist, m1, asof, live=False):
         ch = chains[e].copy(); ch = ch[ch.iv.notna()]
         if len(ch) < 6: continue
         F = float(ch.F.iloc[0]); T = float(ch["T"].iloc[0]); dte_tr = max(1, int(round(T * 365 * 252 / 365)))
-        ac = ch[ch.type == "CE"].iloc[(ch[ch.type == "CE"].strike - F).abs().argsort().iloc[0]]; ap = ch[(ch.type == "PE") & (ch.strike == ac.strike)].iloc[0]
+        both = set(ch[ch.type == "CE"].strike) & set(ch[ch.type == "PE"].strike)          # ATM strike must have BOTH a call and a put (fixed 2-Dec-2026)
+        if not both: continue
+        cs = ch[(ch.type == "CE") & ch.strike.isin(both)]
+        ac = cs.iloc[(cs.strike - F).abs().argsort().iloc[0]]; ap = ch[(ch.type == "PE") & (ch.strike == ac.strike)].iloc[0]
         straddle = float(ac.px + ap.px)
         p25, c25 = pick_delta(ch, "PE", .25), pick_delta(ch, "CE", .25)
         skew = float(p25.iv - c25.iv) * 100 if p25 is not None and c25 is not None else None
