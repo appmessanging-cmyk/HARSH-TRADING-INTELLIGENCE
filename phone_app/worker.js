@@ -368,6 +368,31 @@ h3.sec{font:600 17px "Space Grotesk",sans-serif;margin:8px 0 0}.pos{color:var(--
 header.hd small{font-size:12px}.hrow h1{flex:1;min-width:0}.mode{white-space:nowrap;flex:none}
 .sheet .note{display:block}.sheet .note b{color:var(--amber)}
 .sheet .card{background:var(--bg)}
+/* SYS-4.11 design: star colours (validated on the dark surface; 1-star grey always carries a text label), tab accents, home, charts */
+:root{--s5:#d28e05;--s4:#9887ef;--s3:#00a888;--s2:#338ced;--s1:#5f6878;--acc:#F5B544}
+body[data-tab=home]{--acc:#F5B544}body[data-tab=signals]{--acc:#3DDC97}body[data-tab=paper]{--acc:#9887ef}body[data-tab=orders]{--acc:#338ced}body[data-tab=settings]{--acc:#9AA8BF}
+nav.bn button.on{color:var(--acc)!important}.bub{background:color-mix(in srgb,var(--acc) 18%,transparent)!important}h3.sec{color:var(--acc)}
+article.sc[data-s]{border-top:4px solid var(--sc,var(--line))!important}
+article.sc[data-s="5"]{--sc:var(--s5)}article.sc[data-s="4"]{--sc:var(--s4)}article.sc[data-s="3"]{--sc:var(--s3)}article.sc[data-s="2"]{--sc:var(--s2)}article.sc[data-s="1"]{--sc:var(--s1)}
+article.sc[data-s] .st{color:var(--sc)}
+.sb{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font:700 12px Inter;letter-spacing:.02em;background:color-mix(in srgb,var(--sc,var(--s1)) 20%,transparent);color:var(--text)}
+.sb i{width:8px;height:8px;border-radius:50%;background:var(--sc,var(--s1))}
+.trust{display:grid;gap:8px;border-radius:20px;padding:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--s3) 22%,var(--surface)),var(--surface))}
+.trust b{font:700 17px "Space Grotesk",sans-serif}.trust .t2{color:var(--muted);font-size:14px}
+.hhero{border-radius:24px;padding:20px 16px;background:radial-gradient(120% 120% at 0% 0%,#2a2350 0%,#162033 55%,#0E1522 100%);display:grid;gap:6px}
+.hhero h1{margin:0;font:700 26px/1.15 "Space Grotesk",sans-serif;background:linear-gradient(90deg,#F5B544,#ee7fac 55%,#9887ef);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hhero .sub{color:var(--muted);font-size:14px}.hhero .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.kp{background:rgba(255,255,255,.05);border-radius:16px;padding:10px;display:grid;gap:2px}.kp .n{font:700 22px "Space Grotesk",sans-serif}.kp .l{color:var(--muted);font-size:12px;line-height:1.25}
+.todo{border-radius:20px;padding:14px;background:var(--surface);display:grid;gap:6px;border-left:6px solid var(--acc)}.todo b{font-size:16px}
+.sbars{display:grid;gap:10px}.sbar{display:grid;grid-template-columns:64px 1fr 36px;align-items:center;gap:8px;background:none;border:0;color:var(--text);padding:6px 0;font:600 14px Inter;text-align:left;cursor:pointer;min-height:44px}
+.sbar .tr{height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden}.sbar .fl{height:100%;border-radius:0 4px 4px 0;background:var(--sc)}
+.sbar .lb{display:flex;align-items:center;gap:6px}.sbar .lb i{width:10px;height:10px;border-radius:50%;background:var(--sc)}.sbar .cn{justify-self:end;font-variant-numeric:tabular-nums;white-space:nowrap}.kp .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}.chart .tip{position:absolute;pointer-events:none;background:var(--bg-deep);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:12px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
+.chart .tip.on{opacity:1}.ax{fill:var(--muted);font:500 11px Inter}.gl{stroke:var(--line);stroke-width:1}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hlink{border-radius:18px;padding:14px;background:var(--surface);color:var(--text);text-decoration:none;display:grid;gap:4px;border:0;text-align:left;font:inherit;cursor:pointer;min-height:44px}
+.hlink b{font-size:15px}.hlink span{color:var(--muted);font-size:12px}.hlink.a1{border-top:4px solid #3DDC97}.hlink.a2{border-top:4px solid #9887ef}.hlink.a3{border-top:4px solid #338ced}.hlink.a4{border-top:4px solid #F5B544}
+#m.homem{padding-bottom:110px}
+.hgrid>*,.sm3>*,.kpi>*,#m>*,.sc>*,.card>*,details>*{min-width:0}.row>div{min-width:0}.row b,.mut{overflow-wrap:anywhere}.hlink{width:100%;overflow-wrap:anywhere}.sm3 .mut,.kp .l{overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>${body}</body></html>`;
 }
@@ -404,7 +429,8 @@ function cards(){const g=S.signals||{},A=g.all_strategies||[],O=g.signals||[];co
  const rk=a=>(a.rating||{}).rank||999;let L=A.filter(a=>flt==="all"||(flt==="now"?a.status==="FIRES":flt.startsWith("s")?((a.rating||{}).stars===+flt.slice(1)):a.family===flt));L=L.slice().sort((x,y)=>rk(x)-rk(y));
  if(!L.length)return '<div class="card mut">Nothing here right now.</div>';
  return L.map((a,k)=>{const ord=(byId[a.id]||[]);
-  return '<article class="sc'+(firstSig?' rise':'')+'" style="animation-delay:'+(k*40)+'ms"><div class="row"><span class="fam">'+esc(a.family)+'</span><span class="pill '+stCls(a.status)+'">'+esc(stLabel(a.status,a))+'</span></div>'+(provisional(a)?'<div class="note" style="padding:8px 12px">'+ICW+'<div>Closing-price rule: the signal must still be true on the official close. Since the closing auction (CAS) prices freeze from 3:15 PM; the close is known about 3:30 PM and options trade till about 3:40 PM. Paper trade (and any real order) only then.</div></div>':'')+
+  const sv=(a.rating||{}).stars||1;
+  return '<article class="sc'+(firstSig?' rise':'')+'" data-s="'+sv+'" style="animation-delay:'+(k*40)+'ms"><div class="row"><span class="sb"><i></i>'+sv+'★ · '+relyOf(a)[1]+'</span><span class="fam">'+esc(a.family)+'</span><span class="pill '+stCls(a.status)+'">'+esc(stLabel(a.status,a))+'</span></div>'+(provisional(a)?'<div class="note" style="padding:8px 12px">'+ICW+'<div>Closing-price rule: the signal must still be true on the official close. Since the closing auction (CAS) prices freeze from 3:15 PM; the close is known about 3:30 PM and options trade till about 3:40 PM. Paper trade (and any real order) only then.</div></div>':'')+
   '<div class="scTop"><div class="nm">'+esc(a.name)+'</div>'+(a.win!=null?'<div class="ring" data-p="'+Math.round(a.win)+'" style="--p:0"><div class="ring-in">'+Math.round(a.win)+'%</div></div>':'')+'</div>'+
   starH(a.rating)+planH(a.plan||{})+
   (a.today?'<div class="today"><b>Today:</b> '+esc(a.today)+'</div>':'')+
@@ -443,7 +469,7 @@ function paperTab(P){const T=P.totals||{};if(!P.updated)return '<div class="note
  h+=meterBox((S.signals||{}).market_meter);
  h+='<div class="note">'+ICW+'<div>Paper only: 1 lot per signal at the live bid/ask, ₹200 cost. No real order is placed. A forward win % means something after about 30 closed trades per strategy.</div></div>';
  if((P.pending||[]).length)h+='<h3 class="sec">Waiting to enter</h3><div class="card">'+P.pending.map(x=>'<div class="row" style="border-bottom:1px solid var(--line);padding:8px 0;align-items:flex-start"><div style="min-width:0"><b>'+esc(x.id)+'</b> · '+esc(x.side)+' '+esc(x.symbol)+'<div class="mut">'+esc(x.reason)+'</div></div><span class="pill WAITING">Pending</span></div>').join("")+'</div>';
- h+=byStrat(P);
+ h+='<h3 class="sec">Profit / loss over time</h3><section class="card">'+pnlLine(P)+'</section>'+byStrat(P);
  h+='<h3 class="sec">Open paper trades</h3>'+((P.open||[]).length?(P.open.map(o=>'<article class="sc"><div class="row"><span class="fam">'+esc(o.family)+'</span><span class="pill WAITING">'+(o.manual?"Open · manual":"Open")+'</span></div>'+(o.manual?'<div class="mut">Manual entry at your request (the rule enters at the close) - not counted in the forward win %</div>':'')+'<div class="nm">'+esc(o.id)+' · '+esc(o.side)+' '+esc(o.symbol)+'</div>'+
   '<div class="sm3"><div class="strip"><div class="num stripN">'+esc(o.entry)+'</div><div class="mut">entry ('+esc(o.entry_basis)+')</div></div><div class="strip"><div class="num stripN">'+esc(o.ltp??"—")+'</div><div class="mut">now</div></div><div class="strip"><div class="num stripN '+pc(o.open_pnl_rs)+'">'+inr(o.open_pnl_rs)+'</div><div class="mut">open P&amp;L</div></div></div>'+
   '<div class="pg"><div class="pc"><div class="k">Target</div><div class="pv g">'+esc(o.target??"expiry")+'</div></div><div class="pc"><div class="k">Stop-loss</div><div class="pv r">'+esc(o.stop??"none")+'</div></div><div class="pc"><div class="k">Worst so far</div><div class="pv r">'+inr(o.worst_open_rs)+'</div></div><div class="pc"><div class="k">Entered</div><div class="pv">'+esc(String(o.entry_time).slice(0,16))+'</div></div></div>'+whyBox(o)+(o.capital_rs!=null?'<div class="today">'+(o.side==="BUY"?"Investment":"Margin blocked")+': <b>'+inr(o.capital_rs)+'</b> <span class="mut">· '+esc(o.capital_basis||"")+'</span></div>':'')+'</article>').join("")):'<div class="card mut">No open paper trade.</div>');
@@ -454,7 +480,7 @@ function paperTab(P){const T=P.totals||{};if(!P.updated)return '<div class="note
  h+='<h3 class="sec">Daily audit reports</h3>'+((P.reports||[]).length?'<div class="chips" style="flex-wrap:wrap;margin:0;padding:0">'+P.reports.slice().reverse().map(d=>'<button class="chip rep" data-d="'+esc(d)+'">'+esc(d)+'</button>').join("")+'</div>':'<div class="card mut">The first report appears after today’s close.</div>');
  if((P.skips||[]).length)h+='<details class="card tr"><summary>Signals with no tradable contract ('+P.skips.length+')</summary><ul>'+P.skips.slice().reverse().map(x=>'<li>'+esc(x.date)+' · '+esc(x.id)+' – '+esc(x.reason)+'</li>').join("")+'</ul></details>';
  return h}
-function bindPaper(){document.querySelectorAll(".rep").forEach(b=>b.onclick=()=>{buzz();openReport(b.dataset.d)})}
+function bindPaper(){document.querySelectorAll(".rep").forEach(b=>b.onclick=()=>{buzz();openReport(b.dataset.d)});bindLine()}
 async function openReport(d){const sh=openSheet();sh.innerHTML='<div class="shd"><button class="x" id="cx" aria-label="Close">✕</button><div><div class="k">Daily audit report</div><b class="sym">'+esc(d)+'</b></div></div><div class="skel s2"></div>';$("#cx").onclick=closeSheet;
  const R=await api("/api/report?d="+encodeURIComponent(d));if(R.error){sh.innerHTML+='<div class="err">'+esc(R.error)+'</div>';return}
  const li=(a,f)=>(a&&a.length)?'<ul>'+a.map(f).join("")+'</ul>':'<div class="mut">none</div>';
@@ -468,12 +494,46 @@ async function openReport(d){const sh=openSheet();sh.innerHTML='<div class="shd"
   ((R.expiry||[]).length?'<h3 class="sec">Expiry today</h3>'+li(R.expiry,c=>'<li>'+esc(c.id)+' · '+esc(c.symbol)+(c.exit?' · '+esc(c.exit.reason)+' · <b>'+inr(c.exit.pnl_rs)+'</b>':' · still open')+'</li>'):'')+
   '<h3 class="sec">Totals since start</h3><div class="today">closed '+esc((R.totals||{}).closed)+' · won '+esc((R.totals||{}).win_pct??"—")+'% · booked '+inr((R.totals||{}).realised_pnl_rs)+((R.totals||{}).capital_in_use_rs!=null?' · money in use '+inr(R.totals.capital_in_use_rs)+' (premium '+inr(R.totals.invested_premium_rs)+' + margin '+inr(R.totals.margin_blocked_rs)+')':'')+'</div><div class="mut">'+esc(R.note||"")+'</div>'+
   '<button class="btn ghost" id="cx2">Close</button>';$("#cx").onclick=closeSheet;$("#cx2").onclick=closeSheet}
+const SNAME={5:"Best",4:"Very good",3:"Good - rely",2:"Testing",1:"Testing"};
+function relyOf(a){const sv=(a.rating||{}).stars||1,ev=String(a.evidence||"").toUpperCase();if(ev==="REJECTED")return [false,"REJECTED BY AUDIT"];if(ev==="NOT TRADABLE"||a.status==="NOT TRADABLE")return [false,"NOT TRADABLE"];return sv>=3?[true,"RELY"]:[false,"TESTING"]}
+function trustBox(){return '<section class="trust"><b>✅ Rely only on ★★★ (3 star) and above - and only if the card says RELY.</b><div class="t2">⏳ 1 and 2 star strategies are still being tested - watch them, do not rely on them. A 3-5 star card marked REJECTED BY AUDIT or NOT TRADABLE is also not for use. Nothing is approved for real money yet; every number comes from history and from paper trading.</div></section>'}
+function starBars(A){const c=[5,4,3,2,1].map(x=>[x,A.filter(a=>((a.rating||{}).stars||1)===x).length]),mx=Math.max(1,...c.map(x=>x[1]));
+ return '<div class="sbars">'+c.map(([x,n])=>'<button class="sbar" data-sf="s'+x+'" style="--sc:var(--s'+x+')" aria-label="'+x+' star: '+n+' strategies - open the list"><span class="lb"><i></i>'+x+'★</span><span class="tr"><span class="fl" style="display:block;width:'+Math.round(n/mx*100)+'%"></span></span><span class="cn">'+n+'</span></button>').join("")+'</div><div class="mut" style="font-size:12px"><b style="color:var(--s3)">'+A.filter(a=>relyOf(a)[0]).length+' usable (RELY)</b> = 3★+ and not rejected or untradable. 1-2★ = testing. Tap a bar to open those strategies.</div>'}
+function pnlLine(P){const C=(P.closed||[]).filter(c=>!c.exit.void).slice().sort((a,b)=>String(a.exit.exit_time).localeCompare(String(b.exit.exit_time)));if(C.length<1)return '<div class="mut">The profit / loss line appears after the first closed paper trade.</div>';
+ let cum=0;const pts=[{d:"start",v:0,lab:"start"}].concat(C.map(c=>{cum+=c.exit.pnl_rs||0;return {d:String(c.exit.exit_time).slice(0,10),v:cum,lab:c.id+" "+inr(c.exit.pnl_rs)}}));
+ const W=320,H=150,pl=8,pr=8,pt=12,pb=22,lo=Math.min(0,...pts.map(p=>p.v)),hi=Math.max(0,...pts.map(p=>p.v)),rg=(hi-lo)||1;
+ const X=i=>pl+i*(W-pl-pr)/Math.max(1,pts.length-1),Y=v=>pt+(hi-v)*(H-pt-pb)/rg,last=pts[pts.length-1].v,col=last>=0?"var(--gain)":"var(--loss)";
+ const d=pts.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.v).toFixed(1)).join(" ");
+ return '<div class="chart" id="pl"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Booked paper profit or loss over time, now '+inr(last)+'"><line class="gl" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'"/><text class="ax" x="'+pl+'" y="'+(Y(0)-4)+'">₹0</text>'+
+  '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+pts.map((p,i)=>'<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="4" fill="'+col+'" stroke="var(--surface)" stroke-width="2"/><rect data-i="'+i+'" x="'+Math.max(0,X(i)-14).toFixed(1)+'" y="0" width="'+(Math.min(W,X(i)+14)-Math.max(0,X(i)-14)).toFixed(1)+'" height="'+H+'" fill="transparent"/>').join("")+
+  '<text class="ax" x="'+pl+'" y="'+(H-4)+'">'+esc(pts[1]?pts[1].d:"")+'</text><text class="ax" x="'+(W-pr)+'" y="'+(H-4)+'" text-anchor="end">'+esc(pts[pts.length-1].d)+'</text></svg><div class="tip" id="plt"></div></div>'+
+  '<script type="application/json" id="pld">'+JSON.stringify(pts.map(p=>[p.d,p.v,p.lab]))+'<\\/script>'}
+function bindLine(){const c=$("#pl");if(!c)return;const D=JSON.parse(($("#pld")||{}).textContent||"[]"),t=$("#plt");
+ c.querySelectorAll("rect[data-i]").forEach(r=>{const show=()=>{const p=D[+r.dataset.i],b=r.getBoundingClientRect(),cb=c.getBoundingClientRect();t.innerHTML='<b>'+esc(p[0])+'</b> · total '+inr(p[1])+'<br><span class="mut">'+esc(p[2])+'</span>';t.style.left=(b.left-cb.left+b.width/2)+"px";t.style.top="20px";t.classList.add("on")};r.onmouseenter=show;r.onclick=show;r.onmouseleave=()=>t.classList.remove("on")})}
+function stratBars(P){const G={};(P.closed||[]).filter(c=>!c.exit.void).forEach(c=>G[c.id]=(G[c.id]||0)+(c.exit.pnl_rs||0));const ks=Object.keys(G).sort((a,b)=>G[b]-G[a]);if(!ks.length)return "";
+ const mx=Math.max(1,...ks.map(k=>Math.abs(G[k])));
+ return '<div class="sbars">'+ks.map(k=>'<div style="display:grid;gap:6px"><div class="row"><b>'+esc(k)+'</b><b class="num '+pc(G[k])+'">'+inr(G[k])+'</b></div><div style="display:grid;grid-template-columns:1fr 2px 1fr;align-items:center"><span style="display:flex;justify-content:flex-end">'+(G[k]<0?'<span style="display:block;height:12px;width:'+Math.max(4,Math.round(-G[k]/mx*100))+'%;border-radius:4px 0 0 4px;background:var(--loss)"></span>':'')+'</span><span style="height:20px;background:var(--line)"></span><span style="display:flex">'+(G[k]>=0?'<span style="display:block;height:12px;width:'+Math.max(4,Math.round(G[k]/mx*100))+'%;border-radius:0 4px 4px 0;background:var(--gain)"></span>':'')+'</span></div></div>').join("")+'</div><div class="mut" style="font-size:12px">Left of the line = loss, right = profit (booked paper trades).</div>'}
+async function homeTab(){const g=S.signals||{},A=g.all_strategies||[],P=(await api("/api/paper"))||{},T=P.totals||{};
+ const fires=A.filter(a=>a.status==="FIRES"),fT=fires.filter(a=>relyOf(a)[0]),M=(g.market_meter||{}).NIFTY||{};
+ const todo=fT.length?'<b>'+fT.length+' trusted (RELY, 3★+) '+(fT.length===1?"strategy fires":"strategies fire")+' today.</b><span class="mut">Open Trade → tap the green card → read target and stop. Order after the official close (about 3:31 PM alert).</span>':(fires.length?'<b>Only testing strategies (1-2★) fire today.</b><span class="mut">Watch them in Paper. No trusted signal - nothing to do.</span>':'<b>No strategy fires today.</b><span class="mut">Nothing to do. That is normal: good strategies are rare.</span>');
+ let h='<section class="hhero"><h1>Harsh Trading Intelligence</h1><div class="sub">Simple trading signals from 20 years of tested data · '+esc(g.generated_at||"")+'</div><div class="kpi">'+
+  '<div class="kp"><span class="n">'+(g.nifty?Math.round(g.nifty).toLocaleString("en-IN"):"—")+'</span><span class="l">NIFTY · real market '+(M.future_chg_pct==null?"—":(M.future_chg_pct>0?"+":"")+M.future_chg_pct+"%")+'</span></div>'+
+  '<div class="kp"><span class="n" style="color:var(--s3)">'+fT.length+'</span><span class="l">RELY signals today (3★+)</span></div>'+
+  '<div class="kp"><span class="n '+pc(T.realised_pnl_rs)+'" style="font-size:16px">'+inr(T.realised_pnl_rs)+'</span><span class="l">paper profit / loss</span></div></div></section>';
+ h+=trustBox()+casBanner()+'<section class="todo">'+todo+'</section>';
+ h+='<h3 class="sec">Strategies by star</h3><section class="card">'+starBars(A)+'</section>';
+ h+='<h3 class="sec">Paper trading - profit / loss over time</h3><section class="card">'+pnlLine(P)+'<div class="mut" style="font-size:12px">'+(T.closed||0)+' closed trades · '+(T.win_pct==null?"—":T.win_pct+"% won")+' · money in use now '+inr(T.capital_in_use_rs)+'. Tap a point to see the trade.</div></section>';
+ const sb=stratBars(P);if(sb)h+='<h3 class="sec">Profit / loss by strategy</h3><section class="card">'+sb+'</section>';
+ h+=meterBox(g.market_meter);
+ h+='<div class="hgrid"><button class="hlink a1" data-go="signals"><b>📈 Trade</b><span>Today\\'s signals with target and stop</span></button><button class="hlink a2" data-go="paper"><b>🧪 Paper</b><span>Every paper trade, profit and loss</span></button><button class="hlink a3" data-go="orders"><b>🧾 Orders</b><span>Your Kotak / Upstox orders</span></button><button class="hlink a4" id="fulld"><b>📊 Full dashboard</b><span>All details for experts</span></button></div>';
+ return h}
+function bindHome(){document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>setTab(b.dataset.go));document.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{flt=b.dataset.sf;setTab("signals")});
+ const f=$("#fulld");if(f)f.onclick=()=>{$("#m").innerHTML='<button class="btn ghost" id="backh" style="position:fixed;top:10px;left:16px;z-index:5;width:auto;background:var(--surface)">‹ Home</button><iframe id="dashf" class="dashf" src="/dash" title="Full dashboard"></iframe>';$("#backh").onclick=()=>render()};bindLine()}
 function sigTab(){const g=S.signals||{},A=g.all_strategies||[],O=g.signals||[];window._L=O;
  const fires=A.filter(a=>a.status==="FIRES").length;
  let h='<section class="hero"><div class="mut" style="font-size:15px">Today</div><button class="heroRow herotap" id="heroFire" aria-label="Show the strategies firing now"><div class="heroN num cu" data-v="'+fires+'">'+fires+'</div><div class="heroT">'+(fires===1?"strategy":"strategies")+'<br>firing now<span class="tapme">'+(fires?"tap to see ›":"none right now")+'</span></div></button>'+
   '<div class="heroTiles"><div class="strip"><div class="num cu stripN" data-v="'+A.length+'">'+A.length+'</div><div class="mut">being watched</div></div><div class="strip"><div class="num cu stripN" style="color:var(--amber)" data-v="0">0</div><div class="mut">approved for real money</div></div></div></section>';
- h+=casBanner()+meterBox(g.market_meter);
- h+='<div class="note">'+ICW+'<div>No strategy is approved for real money yet. Every % is from history. Tap <b>Full truth</b> on a card before trading.</div></div>';
+ h+=trustBox()+casBanner()+meterBox(g.market_meter);
  h+='<div class="chips" id="chips"><span class="chipbg" id="chipbg" aria-hidden="true"></span>'+FAM.map(f=>{const n=f[0]==="all"?A.length:f[0]==="now"?fires:f[0].startsWith("s")?A.filter(a=>(a.rating||{}).stars===+f[0].slice(1)).length:A.filter(a=>a.family===f[0]).length;return '<button class="chip'+(flt===f[0]?" on":"")+'" data-f="'+f[0]+'">'+f[1]+' <span>'+n+'</span></button>'}).join("")+'</div>';
  if(!A.length)return h+'<div class="card">No data yet. The cloud update uploads it on market days.</div>';
  return h+'<div id="lst" class="lst">'+cards()+'</div>'}
@@ -502,8 +562,8 @@ function brokers(){let h="";
 async function kLogin(){const d=await api("/kotak/login",{totp:$("#kt").value.trim(),mpin:$("#km").value.trim()});if(d.error){$("#ke").innerHTML='<div class="err">'+esc(d.error)+'</div>';return}load()}
 function ordText(s,lots,px){return s.side+" "+s.symbol+" | "+lots+" lot ("+lots*s.lot+" qty) | LIMIT "+px+" | Target "+(s.target==null?"hold to expiry":s.target===0?"let it expire":s.target)+" | Stop "+(s.stop==null?"none":s.stop)+" | "+s.id}
 async function render(){const m=$("#m");
- $("header").hidden=(tab==="home");
- if(tab==="home"){if(!$("#dashf"))m.innerHTML='<iframe id="dashf" class="dashf" src="/dash" title="Dashboard"></iframe>'}
+ $("header").hidden=(tab==="home");document.body.dataset.tab=tab;m.classList.toggle("homem",tab==="home");
+ if(tab==="home"){m.innerHTML='<div class="skel"></div>';m.innerHTML=await homeTab();bindHome();window.scrollTo(0,0)}
  if(tab==="signals"){m.innerHTML=sigTab();bindSig()}
  if(tab==="paper"){m.innerHTML='<div class="skel"></div>';const P=await api("/api/paper");m.innerHTML=paperTab(P||{});bindPaper()}
  if(tab==="orders"){m.innerHTML=brokers()+'<div class="card mut">Loading orders…</div>';

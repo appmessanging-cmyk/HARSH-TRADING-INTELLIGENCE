@@ -310,3 +310,12 @@ def test_stop_gap_fills_at_open_and_correction(tmp_path, monkeypatch):
     ledger.append("paper_exits", dict(trade_hash=t["hash"], id="I7", symbol=t["symbol"], side="BUY", entry=503.6, exit=400.68, reason="stop-loss", exit_time="2026-12-02 09:15:00+05:30", pnl_rs=-6890))
     assert paper.correct_gap_fills() == 1 and paper.correct_gap_fills() == 0
     _, ex = paper.state(); e = ex[t["hash"]]; assert e["exit"] == 385.0 and e["pnl_rs"] == round((385.0 - 503.6) * 65 - 200)
+
+def test_app_rely_label_never_on_rejected_or_untradable():
+    """Home/Trade: 'RELY' only for 3-star+ strategies that are not REJECTED by audit and are tradable; trust line present."""
+    import subprocess
+    w = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")
+    src = open(w).read(); i = src.index("function relyOf"); fn = src[i:src.index("\n", i)]
+    js = fn + ';const t=(s,e,st)=>relyOf({rating:{stars:s},evidence:e,status:st||"WAITING"})[0];console.log([t(5,"REJECTED"),t(3,"NOT TRADABLE"),t(2,"INSUFFICIENT"),t(3,"INSUFFICIENT"),t(4,"CONDITIONAL","NOT TRADABLE")].join(","))'
+    out = subprocess.run(["node", "-e", js], capture_output=True, text=True).stdout.strip()
+    assert out == "false,false,false,true,false" and "Rely only on ★★★ (3 star) and above" in src
