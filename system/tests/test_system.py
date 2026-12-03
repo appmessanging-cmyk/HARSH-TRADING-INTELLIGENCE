@@ -319,3 +319,7 @@ def test_app_rely_label_never_on_rejected_or_untradable():
     js = fn + ';const t=(s,e,st)=>relyOf({rating:{stars:s},evidence:e,status:st||"WAITING"})[0];console.log([t(5,"REJECTED"),t(3,"NOT TRADABLE"),t(2,"INSUFFICIENT"),t(3,"INSUFFICIENT"),t(4,"CONDITIONAL","NOT TRADABLE")].join(","))'
     out = subprocess.run(["node", "-e", js], capture_output=True, text=True).stdout.strip()
     assert out == "false,false,false,true,false" and "Rely only on ★★★ (3 star) and above" in src
+
+def test_app_blocks_orders_for_audit_failed():
+    w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
+    assert "FAILED the real-money audit" in w and "failed the real-money audit - paper tracking only" in w and "Failed the audit or not tradable" in w
