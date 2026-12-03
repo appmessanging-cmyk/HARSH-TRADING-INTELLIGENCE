@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 16:09",
+ "updated": "2026-12-04 01:54",
  "open": [
   {
    "entry": 18.6,
@@ -38,28 +38,28 @@
    "stop": null,
    "symbol": "NIFTY 2026-12-08 24800 PE",
    "target": null,
-   "ltp": 10.95,
-   "open_pnl_rs": 297,
+   "ltp": 5.65,
+   "open_pnl_rs": 642,
    "worst_open_rs": -250,
-   "candles": 1147,
-   "capital_rs": 117728,
-   "capital_basis": "Upstox margin calculator: SPAN 84342 + exposure 33385",
+   "candles": 1532,
+   "capital_rs": 132109,
+   "capital_basis": "Upstox margin calculator: SPAN 98758 + exposure 33350",
    "capital_at_entry_rs": 113525,
-   "underlying_today_pct": -0.86,
-   "future_today_pct": -1.32,
+   "underlying_today_pct": -0.08,
+   "future_today_pct": 0.17,
    "why": {
     "underlying_entry": 25853.36,
-    "underlying_now": 25720.33,
-    "underlying_move_pct": -0.51,
-    "move_rs": -618,
-    "time_rs": 885,
-    "iv_rs": 230,
+    "underlying_now": 25760.14,
+    "underlying_move_pct": -0.36,
+    "move_rs": -410,
+    "time_rs": 1215,
+    "iv_rs": 37,
     "iv_entry": 18.5,
-    "iv_now": 17.5,
+    "iv_now": 18.2,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
     "basis": "futures (continuous market, carry removed)",
     "future_entry": 25891.4,
-    "future_now": 25747.7
+    "future_now": 25781.1
    }
   }
  ],
@@ -517,7 +517,7 @@
    "family": "LOST",
    "stars": 1,
    "history_win": 92.2,
-   "signals": 2,
+   "signals": 4,
    "closed": 0,
    "open": 1,
    "wins": 0,
@@ -589,7 +589,7 @@
    "family": "SELL-80",
    "stars": 3,
    "history_win": 91.7,
-   "signals": 0,
+   "signals": 1,
    "closed": 0,
    "open": 0,
    "wins": 0,
@@ -657,10 +657,10 @@
    "verdict": "no forward trades yet"
   },
   "SELL-80 #5": {
-   "name": "SELL-80 #5 \u00b7 NIFTY within 3% of its 20-day high AND closes green",
+   "name": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
    "family": "SELL-80",
-   "stars": 5,
-   "history_win": 94.3,
+   "stars": 4,
+   "history_win": 87.5,
    "signals": 0,
    "closed": 0,
    "open": 0,
@@ -675,10 +675,10 @@
    "verdict": "no forward trades yet"
   },
   "SELL-80 #6": {
-   "name": "SELL-80 #6 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "name": "SELL-80 #6 \u00b7 India VIX below 16 AND BANKNIFTY closes green (MONTHLY expiry, 5 sessions before)",
    "family": "SELL-80",
-   "stars": 3,
-   "history_win": 94.3,
+   "stars": 5,
+   "history_win": 100.0,
    "signals": 0,
    "closed": 0,
    "open": 0,
@@ -693,10 +693,10 @@
    "verdict": "no forward trades yet"
   },
   "SELL-80 #7": {
-   "name": "SELL-80 #7 \u00b7 NIFTY 20-day volatility below 15% AND green close",
+   "name": "SELL-80 #7 \u00b7 BANKNIFTY 20-day volatility below 15% AND green close (MONTHLY expiry, 7 sessions before)",
    "family": "SELL-80",
-   "stars": 2,
-   "history_win": 84.4,
+   "stars": 3,
+   "history_win": 87.5,
    "signals": 0,
    "closed": 0,
    "open": 0,
@@ -711,10 +711,10 @@
    "verdict": "no forward trades yet"
   },
   "SELL-80 #8": {
-   "name": "SELL-80 #8 \u00b7 India VIX below 18 AND NIFTY above 50-DMA",
+   "name": "SELL-80 #8 \u00b7 India VIX below 18 AND BANKNIFTY above its 50-DMA (MONTHLY expiry, 5 sessions before)",
    "family": "SELL-80",
-   "stars": 2,
-   "history_win": 80.6,
+   "stars": 1,
+   "history_win": 88.9,
    "signals": 0,
    "closed": 0,
    "open": 0,
@@ -915,10 +915,10 @@
   "wins": 1,
   "win_pct": 25.0,
   "realised_pnl_rs": -33490,
-  "open_pnl_rs": 297,
+  "open_pnl_rs": 642,
   "invested_premium_rs": 0,
-  "margin_blocked_rs": 117728,
-  "capital_in_use_rs": 117728,
+  "margin_blocked_rs": 132109,
+  "capital_in_use_rs": 132109,
   "premium_received_rs": 1209,
   "closed_capital_rs": 440073,
   "return_on_capital_pct": -7.61
@@ -1191,7 +1191,10 @@
   "2026-11-30",
   "2026-12-01",
   "2026-12-02",
-  "cas_probe_2026-12-02"
+  "2026-12-03",
+  "2026-12-04",
+  "cas_probe_2026-12-02",
+  "cas_probe_2026-12-03"
  ],
  "pending": [],
  "note": "Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed."

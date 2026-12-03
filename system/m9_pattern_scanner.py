@@ -37,6 +37,18 @@ def refresh_stock(sym, key):
         d = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/{urllib.parse.quote(key, safe='')}/days/1/{(today + pd.Timedelta(days=1)):%Y-%m-%d}/{last + pd.Timedelta(days=1):%Y-%m-%d}")).get("data", {}).get("candles", [])
     except Exception: return 0
     new = pd.DataFrame([[pd.Timestamp(r[0][:10]), r[1], r[2], r[3], r[4], r[5], r[6] if len(r) > 6 else 0] for r in d], columns=list(old.columns[:7])); new = new[new.t > last]
+    # Upstox publishes stock DAILY candles late (often the next morning). Fallback (3-Dec-2026): build each missing finished session
+    # from its 1-minute candles (the 3:29 PM candle carries the closing-auction price, i.e. the official close).
+    now = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata"); have = set(new.t) | {last}
+    for day in pd.bdate_range(last + pd.Timedelta(days=1), now.normalize().tz_localize(None)):
+        if day in have or (day.date() == now.date() and (now.hour, now.minute) < (15, 45)): continue
+        try:
+            m = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/{urllib.parse.quote(key, safe='')}/minutes/1/{day:%Y-%m-%d}/{day:%Y-%m-%d}") or "{}").get("data", {}).get("candles") or []
+            if not m and day.date() == now.date(): m = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/intraday/{urllib.parse.quote(key, safe='')}/minutes/1") or "{}").get("data", {}).get("candles") or []
+        except Exception: m = []
+        m = sorted(x for x in m if x[0][:10] == f"{day:%Y-%m-%d}")
+        if len(m) >= 300:
+            new = pd.concat([new, pd.DataFrame([[day, m[0][1], max(x[2] for x in m), min(x[3] for x in m), m[-1][4], sum(x[5] for x in m), 0]], columns=list(old.columns[:7]))])
     if len(new): pd.concat([old, new]).sort_values("t").to_csv(f, index=False)
     return len(new)
 def _signals_fn():

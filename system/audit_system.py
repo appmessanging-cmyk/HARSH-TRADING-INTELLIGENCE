@@ -20,8 +20,8 @@ chk("Data", "India VIX up to last session", S2.VIX.index[-1] >= last_session - p
 stale = [f.split("/")[-1][:-4] for f in glob.glob(R + "data/stk/*.csv") if pd.read_csv(f, usecols=["t"]).t.iloc[-1] < str(last_session.date())]
 import m9_pattern_scanner as m9
 stale30 = [s for s in stale if s in m9.TOP30]
-_early = ist.date() == last_session.date() and ist.hour < 21     # Upstox publishes the day's stock candle in the evening
-chk("Data", "30 scanner stocks up to last session", (not stale30) or ("warn" if _early else False), (f"stale: {stale30[:8]}" + (" - today's candle not yet published by Upstox; the next run fetches it" if _early else "")) if stale30 else "all 30 current")
+_early = (ist.date() == last_session.date() and ist.hour < 21) or (ist.date() > last_session.date() and (ist.hour, ist.minute) < (9, 15))   # Upstox publishes stock daily candles late (seen: not yet by 2 AM); the 3:47 PM run now builds them from minute candles
+chk("Data", "30 scanner stocks up to last session", (not stale30) or ("warn" if _early else False), (f"stale: {stale30[:8]}" + (" - the last session's candle is not yet published by Upstox; the next run fetches it" if _early else "")) if stale30 else "all 30 current")
 fx = [pd.read_csv(f).t.iloc[-1] for f in glob.glob(R + "data/fx/*.csv")]
 chk("Data", "Forex pairs refreshed", len(fx) == 11 and min(fx) >= str((last_session - pd.Timedelta(days=4)).date()), f"{len(fx)} pairs, oldest {min(fx) if fx else None}")
 
@@ -88,7 +88,7 @@ try:
 except Exception as e: chk("Dashboard", "Playwright check", "warn", f"skipped: {str(e)[:100]} (needs node + playwright)")
 html = open(OUT + "DASHBOARD.html").read()
 chk("Dashboard", "Branded title Harsh_Trading_Intelligence", "<title>Harsh_Trading_Intelligence</title>" in html, "")
-for s in ["RARE EVENTS", "RANGE, NOT DIRECTION", "FUTURES", "+0.80 Strategy", "SELL-80", "BUY-80", "Lost Strategy", "95% predictions", "Forex", "Tested and rejected", "Today at a glance"]:
+for s in ["RARE EVENTS", "RANGE, NOT DIRECTION", "FUTURES", "+0.80 Strategy", "SELL-80", "BUY-80", "Lost Strategy", "95% predictions", "Forex", "Tested ideas that lost money", "Today at a glance"]:
     chk("Dashboard", f"Today page shows '{s}'", s in html, "")
 
 # 5b. SYS-4.0 audit items (ChatGPT audits): full truth on every card and signal
