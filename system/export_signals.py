@@ -25,7 +25,7 @@ def build(rep):
         for c in cs:
             if c.get("error"): continue
             add(id=x["id"], name=f'{x["id"]} · {x["when"]}', family="SELL-80", status=x.get("status"), side="SELL", symbol=c.get("contract"), instrument_key=c.get("instrument_key"), lot=c.get("lot"),
-                price=_num(c.get("sell_at")), target=0.0, stop=None, hold_till="expiry", product="D", prob=f'{min(x["win_a"], x["win_b"]):.0f}%+ won · win:loss {x["rr"]}', today=x.get("today"))
+                price=_num(c.get("sell_at")), target=0.0, stop=_num(c.get("stop_at")) if c.get("stop_at") else None, hold_till="expiry", product="D", prob=f'{min(x["win_a"], x["win_b"]):.0f}%+ won · win:loss {x["rr"]}', today=x.get("today"))
     for x in s8.get("buy80", []):
         c = x.get("contract") or {}
         if isinstance(c, dict) and not c.get("error"):
@@ -61,7 +61,7 @@ def build(rep):
         return i
     for o in out:
         t = TR.get(key(o)) or {}
-        o["evidence"] = t.get("status", "NOT AUDITED")
+        o["evidence"] = "INSUFFICIENT" if o["id"] in ("SELL-80 #5", "SELL-80 #6", "SELL-80 #7", "SELL-80 #8") else t.get("status", "NOT AUDITED")
         bits = []
         if t.get("slippage"): bits.append(f"win {t['rule']['win_pct']}% at the close price, {t['slippage']['1.0']['win_pct']}% if you sell Rs 1 lower")
         if t.get("crash_stress_rs"): bits.append(f"crash stress about Rs {-t['crash_stress_rs']:,}/lot")
@@ -74,6 +74,11 @@ def build(rep):
         if k not in seen: seen.add(k); uniq.append(o)
     # every strategy, even with no orderable contract right now (so nothing looks removed on the phone)
     have = {o["id"] for o in uniq}; allr = []
+    H50 = {}
+    try:
+        _j = json.load(open(__import__("common").ROOT + "research/results/results_h50.json"))
+        for r_ in _j["rows"] + _j.get("stock_rows", []): H50[(r_["rule"], r_["stop"])] = r_
+    except Exception: pass
     def info(i, name, fam, status, prob, today):
         t = TR.get(key({"id": i})) or TR.get(i) or {}
         import re as _re
@@ -81,10 +86,18 @@ def build(rep):
         win = float(m_.group(1)) if m_ else (round(100 * int(f_.group(1)) / int(f_.group(2)), 1) if f_ and int(f_.group(2)) else None)
         ev = t.get("status", "NOT AUDITED"); tr = list(t.get("reasons") or [])
         if (PLAN.get(i) or {}).get("audit"): tr = ["AUDIT PASSED: " + PLAN[i]["audit"]] + tr
+        if i in ("SELL-80 #5", "SELL-80 #6", "SELL-80 #7", "SELL-80 #8") and status != "NOT TRADABLE":
+            ev = "INSUFFICIENT"; tr = ["MONTHLY BANKNIFTY version with a +200% stop-loss (H-50, 3-Dec-2026): weekly BANKNIFTY options ended in Nov-2024",
+                                       "few trades in history (6-27 per period) - treat as testing until the paper record grows",
+                                       "a stop-loss cannot protect against a gap at the open: a crash day can fill far beyond the stop"]
+        if ev == "REJECTED":
+            h1_ = H50.get((i, "+100%")); h2_ = H50.get((i, "+200%"))
+            if h1_ and h2_: tr = ["PASSED HISTORY without a stop. A stop-loss was tested (H-50, 3-Dec-2026): with a +100% / +200% stop the history falls to {} / {} star - normal swings hit the stop and turn winners into losers. A stop also cannot protect a gap at the open.".format(h1_["stars"], h2_["stars"])] + tr
+        tr = [x_.replace("REAL-MONEY RISK CHECK FAILED:", "CRASH RISK ABOVE THE Rs 25,000 BUDGET:") for x_ in tr]
         if status == "NOT TRADABLE":
             ev = "NOT TRADABLE"
             tr = ["NSE lists BANKNIFTY options only about 10 months ahead, so a 3.4-year BANKNIFTY call does not exist; shown for history only"] if i == "I13" else ["NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"]
-        allr.append(dict(id=i, name=name, family=fam, status=status or "WAITING", prob=prob, today=today, win=win, evidence=ev,
+        allr.append(dict(id=i, name=name, family=fam, status=status or "WAITING", prob=prob, today=today, win=win, evidence=ev, testing=i in ("SELL-80 #5", "SELL-80 #6", "SELL-80 #7", "SELL-80 #8"),
                          truth=tr, never=list(t.get("not_tested") or []), has_order=i in have, plan=PLAN.get(i, {}), rating=STARS.get(i)))
     try: STARS = json.load(open(__import__("common").ROOT + "research/results/results_h42_stars.json"))["strategies"]
     except Exception: STARS = {}
@@ -99,8 +112,15 @@ def build(rep):
     for rid in ("I8", "I9"): PLAN.setdefault(rid, {})["rr"] = "risk 3 : reward 1 (+60% / -20% of premium) - high win rate pays for it"
     for x in s8.get("sell80", []):
         b = (R40.get(x["id"]) or {}).get("B") or {}; tr_ = TR.get(x["id"]) or {}
+        if x.get("monthly"):
+            PLAN[x["id"]] = dict(do=f'{x["side"]} {x["otm"]}% below price, {x["sessions"]} sessions before the MONTHLY BANKNIFTY expiry, at the close',
+                                 target="keep the full premium (hold to expiry)", stop="buy back if the put trades at 3x the premium you received (+200%)", hold="until expiry",
+                                 rr=f'win:loss {x["rr"]} with the stop', max_loss="about 2x the premium at the stop; a gap at the open can fill worse",
+                                 worst_final=x["worst"], audit=x.get("audit", ""))
+            continue
+        h1 = H50.get((x["id"], "+100%")); h2 = H50.get((x["id"], "+200%"))
         PLAN[x["id"]] = dict(do=f'{x["side"]} {x["otm"]}% below price, {x["sessions"]} sessions before {"weekly" if x["und"] != "STOCKS" else "monthly"} expiry, at the close',
-                             target="keep the full premium (hold to expiry)", stop="none (stops were tested and hurt results)", hold="until expiry",
+                             target="keep the full premium (hold to expiry)", stop=("none - a stop-loss was tested (H-50): with a +100% / +200% stop the history falls to {} star / {} star (normal swings hit the stop and turn winners into losers)".format(h1["stars"], h2["stars"]) if h1 and h2 else "none (stops were tested and hurt results)"), hold="until expiry",
                              rr=f'avg win {x["avg_win"]} : avg loss {x["avg_loss"]} ({x["rr"]})', max_loss="UNLIMITED in theory (naked short put)",
                              worst_final=x["worst"], worst_open=(f'−₹{-b["worst_intraday_loss_rs"]:,}/lot while open (entered {b["worst_trade_entry"]})' if b else ""),
                              crash=(f'−₹{-tr_["crash_stress_rs"]:,}/lot in a worst-case crash' if tr_.get("crash_stress_rs") else ""))

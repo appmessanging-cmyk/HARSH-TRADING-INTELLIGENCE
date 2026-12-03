@@ -322,4 +322,12 @@ def test_app_rely_label_never_on_rejected_or_untradable():
 
 def test_app_blocks_orders_for_audit_failed():
     w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
-    assert "FAILED the real-money audit" in w and "failed the real-money audit - paper tracking only" in w and "Failed the audit or not tradable" in w
+    assert "high crash risk (or cannot be traded)" in w and "crash risk is too high for real money - paper tracking only" in w and "Passed history - but not for real money yet" in w
+
+def test_app_publish_readiness_items():
+    """UI audit (3-Dec-2026): disclaimer footer on tabs, privacy/terms pages, hash aliases (#trade), SEO title/meta, high-risk cards demoted."""
+    w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
+    for x in ('role="contentinfo"', 'p === "/privacy" || p === "/terms"', 'ALIAS={trade:"signals"', 'addEventListener("hashchange"', '<meta name="description"', 'og:title',
+              'Harsh Trading Intelligence – Options signals for NIFTY', "article.sc.dem", "not shown as a rating because one crash"):
+        assert x in w, x
+    assert "<h3" not in w and "Harsh_Trading_Intelligence</title>" not in w

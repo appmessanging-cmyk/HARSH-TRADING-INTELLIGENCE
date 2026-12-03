@@ -144,7 +144,7 @@ def truth_box(key):
     if t.get("win_if_fill_worse_by_pct_of_premium"): quick.append(f'{t["win_if_fill_worse_by_pct_of_premium"]["20%"]:.0f}% if fill is 20% worse')
     if t.get("win_if_fills_worse"): quick.append(f'avg <b>{t["win_if_fills_worse"]["2%"]["avg_pct"]:+.1f}%</b>/trade if fills 2% worse')
     if not quick and t.get("reasons"): quick.append(e(t["reasons"][0][:90]))
-    lab = {"CONDITIONAL": "⚠️ History only", "REJECTED": "❌ Rejected for real money", "INSUFFICIENT": "❔ Not enough real data", "APPROVED": "✅ Approved"}.get(t.get("status"), t.get("status"))
+    lab = {"CONDITIONAL": "⚠️ History only", "REJECTED": "⚠️ Passed history - crash risk too high for real money", "INSUFFICIENT": "❔ Not enough real data", "APPROVED": "✅ Approved"}.get(t.get("status"), t.get("status"))
     return (f'<details style="border:1px solid {fg};background:{bg};border-radius:12px;padding:8px 12px;font-size:.84rem">'
             f'<summary style="cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;list-style:none"><b style="color:{fg}">{lab}</b><span>{" · ".join(quick)}</span><span style="margin-left:auto;color:var(--mut);font-size:.78rem">tap: full truth ▾</span></summary>'
             '<div style="display:grid;gap:6px;margin-top:8px">' + "".join(f"<div>• {x}</div>" for x in li) + (f'<div style="color:var(--mut)"><b>Never tested:</b> {nt}</div>' if nt else "") + "</div></details>")
@@ -373,7 +373,7 @@ def render(rep):
         w = ", ".join(f'{x["pair"]} {x["rsi2"]}' for x in fx.get("watch", []) if x["above_200dma"])
         o.append(f'<div class="empty">No forex signal today. BUY rule needs RSI(2) below 5 on a pair above its 200-DMA. Above 200-DMA now (RSI2): {e(w) or "none"}.</div>')
     o.append("</div>")
-    o.append('''<div><h2>Tested and rejected (do not use)</h2></div><div class="cards"><article class="card"><ul style="margin:0;padding-left:18px;display:grid;gap:8px;font-size:.9rem">
+    o.append('''<div><h2>Tested ideas that lost money in history (not used)</h2></div><div class="cards"><article class="card"><ul style="margin:0;padding-left:18px;display:grid;gap:8px;font-size:.9rem">
 <li><b>+0.80 on BANKNIFTY (buy CALL)</b>: -0.6% avg, 5/11 years. <b>+0.80 on stocks</b>: buy CALL +3.8%/trade and sell PUT +3.8% before costs; stock option spreads (~2-3%) eat most of it - not used.</li>
 <li><b>Bearish mirror</b> (Nifty falls 0.8%+ → buy PUT): profitable in only 5 of 11 years, average +1 to +3%. Not reliable.</li>
 <li><b>90% with reward 5× risk</b>: not found. Best was 57% (and that needs a 5% option stop). With no edge the math gives ~17%.</li>

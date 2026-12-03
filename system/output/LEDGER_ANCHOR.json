@@ -1,15 +1,15 @@
 {
- "anchored_at_utc": "2026-12-02 10:40:02.344022+00:00",
+ "anchored_at_utc": "2026-12-03 20:17:40.841525+00:00",
  "heads": {
   "audit_reports.jsonl": "fea16d8ee0e6ada0424ecff84de2c52374cb3bb909322cca63ab996518c60fd6",
-  "decisions.jsonl": "fcddcb37811164860a9a1ec1ea1e5d7e1af1437b64993e6f0926be7d116c4a89",
-  "forecasts.jsonl": "09ccc57677a8652364f3ef1253550afb87ad45360058b8d1050cf1d4cae96882",
-  "outcomes.jsonl": "4e2dbef5a303187c032a798f52f7c95a8089f3ab38bbc034a24196b20c08807c",
+  "decisions.jsonl": "1739f98f0fbca4adb6f89457f88e040640cc88f42f324328e2eeed92b78a3d54",
+  "forecasts.jsonl": "9967456eaf62961d30c39dd8487d41f0f1f716638246467ee832a9b069859296",
+  "outcomes.jsonl": "42dd6019eb759108d9f426614a37f0e2e573b728e22246112f070b63db3afafc",
   "paper_exits.jsonl": "900221f989673286a63cd248d8dda6a007f12a4046301d4ed2134c013a19f932",
   "paper_skips.jsonl": "1ce52926f9278f9f67acf84e7f70f1a993624c194aeac95d6e3f5c9dfa3c29f1",
   "paper_trades.jsonl": "cbd2c46fdbfe0fae361c4bee8aa59ee11a9f55b6ab05ff9b4e864a60bbd41e63",
-  "strategy_runs.jsonl": "762da27029959d72197aeabc23bf7f796ab1b19fc39d10db8a413ccf9ba4032b",
-  "strategy_signals.jsonl": "17744d4b9cf71cf455e574c417d840fc8ea902156402926e460f967255877810"
+  "strategy_runs.jsonl": "54bbc75cee4589a895f51216cd4ccf3ad3de89ad41dd2ffc468a2ad272980b3a",
+  "strategy_signals.jsonl": "8915a41b383cf35e9adc754de47d69ee363b678440c30fa04c9a6a53fc25dc4a"
  },
  "verify": {
   "audit_reports.jsonl": {
@@ -17,15 +17,15 @@
    "chain_intact": true
   },
   "decisions.jsonl": {
-   "records": 16,
+   "records": 18,
    "chain_intact": true
   },
   "forecasts.jsonl": {
-   "records": 16,
+   "records": 18,
    "chain_intact": true
   },
   "outcomes.jsonl": {
-   "records": 85,
+   "records": 91,
    "chain_intact": true
   },
   "paper_exits.jsonl": {
@@ -41,11 +41,11 @@
    "chain_intact": true
   },
   "strategy_runs.jsonl": {
-   "records": 43,
+   "records": 45,
    "chain_intact": true
   },
   "strategy_signals.jsonl": {
-   "records": 164,
+   "records": 169,
    "chain_intact": true
   }
  }

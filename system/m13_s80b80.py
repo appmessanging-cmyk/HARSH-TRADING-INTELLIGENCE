@@ -15,14 +15,18 @@ SELL = [
       trades=76, win_a=95.7, win_b=83.3, per_a="2019-22", per_b="2023-26", rr="29 : 1", avg_win="+₹868/lot", avg_loss="-₹35/lot", worst="-₹57/lot", total="+₹59.7k/lot (8 yrs)", tradable=True),
  dict(id="SELL-80 #4", und="NIFTY", side="SELL PUT", otm=5, sessions=7, when="India VIX below 16 AND NIFTY closes green", cond="vix16green",
       trades=130, win_a=91.7, win_b=97.9, per_a="2019-22", per_b="2023-26", rr="4 : 1 to 28 : 1", avg_win="+₹360/lot", avg_loss="-₹54/lot", worst="-₹148/lot", total="+₹44.7k/lot (8 yrs)", tradable=True),
- dict(id="SELL-80 #5", und="BANKNIFTY", side="SELL PUT", otm=4, sessions=3, when="NIFTY within 3% of its 20-day high AND closes green", cond="bn",
-      trades=130, win_a=96.1, win_b=94.3, per_a="2019-22", per_b="2023-26", rr="27 : 1", avg_win="", avg_loss="", worst="-2.6 pts", total="", tradable=False),
- dict(id="SELL-80 #6", und="BANKNIFTY", side="SELL PUT", otm=5, sessions=5, when="India VIX below 16 AND NIFTY closes green", cond="bn",
-      trades=89, win_a=94.3, win_b=100.0, per_a="2019-22", per_b="2023-26", rr="13 : 1", avg_win="", avg_loss="", worst="-1.2 pts", total="", tradable=False),
- dict(id="SELL-80 #7", und="BANKNIFTY", side="SELL PUT", otm=6, sessions=7, when="NIFTY 20-day volatility below 15% AND green close", cond="bn",
-      trades=83, win_a=84.4, win_b=98.0, per_a="2019-22", per_b="2023-26", rr="5 : 1+", avg_win="", avg_loss="", worst="-6.1 pts", total="", tradable=False),
- dict(id="SELL-80 #8", und="BANKNIFTY", side="SELL PUT", otm=6, sessions=5, when="India VIX below 18 AND NIFTY above 50-DMA", cond="bn",
-      trades=140, win_a=80.6, win_b=94.1, per_a="2019-22", per_b="2023-26", rr="5 : 1+", avg_win="", avg_loss="", worst="-5.6 pts", total="", tradable=False),
+ dict(id="SELL-80 #5", und="BANKNIFTY", side="SELL PUT", otm=4, sessions=3, when="BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)", cond="bn5",
+      trades=33, win_a=100.0, win_b=87.5, per_a="2019-22", per_b="2023-26", rr="32 : 1", avg_win="", avg_loss="", worst="-₹33/lot", total="+₹32.4k/lot (8 yrs)", tradable=True, monthly=True, stop_x=3.0,
+      audit="H-50 (3-Dec-2026): weekly BANKNIFTY options ended Nov-2024, so re-tested on MONTHLY expiries with a stop-loss at +200% of the premium: 33 trades (17 + 16), stop never hit in history. Few trades - INSUFFICIENT evidence."),
+ dict(id="SELL-80 #6", und="BANKNIFTY", side="SELL PUT", otm=5, sessions=5, when="India VIX below 16 AND BANKNIFTY closes green (MONTHLY expiry, 5 sessions before)", cond="bn6",
+      trades=26, win_a=100.0, win_b=100.0, per_a="2019-22", per_b="2023-26", rr="no loss", avg_win="", avg_loss="", worst="+₹45/lot", total="+₹12.0k/lot (8 yrs)", tradable=True, monthly=True, stop_x=3.0,
+      audit="H-50: MONTHLY version with a +200% stop-loss: 26 trades (only 6 in 2019-22), no loss in history. Very few trades - INSUFFICIENT evidence."),
+ dict(id="SELL-80 #7", und="BANKNIFTY", side="SELL PUT", otm=6, sessions=7, when="BANKNIFTY 20-day volatility below 15% AND green close (MONTHLY expiry, 7 sessions before)", cond="bn7",
+      trades=23, win_a=87.5, win_b=100.0, per_a="2019-22", per_b="2023-26", rr="6.6 : 1", avg_win="", avg_loss="", worst="-₹95/lot", total="+₹11.8k/lot (8 yrs)", tradable=True, monthly=True, stop_x=3.0,
+      audit="H-50: MONTHLY version with a +200% stop-loss: 23 trades (8 + 15), stop never hit. Very few trades - INSUFFICIENT evidence."),
+ dict(id="SELL-80 #8", und="BANKNIFTY", side="SELL PUT", otm=6, sessions=5, when="India VIX below 18 AND BANKNIFTY above its 50-DMA (MONTHLY expiry, 5 sessions before)", cond="bn8",
+      trades=43, win_a=93.8, win_b=88.9, per_a="2019-22", per_b="2023-26", rr="0.8 : 1", avg_win="", avg_loss="", worst="-₹1,027/lot", total="+₹16.0k/lot (8 yrs)", tradable=True, monthly=True, stop_x=3.0,
+      audit="H-50: MONTHLY version with a +200% stop-loss: 43 trades; the stop is hit sometimes, so average loss is larger than average win (1 star)."),
  dict(id="SELL-80 #9", und="STOCKS", side="SELL PUT", otm=12, sessions=10, when="Stock below its 50-DMA but above its 200-DMA (dip in an uptrend)", cond="dip",
       trades=353, win_a=99.4, win_b=86.7, per_a="2019-22", per_b="2023-26", rr="16 : 1+", avg_win="+0.15% of share value", avg_loss="-0.01%", worst="-0.02% of share value", total="", tradable=True),
  dict(id="SELL-80 #10", und="STOCKS", side="SELL CALL", otm=12, sessions=7, when="Stock closes red AND NIFTY closes green", cond="redstock",
@@ -93,7 +97,23 @@ def build(spot, live):
     for s in SELL:
         r = dict(s); r["family"] = "SELL-80"
         if not s["tradable"]:
-            r.update(status="NOT TRADABLE", today="BANKNIFTY weekly options were discontinued in Nov-2024; this rule needs a weekly expiry."); out_s.append(r); continue
+            r.update(status="NOT TRADABLE", today="not tradable"); out_s.append(r); continue
+        if s.get("monthly"):          # BANKNIFTY rules on MONTHLY expiries (H-50, 3-Dec-2026), conditions on the BANKNIFTY index itself
+            try:
+                b = spot["BANKNIFTY"].c; bchg = float(b.iloc[-1] / b.iloc[-2] - 1); bg = bchg > 0
+                dd20 = float(b.iloc[-1] / b.iloc[-20:].max() - 1) * 100; rv20 = float(np.log(b).diff().iloc[-20:].std() * np.sqrt(252) * 100); m50 = bool(b.iloc[-1] > b.rolling(50).mean().iloc[-1])
+                cond = dict(bn5=(dd20 > -3 and bg), bn6=(vix < 16 and bg), bn7=(rv20 < 15 and bg), bn8=(vix < 18 and m50))[s["cond"]]
+                bexs = sorted(pd.Timestamp(x) for x in data_fo.live_expiries("BANKNIFTY") if pd.Timestamp(x) > t0)
+                bmon = sorted({max(g) for _, g in pd.Series(bexs).groupby([pd.Series(bexs).dt.year, pd.Series(bexs).dt.month])}) if bexs else []
+                ex = next((m for m in bmon if _sessions_to(m, t0) == s["sessions"]), None); nxt = next((m for m in bmon if _sessions_to(m, t0) >= s["sessions"]), None)
+                r["today"] = (f"BANKNIFTY {bchg * 100:+.2f}% · VIX {vix:.1f} · 20-day high gap {dd20:.1f}% · 20-day vol {rv20:.1f}% · condition {'MET' if cond else 'not met'} · "
+                              + (f"monthly expiry {ex.date()} is {s['sessions']} sessions away" if ex is not None else (f"next entry day ≈ {(nxt - pd.offsets.BDay(s['sessions'])).date()} (monthly {nxt.date()})" if nxt is not None else "expiry list unavailable")))
+                r["status"] = "FIRES" if (cond and ex is not None) else "WAITING"
+                if live and (ex is not None or nxt is not None):
+                    r["contract"] = _index_contract("BANKNIFTY", ex if ex is not None else nxt, s["otm"]); r["contract_is_example"] = ex is None
+                    if r["contract"].get("sell_at"): r["contract"]["stop_at"] = round(r["contract"]["sell_at"] * s["stop_x"], 1)
+            except Exception as e: r.update(status="WAITING", today="BANKNIFTY monthly check failed: " + str(e)[:80])
+            out_s.append(r); continue
         if s["und"] == "NIFTY":
             cond = dict(green=green, up08=up08, vix16green=(vix < 16 and green))[s["cond"]]; ex = weekly_at(s["sessions"])
             nxt = next((x for x in exs[:4] if _sessions_to(x, t0) >= s["sessions"]), None)

@@ -1,12 +1,12 @@
 {
  "rule": "5: win>=90, R:R>=20, profit/loss>=5 | 4: win>=80, R:R>=20, P/L>=5 | 3: win>=85, R:R>=3, P/L>=3 | 2: (win>=80, R:R>=3, P/L>=3) or (R:R>=1.5, P/L>=2) | 1: rest. Win = weaker test period. Inside a star: higher profit/loss first.",
- "created": "2026-11-29 21:34:11.328827+00:00",
+ "created": "2026-12-03 20:07:40.718274+00:00",
  "counts": {
   "5": 3,
-  "4": 1,
+  "4": 2,
   "3": 11,
-  "2": 9,
-  "1": 7
+  "2": 7,
+  "1": 8
  },
  "strategies": {
   "SELL-80 #2": {
@@ -18,9 +18,18 @@
    "pf": null,
    "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
   },
-  "I1": {
+  "SELL-80 #6": {
    "stars": 5,
    "rank": 2,
+   "trades": 26,
+   "win": 100.0,
+   "rr": null,
+   "pf": null,
+   "basis": "MONTHLY BANKNIFTY expiry with a +200% stop-loss (H-50), weaker of 2019-22 / 2023-26, real NSE prices, Rs 200 per leg; few trades"
+  },
+  "I1": {
+   "stars": 5,
+   "rank": 3,
    "trades": 8,
    "win": 100.0,
    "rr": null,
@@ -28,17 +37,17 @@
    "basis": "8 crash episodes 2009-2022, model prices"
   },
   "SELL-80 #5": {
-   "stars": 5,
-   "rank": 3,
-   "trades": 130,
-   "win": 94.3,
-   "rr": 26.74,
-   "pf": 510.87,
-   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
+   "stars": 4,
+   "rank": 4,
+   "trades": 33,
+   "win": 87.5,
+   "rr": 31.73,
+   "pf": 222.13,
+   "basis": "MONTHLY BANKNIFTY expiry with a +200% stop-loss (H-50), weaker of 2019-22 / 2023-26, real NSE prices, Rs 200 per leg; few trades"
   },
   "SELL-80 #3": {
    "stars": 4,
-   "rank": 4,
+   "rank": 5,
    "trades": 76,
    "win": 83.3,
    "rr": 25.49,
@@ -47,7 +56,7 @@
   },
   "SELL-80 #9": {
    "stars": 3,
-   "rank": 5,
+   "rank": 6,
    "trades": 353,
    "win": 86.7,
    "rr": 15.84,
@@ -56,7 +65,7 @@
   },
   "I13": {
    "stars": 3,
-   "rank": 6,
+   "rank": 7,
    "trades": 129,
    "win": 92.3,
    "rr": 18.54,
@@ -65,21 +74,12 @@
   },
   "I12": {
    "stars": 3,
-   "rank": 7,
+   "rank": 8,
    "trades": 110,
    "win": 94.1,
    "rr": 13.28,
    "pf": 278.83,
    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
-  },
-  "SELL-80 #6": {
-   "stars": 3,
-   "rank": 8,
-   "trades": 89,
-   "win": 94.3,
-   "rr": 13.07,
-   "pf": 215.6,
-   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
   },
   "SELL-80 #1": {
    "stars": 3,
@@ -99,9 +99,18 @@
    "pf": 65.25,
    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
   },
-  "SELL-80 #4": {
+  "SELL-80 #7": {
    "stars": 3,
    "rank": 11,
+   "trades": 23,
+   "win": 87.5,
+   "rr": 6.59,
+   "pf": 46.16,
+   "basis": "MONTHLY BANKNIFTY expiry with a +200% stop-loss (H-50), weaker of 2019-22 / 2023-26, real NSE prices, Rs 200 per leg; few trades"
+  },
+  "SELL-80 #4": {
+   "stars": 3,
+   "rank": 12,
    "trades": 130,
    "win": 91.7,
    "rr": 4.0,
@@ -110,7 +119,7 @@
   },
   "BUY-80 #6": {
    "stars": 3,
-   "rank": 12,
+   "rank": 13,
    "trades": 110,
    "win": 88.2,
    "rr": 4.01,
@@ -119,7 +128,7 @@
   },
   "BUY-80 #1": {
    "stars": 3,
-   "rank": 13,
+   "rank": 14,
    "trades": 110,
    "win": 85.9,
    "rr": 5.04,
@@ -128,7 +137,7 @@
   },
   "BUY-80 #4": {
    "stars": 3,
-   "rank": 14,
+   "rank": 15,
    "trades": 111,
    "win": 85.9,
    "rr": 3.73,
@@ -137,7 +146,7 @@
   },
   "I4": {
    "stars": 3,
-   "rank": 15,
+   "rank": 16,
    "trades": 8,
    "win": 87.5,
    "rr": 3.56,
@@ -146,7 +155,7 @@
   },
   "SELL-80 #10": {
    "stars": 2,
-   "rank": 16,
+   "rank": 17,
    "trades": 391,
    "win": 84.3,
    "rr": 3.99,
@@ -155,7 +164,7 @@
   },
   "SELL-80 #11": {
    "stars": 2,
-   "rank": 17,
+   "rank": 18,
    "trades": 339,
    "win": 81.8,
    "rr": 3.16,
@@ -164,21 +173,12 @@
   },
   "BUY-80 #2": {
    "stars": 2,
-   "rank": 18,
+   "rank": 19,
    "trades": 110,
    "win": 83.5,
    "rr": 5.09,
    "pf": 29.92,
    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
-  },
-  "SELL-80 #7": {
-   "stars": 2,
-   "rank": 19,
-   "trades": 83,
-   "win": 84.4,
-   "rr": 4.92,
-   "pf": 26.56,
-   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
   },
   "BUY-80 #5": {
    "stars": 2,
@@ -198,18 +198,9 @@
    "pf": 23.02,
    "basis": "weaker of before-2016 / 2016-on win; R:R and profit/loss all years; model prices (long-dated options not in NSE data)"
   },
-  "SELL-80 #8": {
-   "stars": 2,
-   "rank": 22,
-   "trades": 140,
-   "win": 80.6,
-   "rr": 4.68,
-   "pf": 19.4,
-   "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
-  },
   "I2": {
    "stars": 2,
-   "rank": 23,
+   "rank": 22,
    "trades": 867,
    "win": 84.1,
    "rr": 2.49,
@@ -218,12 +209,21 @@
   },
   "SWING #1": {
    "stars": 2,
-   "rank": 24,
+   "rank": 23,
    "trades": 35,
    "win": 68.2,
    "rr": 2.82,
    "pf": 6.04,
    "basis": "weaker of 2006-15 / 2016-26, NSE daily prices, 0.15% cost; passed the H-46 audit"
+  },
+  "SELL-80 #8": {
+   "stars": 1,
+   "rank": 24,
+   "trades": 43,
+   "win": 88.9,
+   "rr": 0.77,
+   "pf": 6.2,
+   "basis": "MONTHLY BANKNIFTY expiry with a +200% stop-loss (H-50), weaker of 2019-22 / 2023-26, real NSE prices, Rs 200 per leg; few trades"
   },
   "I11": {
    "stars": 1,

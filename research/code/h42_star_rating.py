@@ -31,10 +31,11 @@ for k, q in {"SELL-80 #1": (T.sessions == 3) & (T.otm == 3) & (T.r1 > 0), "SELL-
              "SELL-80 #3": (T.sessions == 3) & (T.otm == 4) & (T.r1 >= .008), "SELL-80 #4": (T.sessions == 7) & (T.otm == 5) & (T.r1 > 0) & (T.vix < 16),
              "I10": (T.sessions == 7) & (T.otm == 4)}.items():
     x = T[q]; M[k] = two(x[x.entry < "2023"].short_pnl, x[x.entry >= "2023"].short_pnl, x.short_pnl, P2)
-A = pd.read_csv(res("h36_pf3.csv"))
-for k, (s, o, f) in {"SELL-80 #5": (3, 4, "dd20>-3% & up day"), "SELL-80 #6": (5, 5, "VIX<16 & up day"), "SELL-80 #7": (7, 6, "rv20<15 & up day"), "SELL-80 #8": (5, 6, "VIX<18 & above 50DMA")}.items():
-    x = A[(A.und == "BANKNIFTY") & (A.type == "PE") & (A.sessions == s) & (A.otm == o) & (A.filt == f)].iloc[0]
-    M[k] = dict(n=int(x.n), win=float(min(x.win_dev, x.win_test)), rr=float(min(x.rr_dev, x.rr_test)), pf=float(min(x.pf_dev, x.pf_test)), basis=P2)
+H50 = {r["rule"]: r for r in json.load(open(res("results_h50.json")))["rows"] if r["stop"] == "+200%"}      # BANKNIFTY rules: MONTHLY expiry + 200% stop (3-Dec-2026)
+for k in ("SELL-80 #5", "SELL-80 #6", "SELL-80 #7", "SELL-80 #8"):
+    x = H50[k + " (BN monthly)"]
+    M[k] = dict(n=int(x["trades"]), win=float(min(x["win_2019_22"], x["win_2023_26"])), rr=float(x["rr"]) if x["rr"] not in (None, "inf") else float("inf"), pf=float(x["pf"]) if x["pf"] not in (None, "inf") else float("inf"),
+                basis="MONTHLY BANKNIFTY expiry with a +200% stop-loss (H-50), weaker of 2019-22 / 2023-26, real NSE prices, Rs 200 per leg; few trades")
 B = pd.read_csv(res("h37_stock_pf3.csv"))
 for k, (ty, s, o, f) in {"SELL-80 #9": ("PE", 10, 12, "stock < 50DMA & stock > 200DMA"), "SELL-80 #10": ("CE", 7, 12, "stock down day & Nifty up day"), "SELL-80 #11": ("PE", 7, 10, "stock < 50DMA & stock > 200DMA")}.items():
     x = B[(B.type == ty) & (B.sessions == s) & (B.otm == o) & (B.filt == f)].iloc[0]
