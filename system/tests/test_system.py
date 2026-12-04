@@ -331,3 +331,9 @@ def test_app_publish_readiness_items():
               'Harsh Trading Intelligence – Options signals for NIFTY', "article.sc.dem", "not shown as a rating because one crash"):
         assert x in w, x
     assert "<h3" not in w and "Harsh_Trading_Intelligence</title>" not in w
+
+def test_app_tap_through_navigation():
+    """Every headline number is a shortcut: P&L -> closed paper trades, signals -> firing list, brand -> other site, strategy bars -> its paper card."""
+    w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
+    for x in ('async function go(spec)', 'data-go="paper#p-closed"', 'data-go="signals?f=now"', 'class="brand" href="https://harshgangradefinance', 'data-go="paper#ps-', 'id="p-closed"', 'id="p-score"', 'id="meter"', "id=\"c-'+slug(a.id)"):
+        assert x in w, x

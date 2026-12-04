@@ -6,3 +6,4 @@ backups/
 .venv/
 system/output/pipeline_state.json
 system/output/20*/
+.claude/.audit_state
