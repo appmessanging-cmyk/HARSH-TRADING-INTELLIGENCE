@@ -1,4 +1,4 @@
-# Data-Quality Report — 2026-12-06 03:13 IST
+# Data-Quality Report — 2026-12-06 03:25 IST
 
 Overall: **WARN** (expected last trading day 2026-12-04)
 
