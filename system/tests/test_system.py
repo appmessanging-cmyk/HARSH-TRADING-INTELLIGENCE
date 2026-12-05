@@ -318,7 +318,7 @@ def test_app_rely_label_never_on_rejected_or_untradable():
     src = open(w).read(); i = src.index("function relyOf"); fn = src[i:src.index("\n", i)]
     js = fn + ';const t=(s,e,st)=>relyOf({rating:{stars:s},evidence:e,status:st||"WAITING"})[0];console.log([t(5,"REJECTED"),t(3,"NOT TRADABLE"),t(2,"INSUFFICIENT"),t(3,"INSUFFICIENT"),t(4,"CONDITIONAL","NOT TRADABLE")].join(","))'
     out = subprocess.run(["node", "-e", js], capture_output=True, text=True).stdout.strip()
-    assert out == "false,false,false,true,false" and "Rely only on ★★★ (3 star) and above" in src
+    assert out == "false,false,false,true,false" and "Rely only on cards that say RELY (3★ and above)" in src
 
 def test_app_blocks_orders_for_audit_failed():
     w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
@@ -421,3 +421,9 @@ def test_provisional_rejects_early_or_frozen_print(monkeypatch):
     finally:
         if had: open(p, "w").write(old)
         elif os.path.exists(p): os.remove(p)
+
+def test_phone_app_client_script_is_valid_javascript():
+    """The browser script embedded in the app page must parse (node --check on worker.js misses errors inside the template)."""
+    import subprocess
+    r = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "client_check.mjs")], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr[-600:]

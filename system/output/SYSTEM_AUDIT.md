@@ -1,6 +1,6 @@
-# Harsh_Trading_Intelligence - System Audit (2026-12-06 03:04 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-12-06 03:10 IST)
 
-**PASS 109 · WARN 1 · FAIL 0** (last completed session: 2026-12-04)
+**PASS 115 · WARN 2 · FAIL 0** (last completed session: 2026-12-04)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
@@ -112,5 +112,12 @@
 | Paper | Every strategy has a forward scorecard line | ✅ PASS | 31 |
 | Paper | Daily audit report exists for today | ✅ PASS | ['cas_probe_2026-12-04'] |
 | Paper | Phone app has the Paper tab and report viewer | ✅ PASS |  |
+| Reconciliation | Closing entry run used TODAY's data (every session) | ✅ PASS | 5 sessions checked |
+| Reconciliation | Every strategy firing on the close has an entry / open trade / logged skip | ✅ PASS | complete |
+| Reconciliation | A closing entry run happened every session | ✅ PASS | complete |
+| Reconciliation | Known exceptions before the 5-Dec fix (corrected in the ledger) | ⚠️ WARN | 2026-11-30: no run inside the entry window; 2026-12-01: no run inside the entry window; 2026-12-03: entry run used data of 2026-12-02; 2026-12-04: entry run used data of 2026-12-03 |
+| Reconciliation | Index entries were made on the official close (within 0.15%) | ✅ PASS | all match |
+| Reconciliation | I10 entries only exactly 7 sessions before expiry | ✅ PASS | ok |
+| Reconciliation | Booked P&L in the app = sum of ledger exits | ✅ PASS | ledger -33490 vs app -33490 |
 | Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 7, 'chain_intact': True}, 'decisions.jsonl': {'records': 20, 'chain_intact': True},  |
-| Tests | Automated test suite | ✅ PASS | 44 passed in 48.06s |
+| Tests | Automated test suite | ✅ PASS | 44 passed in 48.53s |

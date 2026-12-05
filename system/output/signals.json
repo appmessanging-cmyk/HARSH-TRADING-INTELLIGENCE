@@ -1,6 +1,11 @@
 {
- "generated_at": "2026-12-06 03:02 IST",
+ "generated_at": "2026-12-06 03:14 IST",
  "version": "SYS-4.6",
+ "freshness": {
+  "data_date": "2026-12-04",
+  "expected_date": "2026-12-04",
+  "fresh": true
+ },
  "market_meter": {
   "NIFTY": {
    "name": "NIFTY",

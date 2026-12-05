@@ -84,6 +84,18 @@ def make_provisional(u):
     except Exception: pass
     return None
 
+def expected_session(now=None):
+    """The session whose close the signals SHOULD be built on right now: today after the close is known, else the previous weekday."""
+    now = now or pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata"); d = pd.Timestamp(now.date())
+    if now.weekday() < 5 and (now.hour, now.minute) >= cas(now.date())["close_known"]: return d
+    return d - pd.offsets.BDay(1)
+
+def data_freshness():
+    """(data_date, expected_date, fresh) for NIFTY/BANKNIFTY - shown on the phone app so stale data is visible (incident 3-4 Dec-2026)."""
+    try: dd = min(load_daily(u).index[-1] for u in CFG["underlyings"])
+    except Exception: return dict(data_date=None, expected_date=None, fresh=False)
+    ex = expected_session(); return dict(data_date=str(dd.date()), expected_date=str(ex.date()), fresh=bool(dd >= ex))
+
 def close_confirmed(day=None):
     """True when today's official close is in the data for NIFTY and BANKNIFTY (official daily candle or a confirmed provisional one).
     Closing-price paper entries wait for this (a run without it retries at the next closing run)."""

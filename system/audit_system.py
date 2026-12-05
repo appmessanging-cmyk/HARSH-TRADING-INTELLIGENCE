@@ -153,6 +153,45 @@ try:
     chk("Paper", "Phone app has the Paper tab and report viewer", 'data-t="paper"' in w and "/api/report" in w, "")
 except Exception as e_: chk("Paper", "Paper trading", False, str(e_)[:150])
 
+# 5b. RECONCILIATION (substantive, added 5-Dec-2026 after the stale-data incident: the old checks tested that code ran, not that the
+#     right trades happened). Days before FIX_DAY are reported as known, corrected exceptions; from FIX_DAY on any exception FAILS.
+try:
+    import ledger as _L
+    FIX_DAY = "2026-12-07"
+    _ist = lambda u: pd.Timestamp(u).tz_convert("Asia/Kolkata")
+    runs = _L.read("strategy_runs"); trades = _L.read("paper_trades"); exits_ = {e["trade_hash"]: e for e in _L.read("paper_exits")}
+    skips = _L.read("paper_skips"); bad_sk = {x.get("corrects") for x in skips if x.get("corrects")}
+    days = sorted({str(_ist(m["recorded_at_utc"]).date()) for m in runs if m.get("recorded_at_utc") and _ist(m["recorded_at_utc"]).weekday() < 5})[-15:]
+    stale, missing, cover, known = [], [], [], []
+    for d in days:
+        ck = common.cas(d)["close_known"]; dc = common.cas(d)["deriv_close"]
+        cr = [m for m in runs if str(_ist(m["recorded_at_utc"]).date()) == d and (lambda t: ck <= (t.hour, t.minute) <= (dc[0], dc[1] + 1))(_ist(m["recorded_at_utc"]))]
+        if not cr: (cover if d >= FIX_DAY else known).append(f"{d}: no run inside the entry window"); continue
+        if str((cr[0].get("data_snapshot") or {}).get("data_date")) != d: (stale if d >= FIX_DAY else known).append(f"{d}: entry run used data of {(cr[0].get('data_snapshot') or {}).get('data_date')}")
+        fires = {x.split("=")[0] for m in runs if str(_ist(m["recorded_at_utc"]).date()) == d and str((m.get("data_snapshot") or {}).get("data_date")) == d
+                 and (lambda t: (t.hour, t.minute) >= ck)(_ist(m["recorded_at_utc"])) for x in (m.get("statuses") or []) if x.endswith("=FIRES")}
+        for i in sorted(fires):
+            entered = any(t["id"] == i and t.get("entry_date") == d for t in trades)
+            open_before = any(t["id"] == i and t.get("entry_date", "") < d and (t["hash"] not in exits_ or str(exits_[t["hash"]].get("exit_time", ""))[:10] >= d) for t in trades)
+            skipped = any(x["id"] == i and x["date"] == d and x["hash"] not in bad_sk and not x.get("corrects") for x in skips)
+            if not (entered or open_before or skipped): (missing if d >= FIX_DAY else known).append(f"{d}: {i} fired on the close - no entry, no open trade, no skip")
+    chk("Reconciliation", "Closing entry run used TODAY's data (every session)", not stale, "; ".join(stale[-5:]) or f"{len(days)} sessions checked")
+    chk("Reconciliation", "Every strategy firing on the close has an entry / open trade / logged skip", not missing, "; ".join(missing[-6:]) or "complete")
+    chk("Reconciliation", "A closing entry run happened every session", not cover, "; ".join(cover[-5:]) or "complete")
+    chk("Reconciliation", "Known exceptions before the 5-Dec fix (corrected in the ledger)", "warn" if known else True, "; ".join(known[-6:]) or "none")
+    dev = []
+    for t in trades:
+        u = str(t.get("symbol", "")).split()[0]
+        if t.get("underlying_at_entry") and not t.get("manual") and u in ("NIFTY", "BANKNIFTY"):
+            D_ = common.load_daily(u, allow_provisional=False); d0 = pd.Timestamp(t["entry_date"])
+            if d0 in D_.index and abs(t["underlying_at_entry"] / D_.c.loc[d0] - 1) > 0.0015: dev.append(f"{t['id']} {t['entry_date']}: {t['underlying_at_entry']} vs close {D_.c.loc[d0]}")
+    chk("Reconciliation", "Index entries were made on the official close (within 0.15%)", not dev, "; ".join(dev[-5:]) or "all match")
+    w7 = [f"{t['id']} {t['entry_date']}->{t.get('expiry')}" for t in trades if t["id"] == "I10" and not t.get("manual") and t.get("expiry") and int(np.busday_count(t["entry_date"], t["expiry"])) != 7]
+    chk("Reconciliation", "I10 entries only exactly 7 sessions before expiry", not w7, "; ".join(w7) or "ok")
+    ps = json.load(open(OUT + "paper_state.json")); tot = sum(int(e.get("pnl_rs", 0)) for h, e in exits_.items() if not e.get("void"))
+    chk("Reconciliation", "Booked P&L in the app = sum of ledger exits", tot == ps["totals"]["realised_pnl_rs"], f"ledger {tot} vs app {ps['totals']['realised_pnl_rs']}")
+except Exception as e_: chk("Reconciliation", "Reconciliation checks ran", False, str(e_)[:160])
+
 # 6. ledger + tests
 try:
     import ledger; v = ledger.verify(); chk("Governance", "Forward ledger hash chain intact", bool(v.get("ok", v) if isinstance(v, dict) else v), str(v)[:120])
