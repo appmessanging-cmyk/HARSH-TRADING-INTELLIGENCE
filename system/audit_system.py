@@ -185,10 +185,13 @@ try:
             entered = any(t["id"] == i and t.get("entry_date") == d for t in trades)
             open_before = ex_ is not None and any(t["id"] == i and t.get("expiry") == ex_ and t.get("entry_date", "") < d and (t["hash"] not in exits_ or str(exits_[t["hash"]].get("exit_time", ""))[:10] >= d) for t in trades)
             skipped = any(x["id"] == i and x["date"] == d and x["hash"] not in bad_sk and not x.get("corrects") and not any(w in x.get("reason", "") for w in LATE) for x in skips)
-            if not (entered or open_before or skipped): (missing if d >= FIX_DAY else known).append(f"{d}: {i} fired on the close - no entry, no open trade of that expiry, no valid skip")
+            if not (entered or open_before or skipped): (missing if d >= FIX_DAY else known).append(f"{d}: {i} fired on the close - no entry, no open trade of that expiry, no valid skip (a WRONG fire shows here too; the re-performance check tells which)")
     chk("Reconciliation", "Closing entry run used TODAY's data (every session)", not stale, "; ".join(stale[-5:]) or f"{len(days)} trading sessions checked")
     chk("Reconciliation", "Every strategy firing on the close has an entry / open trade of that expiry / valid skip", not missing, "; ".join(missing[-6:]) or "complete")
     chk("Reconciliation", "A closing entry run happened every trading session", not cover, "; ".join(cover[-5:]) or "complete")
+    _ny = str(pd.Timestamp.now().year + 1)
+    chk("Calendar", "Next year's NSE holiday list is loaded (common.NSE_HOLIDAYS)", any(h.startswith(_ny) for h in common.NSE_HOLIDAYS) or ("warn" if pd.Timestamp.now().month == 12 else True),
+        f"add the {_ny} NSE trading holidays from the NSE circular before 1 Jan" if not any(h.startswith(_ny) for h in common.NSE_HOLIDAYS) else "loaded")
     chk("Reconciliation", "Known exceptions before the 5-Dec fix (corrected in the ledger)", "warn" if known else True, "; ".join(known[-6:]) or "none")
     dev, n_dev = [], 0
     for t in trades:
