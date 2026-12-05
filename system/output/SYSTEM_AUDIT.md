@@ -1,10 +1,10 @@
-# Harsh_Trading_Intelligence - System Audit (2026-12-06 03:48 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-12-06 03:52 IST)
 
-**PASS 114 · WARN 4 · FAIL 0** (last completed session: 2026-12-04)
+**PASS 114 · WARN 5 · FAIL 0** (last completed session: 2026-12-04)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
-| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-05 22:13 |
+| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-05 22:22 |
 | Data | NIFTY daily data up to last session | ✅ PASS | last 2026-12-04 vs session 2026-12-04 |
 | Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-12-04 vs session 2026-12-04 |
 | Data | India VIX up to last session | ✅ PASS | 2026-12-04 |
@@ -100,25 +100,26 @@
 | Round 4 | Every strategy on the phone has target/stop/risk-reward/max-loss shown up front | ✅ PASS | 31 strategies |
 | Round 4 | Phone: Buy/Sell button only when the strategy FIRES (client) | ✅ PASS |  |
 | Round 4 | Phone: server blocks orders for non-firing / mismatched strategies | ✅ PASS |  |
-| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 69, 'missing': [], 'complete': True} |
-| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-12-05 22:14:03.512968+00:00 |
+| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 70, 'missing': [], 'complete': True} |
+| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-12-05 22:22:46.623005+00:00 |
 | Stars | Star rating covers every strategy | ✅ PASS | {'5': 3, '4': 2, '3': 11, '2': 7, '1': 8} |
 | Stars | Audited 2-star swing strategy present with its audit (SWING #1, H-46) | ✅ PASS |  |
 | Stars | I13 shown as NOT TRADABLE (BANKNIFTY options listed ~10 months) | ✅ PASS |  |
 | Stars | Every phone strategy carries its rating | ✅ PASS |  |
 | Stars | Dashboard shows stars and sorts best first | ✅ PASS | 31 |
 | Links | Link to Harsh Gangrade Finance site in app and dashboard | ✅ PASS |  |
-| Paper | Paper trading state written this run | ✅ PASS | 2026-12-06 03:43 |
+| Paper | Paper trading state written this run | ✅ PASS | 2026-12-06 03:52 |
 | Paper | Every strategy has a forward scorecard line | ✅ PASS | 31 |
 | Paper | Daily audit report exists for today | ✅ PASS | ['cas_probe_2026-12-04'] |
 | Paper | Phone app has the Paper tab and report viewer | ✅ PASS |  |
 | Reconciliation | Closing entry run used TODAY's data (every session) | ✅ PASS | 6 trading sessions checked |
 | Reconciliation | Every strategy firing on the close has an entry / open trade of that expiry / valid skip | ✅ PASS | complete |
 | Reconciliation | A closing entry run happened every trading session | ✅ PASS | complete |
+| Calendar | Next year's NSE holiday list is loaded (common.NSE_HOLIDAYS) | ⚠️ WARN | add the 2027 NSE trading holidays from the NSE circular before 1 Jan |
 | Reconciliation | Known exceptions before the 5-Dec fix (corrected in the ledger) | ⚠️ WARN | 2026-11-27: no run inside the entry window; 2026-11-30: no run inside the entry window; 2026-12-01: no run inside the entry window; 2026-12-03: every entry-window run used data of 2026-12-02; 2026-12-03: I10 fired on the |
 | Reconciliation | Index entries were made on the official close (within 0.15%) | ⚠️ WARN | 0 entries testable yet (no non-manual index entry with a recorded underlying) |
 | Reconciliation | I10 entries only exactly 7 sessions before expiry | ⚠️ WARN | 0 rule-made I10 entries yet |
 | Reconciliation | Index-rule decisions re-performed from official closes match the system | ✅ PASS | 58 of 60 compared rule-days match; known before the fix: 2 mismatches, 12 rule-days without a run on that day's data |
 | Reconciliation | Booked P&L in the app = sum of ledger exits | ✅ PASS | ledger -33490 vs app -33490 |
 | Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 7, 'chain_intact': True}, 'decisions.jsonl': {'records': 20, 'chain_intact': True},  |
-| Tests | Automated test suite | ✅ PASS | 46 passed in 43.63s |
+| Tests | Automated test suite | ✅ PASS | 46 passed in 46.45s |
