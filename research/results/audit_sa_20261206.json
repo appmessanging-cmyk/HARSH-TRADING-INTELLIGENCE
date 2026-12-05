@@ -1,0 +1,470 @@
+{
+ "populations": {
+  "strategy_runs": 68,
+  "strategy_signals": 236,
+  "paper_trades": 10,
+  "paper_exits": 6,
+  "paper_skips": 101
+ },
+ "P1_sampling_runs": {
+  "population": 68,
+  "key_items_100pct": 13,
+  "random_items": 20,
+  "seed": 530,
+  "deviations": 2,
+  "deviation_rate_pct": 6.1,
+  "upper_deviation_limit_95_pct": 17.9,
+  "deviations_list": [
+   {
+    "run": "2026-12-03 15:33",
+    "data_date": "2026-12-02",
+    "expected": "2026-12-03",
+    "closing": true
+   },
+   {
+    "run": "2026-12-04 15:33",
+    "data_date": "2026-12-03",
+    "expected": "2026-12-04",
+    "closing": true
+   }
+  ]
+ },
+ "P2_reperformance": {
+  "rows": 60,
+  "compared": 60,
+  "matches": 58,
+  "mismatches": [
+   {
+    "day": "2026-11-30",
+    "rule": "I10",
+    "expected": "not firing",
+    "system": "FIRES",
+    "nifty_chg": 2.12,
+    "bn_chg": 2.77,
+    "vix": 16.16,
+    "match": false,
+    "note": "rule logic before the 5-Dec fix used 6-8 sessions for I10"
+   },
+   {
+    "day": "2026-12-03",
+    "rule": "I10",
+    "expected": "not firing",
+    "system": "FIRES",
+    "nifty_chg": -0.08,
+    "bn_chg": -0.8,
+    "vix": 15.31,
+    "match": false,
+    "note": "rule logic before the 5-Dec fix used 6-8 sessions for I10"
+   }
+  ],
+  "no_close_run": [],
+  "fires_expected": [
+   {
+    "day": "2026-11-30",
+    "rule": "I7",
+    "system": "FIRES"
+   },
+   {
+    "day": "2026-11-30",
+    "rule": "I8",
+    "system": "FIRES"
+   },
+   {
+    "day": "2026-11-30",
+    "rule": "I9",
+    "system": "FIRES"
+   },
+   {
+    "day": "2026-12-04",
+    "rule": "SELL-80 #4",
+    "system": "FIRES"
+   },
+   {
+    "day": "2026-12-04",
+    "rule": "I9",
+    "system": "FIRES"
+   },
+   {
+    "day": "2026-12-04",
+    "rule": "I10",
+    "system": "FIRES"
+   }
+  ]
+ },
+ "P3_trades_100pct": [
+  {
+   "id": "I10",
+   "symbol": "NIFTY 2026-12-08 24800 PE",
+   "entry_time": "2026-11-30 09:22",
+   "entry": 18.6,
+   "minute_low": 18.5,
+   "minute_high": 19.45,
+   "price_inside_minute": true,
+   "qty": 65,
+   "lot_ok": true,
+   "target_stop_side_ok": true,
+   "exit": null,
+   "pnl_rs": null,
+   "pnl_arithmetic_ok": null,
+   "manual": true,
+   "reconstructed": false
+  },
+  {
+   "id": "I10",
+   "symbol": "NIFTY 2026-12-08 24850 PE",
+   "entry_time": "2026-11-30 12:22",
+   "entry": 14.15,
+   "minute_low": 14.1,
+   "minute_high": 14.3,
+   "price_inside_minute": true,
+   "qty": 65,
+   "lot_ok": true,
+   "target_stop_side_ok": true,
+   "exit": 14.15,
+   "pnl_rs": 0,
+   "pnl_arithmetic_ok": null,
+   "manual": true,
+   "reconstructed": false
+  },
+  {
+   "id": "I7",
+   "symbol": "NIFTY 2026-12-29 25950 CE",
+   "entry_time": "2026-11-30 15:22",
+   "entry": 503.6,
+   "minute_low": 499.3,
+   "minute_high": 503.1,
+   "price_inside_minute": false,
+   "qty": 65,
+   "lot_ok": true,
+   "target_stop_side_ok": true,
+   "exit": 385.0,
+   "pnl_rs": -7909,
+   "pnl_arithmetic_ok": true,
+   "manual": false,
+   "reconstructed": false
+  },
+  {
+   "id": "I8",
+   "symbol": "NIFTY 2026-12-29 25950 PE",
+   "entry_time": "2026-11-30 15:22",
+   "entry": 326.8,
+   "minute_low": 326.6,
+   "minute_high": 330.9,
+   "price_inside_minute": true,
+   "qty": 65,
+   "lot_ok": true,
+   "target_stop_side_ok": true,
+   "exit": 528.0,
+   "pnl_rs": -13278,
+   "pnl_arithmetic_ok": true,
+   "manual": false,
+   "reconstructed": false
+  },
+  {
+   "id": "I9",
+   "symbol": "BANKNIFTY 2026-12-29 64100 PE",
+   "entry_time": "2026-11-30 15:22",
+   "entry": 1096.95,
+   "minute_low": 1096.45,
+   "minute_high": 1103.5,
+   "price_inside_minute": true,
+   "qty": 30,
+   "lot_ok": true,
+   "target_stop_side_ok": true,
+   "exit": 879.84,
+   "pnl_rs": 6313,
+   "pnl_arithmetic_ok": true,
+   "manual": false,
+   "reconstructed": false
+  },
+  {
+   "id": "S-ADANIENT",
+   "symbol": "ADANIENT 2026-12-29 2700 CE",
+   "entry_time": "2026-11-30 15:22",
+   "entry": 119.1,
+   "minute_low": 118.1,
+   "minute_high": 119.85,
+   "price_inside_minute": true,
+   "qty": 309,
+   "lot_ok": true,
+   "target_stop_side_ok": true,
+   "exit": 59.5,
+   "pnl_rs": -18616,
+   "pnl_arithmetic_ok": true,
+   "manual": false,
+   "reconstructed": false
+  },
+  {
+   "id": "S-HCLTECH",
+   "symbol": "HCLTECH 2026-12-29 1440 CE",
+   "entry_time": "2026-12-04 15:33",
+   "entry": 44.3,
+   "minute_low": 44.0,
+   "minute_high": 44.45,
+   "price_inside_minute": true,
+   "qty": 400,
+   "lot_ok": true,
+   "target_stop_side_ok": true,
+   "exit": null,
+   "pnl_rs": null,
+   "pnl_arithmetic_ok": null,
+   "manual": false,
+   "reconstructed": false
+  },
+  {
+   "id": "I9",
+   "symbol": "BANKNIFTY 2026-12-29 64100 PE",
+   "entry_time": "2026-12-04 15:35",
+   "entry": 873.4,
+   "minute_low": 873.4,
+   "minute_high": 880.15,
+   "price_inside_minute": true,
+   "qty": 30,
+   "lot_ok": true,
+   "target_stop_side_ok": true,
+   "exit": null,
+   "pnl_rs": null,
+   "pnl_arithmetic_ok": null,
+   "manual": true,
+   "reconstructed": true
+  },
+  {
+   "id": "SELL-80 #4",
+   "symbol": "NIFTY 2026-12-15 24400 PE",
+   "entry_time": "2026-12-04 15:35",
+   "entry": 7.9,
+   "minute_low": 7.9,
+   "minute_high": 8.15,
+   "price_inside_minute": true,
+   "qty": 65,
+   "lot_ok": true,
+   "target_stop_side_ok": true,
+   "exit": null,
+   "pnl_rs": null,
+   "pnl_arithmetic_ok": null,
+   "manual": true,
+   "reconstructed": true
+  },
+  {
+   "id": "I10",
+   "symbol": "NIFTY 2026-12-15 24650 PE",
+   "entry_time": "2026-12-04 15:35",
+   "entry": 13.9,
+   "minute_low": 13.9,
+   "minute_high": 14.3,
+   "price_inside_minute": true,
+   "qty": 65,
+   "lot_ok": true,
+   "target_stop_side_ok": true,
+   "exit": null,
+   "pnl_rs": null,
+   "pnl_arithmetic_ok": null,
+   "manual": true,
+   "reconstructed": true
+  }
+ ],
+ "P4_analytics": {
+  "expected_plus080_days_pct": 16.7,
+  "observed_plus080_days": 1,
+  "forward_sessions": 5,
+  "i10_expected_fires_per_week": 1,
+  "i10_system_fire_days": [
+   "2026-11-30",
+   "2026-12-03",
+   "2026-12-04"
+  ],
+  "runs_per_day": {
+   "2026-11-30": 18,
+   "2026-12-01": 9,
+   "2026-12-02": 11,
+   "2026-12-03": 10,
+   "2026-12-04": 11
+  },
+  "expected_runs_per_day": "11 (7 hourly + 3:31 + 3:41 + EOD + nightly)",
+  "closing_snapshot_vs_official": [
+   {
+    "run": "2026-11-28 15:56",
+    "nifty": 25607.2,
+    "data_date": "2026-11-27",
+    "official": 25607.2,
+    "diff_pct": 0.0
+   },
+   {
+    "run": "2026-11-28 16:12",
+    "nifty": 25607.2,
+    "data_date": "2026-11-27",
+    "official": 25607.2,
+    "diff_pct": 0.0
+   },
+   {
+    "run": "2026-11-30 15:52",
+    "nifty": 25971.55,
+    "data_date": "2026-11-30",
+    "official": 26150.55,
+    "diff_pct": -0.684
+   },
+   {
+    "run": "2026-12-01 15:48",
+    "nifty": 25893.25,
+    "data_date": "2026-12-01",
+    "official": 25893.25,
+    "diff_pct": 0.0
+   },
+   {
+    "run": "2026-12-01 16:45",
+    "nifty": 25893.25,
+    "data_date": "2026-12-01",
+    "official": 25893.25,
+    "diff_pct": 0.0
+   },
+   {
+    "run": "2026-12-02 15:35",
+    "nifty": 25670.0,
+    "data_date": "2026-12-02",
+    "official": 25670.0,
+    "diff_pct": 0.0
+   },
+   {
+    "run": "2026-12-02 15:43",
+    "nifty": 25670.0,
+    "data_date": "2026-12-02",
+    "official": 25670.0,
+    "diff_pct": 0.0
+   },
+   {
+    "run": "2026-12-02 15:49",
+    "nifty": 25670.0,
+    "data_date": "2026-12-02",
+    "official": 25670.0,
+    "diff_pct": 0.0
+   },
+   {
+    "run": "2026-12-02 16:09",
+    "nifty": 25670.0,
+    "data_date": "2026-12-02",
+    "official": 25670.0,
+    "diff_pct": 0.0
+   },
+   {
+    "run": "2026-12-03 15:33",
+    "nifty": 25670.0,
+    "data_date": "2026-12-02",
+    "official": 25670.0,
+    "diff_pct": 0.0
+   },
+   {
+    "run": "2026-12-03 15:43",
+    "nifty": 25613.65,
+    "data_date": "2026-12-03",
+    "official": 25648.5,
+    "diff_pct": -0.136
+   },
+   {
+    "run": "2026-12-03 15:49",
+    "nifty": 25613.65,
+    "data_date": "2026-12-03",
+    "official": 25648.5,
+    "diff_pct": -0.136
+   },
+   {
+    "run": "2026-12-04 15:33",
+    "nifty": 25648.5,
+    "data_date": "2026-12-03",
+    "official": 25648.5,
+    "diff_pct": 0.0
+   },
+   {
+    "run": "2026-12-04 15:43",
+    "nifty": 25698.9,
+    "data_date": "2026-12-04",
+    "official": 25698.9,
+    "diff_pct": 0.0
+   },
+   {
+    "run": "2026-12-04 15:49",
+    "nifty": 25698.9,
+    "data_date": "2026-12-04",
+    "official": 25698.9,
+    "diff_pct": 0.0
+   }
+  ]
+ },
+ "P5_skips_100pct": {
+  "total": 101,
+  "corrections": 36,
+  "reinstatements": 29,
+  "live_valid_skips": 0,
+  "live_by_day": {}
+ },
+ "P6_walkthroughs": {
+  "I9 30-Nov": {
+   "signal_records": [
+    {
+     "at": "2026-11-30 09:22",
+     "status": "FIRES"
+    },
+    {
+     "at": "2026-11-30 15:52",
+     "status": "FIRES"
+    }
+   ],
+   "entry": {
+    "time": "2026-11-30 15:22",
+    "price": 1096.95,
+    "basis": "bid",
+    "target": 879.84,
+    "stop": 1759.68
+   },
+   "exit": {
+    "time": "2026-12-01 12:24",
+    "price": 879.84,
+    "reason": "target",
+    "pnl": 6313
+   },
+   "ledger_hash": "9919dd6ff7ec"
+  },
+  "S-HCLTECH 4-Dec": {
+   "signal_records": [],
+   "entry": {
+    "time": "2026-12-04 15:33",
+    "price": 44.3,
+    "basis": "ask",
+    "target": 88.4,
+    "stop": 22.1
+   },
+   "exit": "open",
+   "ledger_hash": "2ddb4a161cc8"
+  },
+  "I7 30-Nov": {
+   "signal_records": [
+    {
+     "at": "2026-11-30 09:22",
+     "status": "FIRES"
+    },
+    {
+     "at": "2026-11-30 15:52",
+     "status": "FIRES"
+    }
+   ],
+   "entry": {
+    "time": "2026-11-30 15:22",
+    "price": 503.6,
+    "basis": "ask",
+    "target": 701.19,
+    "stop": 400.68
+   },
+   "exit": {
+    "time": "2026-12-02 09:15",
+    "price": 385.0,
+    "reason": "stop-loss (gapped through the stop: filled at the open) - CORRECTION of the exit above, which used the stop price 400.68",
+    "pnl": -7909
+   },
+   "ledger_hash": "29bc03586338"
+  }
+ },
+ "P7_itgc": {
+  "ledger_chains_intact": true,
+  "commits_in_period": 45,
+  "possible_secrets_in_repo": 0
+ }
+}

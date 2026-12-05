@@ -1,10 +1,10 @@
-# Harsh_Trading_Intelligence - System Audit (2026-12-06 03:10 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-12-06 03:23 IST)
 
-**PASS 115 · WARN 2 · FAIL 0** (last completed session: 2026-12-04)
+**PASS 116 · WARN 2 · FAIL 0** (last completed session: 2026-12-04)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
-| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-05 21:32 |
+| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-05 21:44 |
 | Data | NIFTY daily data up to last session | ✅ PASS | last 2026-12-04 vs session 2026-12-04 |
 | Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-12-04 vs session 2026-12-04 |
 | Data | India VIX up to last session | ✅ PASS | 2026-12-04 |
@@ -100,8 +100,8 @@
 | Round 4 | Every strategy on the phone has target/stop/risk-reward/max-loss shown up front | ✅ PASS | 31 strategies |
 | Round 4 | Phone: Buy/Sell button only when the strategy FIRES (client) | ✅ PASS |  |
 | Round 4 | Phone: server blocks orders for non-firing / mismatched strategies | ✅ PASS |  |
-| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 67, 'missing': [], 'complete': True} |
-| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-12-05 21:33:17.203081+00:00 |
+| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 68, 'missing': [], 'complete': True} |
+| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-12-05 21:44:12.733572+00:00 |
 | Stars | Star rating covers every strategy | ✅ PASS | {'5': 3, '4': 2, '3': 11, '2': 7, '1': 8} |
 | Stars | Audited 2-star swing strategy present with its audit (SWING #1, H-46) | ✅ PASS |  |
 | Stars | I13 shown as NOT TRADABLE (BANKNIFTY options listed ~10 months) | ✅ PASS |  |
@@ -118,6 +118,7 @@
 | Reconciliation | Known exceptions before the 5-Dec fix (corrected in the ledger) | ⚠️ WARN | 2026-11-30: no run inside the entry window; 2026-12-01: no run inside the entry window; 2026-12-03: entry run used data of 2026-12-02; 2026-12-04: entry run used data of 2026-12-03 |
 | Reconciliation | Index entries were made on the official close (within 0.15%) | ✅ PASS | all match |
 | Reconciliation | I10 entries only exactly 7 sessions before expiry | ✅ PASS | ok |
+| Reconciliation | Index-rule decisions re-performed from official closes match the system | ✅ PASS | 60 rule-days match (known before fix: 2) |
 | Reconciliation | Booked P&L in the app = sum of ledger exits | ✅ PASS | ledger -33490 vs app -33490 |
-| Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 7, 'chain_intact': True}, 'decisions.jsonl': {'records': 20, 'chain_intact': True},  |
-| Tests | Automated test suite | ✅ PASS | 44 passed in 48.53s |
+| Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 7, 'chain_intact': True}, 'decisions.jsonl': {'records': 22, 'chain_intact': True},  |
+| Tests | Automated test suite | ✅ PASS | 46 passed in 50.68s |

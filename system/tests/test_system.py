@@ -427,3 +427,13 @@ def test_phone_app_client_script_is_valid_javascript():
     import subprocess
     r = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "client_check.mjs")], capture_output=True, text=True, timeout=60)
     assert r.returncode == 0, r.stderr[-600:]
+
+def test_stock_signals_recorded_in_signal_ledger(tmp_path, monkeypatch):
+    """Audit E4: per-stock STOCK 1:2 signals are written to the signal ledger and the run manifest."""
+    import ledger
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/")
+    sig = dict(all_strategies=[dict(id="I9", family="+0.80", status="WAITING", evidence="X", today="")],
+               signals=[dict(id="S-HCLTECH", family="STOCK 1:2", status="FIRES", symbol="HCLTECH 2026-12-29 1440 CE", side="BUY", price=44.2, lot=400, instrument_key="K")])
+    ledger.record_strategies(sig, common.CFG, "2026-12-04")
+    assert any(r["id"] == "S-HCLTECH" and r["status"] == "FIRES" for r in ledger.read("strategy_signals"))
+    assert "S-HCLTECH=FIRES" in ledger.read("strategy_runs")[-1]["statuses"]

@@ -134,6 +134,12 @@ def record_strategies(sig, cfg, as_of):
     snap_hash = hashlib.sha256(_canon(snap).encode()).hexdigest()[:16]
     have = {(r.get("date"), r.get("id"), r.get("status"), r.get("evidence")) for r in read("strategy_signals")}
     run_id = str(pd.Timestamp.now(tz="UTC").value); n = 0
+    # audit E4 (6-Dec-2026): per-stock signals (S-<stock>, STOCK 1:2 family) live only in sig["signals"]; record them as strategies too
+    ids = {a["id"] for a in allr}
+    extra = [dict(id=o["id"], family=o.get("family", "STOCK 1:2"), status=o.get("status"), evidence=o.get("evidence"), today=o.get("today"), plan=None)
+             for o in sig.get("signals") or [] if o["id"] not in ids and str(o["id"]).startswith("S-")]
+    seen_x = set(); extra = [x for x in extra if not (x["id"] in seen_x or seen_x.add(x["id"]))]
+    allr = list(allr) + extra
     for a in allr:
         k = (as_of, a["id"], a["status"], a.get("evidence"))     # a label change (e.g. CONDITIONAL -> REJECTED) is recorded too
         if k in have: continue

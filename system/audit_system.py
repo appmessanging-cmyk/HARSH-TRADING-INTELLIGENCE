@@ -188,6 +188,36 @@ try:
     chk("Reconciliation", "Index entries were made on the official close (within 0.15%)", not dev, "; ".join(dev[-5:]) or "all match")
     w7 = [f"{t['id']} {t['entry_date']}->{t.get('expiry')}" for t in trades if t["id"] == "I10" and not t.get("manual") and t.get("expiry") and int(np.busday_count(t["entry_date"], t["expiry"])) != 7]
     chk("Reconciliation", "I10 entries only exactly 7 sessions before expiry", not w7, "; ".join(w7) or "ok")
+    # re-performance (SA 520/530 style): recompute deterministic index-rule conditions from the official closes and compare with the
+    # status the system recorded in the closing runs on that day's data (I10, SELL-80 #1-#8, I7/I8/I9). NSE holidays are ignored.
+    N_ = common.load_daily("NIFTY", allow_provisional=False).c; B_ = common.load_daily("BANKNIFTY", allow_provisional=False).c
+    V_ = pd.read_csv(common.DATA + "VIX.csv", parse_dates=["t"]).set_index("t").c
+    def _tue(d0, n):
+        d = pd.Timestamp(d0) + pd.Timedelta(days=1); o = []
+        while len(o) < n:
+            if d.weekday() == 1: o.append(d)
+            d += pd.Timedelta(days=1)
+        return o
+    rp_bad, rp_known, rp_n = [], [], 0
+    for d in days:
+        D0 = pd.Timestamp(d)
+        if D0 not in N_.index or D0 not in B_.index: continue
+        i, j = N_.index.get_loc(D0), B_.index.get_loc(D0); ch = N_.iloc[i] / N_.iloc[i - 1] - 1; bch = B_.iloc[j] / B_.iloc[j - 1] - 1; vx = float(V_.asof(D0))
+        ses = [int(np.busday_count(D0.date(), x.date())) for x in _tue(D0, 4)]; b = B_.iloc[: j + 1]
+        dd20 = float(b.iloc[-1] / b.iloc[-20:].max() - 1) * 100; rv20 = float(np.log(b).diff().iloc[-20:].std() * np.sqrt(252) * 100); m50 = bool(b.iloc[-1] > b.rolling(50).mean().iloc[-1])
+        T12 = _tue(D0, 12); mon = sorted({max(x for x in T12 if x.month == m.month and x.year == m.year) for m in T12}); mk = int(np.busday_count(D0.date(), mon[0].date())) if mon else None
+        exp = {"SELL-80 #1": ch > 0 and 3 in ses, "SELL-80 #2": ch >= 0.008 and 3 in ses, "SELL-80 #3": ch >= 0.008 and 3 in ses, "SELL-80 #4": ch > 0 and vx < 16 and 7 in ses,
+               "I7": ch >= 0.008, "I8": ch >= 0.008, "I9": ch >= 0.008 or 0.01 <= bch < 0.015, "I10": 7 in ses,
+               "SELL-80 #5": dd20 > -3 and bch > 0 and mk == 3, "SELL-80 #6": vx < 16 and bch > 0 and mk == 5, "SELL-80 #7": rv20 < 15 and bch > 0 and mk == 7, "SELL-80 #8": vx < 18 and m50 and mk == 5}
+        got = {}
+        for m in runs:
+            if str(_ist(m["recorded_at_utc"]).date()) == d and str((m.get("data_snapshot") or {}).get("data_date")) == d:
+                for x in m.get("statuses") or []: a_, s_ = x.split("=", 1); got[a_] = s_
+        for rid, e in exp.items():
+            if rid not in got: continue
+            rp_n += 1
+            if (got[rid] == "FIRES") != bool(e): (rp_bad if d >= FIX_DAY else rp_known).append(f"{d} {rid}: system {got[rid]}, recomputed {'FIRES' if e else 'not firing'}")
+    chk("Reconciliation", "Index-rule decisions re-performed from official closes match the system", not rp_bad, "; ".join(rp_bad[-5:]) or f"{rp_n} rule-days match" + (f" (known before fix: {len(rp_known)})" if rp_known else ""))
     ps = json.load(open(OUT + "paper_state.json")); tot = sum(int(e.get("pnl_rs", 0)) for h, e in exits_.items() if not e.get("void"))
     chk("Reconciliation", "Booked P&L in the app = sum of ledger exits", tot == ps["totals"]["realised_pnl_rs"], f"ledger {tot} vs app {ps['totals']['realised_pnl_rs']}")
 except Exception as e_: chk("Reconciliation", "Reconciliation checks ran", False, str(e_)[:160])
