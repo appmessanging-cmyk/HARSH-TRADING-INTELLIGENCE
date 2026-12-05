@@ -182,9 +182,9 @@ def correct_skips():
     sk = ledger.read("paper_skips"); fixed = {x.get("corrects") for x in sk if x.get("corrects")}; n = 0
     for x in sk:
         if x.get("corrects") or x["hash"] in fixed: continue
-        wrong = (x["id"], x["date"]) in done and "after 3:30" in x.get("reason", "")
+        wrong = (x["id"], x["date"]) in done and ("after 3:30" in x.get("reason", "") or "options stopped trading" in x.get("reason", ""))     # 5-Dec-2026: also the CAS-era text
         if wrong:
-            ledger.append("paper_skips", dict(id=x["id"], date=x["date"], corrects=x["hash"], reason="CORRECTION: the skip above was logged in error (the strategy was entered that day, or it is a next-session stock buy)")); n += 1
+            ledger.append("paper_skips", dict(id=x["id"], date=x["date"], corrects=x["hash"], reason="CORRECTION: the skip above is superseded - a paper trade of this strategy exists for that day (entered, or reconstructed after a system bug)")); n += 1
     return n
 
 def reinstate_skips():
@@ -229,21 +229,25 @@ def open_new(sig, now):
         manual = (o["id"], str(now.date())) in req and market
         if not allowed(o) and not manual:
             if (now.weekday() < 5 and hm > C_["deriv_close"] and (o["id"], str(now.date())) not in seen0
-                    and (o["id"], _und(o["symbol"]), str(now.date())) not in daykey and not any(x[0] == o["id"] and x[1] == _und(o["symbol"]) for x in openkey)):
+                    and (o["id"], _und(o["symbol"]), str(now.date())) not in daykey and (o["id"], _und(o["symbol"]), (lambda _q: str(_q[1].date()) if _q else None)(parse(o["symbol"]))) not in openkey):
                 ledger.append("paper_skips", dict(id=o["id"], date=str(now.date()), reason="signal still firing after options stopped trading (%d:%02d PM) - no paper entry was possible" % (C_["deriv_close"][0] - 12, C_["deriv_close"][1] + 1), today=o.get("today")))
                 seen0.add((o["id"], str(now.date())))
             continue
         _p = parse(o["symbol"]); k = (o["id"], _und(o["symbol"]), str(_p[1].date()) if _p else None)
         if k in openkey or (o["id"], _und(o["symbol"]), str(now.date())) in daykey: continue
+        if not manual and _und(o["symbol"]) in _UK and not common.close_confirmed(now.date()): continue   # index rule: decided on today's official close only (auditor 5-Dec-2026); the next closing run retries
         q = quote(o["instrument_key"]); px, basis = (q.get("ask"), "ask") if o["side"] == "BUY" else (q.get("bid"), "bid")
         if q.get("ltt") and not manual and (now - pd.Timestamp(q["ltt"])).total_seconds() > 180: continue   # option not trading right now: no fill
         uq = quote(und_key(o["symbol"])) if und_key(o["symbol"]) else {}
         if not px: px, basis = q.get("ltp") or o.get("price"), ("last traded price (no live depth)" if q.get("ltp") else "signal price (no live quote)")
         if not px: continue
         ps = parse(o["symbol"]); r = next((a for a in sig["all_strategies"] if a["id"] == o["id"]), {})
+        sp = o.get("price"); scale = (float(px) / float(sp)) if sp else 1.0          # target/stop keep the rule's % distance from the FILL (auditor 5-Dec-2026)
+        _tg = o.get("target") if o.get("target") not in (0, 0.0) else None; _sl = o.get("stop")
+        _tg = round(_tg * scale, 2) if _tg is not None else None; _sl = round(_sl * scale, 2) if _sl is not None else None
         ledger.append("paper_trades", dict(id=o["id"], name=o["name"], family=o["family"], side=o["side"], symbol=o["symbol"], instrument_key=o["instrument_key"], lot=o["lot"], qty=o["lot"],
                                            entry=float(px), entry_basis=basis, quote=q, signal_price=o.get("price"), entry_time=str(now), entry_date=str(now.date()),
-                                           target=o.get("target") if o.get("target") not in (0, 0.0) else None, stop=o.get("stop"), hold_till=o.get("hold_till"),
+                                           target=_tg, stop=_sl, hold_till=o.get("hold_till"),
                                            expiry=str(ps[1].date()) if ps else None, stars=(r.get("rating") or {}).get("stars"), history_win=(r.get("rating") or {}).get("win"),
                                            evidence=o.get("evidence"), model_version=ledger.model_version(common.CFG), cas=C_["rule"],
                                            underlying_at_entry=uq.get("ltp"), underlying_time=uq.get("ltt"),
@@ -365,7 +369,8 @@ def build_state(sig, marks, now):
     allp = [c["exit"]["pnl_rs"] for c in cl]
     reps = sorted(os.path.basename(f)[:-5] for f in glob.glob(REP + "*.json"))
     st = dict(updated=str(now)[:16], open=op, closed=sorted(cl_all, key=lambda c: c["exit"]["exit_time"], reverse=True)[:200], scorecard=sc,
-              totals=dict(open=len(op), closed=len(cl), wins=sum(1 for p in allp if p > 0), win_pct=round(sum(1 for p in allp if p > 0) / len(allp) * 100, 1) if allp else None,
+              totals=dict(open=len(op), closed=len(cl), wins=sum(1 for p in allp if p > 0), win_pct=(lambda R_: round(sum(1 for p in R_ if p > 0) / len(R_) * 100, 1) if R_ else None)([c["exit"]["pnl_rs"] for c in cl if not c.get("manual")]),
+                          win_pct_all=round(sum(1 for p in allp if p > 0) / len(allp) * 100, 1) if allp else None, rule_closed=sum(1 for c in cl if not c.get("manual")),
                           realised_pnl_rs=int(sum(allp)), open_pnl_rs=int(sum(o.get("open_pnl_rs", 0) for o in op)),
                           invested_premium_rs=int(prem), margin_blocked_rs=int(mrg), capital_in_use_rs=int(prem + mrg),
                           premium_received_rs=int(sum(o["entry"] * o["qty"] for o in op if o["side"] == "SELL")),
@@ -379,7 +384,11 @@ def daily_report(sig, st, now, final):
     runs = [m for m in ledger.read("strategy_runs") if m["date"] == sig.get("generated_at", "")[:10] or str(m.get("data_snapshot", {}).get("generated_at", ""))[:10] == d]
     v = ledger.verify(); vc = ledger.verify_completeness()
     ist_day = lambda u: str(pd.Timestamp(u).tz_convert("Asia/Kolkata").date()) if u else ""
-    fires = sorted({s["id"] for s in ledger.read("strategy_signals") if s.get("status") == "FIRES" and ist_day(s.get("recorded_at_utc")) == d})
+    _ck = common.cas(d)["close_known"]
+    _at = lambda u: pd.Timestamp(u).tz_convert("Asia/Kolkata") if u else None
+    _close_runs = [m for m in ledger.read("strategy_runs") if ist_day(m.get("recorded_at_utc")) == d and (lambda t: (t.hour, t.minute) >= _ck)(_at(m.get("recorded_at_utc")))]
+    fires = sorted({x.split("=")[0] for m in _close_runs for x in (m.get("statuses") or []) if x.endswith("=FIRES")})   # FIRES on the official close (runs after close-known; auditor 5-Dec-2026)
+    intraday = sorted({s["id"] for s in ledger.read("strategy_signals") if s.get("status") == "FIRES" and ist_day(s.get("recorded_at_utc")) == d} - set(fires))
     entries = [t for t in ledger.read("paper_trades") if t["entry_date"] == d]
     fires = sorted(set(fires) | {t["id"] for t in entries if not t.get("reconstructed")})     # stock 1:2 entries count as fired (5-Dec-2026)
     exits = [e for e in ledger.read("paper_exits") if str(e["exit_time"])[:10] == d]
@@ -397,7 +406,7 @@ def daily_report(sig, st, now, final):
     for o in st["open"]:
         if o.get("candles", 1) == 0 and pd.Timestamp(o["entry_time"]).date() < now.date(): issues.append(f"no minute data for open trade {o['symbol']}")
     rep = dict(date=d, final=final, generated=str(now)[:16], version=sig.get("version"), nifty=sig.get("nifty"), vix=sig.get("vix"), runs_today=len(runs),
-               fired_today=fires, entries=entries, exits=exits, open=st["open"], expiry=expiring, totals=st["totals"],
+               fired_today=fires, fired_intraday_only=intraday, entries=entries, exits=exits, open=st["open"], expiry=expiring, totals=st["totals"],
                scorecard={k: v_ for k, v_ in st["scorecard"].items() if v_["closed"] or v_["open"] or k in fires},
                ledger=dict(chains={k: x["chain_intact"] for k, x in v.items()}, complete=vc["complete"]), issues=issues or ["none"],
                note="Paper trading, 1 lot per signal at the live bid/ask. History win % comes from the backtests; forward win % needs about 30 closed trades per strategy before it means much.")

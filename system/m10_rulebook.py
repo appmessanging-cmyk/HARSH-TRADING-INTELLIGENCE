@@ -29,7 +29,9 @@ def _contract(u, days_target, strike_pct, live, iv, allowed_months=None, kind="C
     except Exception as e_: return dict(error=str(e_)[:100])
 def build(spot, m1s, crash, patterns, dec, live):
     import s2_common as S2
-    nif = spot["NIFTY"].c; vix = float(S2.VIX.iloc[-1]); s200 = nif.rolling(200).mean().iloc[-1]; below200 = bool(nif.iloc[-1] < s200)
+    nif = spot["NIFTY"].c; vix = float(S2.VIX.iloc[-1])
+    if live and S2.VIX.index[-1] < pd.Timestamp(pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").date()): vix = common.live_vix() or vix     # today's VIX (auditor 5-Dec-2026)
+    s200 = nif.rolling(200).mean().iloc[-1]; below200 = bool(nif.iloc[-1] < s200)
     dd = float(nif.iloc[-1] / nif.iloc[-252:].max() - 1); cw = crash["value"]; ivn = max(vix, 10) / 100
     R = []
     def card(**k): k.setdefault("evidence_label", "EXPERIMENTAL"); R.append(k)
@@ -78,7 +80,7 @@ def build(spot, m1s, crash, patterns, dec, live):
     def _plan(c, tgt, stp, sessions, sell=False):
         if not isinstance(c, dict) or c.get("error") or not c.get("ask"): return c
         px = c["bid"] if sell and c.get("bid") else c["ask"]; L = c["lot"]
-        start = pd.Timestamp.today().normalize() if not up else pd.Timestamp(nif.index[-1])
+        start = pd.Timestamp(pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").date())     # hold counts from the entry day (was the previous close on live triggers)
         return dict(c, entry=round(px, 2), target_price=round(px * (1 + tgt), 2), stop_price=round(px * (1 + stp), 2), profit_rs_per_lot=round(abs(px * tgt) * L), loss_rs_per_lot=round(abs(px * stp) * L),
                     hold_till=str(min(pd.Timestamp(c["expiry"]), start + pd.offsets.BDay(sessions)).date()), margin_note="selling needs F&O margin (~₹1.5-2 lakh per lot)" if sell else None)
     cc = _contract("NIFTY", 30, 1.00, live, ivn); hc = _h.get("plus080_call", {}); hp = _h.get("plus080_sellput", {})

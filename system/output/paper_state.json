@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 02:39",
+ "updated": "2026-12-06 02:52",
  "open": [
   {
    "entry": 18.6,
@@ -49,9 +49,9 @@
    "future_today_pct": 0.16,
    "why": {
     "underlying_entry": 25853.36,
-    "underlying_now": 25819.14,
+    "underlying_now": 25819.18,
     "underlying_move_pct": -0.13,
-    "move_rs": -139,
+    "move_rs": -138,
     "time_rs": 1315,
     "iv_rs": -146,
     "iv_entry": 18.5,
@@ -116,8 +116,8 @@
     "underlying_now": 1438.8,
     "underlying_move_pct": 0.0,
     "move_rs": 0,
-    "time_rs": -570,
-    "iv_rs": 610,
+    "time_rs": -573,
+    "iv_rs": 613,
     "iv_entry": 27.8,
     "iv_now": 28.8,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
@@ -164,11 +164,11 @@
    "future_today_pct": 1.62,
    "why": {
     "underlying_entry": 64349.91,
-    "underlying_now": 64323.84,
+    "underlying_now": 64323.94,
     "underlying_move_pct": -0.04,
-    "move_rs": -327,
-    "time_rs": 763,
-    "iv_rs": -1598,
+    "move_rs": -325,
+    "time_rs": 768,
+    "iv_rs": -1604,
     "iv_entry": 16.7,
     "iv_now": 17.6,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -218,11 +218,11 @@
    "future_today_pct": 0.16,
    "why": {
     "underlying_entry": 25778.17,
-    "underlying_now": 25786.98,
+    "underlying_now": 25787.02,
     "underlying_move_pct": 0.03,
     "move_rs": 15,
-    "time_rs": 173,
-    "iv_rs": -227,
+    "time_rs": 174,
+    "iv_rs": -228,
     "iv_entry": 17.1,
     "iv_now": 18.6,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -272,11 +272,11 @@
    "future_today_pct": 0.16,
    "why": {
     "underlying_entry": 25778.17,
-    "underlying_now": 25786.98,
+    "underlying_now": 25787.02,
     "underlying_move_pct": 0.03,
     "move_rs": 26,
-    "time_rs": 261,
-    "iv_rs": -313,
+    "time_rs": 262,
+    "iv_rs": -315,
     "iv_entry": 16.1,
     "iv_now": 17.4,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -1137,6 +1137,8 @@
   "closed": 4,
   "wins": 1,
   "win_pct": 25.0,
+  "win_pct_all": 25.0,
+  "rule_closed": 4,
   "realised_pnl_rs": -33490,
   "open_pnl_rs": -1156,
   "invested_premium_rs": 17720,
@@ -1407,24 +1409,6 @@
    "reason": "signal confirmed only after 3:30 PM - no paper entry (it could not be traded after the close)",
    "recorded_at_utc": "2026-11-30 10:22:14.981750+00:00",
    "today": "fresh: signal on the latest close - buy at today's close / next open"
-  },
-  {
-   "date": "2026-12-04",
-   "hash": "ff8a30cfec34d44fcdad125970303deab49abff9c684c8e02e1ed96b618ff178",
-   "id": "I9",
-   "prev_hash": "1ce52926f9278f9f67acf84e7f70f1a993624c194aeac95d6e3f5c9dfa3c29f1",
-   "reason": "signal still firing after options stopped trading (3:40 PM) - no paper entry was possible",
-   "recorded_at_utc": "2026-12-04 10:13:06.807646+00:00",
-   "today": "Nifty +0.20%, BankNifty +1.33% (last close) - BankNifty own +1.0% trigger"
-  },
-  {
-   "date": "2026-12-04",
-   "hash": "6d082b9db5a17d5c78c22db960b38ef2d76c81f7b36f224c2b82dc5eb1247273",
-   "id": "SELL-80 #4",
-   "prev_hash": "ff8a30cfec34d44fcdad125970303deab49abff9c684c8e02e1ed96b618ff178",
-   "reason": "signal still firing after options stopped trading (3:40 PM) - no paper entry was possible",
-   "recorded_at_utc": "2026-12-04 10:13:06.808186+00:00",
-   "today": "NIFTY +0.20% \u00b7 VIX 15.3 (last close) \u00b7 condition MET \u00b7 expiry 2026-12-15 is 7 sessions away"
   }
  ],
  "reports": [

@@ -68,17 +68,30 @@ def make_provisional(u):
     try:      # the index quote carries the official close (after the auction) and today's open/high/low
         q = list((json.loads(curl("https://api.upstox.com/v2/market-quote/quotes?instrument_key=" + key)).get("data") or {}).values())
         q = q[0] if q else {}; o = q.get("ohlc") or {}; lt = pd.Timestamp(int(q.get("last_trade_time", 0)) / 1000, unit="s", tz="UTC").tz_convert("Asia/Kolkata")
-        if q.get("last_price") and o.get("open") and lt.date() == now.date():
+        ck = cas(now.date())["close_known"]; ok_time = lt.date() == now.date() and (lt.hour, lt.minute) >= (ck[0], ck[1] - 1)
+        # auditor 5-Dec-2026: accept only a print from the close minute on; the 1-minute fallback could hold the frozen 3:15 PM value - removed
+        if q.get("last_price") and o.get("open") and ok_time:
             pd.DataFrame([[today, o["open"], o["high"], o["low"], q["last_price"]]], columns=["t", "o", "h", "l", "c"]).to_csv(p, index=False)
             return str(today.date())
     except Exception: pass
-    try: c = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/intraday/{key}/minutes/1")).get("data", {}).get("candles", [])
+    return None
+
+def close_confirmed(day=None):
+    """True when today's official close is in the data for NIFTY and BANKNIFTY (official daily candle or a confirmed provisional one).
+    Closing-price paper entries wait for this (a run without it retries at the next closing run)."""
+    d = pd.Timestamp(str(day or pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").date()))
+    try: return all(load_daily(u).index[-1] >= d for u in CFG["underlyings"])
+    except Exception: return False
+
+def live_vix():
+    """India VIX for today when the VIX daily file has no candle yet (the quote after 3:30 PM is the day's close). None if unavailable."""
+    now = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata")
+    if now.weekday() >= 5 or (now.hour, now.minute) < (9, 15): return None
+    try:
+        q = list((json.loads(curl("https://api.upstox.com/v2/market-quote/quotes?instrument_key=" + urllib.parse.quote("NSE_INDEX|India VIX", safe=""))).get("data") or {}).values())[0]
+        lt = pd.Timestamp(int(q.get("last_trade_time", 0)) / 1000, unit="s", tz="UTC").tz_convert("Asia/Kolkata")
+        return float(q["last_price"]) if lt.date() == now.date() and q.get("last_price") else None
     except Exception: return None
-    if len(c) < 300: return None
-    d = pd.DataFrame(c, columns=["t", "o", "h", "l", "c", "v", "oi"]); d["t"] = pd.to_datetime(d.t).dt.tz_localize(None); d = d.sort_values("t")
-    if d.t.iloc[-1].date() != today.date() or d.t.iloc[-1].hour < 15: return None
-    row = pd.DataFrame([[today, d.o.iloc[0], d.h.max(), d.l.min(), d.c.iloc[-1]]], columns=["t", "o", "h", "l", "c"]); row.to_csv(p, index=False)
-    return str(today.date())
 
 def refresh_vix():
     """Append missing India VIX daily candles from Upstox (it was never refreshed before SYS-3.8)."""

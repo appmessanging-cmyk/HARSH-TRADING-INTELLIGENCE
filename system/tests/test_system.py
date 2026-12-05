@@ -360,3 +360,41 @@ def test_i10_exactly_seven_sessions_and_openkey_per_expiry():
     assert "if k == 7: wk, ses = x, k; break" in src and "6 <= k <= 8" not in src
     ps = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../paper.py")).read()
     assert 'openkey = {(t["id"], _und(t["symbol"]), t.get("expiry"))' in ps and "def reconstruct_missed" in ps
+
+
+def _sig(i, sym, key, price=14.0, side="SELL", target=None, stop=None, fam="LOST", lot=65):
+    return dict(signals=[dict(id=i, name=i, family=fam, status="FIRES", side=side, symbol=sym, instrument_key=key, lot=lot, price=price, target=target, stop=stop, hold_till="expiry")],
+                all_strategies=[dict(id=i, family=fam, status="FIRES", name=i)])
+
+def test_behaviour_next_expiry_opens_while_old_one_open(tmp_path, monkeypatch):
+    """A rule's next-week trade (new expiry) opens even while last week's trade of the same rule is still open; same expiry never twice."""
+    import ledger, paper, common, pandas as pd
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/"); monkeypatch.setattr(paper, "quote", lambda k: dict(ltp=14.0, bid=13.9, ask=14.1))
+    monkeypatch.setattr(common, "close_confirmed", lambda d=None: True)
+    t = pd.Timestamp("2026-12-04 15:34", tz="Asia/Kolkata")
+    assert paper.open_new(_sig("I10", "NIFTY 2026-12-08 24800 PE", "K1"), pd.Timestamp("2026-12-01 15:34", tz="Asia/Kolkata")) == 1
+    assert paper.open_new(_sig("I10", "NIFTY 2026-12-15 24650 PE", "K2"), t) == 1          # new expiry: opens
+    assert paper.open_new(_sig("I10", "NIFTY 2026-12-15 24700 PE", "K3"), pd.Timestamp("2026-12-07 15:34", tz="Asia/Kolkata")) == 0   # same expiry still open: no second
+
+def test_behaviour_index_entry_waits_for_official_close(tmp_path, monkeypatch):
+    import ledger, paper, common, pandas as pd
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/"); monkeypatch.setattr(paper, "quote", lambda k: dict(ltp=900.0, bid=899.0, ask=901.0))
+    monkeypatch.setattr(common, "close_confirmed", lambda d=None: False)
+    t = pd.Timestamp("2026-12-04 15:33", tz="Asia/Kolkata")
+    assert paper.open_new(_sig("I9", "BANKNIFTY 2026-12-29 64100 PE", "K", price=901.4, target=721.12, stop=1442.24, fam="+0.80", lot=30), t) == 0
+    monkeypatch.setattr(common, "close_confirmed", lambda d=None: True)
+    assert paper.open_new(_sig("I9", "BANKNIFTY 2026-12-29 64100 PE", "K", price=901.4, target=721.12, stop=1442.24, fam="+0.80", lot=30), t) == 1
+    x = ledger.read("paper_trades")[0]                                                   # target/stop keep -20% / +60% from the FILL (899)
+    assert abs(x["target"] - 899 * 0.8) < 0.05 and abs(x["stop"] - 899 * 1.6) < 0.05
+
+def test_behaviour_reconstruct_once_and_skip_superseded(tmp_path, monkeypatch):
+    import ledger, paper, common, json, pandas as pd
+    monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/"); monkeypatch.setattr(common, "SYS", str(tmp_path) + "/")
+    json.dump([dict(id="I9", date="2026-12-04", time="15:35", side="SELL", symbol="BANKNIFTY 2026-12-29 64100 PE", instrument_key="K", lot=30, target_pct=-20, stop_pct=60, hold_till="2026-12-11", why="bug")],
+              open(str(tmp_path) + "/paper_reconstruct.json", "w"))
+    C = pd.DataFrame(dict(t=[pd.Timestamp("2026-12-04 15:35", tz="Asia/Kolkata")], o=[876.3], h=[880.15], l=[873.4], c=[876.4]))
+    monkeypatch.setattr(paper, "candles", lambda k, since: C)
+    ledger.append("paper_skips", dict(id="I9", date="2026-12-04", reason="signal still firing after options stopped trading (3:40 PM) - no paper entry was possible"))
+    assert paper.reconstruct_missed() == 1 and paper.reconstruct_missed() == 0
+    t = ledger.read("paper_trades")[0]; assert t["entry"] == 873.4 and t["reconstructed"] and t["manual"] and abs(t["stop"] - 873.4 * 1.6) < 0.01
+    assert paper.correct_skips() == 1 and paper._live_skips() == []

@@ -83,6 +83,8 @@ def build(spot, live):
                     else: chg = float(v_["last_price"]) / float(nif.iloc[-1]) - 1
                 live_note = f"LIVE {now:%H:%M} IST - candle not closed, confirm at 3:15-3:25 PM"
             except Exception: pass
+    if live and S2.VIX.index[-1] < pd.Timestamp(pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").date()):
+        _v = common.live_vix(); vix = _v if _v else vix      # today's VIX at the close too (auditor 5-Dec-2026)
     green, up08 = chg > 0, chg >= 0.008
     # weekly NIFTY expiries and the monthly (last expiry of each month)
     try: exs = sorted(pd.Timestamp(x) for x in data_fo.live_expiries("NIFTY") if pd.Timestamp(x) > t0)
