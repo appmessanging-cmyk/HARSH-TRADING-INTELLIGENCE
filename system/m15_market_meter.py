@@ -8,7 +8,7 @@ import json, gzip, os, urllib.parse, pandas as pd
 import common
 from common import curl
 IDX = {"NIFTY": "NSE_INDEX|Nifty 50", "BANKNIFTY": "NSE_INDEX|Nifty Bank"}
-PROBE = {"RELIANCE": "NSE_EQ|INE002A01018", "HDFCBANK": "NSE_EQ|INE040A01034", "ICICIBANK": "NSE_EQ|INE090A01021", "INFY": "NSE_EQ|INE009A01021", "ADANIENT": "NSE_EQ|INE423A01024"}
+PROBE = {"NIFTY": "NSE_INDEX|Nifty 50", "BANKNIFTY": "NSE_INDEX|Nifty Bank", "RELIANCE": "NSE_EQ|INE002A01018", "HDFCBANK": "NSE_EQ|INE040A01034", "ICICIBANK": "NSE_EQ|INE090A01021", "INFY": "NSE_EQ|INE009A01021", "ADANIENT": "NSE_EQ|INE423A01024"}
 # 2-Dec-2026 finding: during the auction Upstox shows NO indicative price, but the depth shows auction MARKET orders at the circuit
 # limits (buy at the upper, sell at the lower) - RELIANCE 3:22 PM: 198,307 buy vs 18,172 sell -> close +0.42% above the frozen price.
 # Recorded for several stocks to measure whether this imbalance predicts the auction close (descriptive; not a strategy yet).

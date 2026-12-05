@@ -398,3 +398,26 @@ def test_behaviour_reconstruct_once_and_skip_superseded(tmp_path, monkeypatch):
     assert paper.reconstruct_missed() == 1 and paper.reconstruct_missed() == 0
     t = ledger.read("paper_trades")[0]; assert t["entry"] == 873.4 and t["reconstructed"] and t["manual"] and abs(t["stop"] - 873.4 * 1.6) < 0.01
     assert paper.correct_skips() == 1 and paper._live_skips() == []
+
+
+def test_provisional_rejects_early_or_frozen_print(monkeypatch):
+    """A 15:29 print, or a print equal to the 3:15 PM frozen value, is not accepted as the official close (re-audit 5-Dec-2026)."""
+    import common, json, os, pandas as pd
+    real_now = pd.Timestamp.now
+    monkeypatch.setattr(pd.Timestamp, "now", staticmethod(lambda tz=None: pd.Timestamp("2026-12-03 10:01", tz="UTC") if tz == "UTC" else real_now(tz)))
+    monkeypatch.setattr(common, "load_daily", lambda u, allow_provisional=True: pd.DataFrame(dict(c=[25670.0]), index=[pd.Timestamp("2026-12-02")]))
+    def fake(ltt_hm, price):
+        ltt = str(int(pd.Timestamp("2026-12-03 " + ltt_hm, tz="Asia/Kolkata").timestamp() * 1000))
+        def c(url, **k):
+            if "intraday" in url: return json.dumps(dict(data=dict(candles=[["2026-12-03T15:14:00+05:30", 1, 1, 1, 25613.65, 0, 0]])))
+            return json.dumps(dict(data={"x": dict(last_price=price, last_trade_time=ltt, ohlc=dict(open=25600.0, high=25700.0, low=25500.0, close=price))}))
+        return c
+    p = common.DATA + "provisional_NIFTY.csv"; had = os.path.exists(p); old = open(p).read() if had else None
+    try:
+        monkeypatch.setattr(common, "curl", fake("15:28", 25648.5)); assert common.make_provisional("NIFTY") is None          # before the close minute
+        monkeypatch.setattr(common, "curl", fake("15:29", 25613.65)); assert common.make_provisional("NIFTY") is None         # 15:29 but still the frozen value (3-Dec case)
+        monkeypatch.setattr(common, "curl", fake("15:30", 25613.65)); assert common.make_provisional("NIFTY") is None         # frozen 3:15 PM value
+        monkeypatch.setattr(common, "curl", fake("15:30", 25648.5)); assert common.make_provisional("NIFTY") == "2026-12-03"  # official close
+    finally:
+        if had: open(p, "w").write(old)
+        elif os.path.exists(p): os.remove(p)

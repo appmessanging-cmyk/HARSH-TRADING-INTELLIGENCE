@@ -386,7 +386,8 @@ def daily_report(sig, st, now, final):
     ist_day = lambda u: str(pd.Timestamp(u).tz_convert("Asia/Kolkata").date()) if u else ""
     _ck = common.cas(d)["close_known"]
     _at = lambda u: pd.Timestamp(u).tz_convert("Asia/Kolkata") if u else None
-    _close_runs = [m for m in ledger.read("strategy_runs") if ist_day(m.get("recorded_at_utc")) == d and (lambda t: (t.hour, t.minute) >= _ck)(_at(m.get("recorded_at_utc")))]
+    _close_runs = [m for m in ledger.read("strategy_runs") if ist_day(m.get("recorded_at_utc")) == d and (lambda t: (t.hour, t.minute) >= _ck)(_at(m.get("recorded_at_utc")))
+                   and str((m.get("data_snapshot") or {}).get("data_date", d)) == d]          # only runs on TODAY's close (auditor 5-Dec-2026)
     fires = sorted({x.split("=")[0] for m in _close_runs for x in (m.get("statuses") or []) if x.endswith("=FIRES")})   # FIRES on the official close (runs after close-known; auditor 5-Dec-2026)
     intraday = sorted({s["id"] for s in ledger.read("strategy_signals") if s.get("status") == "FIRES" and ist_day(s.get("recorded_at_utc")) == d} - set(fires))
     entries = [t for t in ledger.read("paper_trades") if t["entry_date"] == d]

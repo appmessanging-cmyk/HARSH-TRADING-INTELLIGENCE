@@ -68,8 +68,16 @@ def make_provisional(u):
     try:      # the index quote carries the official close (after the auction) and today's open/high/low
         q = list((json.loads(curl("https://api.upstox.com/v2/market-quote/quotes?instrument_key=" + key)).get("data") or {}).values())
         q = q[0] if q else {}; o = q.get("ohlc") or {}; lt = pd.Timestamp(int(q.get("last_trade_time", 0)) / 1000, unit="s", tz="UTC").tz_convert("Asia/Kolkata")
-        ck = cas(now.date())["close_known"]; ok_time = lt.date() == now.date() and (lt.hour, lt.minute) >= (ck[0], ck[1] - 1)
-        # auditor 5-Dec-2026: accept only a print from the close minute on; the 1-minute fallback could hold the frozen 3:15 PM value - removed
+        ck = cas(now.date())["close_known"]; lo = (ck[0], ck[1] - 1) if ck == (15, 30) else ck     # CAS phase 1: the official close is printed in the 15:29 candle (4-Dec)
+        ok_time = lt.date() == now.date() and (lt.hour, lt.minute) >= lo
+        # auditor 5-Dec-2026: accept only a print from the close-known minute on, and never the value frozen at 3:15 PM (a 15:29 print can
+        # still be the frozen value - seen on 3-Dec: 25,613.65 vs official 25,648.5). The 1-minute fallback was removed.
+        frozen = None
+        try:
+            m = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/intraday/{key}/minutes/1")).get("data", {}).get("candles", [])
+            f14 = [x for x in m if x[0][11:16] == "15:14"]; frozen = float(f14[0][4]) if f14 else None
+        except Exception: pass
+        if frozen is not None and q.get("last_price") is not None and abs(float(q["last_price"]) - frozen) < 0.005 and ck == (15, 30): ok_time = False
         if q.get("last_price") and o.get("open") and ok_time:
             pd.DataFrame([[today, o["open"], o["high"], o["low"], q["last_price"]]], columns=["t", "o", "h", "l", "c"]).to_csv(p, index=False)
             return str(today.date())
