@@ -123,10 +123,10 @@ def build(spot, m1s, crash, patterns, dec, live):
         exs = sorted(pd.Timestamp(x) for x in _dfo.live_expiries("NIFTY") if pd.Timestamp(x) > t0)
         for x in exs[:3]:
             k = int(np.busday_count(t0.date(), x.date()))
-            if 6 <= k <= 8: wk, ses = x, k; break
+            if k == 7: wk, ses = x, k; break
         if wk is None and exs: wk = exs[0]; ses = int(np.busday_count(t0.date(), exs[0].date()))
     except Exception: pass
-    sp_ok = wk is not None and ses is not None and 6 <= ses <= 8 and t0.weekday() < 5
+    sp_ok = wk is not None and ses == 7 and t0.weekday() < 5     # exactly 7 sessions, as tested (H-29); was 6-8 until 5-Dec-2026
     c10 = None
     if live and wk is not None:
         try:

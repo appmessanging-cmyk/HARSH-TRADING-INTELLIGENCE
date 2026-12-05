@@ -337,3 +337,26 @@ def test_app_tap_through_navigation():
     w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
     for x in ('async function go(spec)', 'data-go="paper#p-closed"', 'data-go="signals?f=now"', 'class="brand" href="https://harshgangradefinance', 'data-go="paper#ps-', 'id="p-closed"', 'id="p-score"', 'id="meter"', "id=\"c-'+slug(a.id)"):
         assert x in w, x
+
+def test_provisional_close_from_quote_at_close_known(monkeypatch):
+    """5-Dec-2026 bug: the 3:31 PM entry run must see TODAY's official close (built from the index quote once the close is known)."""
+    import common, json, os, pandas as pd
+    class FakeNow(pd.Timestamp): pass
+    real_now = pd.Timestamp.now
+    monkeypatch.setattr(pd.Timestamp, "now", staticmethod(lambda tz=None: pd.Timestamp("2026-12-04 10:01", tz="UTC") if tz == "UTC" else real_now(tz)))
+    ltt = str(int(pd.Timestamp("2026-12-04 15:30", tz="Asia/Kolkata").timestamp() * 1000))
+    monkeypatch.setattr(common, "curl", lambda url, **k: json.dumps(dict(data={"NSE_INDEX:Nifty 50": dict(last_price=25698.9, last_trade_time=ltt, ohlc=dict(open=25677.65, high=25802.65, low=25457.15, close=25698.9))})))
+    monkeypatch.setattr(common, "load_daily", lambda u, allow_provisional=True: pd.DataFrame(dict(c=[25613.65]), index=[pd.Timestamp("2026-12-03")]))
+    p = common.DATA + "provisional_NIFTY.csv"; had = os.path.exists(p); old = open(p).read() if had else None
+    try:
+        assert common.make_provisional("NIFTY") == "2026-12-04"
+        assert float(pd.read_csv(p).c.iloc[0]) == 25698.9
+    finally:
+        if had: open(p, "w").write(old)
+        elif os.path.exists(p): os.remove(p)
+
+def test_i10_exactly_seven_sessions_and_openkey_per_expiry():
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../m10_rulebook.py")).read()
+    assert "if k == 7: wk, ses = x, k; break" in src and "6 <= k <= 8" not in src
+    ps = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../paper.py")).read()
+    assert 'openkey = {(t["id"], _und(t["symbol"]), t.get("expiry"))' in ps and "def reconstruct_missed" in ps

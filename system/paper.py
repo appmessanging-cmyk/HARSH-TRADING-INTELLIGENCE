@@ -134,6 +134,28 @@ def void_duplicates(now):
         else: seen.add(k)
     return n
 
+def reconstruct_missed():
+    """Entries the system SHOULD have made but did not because of a bug (listed in system/paper_reconstruct.json with the reason).
+    Each is booked once from the contract's real 1-minute candles at the given time (SELL at that minute's LOW, BUY at its HIGH -
+    the worse side, since no live bid/ask was recorded). Marked reconstructed and kept out of the forward win %, like manual entries."""
+    try: REQ = json.load(open(common.SYS + "paper_reconstruct.json"))
+    except Exception: return 0
+    trades = ledger.read("paper_trades"); have = {(t["id"], t.get("entry_date"), t.get("instrument_key")) for t in trades}; n = 0
+    for r in REQ:
+        if (r["id"], r["date"], r["instrument_key"]) in have: continue
+        at = pd.Timestamp(r["date"] + " " + r["time"], tz="Asia/Kolkata"); C = candles(r["instrument_key"], at - pd.Timedelta(minutes=1)); C = C[C.t == at]
+        if not len(C): continue
+        px = float(C.l.iloc[0]) if r["side"] == "SELL" else float(C.h.iloc[0]); ps = parse(r["symbol"])
+        tg = r.get("target"); st_ = r.get("stop")
+        if r.get("target_pct") is not None: tg = round(px * (1 + r["target_pct"] / 100), 2)
+        if r.get("stop_pct") is not None: st_ = round(px * (1 + r["stop_pct"] / 100), 2)
+        ledger.append("paper_trades", dict(id=r["id"], name=r.get("name", r["id"]), family=r.get("family", ""), side=r["side"], symbol=r["symbol"], instrument_key=r["instrument_key"], lot=r["lot"], qty=r["lot"],
+                                           entry=px, entry_basis="reconstructed: %s minute %s (worse side of the candle)" % (r["time"], "low" if r["side"] == "SELL" else "high"), quote={}, signal_price=None,
+                                           entry_time=str(at), entry_date=r["date"], target=tg, stop=st_, hold_till=r.get("hold_till"), expiry=str(ps[1].date()) if ps else None,
+                                           model_version=ledger.model_version(common.CFG), manual=True, reconstructed=True, note=r["why"]))
+        n += 1
+    return n
+
 def correct_gap_fills():
     """Stop-loss exits booked at the stop price although the minute OPENED beyond the stop (2-Dec-2026: I7 gapped down to 385.0 at
     9:15 but was booked at its stop 400.68). An appended correction exit with the open price replaces it (ledger stays append-only)."""
@@ -188,7 +210,7 @@ def state():
 
 def open_new(sig, now):
     trades, exits = state(); n = 0
-    openkey = {(t["id"], _und(t["symbol"])) for t in trades if t["hash"] not in exits}
+    openkey = {(t["id"], _und(t["symbol"]), t.get("expiry")) for t in trades if t["hash"] not in exits}     # + expiry (5-Dec-2026): next week's trade of the same rule is a new trade
     daykey = {(t["id"], _und(t["symbol"]), t["entry_date"]) for t in trades}
     firing = [a for a in sig.get("all_strategies", []) if a["status"] == "FIRES"]
     ords = [o for o in sig.get("signals", []) if o["status"] == "FIRES" and o.get("instrument_key")]
@@ -207,11 +229,11 @@ def open_new(sig, now):
         manual = (o["id"], str(now.date())) in req and market
         if not allowed(o) and not manual:
             if (now.weekday() < 5 and hm > C_["deriv_close"] and (o["id"], str(now.date())) not in seen0
-                    and (o["id"], _und(o["symbol"]), str(now.date())) not in daykey and (o["id"], _und(o["symbol"])) not in openkey):
+                    and (o["id"], _und(o["symbol"]), str(now.date())) not in daykey and not any(x[0] == o["id"] and x[1] == _und(o["symbol"]) for x in openkey)):
                 ledger.append("paper_skips", dict(id=o["id"], date=str(now.date()), reason="signal still firing after options stopped trading (%d:%02d PM) - no paper entry was possible" % (C_["deriv_close"][0] - 12, C_["deriv_close"][1] + 1), today=o.get("today")))
                 seen0.add((o["id"], str(now.date())))
             continue
-        k = (o["id"], _und(o["symbol"]))
+        _p = parse(o["symbol"]); k = (o["id"], _und(o["symbol"]), str(_p[1].date()) if _p else None)
         if k in openkey or (o["id"], _und(o["symbol"]), str(now.date())) in daykey: continue
         q = quote(o["instrument_key"]); px, basis = (q.get("ask"), "ask") if o["side"] == "BUY" else (q.get("bid"), "bid")
         if q.get("ltt") and not manual and (now - pd.Timestamp(q["ltt"])).total_seconds() > 180: continue   # option not trading right now: no fill
@@ -269,12 +291,13 @@ def update(now):
 def pending_entries(sig, now):
     """Firing signals that are NOT yet a paper trade, with the reason (shown in the app so nothing looks missing)."""
     trades, exits = state(); hm = (now.hour, now.minute)
-    openkey = {(t["id"], _und(t["symbol"])) for t in trades if t["hash"] not in exits}
+    openkey = {(t["id"], _und(t["symbol"]), t.get("expiry")) for t in trades if t["hash"] not in exits}     # + expiry (5-Dec-2026): next week's trade of the same rule is a new trade
     today = {(t["id"], t["entry_date"]) for t in trades}
     out = []
     for o in sig.get("signals", []):
         if o["status"] != "FIRES" or not o.get("instrument_key"): continue
-        if (o["id"], _und(o["symbol"])) in openkey or (o["id"], str(now.date())) in today: continue
+        _p = parse(o["symbol"])
+        if (o["id"], _und(o["symbol"]), str(_p[1].date()) if _p else None) in openkey or (o["id"], str(now.date())) in today: continue
         if now.weekday() >= 5: why = "market closed"
         elif hm < common.cas(now.date())["close_known"]: why = "closing-price rule: paper entry right after the official close (closing auction), in the 3:33 PM run, if the signal is still true on the close"
         elif hm <= common.cas(now.date())["deriv_close"]: why = "entering now: official close known, options still trading"
@@ -358,6 +381,7 @@ def daily_report(sig, st, now, final):
     ist_day = lambda u: str(pd.Timestamp(u).tz_convert("Asia/Kolkata").date()) if u else ""
     fires = sorted({s["id"] for s in ledger.read("strategy_signals") if s.get("status") == "FIRES" and ist_day(s.get("recorded_at_utc")) == d})
     entries = [t for t in ledger.read("paper_trades") if t["entry_date"] == d]
+    fires = sorted(set(fires) | {t["id"] for t in entries if not t.get("reconstructed")})     # stock 1:2 entries count as fired (5-Dec-2026)
     exits = [e for e in ledger.read("paper_exits") if str(e["exit_time"])[:10] == d]
     expiring = [c for c in st["closed"] if c.get("expiry") == d] + [o for o in st["open"] if o.get("expiry") == d]
     issues = []
@@ -385,7 +409,7 @@ def daily_report(sig, st, now, final):
 def main():
     if os.environ.get("SL_TEST_MODE"): return
     now = IST(); sig = json.load(open(OUT + "signals.json"))
-    v = void_duplicates(now); correct_gap_fills(); correct_skips(); reinstate_skips(); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
+    v = void_duplicates(now); reconstruct_missed(); correct_gap_fills(); correct_skips(); reinstate_skips(); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
     final = (now.hour, now.minute) >= (15, 40) or now.weekday() >= 5
     rep = daily_report(sig, st, now, final); st = build_state(sig, marks, now)
     ledger.anchor(OUT + "LEDGER_ANCHOR.json")

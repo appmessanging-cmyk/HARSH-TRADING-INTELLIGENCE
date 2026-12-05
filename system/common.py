@@ -56,13 +56,22 @@ def load_daily(u, allow_provisional=True):
 def make_provisional(u):
     """After 15:35 IST, if today's official daily candle is missing, build it from today's 1-minute bars (marked provisional; replaced when the official candle arrives)."""
     now = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata")
-    if now.weekday() >= 5 or (now.hour, now.minute) < (15, 35): return None
+    # from the first minute the official close is known (closing auction timetable) - was 15:35, which left the 3:31 PM entry run
+    # on YESTERDAY's close (bug found 5-Dec-2026: I9, SELL-80 #4, I10 missed on 4-Dec)
+    if now.weekday() >= 5 or (now.hour, now.minute) < cas(now.date())["close_known"]: return None
     df = load_daily(u, allow_provisional=False); today = pd.Timestamp(now.date())
     p = DATA + f"provisional_{u}.csv"
     if df.index[-1] >= today:
         if os.path.exists(p): os.remove(p)
         return None
     key = urllib.parse.quote(CFG["underlyings"][u]["upstox_key"], safe="")
+    try:      # the index quote carries the official close (after the auction) and today's open/high/low
+        q = list((json.loads(curl("https://api.upstox.com/v2/market-quote/quotes?instrument_key=" + key)).get("data") or {}).values())
+        q = q[0] if q else {}; o = q.get("ohlc") or {}; lt = pd.Timestamp(int(q.get("last_trade_time", 0)) / 1000, unit="s", tz="UTC").tz_convert("Asia/Kolkata")
+        if q.get("last_price") and o.get("open") and lt.date() == now.date():
+            pd.DataFrame([[today, o["open"], o["high"], o["low"], q["last_price"]]], columns=["t", "o", "h", "l", "c"]).to_csv(p, index=False)
+            return str(today.date())
+    except Exception: pass
     try: c = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/intraday/{key}/minutes/1")).get("data", {}).get("candles", [])
     except Exception: return None
     if len(c) < 300: return None
