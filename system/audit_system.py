@@ -161,33 +161,45 @@ try:
     _ist = lambda u: pd.Timestamp(u).tz_convert("Asia/Kolkata")
     runs = _L.read("strategy_runs"); trades = _L.read("paper_trades"); exits_ = {e["trade_hash"]: e for e in _L.read("paper_exits")}
     skips = _L.read("paper_skips"); bad_sk = {x.get("corrects") for x in skips if x.get("corrects")}
-    days = sorted({str(_ist(m["recorded_at_utc"]).date()) for m in runs if m.get("recorded_at_utc") and _ist(m["recorded_at_utc"]).weekday() < 5})[-15:]
+    # every trading day from the forward start to the last session whose close should be in (NSE holidays skipped) - not only days with a run
+    _last = common.expected_session(); days = [str(x.date()) for x in pd.bdate_range("2026-11-27", _last) if common.is_trading_day(x)][-15:]
+    sigl = _L.read("strategy_signals")
+    def _expiry_of(i, d):      # the contract the rule fired with that day (signal ledger) -> its expiry
+        for r_ in sigl:
+            if r_.get("id") == i and r_.get("date") == d and r_.get("status") == "FIRES" and r_.get("contracts"):
+                q_ = str(r_["contracts"][0].get("symbol", "")).split()
+                if len(q_) > 1: return q_[1]
+        return None
+    LATE = ("after options stopped", "after 3:30", "could not be traded after the close")
     stale, missing, cover, known = [], [], [], []
     for d in days:
         ck = common.cas(d)["close_known"]; dc = common.cas(d)["deriv_close"]
         cr = [m for m in runs if str(_ist(m["recorded_at_utc"]).date()) == d and (lambda t: ck <= (t.hour, t.minute) <= (dc[0], dc[1] + 1))(_ist(m["recorded_at_utc"]))]
         if not cr: (cover if d >= FIX_DAY else known).append(f"{d}: no run inside the entry window"); continue
-        if str((cr[0].get("data_snapshot") or {}).get("data_date")) != d: (stale if d >= FIX_DAY else known).append(f"{d}: entry run used data of {(cr[0].get('data_snapshot') or {}).get('data_date')}")
+        if not any(str((m.get("data_snapshot") or {}).get("data_date")) == d for m in cr):      # any run in the window on today's data (a retry counts)
+            (stale if d >= FIX_DAY else known).append(f"{d}: every entry-window run used data of {(cr[0].get('data_snapshot') or {}).get('data_date')}")
         fires = {x.split("=")[0] for m in runs if str(_ist(m["recorded_at_utc"]).date()) == d and str((m.get("data_snapshot") or {}).get("data_date")) == d
                  and (lambda t: (t.hour, t.minute) >= ck)(_ist(m["recorded_at_utc"])) for x in (m.get("statuses") or []) if x.endswith("=FIRES")}
         for i in sorted(fires):
+            ex_ = _expiry_of(i, d)
             entered = any(t["id"] == i and t.get("entry_date") == d for t in trades)
-            open_before = any(t["id"] == i and t.get("entry_date", "") < d and (t["hash"] not in exits_ or str(exits_[t["hash"]].get("exit_time", ""))[:10] >= d) for t in trades)
-            skipped = any(x["id"] == i and x["date"] == d and x["hash"] not in bad_sk and not x.get("corrects") for x in skips)
-            if not (entered or open_before or skipped): (missing if d >= FIX_DAY else known).append(f"{d}: {i} fired on the close - no entry, no open trade, no skip")
-    chk("Reconciliation", "Closing entry run used TODAY's data (every session)", not stale, "; ".join(stale[-5:]) or f"{len(days)} sessions checked")
-    chk("Reconciliation", "Every strategy firing on the close has an entry / open trade / logged skip", not missing, "; ".join(missing[-6:]) or "complete")
-    chk("Reconciliation", "A closing entry run happened every session", not cover, "; ".join(cover[-5:]) or "complete")
+            open_before = ex_ is not None and any(t["id"] == i and t.get("expiry") == ex_ and t.get("entry_date", "") < d and (t["hash"] not in exits_ or str(exits_[t["hash"]].get("exit_time", ""))[:10] >= d) for t in trades)
+            skipped = any(x["id"] == i and x["date"] == d and x["hash"] not in bad_sk and not x.get("corrects") and not any(w in x.get("reason", "") for w in LATE) for x in skips)
+            if not (entered or open_before or skipped): (missing if d >= FIX_DAY else known).append(f"{d}: {i} fired on the close - no entry, no open trade of that expiry, no valid skip")
+    chk("Reconciliation", "Closing entry run used TODAY's data (every session)", not stale, "; ".join(stale[-5:]) or f"{len(days)} trading sessions checked")
+    chk("Reconciliation", "Every strategy firing on the close has an entry / open trade of that expiry / valid skip", not missing, "; ".join(missing[-6:]) or "complete")
+    chk("Reconciliation", "A closing entry run happened every trading session", not cover, "; ".join(cover[-5:]) or "complete")
     chk("Reconciliation", "Known exceptions before the 5-Dec fix (corrected in the ledger)", "warn" if known else True, "; ".join(known[-6:]) or "none")
-    dev = []
+    dev, n_dev = [], 0
     for t in trades:
         u = str(t.get("symbol", "")).split()[0]
         if t.get("underlying_at_entry") and not t.get("manual") and u in ("NIFTY", "BANKNIFTY"):
-            D_ = common.load_daily(u, allow_provisional=False); d0 = pd.Timestamp(t["entry_date"])
+            n_dev += 1; D_ = common.load_daily(u, allow_provisional=False); d0 = pd.Timestamp(t["entry_date"])
             if d0 in D_.index and abs(t["underlying_at_entry"] / D_.c.loc[d0] - 1) > 0.0015: dev.append(f"{t['id']} {t['entry_date']}: {t['underlying_at_entry']} vs close {D_.c.loc[d0]}")
-    chk("Reconciliation", "Index entries were made on the official close (within 0.15%)", not dev, "; ".join(dev[-5:]) or "all match")
-    w7 = [f"{t['id']} {t['entry_date']}->{t.get('expiry')}" for t in trades if t["id"] == "I10" and not t.get("manual") and t.get("expiry") and int(np.busday_count(t["entry_date"], t["expiry"])) != 7]
-    chk("Reconciliation", "I10 entries only exactly 7 sessions before expiry", not w7, "; ".join(w7) or "ok")
+    chk("Reconciliation", "Index entries were made on the official close (within 0.15%)", (not dev) if n_dev else "warn", "; ".join(dev[-5:]) or (f"{n_dev} entries tested, all match" if n_dev else "0 entries testable yet (no non-manual index entry with a recorded underlying)"))
+    i10 = [t for t in trades if t["id"] == "I10" and not t.get("manual") and t.get("expiry")]
+    w7 = [f"{t['entry_date']}->{t['expiry']}" for t in i10 if int(np.busday_count(t["entry_date"], t["expiry"], holidays=sorted(common.NSE_HOLIDAYS))) != 7]
+    chk("Reconciliation", "I10 entries only exactly 7 sessions before expiry", (not w7) if i10 else "warn", "; ".join(w7) or (f"{len(i10)} tested" if i10 else "0 rule-made I10 entries yet"))
     # re-performance (SA 520/530 style): recompute deterministic index-rule conditions from the official closes and compare with the
     # status the system recorded in the closing runs on that day's data (I10, SELL-80 #1-#8, I7/I8/I9). NSE holidays are ignored.
     N_ = common.load_daily("NIFTY", allow_provisional=False).c; B_ = common.load_daily("BANKNIFTY", allow_provisional=False).c
@@ -203,9 +215,11 @@ try:
         D0 = pd.Timestamp(d)
         if D0 not in N_.index or D0 not in B_.index: continue
         i, j = N_.index.get_loc(D0), B_.index.get_loc(D0); ch = N_.iloc[i] / N_.iloc[i - 1] - 1; bch = B_.iloc[j] / B_.iloc[j - 1] - 1; vx = float(V_.asof(D0))
-        ses = [int(np.busday_count(D0.date(), x.date())) for x in _tue(D0, 4)]; b = B_.iloc[: j + 1]
+        EXN = [x for x in common.option_expiries("NIFTY") if x > D0][:4] or _tue(D0, 4)
+        ses = [int(np.busday_count(D0.date(), x.date(), holidays=sorted(common.NSE_HOLIDAYS))) for x in EXN]; b = B_.iloc[: j + 1]
         dd20 = float(b.iloc[-1] / b.iloc[-20:].max() - 1) * 100; rv20 = float(np.log(b).diff().iloc[-20:].std() * np.sqrt(252) * 100); m50 = bool(b.iloc[-1] > b.rolling(50).mean().iloc[-1])
-        T12 = _tue(D0, 12); mon = sorted({max(x for x in T12 if x.month == m.month and x.year == m.year) for m in T12}); mk = int(np.busday_count(D0.date(), mon[0].date())) if mon else None
+        EXB = [x for x in common.option_expiries("BANKNIFTY") if x > D0] or _tue(D0, 12)
+        mon = sorted({max(x for x in EXB if x.month == m.month and x.year == m.year) for m in EXB}); mk = int(np.busday_count(D0.date(), mon[0].date(), holidays=sorted(common.NSE_HOLIDAYS))) if mon else None
         exp = {"SELL-80 #1": ch > 0 and 3 in ses, "SELL-80 #2": ch >= 0.008 and 3 in ses, "SELL-80 #3": ch >= 0.008 and 3 in ses, "SELL-80 #4": ch > 0 and vx < 16 and 7 in ses,
                "I7": ch >= 0.008, "I8": ch >= 0.008, "I9": ch >= 0.008 or 0.01 <= bch < 0.015, "I10": 7 in ses,
                "SELL-80 #5": dd20 > -3 and bch > 0 and mk == 3, "SELL-80 #6": vx < 16 and bch > 0 and mk == 5, "SELL-80 #7": rv20 < 15 and bch > 0 and mk == 7, "SELL-80 #8": vx < 18 and m50 and mk == 5}
@@ -214,10 +228,10 @@ try:
             if str(_ist(m["recorded_at_utc"]).date()) == d and str((m.get("data_snapshot") or {}).get("data_date")) == d:
                 for x in m.get("statuses") or []: a_, s_ = x.split("=", 1); got[a_] = s_
         for rid, e in exp.items():
-            if rid not in got: continue
+            if rid not in got: (rp_bad if d >= FIX_DAY else rp_known).append(f"{d} {rid}: no status recorded on that day's data"); continue
             rp_n += 1
             if (got[rid] == "FIRES") != bool(e): (rp_bad if d >= FIX_DAY else rp_known).append(f"{d} {rid}: system {got[rid]}, recomputed {'FIRES' if e else 'not firing'}")
-    chk("Reconciliation", "Index-rule decisions re-performed from official closes match the system", not rp_bad, "; ".join(rp_bad[-5:]) or f"{rp_n} rule-days match" + (f" (known before fix: {len(rp_known)})" if rp_known else ""))
+    chk("Reconciliation", "Index-rule decisions re-performed from official closes match the system", not rp_bad, "; ".join(rp_bad[-5:]) or (lambda mk_, ms_: f"{rp_n - mk_} of {rp_n} compared rule-days match; known before the fix: {mk_} mismatches, {ms_} rule-days without a run on that day's data")(sum(1 for x in rp_known if "recomputed" in x), sum(1 for x in rp_known if "no status" in x)))
     ps = json.load(open(OUT + "paper_state.json")); tot = sum(int(e.get("pnl_rs", 0)) for h, e in exits_.items() if not e.get("void"))
     chk("Reconciliation", "Booked P&L in the app = sum of ledger exits", tot == ps["totals"]["realised_pnl_rs"], f"ledger {tot} vs app {ps['totals']['realised_pnl_rs']}")
 except Exception as e_: chk("Reconciliation", "Reconciliation checks ran", False, str(e_)[:160])

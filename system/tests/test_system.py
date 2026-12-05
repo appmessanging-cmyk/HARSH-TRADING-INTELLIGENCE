@@ -434,6 +434,7 @@ def test_stock_signals_recorded_in_signal_ledger(tmp_path, monkeypatch):
     monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/")
     sig = dict(all_strategies=[dict(id="I9", family="+0.80", status="WAITING", evidence="X", today="")],
                signals=[dict(id="S-HCLTECH", family="STOCK 1:2", status="FIRES", symbol="HCLTECH 2026-12-29 1440 CE", side="BUY", price=44.2, lot=400, instrument_key="K")])
-    ledger.record_strategies(sig, common.CFG, "2026-12-04")
-    assert any(r["id"] == "S-HCLTECH" and r["status"] == "FIRES" for r in ledger.read("strategy_signals"))
+    ledger.record_strategies(sig, common.CFG, "2026-12-04"); ledger.record_strategies(sig, common.CFG, "2026-12-04")      # twice: no duplicate line
+    assert sum(1 for r in ledger.read("strategy_signals") if r["id"] == "S-HCLTECH" and r["status"] == "FIRES") == 1
+    assert ledger.verify_completeness()["complete"]
     assert "S-HCLTECH=FIRES" in ledger.read("strategy_runs")[-1]["statuses"]

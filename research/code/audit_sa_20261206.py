@@ -28,10 +28,13 @@ dev = []
 for m in sample:
     t = IST(m["recorded_at_utc"]); dd = str((m.get("data_snapshot") or {}).get("data_date")); ex = str(expected_date(t).date())
     if dd != ex: dev.append(dict(run=str(t)[:16], data_date=dd, expected=ex, closing=m in closing))
-n_s = len(sample); k = len(dev)
 from scipy.stats import beta
-OUT["P1_sampling_runs"] = dict(population=len(pop), key_items_100pct=len(closing), random_items=n_s - len(closing), seed=530, deviations=k, deviation_rate_pct=round(k / n_s * 100, 1),
-                               upper_deviation_limit_95_pct=round(float(beta.ppf(0.95, k + 1, n_s - k)) * 100, 1), deviations_list=dev)
+k_key = sum(1 for x in dev if x["closing"]); k_rnd = sum(1 for x in dev if not x["closing"]); n_rnd = len(sample) - len(closing)
+other_all = sum(1 for m in other if str((m.get("data_snapshot") or {}).get("data_date")) != str(expected_date(IST(m["recorded_at_utc"])).date()))
+OUT["P1_sampling_runs"] = dict(population=len(pop), seed=530,
+    key_items=dict(tested=len(closing), method="100% (closing runs decide entries)", deviations=k_key, actual_rate_pct=round(k_key / len(closing) * 100, 1)),
+    random_sample=dict(population=len(other), tested=n_rnd, deviations=k_rnd, upper_deviation_limit_95_pct=round(float(beta.ppf(0.95, k_rnd + 1, n_rnd - k_rnd)) * 100, 1)),
+    other_runs_100pct_check=dict(tested=len(other), deviations=other_all), deviations_list=dev)
 
 # ---------- P2 re-performance of rule conditions on the official close (index rules with deterministic inputs)
 def tuesdays(d0, n=10):
@@ -110,8 +113,10 @@ OUT["P4_analytics"] = dict(
     closing_snapshot_vs_official=prov)
 
 # ---------- P5 100% of skips: chain consistency
-corr = {x.get("corrects") for x in skips if x.get("corrects")}; rein = {x.get("reinstates") for x in skips if x.get("reinstates")}
-live = [x for x in skips if not x.get("corrects") and not x.get("reinstates") and (x["hash"] not in corr or x["hash"] in rein)]
+corr_of = {x["hash"]: x.get("corrects") for x in skips if x.get("corrects")}          # correction line -> original skip
+corr = set(corr_of.values()); rein = {x.get("reinstates") for x in skips if x.get("reinstates")}    # reinstate line -> correction line
+undone = {corr_of[h] for h in rein if h in corr_of}                                           # originals whose correction was reinstated
+live = [x for x in skips if not x.get("corrects") and not x.get("reinstates") and (x["hash"] not in corr or x["hash"] in undone)]
 OUT["P5_skips_100pct"] = dict(total=len(skips), corrections=len(corr), reinstatements=len(rein), live_valid_skips=len(live),
                               live_by_day={d: sum(1 for x in live if x["date"] == d) for d in sorted({x["date"] for x in live})})
 

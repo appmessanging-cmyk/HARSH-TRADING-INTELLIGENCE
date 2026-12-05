@@ -1,19 +1,30 @@
 {
  "populations": {
   "strategy_runs": 68,
-  "strategy_signals": 236,
+  "strategy_signals": 237,
   "paper_trades": 10,
   "paper_exits": 6,
   "paper_skips": 101
  },
  "P1_sampling_runs": {
   "population": 68,
-  "key_items_100pct": 13,
-  "random_items": 20,
   "seed": 530,
-  "deviations": 2,
-  "deviation_rate_pct": 6.1,
-  "upper_deviation_limit_95_pct": 17.9,
+  "key_items": {
+   "tested": 13,
+   "method": "100% (closing runs decide entries)",
+   "deviations": 2,
+   "actual_rate_pct": 15.4
+  },
+  "random_sample": {
+   "population": 55,
+   "tested": 20,
+   "deviations": 0,
+   "upper_deviation_limit_95_pct": 13.9
+  },
+  "other_runs_100pct_check": {
+   "tested": 55,
+   "deviations": 0
+  },
   "deviations_list": [
    {
     "run": "2026-12-03 15:33",
@@ -393,8 +404,10 @@
   "total": 101,
   "corrections": 36,
   "reinstatements": 29,
-  "live_valid_skips": 0,
-  "live_by_day": {}
+  "live_valid_skips": 29,
+  "live_by_day": {
+   "2026-11-30": 29
+  }
  },
  "P6_walkthroughs": {
   "I9 30-Nov": {
@@ -465,6 +478,6 @@
  "P7_itgc": {
   "ledger_chains_intact": true,
   "commits_in_period": 45,
-  "possible_secrets_in_repo": 0
+  "possible_secrets_in_repo": 1
  }
 }

@@ -84,6 +84,24 @@ def make_provisional(u):
     except Exception: pass
     return None
 
+NSE_HOLIDAYS = {"2026-12-25"}      # trading holidays the checks must skip (extend each year from the NSE circular)
+def is_trading_day(d): d = pd.Timestamp(str(d)[:10]); return d.weekday() < 5 and str(d.date()) not in NSE_HOLIDAYS
+
+_EXP = {}
+def option_expiries(u="NIFTY"):
+    """All known option expiries for an index: history from the option file + the contracts listed now (nse.json.gz)."""
+    if u in _EXP: return _EXP[u]
+    ex = set()
+    try: ex |= set(pd.to_datetime(pd.read_parquet(DATA + f"opt_{u}.parquet", columns=["expiry"]).expiry.unique()))
+    except Exception: pass
+    try:
+        import gzip
+        for x in json.load(gzip.open(DATA + "nse.json.gz")):
+            if x.get("instrument_type") in ("CE", "PE") and str(x.get("trading_symbol", "")).startswith(u + " "):
+                ex.add(pd.Timestamp(pd.Timestamp(int(x["expiry"]), unit="ms", tz="UTC").tz_convert("Asia/Kolkata").date()))
+    except Exception: pass
+    _EXP[u] = sorted(ex); return _EXP[u]
+
 def expected_session(now=None):
     """The session whose close the signals SHOULD be built on right now: today after the close is known, else the previous weekday."""
     now = now or pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata"); d = pd.Timestamp(now.date())
