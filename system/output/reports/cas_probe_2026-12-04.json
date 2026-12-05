@@ -1,0 +1,802 @@
+[
+ {
+  "time": "2026-12-04 15:21:43",
+  "quotes": {
+   "RELIANCE": {
+    "ohlc": {
+     "open": 1335.5,
+     "high": 1346.7,
+     "low": 1322.6,
+     "close": 1342.0
+    },
+    "depth": {
+     "buy": [
+      {
+       "quantity": 504201,
+       "price": 1377.1,
+       "orders": 23
+      },
+      {
+       "quantity": 1,
+       "price": 1356.0,
+       "orders": 1
+      },
+      {
+       "quantity": 22,
+       "price": 1349.8,
+       "orders": 4
+      },
+      {
+       "quantity": 102,
+       "price": 1345.0,
+       "orders": 2
+      },
+      {
+       "quantity": 282800,
+       "price": 0.0,
+       "orders": 95
+      }
+     ],
+     "sell": [
+      {
+       "quantity": 9253,
+       "price": 1296.9,
+       "orders": 9
+      },
+      {
+       "quantity": 2000,
+       "price": 1297.0,
+       "orders": 2
+      },
+      {
+       "quantity": 7560,
+       "price": 1310.2,
+       "orders": 3
+      },
+      {
+       "quantity": 1,
+       "price": 1322.0,
+       "orders": 1
+      },
+      {
+       "quantity": 769848,
+       "price": 0.0,
+       "orders": 95
+      }
+     ]
+    },
+    "timestamp": "2026-12-04T15:21:46.228+05:30",
+    "instrument_token": "NSE_EQ|INE002A01018",
+    "symbol": "RELIANCE",
+    "last_price": 1336.5,
+    "volume": 14846880,
+    "average_price": 1334.92,
+    "oi": 0.0,
+    "net_change": 0.8,
+    "total_buy_quantity": 2109946.0,
+    "total_sell_quantity": 1344402.0,
+    "lower_circuit_limit": 1296.9000244140625,
+    "upper_circuit_limit": 1377.0999755859375,
+    "last_trade_time": "1796377860000",
+    "oi_day_high": 0.0,
+    "oi_day_low": 0.0
+   },
+   "HDFCBANK": {
+    "ohlc": {
+     "open": 857.2,
+     "high": 871.8,
+     "low": 846.0,
+     "close": 845.1
+    },
+    "depth": {
+     "buy": [
+      {
+       "quantity": 748623,
+       "price": 892.5,
+       "orders": 30
+      },
+      {
+       "quantity": 106,
+       "price": 874.7,
+       "orders": 8
+      },
+      {
+       "quantity": 218,
+       "price": 870.4,
+       "orders": 13
+      },
+      {
+       "quantity": 215,
+       "price": 868.1,
+       "orders": 1
+      },
+      {
+       "quantity": 594575,
+       "price": 0.0,
+       "orders": 95
+      }
+     ],
+     "sell": [
+      {
+       "quantity": 51428,
+       "price": 840.6,
+       "orders": 6
+      },
+      {
+       "quantity": 13500,
+       "price": 848.7,
+       "orders": 3
+      },
+      {
+       "quantity": 14,
+       "price": 850.0,
+       "orders": 1
+      },
+      {
+       "quantity": 139,
+       "price": 855.0,
+       "orders": 2
+      },
+      {
+       "quantity": 1717443,
+       "price": 0.0,
+       "orders": 95
+      }
+     ]
+    },
+    "timestamp": "2026-12-04T15:21:46.532+05:30",
+    "instrument_token": "NSE_EQ|INE040A01034",
+    "symbol": "HDFCBANK",
+    "last_price": 866.05,
+    "volume": 29235914,
+    "average_price": 862.42,
+    "oi": 0.0,
+    "net_change": 4.05,
+    "total_buy_quantity": 1907525.0,
+    "total_sell_quantity": 3697813.0,
+    "lower_circuit_limit": 840.5999755859375,
+    "upper_circuit_limit": 892.5,
+    "last_trade_time": "1796377860000",
+    "oi_day_high": 0.0,
+    "oi_day_low": 0.0
+   },
+   "ICICIBANK": {
+    "ohlc": {
+     "open": 1646.9,
+     "high": 1667.4,
+     "low": 1630.7,
+     "close": 1666.0
+    },
+    "depth": {
+     "buy": [
+      {
+       "quantity": 498832,
+       "price": 1711.3,
+       "orders": 27
+      },
+      {
+       "quantity": 1,
+       "price": 1696.9,
+       "orders": 1
+      },
+      {
+       "quantity": 15,
+       "price": 1680.2,
+       "orders": 1
+      },
+      {
+       "quantity": 6,
+       "price": 1675.0,
+       "orders": 1
+      },
+      {
+       "quantity": 145340,
+       "price": 0.0,
+       "orders": 64
+      }
+     ],
+     "sell": [
+      {
+       "quantity": 42175,
+       "price": 1611.7,
+       "orders": 7
+      },
+      {
+       "quantity": 4500,
+       "price": 1630.3,
+       "orders": 2
+      },
+      {
+       "quantity": 2130,
+       "price": 1630.4,
+       "orders": 1
+      },
+      {
+       "quantity": 70,
+       "price": 1640.0,
+       "orders": 1
+      },
+      {
+       "quantity": 519399,
+       "price": 0.0,
+       "orders": 75
+      }
+     ]
+    },
+    "timestamp": "2026-12-04T15:21:46.829+05:30",
+    "instrument_token": "NSE_EQ|INE090A01021",
+    "symbol": "ICICIBANK",
+    "last_price": 1663.6,
+    "volume": 10871292,
+    "average_price": 1653.97,
+    "oi": 0.0,
+    "net_change": 20.6,
+    "total_buy_quantity": 766637.0,
+    "total_sell_quantity": 1128944.0,
+    "lower_circuit_limit": 1611.699951171875,
+    "upper_circuit_limit": 1711.300048828125,
+    "last_trade_time": "1796377860000",
+    "oi_day_high": 0.0,
+    "oi_day_low": 0.0
+   },
+   "INFY": {
+    "ohlc": {
+     "open": 1160.0,
+     "high": 1180.9,
+     "low": 1158.1,
+     "close": 1177.0
+    },
+    "depth": {
+     "buy": [
+      {
+       "quantity": 295691,
+       "price": 1203.7,
+       "orders": 22
+      },
+      {
+       "quantity": 2,
+       "price": 1181.5,
+       "orders": 2
+      },
+      {
+       "quantity": 1,
+       "price": 1180.0,
+       "orders": 1
+      },
+      {
+       "quantity": 200000,
+       "price": 1177.0,
+       "orders": 4
+      },
+      {
+       "quantity": 234392,
+       "price": 0.0,
+       "orders": 69
+      }
+     ],
+     "sell": [
+      {
+       "quantity": 99364,
+       "price": 1133.7,
+       "orders": 7
+      },
+      {
+       "quantity": 60,
+       "price": 1145.0,
+       "orders": 2
+      },
+      {
+       "quantity": 4650,
+       "price": 1146.5,
+       "orders": 2
+      },
+      {
+       "quantity": 2325,
+       "price": 1147.1,
+       "orders": 1
+      },
+      {
+       "quantity": 471848,
+       "price": 0.0,
+       "orders": 73
+      }
+     ]
+    },
+    "timestamp": "2026-12-04T15:21:47.129+05:30",
+    "instrument_token": "NSE_EQ|INE009A01021",
+    "symbol": "INFY",
+    "last_price": 1169.9,
+    "volume": 9199446,
+    "average_price": 1167.8,
+    "oi": 0.0,
+    "net_change": 18.1,
+    "total_buy_quantity": 842557.0,
+    "total_sell_quantity": 1219559.0,
+    "lower_circuit_limit": 1133.699951171875,
+    "upper_circuit_limit": 1203.699951171875,
+    "last_trade_time": "1796377860000",
+    "oi_day_high": 0.0,
+    "oi_day_low": 0.0
+   },
+   "ADANIENT": {
+    "ohlc": {
+     "open": 2611.1,
+     "high": 2648.2,
+     "low": 2595.0,
+     "close": 2615.3
+    },
+    "depth": {
+     "buy": [
+      {
+       "quantity": 768,
+       "price": 2699.4,
+       "orders": 6
+      },
+      {
+       "quantity": 7,
+       "price": 2644.4,
+       "orders": 1
+      },
+      {
+       "quantity": 41,
+       "price": 2631.4,
+       "orders": 2
+      },
+      {
+       "quantity": 1,
+       "price": 2620.8,
+       "orders": 1
+      },
+      {
+       "quantity": 13953,
+       "price": 0.0,
+       "orders": 32
+      }
+     ],
+     "sell": [
+      {
+       "quantity": 1000,
+       "price": 2542.2,
+       "orders": 1
+      },
+      {
+       "quantity": 180,
+       "price": 2565.9,
+       "orders": 2
+      },
+      {
+       "quantity": 90,
+       "price": 2569.2,
+       "orders": 1
+      },
+      {
+       "quantity": 65,
+       "price": 2605.2,
+       "orders": 2
+      },
+      {
+       "quantity": 13862,
+       "price": 0.0,
+       "orders": 28
+      }
+     ]
+    },
+    "timestamp": "2026-12-04T15:21:47.435+05:30",
+    "instrument_token": "NSE_EQ|INE423A01024",
+    "symbol": "ADANIENT",
+    "last_price": 2618.3,
+    "volume": 1371658,
+    "average_price": 2623.1,
+    "oi": 0.0,
+    "net_change": 17.3,
+    "total_buy_quantity": 52488.0,
+    "total_sell_quantity": 128950.0,
+    "lower_circuit_limit": 2542.199951171875,
+    "upper_circuit_limit": 2699.39990234375,
+    "last_trade_time": "1796377860000",
+    "oi_day_high": 0.0,
+    "oi_day_low": 0.0
+   }
+  }
+ },
+ {
+  "time": "2026-12-04 15:32:54",
+  "quotes": {
+   "RELIANCE": {
+    "ohlc": {
+     "open": 1335.5,
+     "high": 1346.7,
+     "low": 1322.6,
+     "close": 1341.6
+    },
+    "depth": {
+     "buy": [
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      }
+     ],
+     "sell": [
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      }
+     ]
+    },
+    "timestamp": "2026-12-04T15:32:56.61+05:30",
+    "instrument_token": "NSE_EQ|INE002A01018",
+    "symbol": "RELIANCE",
+    "last_price": 1341.6,
+    "volume": 16640485,
+    "average_price": 1335.64,
+    "oi": 0.0,
+    "net_change": 5.9,
+    "total_buy_quantity": 0.0,
+    "total_sell_quantity": 0.0,
+    "lower_circuit_limit": 1296.9000244140625,
+    "upper_circuit_limit": 1377.0999755859375,
+    "last_trade_time": "1796378321252",
+    "oi_day_high": 0.0,
+    "oi_day_low": 0.0
+   },
+   "HDFCBANK": {
+    "ohlc": {
+     "open": 857.2,
+     "high": 871.8,
+     "low": 846.0,
+     "close": 862.1
+    },
+    "depth": {
+     "buy": [
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      }
+     ],
+     "sell": [
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      }
+     ]
+    },
+    "timestamp": "2026-12-04T15:32:56.935+05:30",
+    "instrument_token": "NSE_EQ|INE040A01034",
+    "symbol": "HDFCBANK",
+    "last_price": 862.1,
+    "volume": 31059686,
+    "average_price": 862.4,
+    "oi": 0.0,
+    "net_change": 0.1,
+    "total_buy_quantity": 0.0,
+    "total_sell_quantity": 0.0,
+    "lower_circuit_limit": 840.5999755859375,
+    "upper_circuit_limit": 892.5,
+    "last_trade_time": "1796378321246",
+    "oi_day_high": 0.0,
+    "oi_day_low": 0.0
+   },
+   "ICICIBANK": {
+    "ohlc": {
+     "open": 1646.9,
+     "high": 1667.4,
+     "low": 1630.7,
+     "close": 1663.0
+    },
+    "depth": {
+     "buy": [
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      }
+     ],
+     "sell": [
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      }
+     ]
+    },
+    "timestamp": "2026-12-04T15:32:57.243+05:30",
+    "instrument_token": "NSE_EQ|INE090A01021",
+    "symbol": "ICICIBANK",
+    "last_price": 1663.0,
+    "volume": 11492660,
+    "average_price": 1654.46,
+    "oi": 0.0,
+    "net_change": 20.0,
+    "total_buy_quantity": 0.0,
+    "total_sell_quantity": 0.0,
+    "lower_circuit_limit": 1611.699951171875,
+    "upper_circuit_limit": 1711.300048828125,
+    "last_trade_time": "1796378321382",
+    "oi_day_high": 0.0,
+    "oi_day_low": 0.0
+   },
+   "INFY": {
+    "ohlc": {
+     "open": 1160.0,
+     "high": 1180.9,
+     "low": 1158.1,
+     "close": 1171.3
+    },
+    "depth": {
+     "buy": [
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      }
+     ],
+     "sell": [
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      }
+     ]
+    },
+    "timestamp": "2026-12-04T15:32:57.855+05:30",
+    "instrument_token": "NSE_EQ|INE009A01021",
+    "symbol": "INFY",
+    "last_price": 1171.3,
+    "volume": 9931641,
+    "average_price": 1168.05,
+    "oi": 0.0,
+    "net_change": 19.5,
+    "total_buy_quantity": 0.0,
+    "total_sell_quantity": 0.0,
+    "lower_circuit_limit": 1133.699951171875,
+    "upper_circuit_limit": 1203.699951171875,
+    "last_trade_time": "1796378321316",
+    "oi_day_high": 0.0,
+    "oi_day_low": 0.0
+   },
+   "ADANIENT": {
+    "ohlc": {
+     "open": 2611.1,
+     "high": 2648.2,
+     "low": 2595.0,
+     "close": 2612.9
+    },
+    "depth": {
+     "buy": [
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      }
+     ],
+     "sell": [
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      },
+      {
+       "quantity": 0,
+       "price": 0.0,
+       "orders": 0
+      }
+     ]
+    },
+    "timestamp": "2026-12-04T15:32:58.172+05:30",
+    "instrument_token": "NSE_EQ|INE423A01024",
+    "symbol": "ADANIENT",
+    "last_price": 2612.9,
+    "volume": 1392565,
+    "average_price": 2622.95,
+    "oi": 0.0,
+    "net_change": 11.9,
+    "total_buy_quantity": 0.0,
+    "total_sell_quantity": 0.0,
+    "lower_circuit_limit": 2542.199951171875,
+    "upper_circuit_limit": 2699.39990234375,
+    "last_trade_time": "1796378321186",
+    "oi_day_high": 0.0,
+    "oi_day_low": 0.0
+   }
+  }
+ }
+]

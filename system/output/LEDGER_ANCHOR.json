@@ -1,31 +1,31 @@
 {
- "anchored_at_utc": "2026-12-03 20:24:49.710953+00:00",
+ "anchored_at_utc": "2026-12-05 21:09:58.112835+00:00",
  "heads": {
-  "audit_reports.jsonl": "1d6d18268e5d520104ebef62131bcfeea531cf924ab89f6ebc408d063309c959",
-  "decisions.jsonl": "3ffb28c8b067f47a62a5042b5daf2a48eb5a5c0cc6905e6a819cb122bd04d457",
-  "forecasts.jsonl": "dafb74be2fd288b59ccc8ac7141ecb4fcb4c79adfea5451f365c6f45d69e4f8e",
-  "outcomes.jsonl": "4d0ab4d939d4e9c9bda65a1b69e4b08550bcb95d990b619f1006396ae43b7474",
+  "audit_reports.jsonl": "07ceac012c63a17871289152fd2a300063dec13bfd9c6ec3cafa5b2ccaa0d83c",
+  "decisions.jsonl": "dc90715306285266f70db1a38fa287c2bb2ecfdf4d50eb08d9345879cd4a35b1",
+  "forecasts.jsonl": "b77b50b0b555828295a99c7fcab07d3133138b22a32b4810457b609ca0bf618d",
+  "outcomes.jsonl": "ec50d3eb3ce9fe7ea999169b3f112c68da49383a49ab66877db753e53ce522b2",
   "paper_exits.jsonl": "900221f989673286a63cd248d8dda6a007f12a4046301d4ed2134c013a19f932",
-  "paper_skips.jsonl": "1ce52926f9278f9f67acf84e7f70f1a993624c194aeac95d6e3f5c9dfa3c29f1",
-  "paper_trades.jsonl": "cbd2c46fdbfe0fae361c4bee8aa59ee11a9f55b6ab05ff9b4e864a60bbd41e63",
-  "strategy_runs.jsonl": "a9e1332920cf21009b26a776b03334df658258103205b704b774bae569009b8e",
-  "strategy_signals.jsonl": "ec8cb6e7839632b30b843b8541a2e3d2500de23abb241a84be951634748da22e"
+  "paper_skips.jsonl": "6d082b9db5a17d5c78c22db960b38ef2d76c81f7b36f224c2b82dc5eb1247273",
+  "paper_trades.jsonl": "3428b7aa20f7586c7bbf2484fa77fcf761c4dd5893fdb3570e29ffd3a9eab3bf",
+  "strategy_runs.jsonl": "11b8a6cb43326fbfdb8650337ef5bd227a5b8acda4bbf09aaf44f0a7daf8a04b",
+  "strategy_signals.jsonl": "d468b43fb348e3907dd0d1ac5df37fba4323d68cd9901009fe32e86d0287fc8e"
  },
  "verify": {
   "audit_reports.jsonl": {
-   "records": 5,
+   "records": 7,
    "chain_intact": true
   },
   "decisions.jsonl": {
-   "records": 18,
+   "records": 20,
    "chain_intact": true
   },
   "forecasts.jsonl": {
-   "records": 18,
+   "records": 20,
    "chain_intact": true
   },
   "outcomes.jsonl": {
-   "records": 91,
+   "records": 101,
    "chain_intact": true
   },
   "paper_exits.jsonl": {
@@ -33,19 +33,19 @@
    "chain_intact": true
   },
   "paper_skips.jsonl": {
-   "records": 97,
+   "records": 99,
    "chain_intact": true
   },
   "paper_trades.jsonl": {
-   "records": 6,
+   "records": 10,
    "chain_intact": true
   },
   "strategy_runs.jsonl": {
-   "records": 54,
+   "records": 65,
    "chain_intact": true
   },
   "strategy_signals.jsonl": {
-   "records": 201,
+   "records": 236,
    "chain_intact": true
   }
  }
