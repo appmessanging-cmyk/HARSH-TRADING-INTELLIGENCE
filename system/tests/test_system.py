@@ -471,3 +471,14 @@ def test_paper_tab_shows_audit_disclosures():
     w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
     p = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../paper.py")).read()
     assert "disclosures=_disclosures()" in p and "Audit note (SA 450)" in w
+
+def test_audit_last_session_is_holiday_aware():
+    """6-Dec-2026 auditor: audit_system used bdate_range + 15:35, so 25-Dec counted as a session and 26-28 Dec would FAIL the data checks."""
+    a = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../audit_system.py")).read()
+    assert "last_session = common.expected_session(ist)" in a and "bdate_range(end=pd.Timestamp(ist.date())" not in a
+    import common, pandas as pd
+    for t in ("2026-12-25 16:00", "2026-12-26 10:00", "2026-12-27 12:00", "2026-12-28 09:00"):
+        assert str(common.expected_session(pd.Timestamp(t, tz="Asia/Kolkata")).date()) == "2026-12-24", t
+    assert str(common.expected_session(pd.Timestamp("2026-12-07 15:37", tz="Asia/Kolkata")).date()) == "2026-12-04"   # CAS phase 2: close known only at 15:40
+    c = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../cloud_run.sh")).read()
+    assert "common.cas(now.date())['close_known']" in c and "ledger ledger_orphans" in c

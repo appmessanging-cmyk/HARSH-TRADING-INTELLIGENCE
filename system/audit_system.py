@@ -9,7 +9,7 @@ def chk(area, item, ok, detail=""): rows.append((area, item, "WARN" if isinstanc
 
 dec = json.load(open(sorted(glob.glob(OUT + "20*/decision.json"))[-1]))
 ist = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata")
-last_session = pd.Timestamp(ist.date()) if ist.weekday() < 5 and (ist.hour, ist.minute) >= (15, 35) else pd.bdate_range(end=pd.Timestamp(ist.date()) - pd.Timedelta(days=1), periods=1)[0]
+last_session = common.expected_session(ist)     # holiday- and CAS-aware (6-Dec-2026 audit: the old bdate_range + 15:35 rule treated 25-Dec as a session)
 
 # 1. data freshness
 chk("Data", "Pipeline output written today (UTC)", dec["run_at"][:10] == str(pd.Timestamp.now("UTC").date()), dec["run_at"][:16])

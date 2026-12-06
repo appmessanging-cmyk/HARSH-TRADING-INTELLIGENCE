@@ -1,6 +1,6 @@
 """Ledger fork guard (SA 240 / ITGC data integrity, added 6-Dec-2026).
 The ledger lives in two places: the git repo and the Cloudflare KV state. cloud_run.sh restores KV over the repo copy; any line that
-existed only in the repo copy was silently lost (32 run/forecast lines in Dec-2026 - no paper trades). This guard keeps every such line:
+existed only in the repo copy was silently lost (35 lines in Dec-2026: runs, forecasts, decisions, outcomes, signals - no paper trades). This guard keeps every such line:
   python system/ledger_fork_guard.py save      (before the restore: snapshot the repo ledger)
   python system/ledger_fork_guard.py check     (after the restore: lines missing from the restored chain go to ledger_orphans/)
 Orphan files are append-only evidence, outside the hash chain; nothing in ledger/ is edited."""
@@ -16,10 +16,23 @@ def _hashes(p):
     return out
 
 def save():
-    shutil.rmtree(SNAP, ignore_errors=True); shutil.copytree(ROOT + "ledger", SNAP); print("ledger snapshot saved")
+    shutil.rmtree(SNAP, ignore_errors=True); shutil.copytree(ROOT + "ledger", SNAP)
+    shutil.rmtree(SNAP.rstrip("/") + "_orphans", ignore_errors=True)
+    if os.path.isdir(ORPH): shutil.copytree(ORPH, SNAP.rstrip("/") + "_orphans")
+    print("ledger snapshot saved")
+
+def merge_orphans(snap_orph=None):
+    """The KV state also carries ledger_orphans/; a restore must not drop orphan lines that only the repo copy had."""
+    snap_orph = snap_orph or SNAP.rstrip("/") + "_orphans/"; n = 0
+    for p in sorted(glob.glob(snap_orph + "*.jsonl")):
+        f = os.path.basename(p); os.makedirs(ORPH, exist_ok=True); have = _hashes(ORPH + f) if os.path.exists(ORPH + f) else {}
+        with open(ORPH + f, "a") as o:
+            for h, l in _hashes(p).items():
+                if h not in have: o.write(l if l.endswith("\n") else l + "\n"); n += 1
+    return n
 
 def check(snap=SNAP, cur=ROOT + "ledger/", tag=None):
-    lost = 0
+    lost = merge_orphans() if snap == SNAP else 0
     for p in sorted(glob.glob(snap + "*.jsonl")):
         f = os.path.basename(p); now = _hashes(cur + f) if os.path.exists(cur + f) else {}
         miss = [l for h, l in _hashes(p).items() if h not in now]

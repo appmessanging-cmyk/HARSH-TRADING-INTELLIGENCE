@@ -16,8 +16,9 @@ NOW = pd.Timestamp.now(tz="Asia/Kolkata"); TODAY = str(NOW.date())
 PERIOD = ("2026-11-27", str(common.expected_session(NOW).date()))
 R = []                                   # rows: (sa, procedure, result, evidence)
 E = {}                                   # full evidence
-def row(sa, proc, ok, ev, warn=False):
-    R.append(dict(sa=sa, procedure=proc, result=("PASS" if ok else ("WARN" if warn else "FAIL")), evidence=ev))
+def row(sa, proc, ok, ev, warn=False, doc=False):
+    """doc=True: a documentation step (plan, risk list, materiality) - shown as DONE, never counted as a PASSED test (auditor 6-Dec-2026)."""
+    R.append(dict(sa=sa, procedure=proc, result=("DONE" if doc else ("PASS" if ok else ("WARN" if warn else "FAIL"))), evidence=ev))
 
 runs = ledger.read("strategy_runs"); trades = ledger.read("paper_trades"); exits = ledger.read("paper_exits"); skips = ledger.read("paper_skips"); sigs = ledger.read("strategy_signals")
 ST = json.load(open(ROOT + "system/output/paper_state.json")); TOT = ST["totals"]
@@ -32,14 +33,14 @@ E["SA200"] = dict(
     period=PERIOD, framework="Written strategy rules (system/*.py, research/archive/IMPLEMENTATION_DECISIONS.md), NSE CAS timetable, realistic Indian cost model + flat Rs 200/trade.",
     independence="LIMITED: the auditor (Claude) also built the system. Mitigations: re-performance from raw Upstox data, a separate hti-auditor agent, automated tests, a Stop-hook gate, and the user's own review.",
     inherent_limitations=["Paper trades are simulated fills (bid/ask at the minute), not exchange fills.", "Forward period is short (since 27-Nov-2026): results are not statistically meaningful.", "Upstox is the single price source."])
-row("SA 200", "Objective, scope, framework and independence stated", True, "Independence limited (self-review) - disclosed; mitigated by re-performance + separate agent.")
+row("SA 200", "Objective, scope, framework and independence stated", True, "Independence limited (self-review) - disclosed; mitigated by re-performance + separate agent.", doc=True)
 
 # ======================= SA 300 - planning =======================
 E["SA300"] = dict(strategy="Risk-based: 100% testing of trades, exits, skips and P&L (small population); attribute sampling for runs; re-performance of rule conditions; analytics on outcomes.",
     timing="Weekend after the 5-Dec session; before the new CAS timetable starts on 7-Dec-2026.",
     team="Claude (engagement), hti-auditor agent (independent review), audit_system.py (automated controls), user (those charged with governance).",
     populations=dict(runs=len(runs), signals=len(sigs), trades=len(trades), exits=len(exits), skips=len(skips)))
-row("SA 300", "Audit strategy and plan documented (populations, timing, team)", True, json.dumps(E["SA300"]["populations"]))
+row("SA 300", "Audit strategy and plan documented (populations, timing, team)", True, json.dumps(E["SA300"]["populations"]), doc=True)
 
 # ======================= SA 315 - risks of material misstatement =======================
 RISKS = [
@@ -54,14 +55,14 @@ RISKS = [
     ("R9", "Presentation: app shows numbers different from the ledger, or wording misleads", "Medium", ""),
     ("R10", "IT general controls: change management, access, backup", "Medium", "")]
 E["SA315"] = [dict(id=a, risk=b, level=c, note=d) for a, b, c, d in RISKS]
-row("SA 315", "Risks identified and assessed (10 risks, 3 significant/fraud)", True, "; ".join(a + " " + c for a, _, c, _ in RISKS))
+row("SA 315", "Risks identified and assessed (10 risks, 3 significant/fraud)", True, "; ".join(a + " " + c for a, _, c, _ in RISKS), doc=True)
 
 # ======================= SA 320 - materiality =======================
 budget = 25000
 MAT = dict(overall=round(0.10 * budget), performance=round(0.75 * 0.10 * budget), trivial=200,
            basis="10% of the user's Rs 25,000 risk budget (the amount a non-trader would act on); performance = 75%; trivial = the Rs 200 flat cost.")
 E["SA320"] = MAT
-row("SA 320", "Materiality set: overall Rs %d, performance Rs %d, trivial Rs %d" % (MAT["overall"], MAT["performance"], MAT["trivial"]), True, MAT["basis"])
+row("SA 320", "Materiality set: overall Rs %d, performance Rs %d, trivial Rs %d" % (MAT["overall"], MAT["performance"], MAT["trivial"]), True, MAT["basis"], doc=True)
 
 # ======================= SA 240 - fraud / manipulation of the record =======================
 v = ledger.verify(); chains_ok = all(x["chain_intact"] for x in v.values())
@@ -95,20 +96,26 @@ corr = [x for x in exits if x.get("corrects")]
 row("SA 240", "Journal-entry test: every VOID / correction has a reason and is disclosed", all(x.get("reason") for x in voids + corr),
     "%d VOID, %d corrections: %s" % (len(voids), len(corr), [x["reason"][:60] for x in voids + corr]))
 la = []; MIS = []        # SA 450: misstatements found, with Rs effect
-GATE_DAY = "2026-12-05"  # common.close_confirmed() gate for index close-rules went live (SYS-4.17)
+GATE_DAY = "2026-12-01"  # entries allowed only inside the CAS close window from 1-Dec-2026 (paper.open_new); index rules also wait for close_confirmed() from 5-Dec
 for t in trades:
     if t.get("manual") or t.get("reconstructed"): continue
     et = IST(t["entry_time"]); ck = common.cas(et.date())["close_known"]
-    if t["id"].startswith(("I", "SELL")) and (et.hour, et.minute) < ck and et.hour >= 15:
+    if t["id"].startswith(("I", "SELL", "S-")) and (et.hour, et.minute) < ck and et.hour >= 15:        # every close-rule family, stocks included
         c_ = paper.candles(t["instrument_key"], et.normalize() + pd.Timedelta(hours=15)).set_index("t"); c_ = c_[c_.index.normalize() == et.normalize()]
         w_ = c_[[(i.hour, i.minute) >= ck and (i.hour, i.minute) <= common.cas(et.date())["deriv_close"] for i in c_.index]]
-        px = float(w_.c.iloc[-1]) if len(w_) else None; s_ = 1 if t["side"] == "BUY" else -1
-        eff = round(s_ * (px - t["entry"]) * t["qty"]) if px else None          # + = booked P&L is BETTER than a rule-faithful entry (overstated)
-        la.append(dict(id=t["id"], entry=t["entry_time"][:16], price=t["entry"], rule_time_price=px, pnl_overstated_rs=eff, before_gate=str(et.date()) < GATE_DAY))
-ov = sum(x["pnl_overstated_rs"] or 0 for x in la)
-if la: MIS.append(dict(item="Index close-rule entries taken at 15:22 on 30-Nov (before the official close; hourly run, before the close gate existed)", rs=ov, corrected=False))
-row("SA 240", "Look-ahead test: no close-rule index entry before the official close was known (after the gate: none allowed)", all(x["before_gate"] for x in la),
-    "%d early entries, all before the %s gate: %s; booked P&L overstated by Rs %d vs entering at the auction close" % (len(la), GATE_DAY, [(x["id"], x["entry"], x["price"], x["rule_time_price"], x["pnl_overstated_rs"]) for x in la], ov), warn=True)
+        s_ = 1 if t["side"] == "BUY" else -1
+        m35 = c_[[(i.hour, i.minute) == (15, 35) for i in c_.index]]       # benchmark = the system's own reconstruction convention (paper.reconstruct_missed): 15:35 minute, worse side
+        px = (float(m35.h.iloc[0]) if t["side"] == "BUY" else float(m35.l.iloc[0])) if len(m35) else None
+        eff = round(s_ * (px - t["entry"]) * t["qty"]) if px else None          # + = booked P&L is BETTER than a rule-faithful entry (overstated); - = understated
+        rng_ = [round(s_ * (float(x) - t["entry"]) * t["qty"]) for x in w_.c] if len(w_) else []
+        la.append(dict(id=t["id"], entry=t["entry_time"][:16], price=t["entry"], rule_time_price=px, pnl_overstated_rs=eff, range_rs=[min(rng_), max(rng_)] if rng_ else None, before_gate=str(et.date()) < GATE_DAY))
+ov = sum(x["pnl_overstated_rs"] or 0 for x in la); gross_la = sum(abs(x["pnl_overstated_rs"] or 0) for x in la)
+if la:
+    for x in la: MIS.append(dict(item="%s entered %s, before the official close (hourly run, before the close-window control)" % (x["id"], x["entry"]), rs=x["pnl_overstated_rs"] or 0, corrected=False,
+                                 range_rs=x["range_rs"], basis="15:35 minute, worse side (system reconstruction convention); range = closes 15:30-15:39"))
+E["SA450_limitation"] = "Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated."
+row("SA 240", "Look-ahead test: no close-rule entry (index or stock) before the official close was known (after the 1-Dec control: none allowed)", all(x["before_gate"] for x in la),
+    "%d early entries, all before the %s control: %s (id, time, price, rule-time price, Rs effect, range); net booked P&L effect Rs %+d, gross Rs %d" % (len(la), GATE_DAY, [(x["id"], x["entry"], x["price"], x["rule_time_price"], x["pnl_overstated_rs"], x["range_rs"]) for x in la], ov, gross_la), warn=True)
 
 # ======================= SA 330 / 500 - responses and evidence =======================
 SRC = [("Upstox v2 quotes / v3 candles (prices, ltt)", "External, broker API", "High"),
@@ -117,11 +124,11 @@ SRC = [("Upstox v2 quotes / v3 candles (prices, ltt)", "External, broker API", "
        ("System ledger (hash-chained)", "Internal, tamper-evident", "Medium-High"),
        ("paper_state.json / app", "Internal, derived", "Medium - re-performed below")]
 E["SA500_sources"] = [dict(source=a, type=b, reliability=c) for a, b, c in SRC]
-row("SA 500", "Evidence sources listed with reliability; derived figures re-performed, not relied on", True, "; ".join("%s=%s" % (a.split(" (")[0], c) for a, b, c in SRC))
+row("SA 500", "Evidence sources listed with reliability; derived figures re-performed, not relied on", True, "; ".join("%s=%s" % (a.split(" (")[0], c) for a, b, c in SRC), doc=True)
 E["SA330"] = {"R1": "Re-perform entry price vs the minute candle + official close (SA 530/520)", "R2": "100% reconciliation of close-fires to trades/skips (audit_system 5b) + reconstruct check",
               "R3": "100% exit re-performance", "R4": "SA 550 duplicate/overlap test", "R5": "SA 240 tests", "R6": "SA 540 re-measurement", "R7": "SA 540 cost recompute",
               "R8": "SA 570", "R9": "App vs ledger tie-out", "R10": "ITGC section"}
-row("SA 330", "Every assessed risk has a planned response (R1-R10)", len(E["SA330"]) == len(RISKS), ", ".join(E["SA330"].keys()))
+row("SA 330", "Every assessed risk has a planned response (R1-R10)", len(E["SA330"]) == len(RISKS), ", ".join(E["SA330"].keys()), doc=True)
 
 # ---- 100% P&L re-performance (closed)
 bad = []
@@ -150,15 +157,15 @@ for o in ST["open"]:
     q = paper.quote(o["instrument_key"]); exp_ok = o["expiry"] >= TODAY
     ex501.append(dict(id=o["id"], symbol=o["symbol"], quote_found=bool(q.get("ltp") is not None), expiry_not_passed=exp_ok, ltp=q.get("ltp")))
     if q.get("ltp") is not None:
-        s = 1 if o["side"] == "BUY" else -1; mtm.append(dict(id=o["id"], app=o["open_pnl_rs"], recomputed=round(s * (q["ltp"] - o["entry"]) * o["qty"])))
+        s = 1 if o["side"] == "BUY" else -1; mtm.append(dict(id=o["id"], app=o["open_pnl_rs"], recomputed=round(s * (q["ltp"] - o["entry"]) * o["qty"] - 200)))     # the app deducts the flat Rs 200 cost on open trades too
 row("SA 501", "Open positions exist: live Upstox quote found and expiry not passed (100%)", all(x["quote_found"] and x["expiry_not_passed"] for x in ex501),
     "; ".join("%s %s ltp=%s" % (x["id"], x["symbol"], x["ltp"]) for x in ex501))
 E["SA501"] = ex501
 
 # ======================= SA 540 - estimates (open value, margin, costs) =======================
 open_re = sum(x["recomputed"] for x in mtm); dmtm = abs(open_re - TOT["open_pnl_rs"])
-row("SA 540", "Open P&L (estimate at LTP) re-measured from fresh quotes", dmtm <= MAT["trivial"] * len(mtm) or dmtm <= MAT["performance"],
-    "recomputed Rs %d vs app Rs %d (diff Rs %d; prices move between runs, threshold = performance materiality)" % (open_re, TOT["open_pnl_rs"], dmtm))
+row("SA 540", "Open P&L (estimate at LTP, less Rs 200 cost) re-measured from fresh quotes", dmtm <= MAT["trivial"],
+    "recomputed Rs %d vs app Rs %d (diff Rs %d; on a market day prices also move between the app run and this check)" % (open_re, TOT["open_pnl_rs"], dmtm), warn=NOW.weekday() < 5)
 smp = next((o for o in ST["open"] if o["side"] == "SELL"), None); mg = None
 if smp:
     mg, basis = paper.margin(smp["instrument_key"], smp["qty"], "SELL", smp["symbol"], smp["entry"])
@@ -207,7 +214,8 @@ k_after = sum(1 for x in devs if not x["before_fix"])
 row("SA 530", "Attribute sample (seed 530, n=%d of %d runs): run used the right day's data" % (n, len(pop)), k_after == 0,
     "%d deviations (%d before the 5-Dec fix, %d after); upper deviation limit at 95%% = %.1f%%; deviations %s" % (k, k - k_after, k_after, udl, devs), warn=True)
 if prev.get("P1_sampling_runs"):
-    row("SA 530", "Prior-audit key items (100% closing runs) carried forward", True, json.dumps(prev["P1_sampling_runs"].get("key_items")))
+    ki = prev["P1_sampling_runs"].get("key_items") or {}
+    row("SA 530", "Prior-audit key items (100%% closing runs): %s deviations of %s (3-4 Dec, before the fix)" % (ki.get("deviations"), ki.get("tested")), not ki.get("deviations"), json.dumps(ki), warn=True)
 
 # ======================= SA 550 - related entries: duplicates & overlaps =======================
 hashes = [t["hash"] for t in trades]; dup_hash = len(hashes) - len(set(hashes))
@@ -238,7 +246,7 @@ for o in ST["open"]:
     iv = paper._iv(o.get("ltp") or o["entry"], S, K, T, cp) or 0.15
     p1 = paper._bs(S * 0.97, K, T, min(iv * 1.3, 2.0), cp); s = 1 if o["side"] == "BUY" else -1
     loss = s * (p1 - (o.get("ltp") or o["entry"])) * o["qty"]; stress += loss; sl.append((o["id"], o["symbol"], round(loss)))
-row("SA 550", "Stress: index -3%% and IV x1.3 at once (correlated short puts)", -stress <= budget, "loss Rs %d vs Rs %d budget; by trade %s" % (stress, budget, sl), warn=True)
+row("SA 550", "Stress: index -3% and IV x1.3 at once (correlated short puts)", -stress <= budget, "loss Rs %d vs Rs %d budget; by trade %s" % (stress, budget, sl), warn=True)
 
 # ======================= SA 570 - going concern / future of the system =======================
 gc = []
@@ -263,13 +271,12 @@ E["SA580"] = ["No real-money order was placed on any system signal (Kotak orders
               "The user has not edited ledger files or paper_state.json by hand.",
               "All instructions given in chat (no strategy removal, no 'failed' wording, stop-loss on 3-star+) are the complete set of rules to apply.",
               "The user accepts that paper fills are simulated and that the forward period is short."]
-row("SA 580", "Written representations requested from the user (listed in the report)", True, "%d representations - pending the user's confirmation" % len(E["SA580"]), warn=False)
+row("SA 580", "Written representations requested from the user (listed in the report)", False, "%d representations - PENDING the user's confirmation" % len(E["SA580"]), warn=True)
 
 # ======================= SA 600-series - using the work of internal audit / experts =======================
 au = subprocess.run([sys.executable, ROOT + "system/audit_system.py"], capture_output=True, text=True, cwd=ROOT, env=dict(_os.environ, SL_TEST_MODE="1")).stdout
 import re
 m_ = re.search(r"PASS (\d+) . WARN (\d+) . FAIL (\d+)", au); ia = tuple(int(x) for x in m_.groups()) if m_ else None
-subprocess.run(["git", "-C", ROOT, "checkout", "--", "system/output/SYSTEM_AUDIT.md"], capture_output=True)
 row("SA 610", "Internal audit (audit_system.py) re-run by us - result reproduced", bool(ia) and ia[2] == 0, "PASS %s WARN %s FAIL %s" % ia if ia else au[-300:])
 hook = _os.path.exists(ROOT + ".claude/hooks/audit_gate.sh") and "audit_gate" in open(ROOT + ".claude/settings.json").read()
 agent = _os.path.exists(ROOT + ".claude/agents/hti-auditor.md")
@@ -290,7 +297,7 @@ anchor = json.load(open(ROOT + "system/output/LEDGER_ANCHOR.json")) if _os.path.
 IT = [("Change management", "Every system change has a version entry (SYS-x in commits and MODEL_VERSION_HISTORY)", all(s.split("|")[1].split(":")[0].split()[0] in mvh for s in sysv if s.split("|")[1].startswith("SYS-")), "%d commits, %d SYS-tagged" % (len(git), len(sysv))),
       ("Change management", "Tests + audit gate run before finishing (Stop hook)", hook, ".claude/hooks/audit_gate.sh"),
       ("Logical access", "App behind PIN; broker token injected by proxy, not stored in repo", "APP_PIN" in w and not sec, "secret-pattern hits in repo: %d" % len(sec)),
-      ("Logical access", "Kotak MPIN never stored", "mpin" not in w.lower() or "never" in w.lower(), "worker has no stored MPIN"),
+      ("Logical access", "Kotak MPIN never stored", not __import__("re").search(r"mpin\s*[:=]\s*[\"']?[0-9]{4,6}", w.lower()) and "MPIN" not in open(ROOT + "system/common.py").read(), "no MPIN value or MPIN variable in the app or system code"),
       ("Data integrity", "Ledger append-only + hash-chained + anchored", chains_ok and bool(anchor), "anchor keys %s" % list(anchor)[:4]),
       ("Operations", "Scheduled runs happened every trading day (runs/day)", not low, "low-run days %s" % low),
       ("Backup & recovery", "State backed up to Cloudflare KV + full history in GitHub", _os.path.exists(ROOT + "cloud_run.sh"), "cloud_run.sh restores/saves state tgz"),
@@ -302,21 +309,26 @@ for dom, p_, ok, ev in IT: row("ITGC - " + dom, p_, ok, ev, warn=dom in ("Busine
 
 # ======================= SA 260/265 - communication & deficiencies; SA 700/705/706 - opinion =======================
 fails = [r for r in R if r["result"] == "FAIL"]; warns = [r for r in R if r["result"] == "WARN"]
-agg = sum(abs(m["rs"]) for m in MIS)
-row("SA 450", "Uncorrected misstatements accumulated vs performance materiality Rs %d (FAIL at overall Rs %d)" % (MAT["performance"], MAT["overall"]), agg < MAT["performance"],
-    "total Rs %d: %s" % (agg, [(m["item"][:70], m["rs"]) for m in MIS]), warn=agg < MAT["overall"])
-E["SA450"] = dict(misstatements=MIS, aggregate_rs=agg, overall=MAT["overall"], performance=MAT["performance"])
+agg = sum(abs(m["rs"]) for m in MIS); net = sum(m["rs"] for m in MIS)
+row("SA 450", "Uncorrected misstatements (gross, both directions) vs overall materiality Rs %d" % MAT["overall"], agg < MAT["performance"],
+    "gross Rs %d, net Rs %+d (+ = booked looks better): %s. Limitation: %s" % (agg, net, [(m["item"][:40], m["rs"], m.get("range_rs")) for m in MIS], E.get("SA450_limitation", "")), warn=agg < MAT["overall"])
+cl_ids = {c["hash"] for c in rule}; hit = sum(1 for x in la if any(c["id"] == x["id"] and c["entry_time"][:16] == x["entry"] for c in rule))
+pervasive = len({x["entry"][:10] for x in la}) > 1 or any(not x["before_gate"] for x in la)     # pervasive = more than one day or still happening after the control
+E["SA450"] = dict(misstatements=MIS, gross_rs=agg, net_rs=net, aggregate_rs=agg, overall=MAT["overall"], performance=MAT["performance"], closed_rule_trades_affected="%d of %d" % (hit, len(rule)),
+                  pervasive=pervasive, restated_realised_rs=TOT["realised_pnl_rs"] - sum(x["pnl_overstated_rs"] or 0 for x in la if any(c["id"] == x["id"] and c["entry_time"][:16] == x["entry"] for c in rule)))
 fails = [r for r in R if r["result"] == "FAIL"]; warns = [r for r in R if r["result"] == "WARN"]
 fin_fail = [r for r in fails if r["sa"] in ("SA 240", "SA 330", "SA 501", "SA 450") or "tie" in r["procedure"]]
-if fin_fail and agg >= MAT["overall"] * 2: opinion = "ADVERSE (SA 705) - misstatements are material and pervasive: " + "; ".join(r["procedure"] for r in fin_fail)
-elif fin_fail: opinion = "QUALIFIED (SA 705) - material but not pervasive: " + "; ".join(r["procedure"] for r in fin_fail)
+if fin_fail and pervasive: opinion = "ADVERSE (SA 705) - misstatements are material and pervasive: " + "; ".join(r["procedure"] for r in fin_fail)
+elif fin_fail: opinion = ("QUALIFIED (SA 705) - except for the effect of the 30-Nov entries taken before the official close (gross Rs %d, net Rs %+d; %s closed rule trades affected; one day, cause fixed on 1-Dec, so material but not pervasive), the paper-trading record gives a true and fair view"
+                          % (agg, net, E["SA450"]["closed_rule_trades_affected"])) if agg >= MAT["overall"] else "QUALIFIED (SA 705) - material but not pervasive: " + "; ".join(r["procedure"] for r in fin_fail)
 elif fails: opinion = "UNMODIFIED on the paper record, with deficiencies in controls reported under SA 265"
 else: opinion = "UNMODIFIED (SA 700) - the paper-trading record gives a true and fair view"
 E["SA700"] = dict(opinion=opinion,
     emphasis_of_matter=["Three 4-Dec trades were missed by the system and later reconstructed at the auction minute; they are flagged and kept out of the forward win %.",
                         "I7's 2-Dec exit was corrected to the gap-open price; the original line stays in the ledger with a correction line.",
                         "NSE CAS phase 2 starts 7-Dec-2026; the new timetable has not yet run live."],
-    other_matter=["Uncorrected misstatement (SA 450): Rs %d in total, below overall materiality Rs %d - %s. Not booked into the ledger (append-only); disclosed here and in the app." % (agg, MAT["overall"], "; ".join("%s Rs %d" % (m["item"], m["rs"]) for m in MIS)) if MIS else "No uncorrected misstatement.","Nothing in the system is approved for real money. The book needs about Rs %d of margin against a Rs 25,000 budget." % TOT["capital_in_use_rs"],
+    other_matter=["Uncorrected misstatements (SA 450): gross Rs %d, net Rs %+d vs overall materiality Rs %d - %s. Rule-faithful booked P&L would be Rs %d (app: Rs %d). Not booked into the ledger (append-only); disclosed here and on the Paper tab. %s"
+                  % (agg, net, MAT["overall"], "; ".join("%s Rs %+d (range %s)" % (m["item"], m["rs"], m.get("range_rs")) for m in MIS), E["SA450"]["restated_realised_rs"], TOT["realised_pnl_rs"], E.get("SA450_limitation", "")) if MIS else "No uncorrected misstatement.","Nothing in the system is approved for real money. The book needs about Rs %d of margin against a Rs 25,000 budget." % TOT["capital_in_use_rs"],
                   "Forward sample is small (%d rule trades closed) - no conclusion on strategy skill is possible." % len(rule)],
     key_audit_matters=["CAS freeze and the official close (R1)", "Completeness of entries after the 4-Dec miss (R2)", "Short-put concentration (SA 550 stress)"])
 E["SA265_deficiencies"] = [dict(sa=r["sa"], item=r["procedure"], evidence=r["evidence"][:200]) for r in fails + warns]
@@ -336,7 +348,7 @@ L = ["# SA audit report - Harsh Trading Intelligence (paper system)", "", "Gener
 for i, r in enumerate(R, 1): L.append("| %d | %s | %s | %s | %s |" % (i, r["sa"], r["procedure"].replace("|", "/"), r["result"], str(r["evidence"]).replace("|", "/").replace("\n", " ")[:400]))
 L += ["", "## Risks assessed (SA 315)", "", "| ID | Risk | Level | Note | Response (SA 330) |", "|---|---|---|---|---|"] + ["| %s | %s | %s | %s | %s |" % (x["id"], x["risk"], x["level"], x["note"], E["SA330"][x["id"]]) for x in E["SA315"]]
 L += ["", "## Deficiencies communicated (SA 260 / 265)", ""] + (["- [%s] %s - %s" % (d["sa"], d["item"], d["evidence"]) for d in E["SA265_deficiencies"]] or ["- none"])
-L += ["", "Summary: PASS %d · WARN %d · FAIL %d" % (sum(r["result"] == "PASS" for r in R), len(warns), len(fails))]
+L += ["", "Summary: PASS %d · WARN %d · FAIL %d · documentation steps DONE %d" % (sum(r["result"] == "PASS" for r in R), len(warns), len(fails), sum(r["result"] == "DONE" for r in R))]
 open(ROOT + "research/archive/AUDIT_SA_FULL_%s.md" % TODAY, "w").write("\n".join(L) + "\n")
 print("OPINION:", opinion); print("PASS %d WARN %d FAIL %d" % (sum(r["result"] == "PASS" for r in R), len(warns), len(fails)))
 for r in R:

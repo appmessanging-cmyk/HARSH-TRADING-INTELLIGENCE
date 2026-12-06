@@ -18,7 +18,7 @@
   "timing": "Weekend after the 5-Dec session; before the new CAS timetable starts on 7-Dec-2026.",
   "team": "Claude (engagement), hti-auditor agent (independent review), audit_system.py (automated controls), user (those charged with governance).",
   "populations": {
-   "runs": 71,
+   "runs": 72,
    "signals": 237,
    "trades": 10,
    "exits": 6,
@@ -116,6 +116,7 @@
    "flagged": true
   }
  ],
+ "SA450_limitation": "Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated.",
  "SA500_sources": [
   {
    "source": "Upstox v2 quotes / v3 candles (prices, ltt)",
@@ -254,24 +255,64 @@
  "SA450": {
   "misstatements": [
    {
-    "item": "Index close-rule entries taken at 15:22 on 30-Nov (before the official close; hourly run, before the close gate existed)",
-    "rs": 2142,
-    "corrected": false
+    "item": "I7 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control)",
+    "rs": 2012,
+    "corrected": false,
+    "range_rs": [
+     1189,
+     2034
+    ],
+    "basis": "15:35 minute, worse side (system reconstruction convention); range = closes 15:30-15:39"
+   },
+   {
+    "item": "I8 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control)",
+    "rs": 689,
+    "corrected": false,
+    "range_rs": [
+     432,
+     855
+    ],
+    "basis": "15:35 minute, worse side (system reconstruction convention); range = closes 15:30-15:39"
+   },
+   {
+    "item": "I9 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control)",
+    "rs": 1017,
+    "corrected": false,
+    "range_rs": [
+     521,
+     1275
+    ],
+    "basis": "15:35 minute, worse side (system reconstruction convention); range = closes 15:30-15:39"
+   },
+   {
+    "item": "S-ADANIENT entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control)",
+    "rs": -8405,
+    "corrected": false,
+    "range_rs": [
+     -9857,
+     -8374
+    ],
+    "basis": "15:35 minute, worse side (system reconstruction convention); range = closes 15:30-15:39"
    }
   ],
-  "aggregate_rs": 2142,
+  "gross_rs": 12123,
+  "net_rs": -4687,
+  "aggregate_rs": 12123,
   "overall": 2500,
-  "performance": 1875
+  "performance": 1875,
+  "closed_rule_trades_affected": "4 of 4",
+  "pervasive": false,
+  "restated_realised_rs": -28803
  },
  "SA700": {
-  "opinion": "UNMODIFIED (SA 700) - the paper-trading record gives a true and fair view",
+  "opinion": "QUALIFIED (SA 705) - except for the effect of the 30-Nov entries taken before the official close (gross Rs 12123, net Rs -4687; 4 of 4 closed rule trades affected; one day, cause fixed on 1-Dec, so material but not pervasive), the paper-trading record gives a true and fair view",
   "emphasis_of_matter": [
    "Three 4-Dec trades were missed by the system and later reconstructed at the auction minute; they are flagged and kept out of the forward win %.",
    "I7's 2-Dec exit was corrected to the gap-open price; the original line stays in the ledger with a correction line.",
    "NSE CAS phase 2 starts 7-Dec-2026; the new timetable has not yet run live."
   ],
   "other_matter": [
-   "Uncorrected misstatement (SA 450): Rs 2142 in total, below overall materiality Rs 2500 - Index close-rule entries taken at 15:22 on 30-Nov (before the official close; hourly run, before the close gate existed) Rs 2142. Not booked into the ledger (append-only); disclosed here and in the app.",
+   "Uncorrected misstatements (SA 450): gross Rs 12123, net Rs -4687 vs overall materiality Rs 2500 - I7 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control) Rs +2012 (range [1189, 2034]); I8 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control) Rs +689 (range [432, 855]); I9 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control) Rs +1017 (range [521, 1275]); S-ADANIENT entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control) Rs -8405 (range [-9857, -8374]). Rule-faithful booked P&L would be Rs -28803 (app: Rs -33490). Not booked into the ledger (append-only); disclosed here and on the Paper tab. Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated.",
    "Nothing in the system is approved for real money. The book needs about Rs 579997 of margin against a Rs 25,000 budget.",
    "Forward sample is small (4 rule trades closed) - no conclusion on strategy skill is possible."
   ],
@@ -283,14 +324,24 @@
  },
  "SA265_deficiencies": [
   {
+   "sa": "SA 450",
+   "item": "Uncorrected misstatements (gross, both directions) vs overall materiality Rs 2500",
+   "evidence": "gross Rs 12123, net Rs -4687 (+ = booked looks better): [('I7 entered 2026-11-30 15:22, before the ', 2012, [1189, 2034]), ('I8 entered 2026-11-30 15:22, before the ', 689, [432, 855]), ('I9 entered 2"
+  },
+  {
+   "sa": "SA 530",
+   "item": "Prior-audit key items (100% closing runs): 2 deviations of 13 (3-4 Dec, before the fix)",
+   "evidence": "{\"tested\": 13, \"method\": \"100% (closing runs decide entries)\", \"deviations\": 2, \"actual_rate_pct\": 15.4}"
+  },
+  {
    "sa": "SA 550",
    "item": "Overlap / concentration: open trades by market view",
    "evidence": "{\"NIFTY bullish\": [\"I10 NIFTY 2026-12-08 24800 PE\", \"SELL-80 #4 NIFTY 2026-12-15 24400 PE\", \"I10 NIFTY 2026-12-15 24650 PE\"], \"stocks bullish\": [\"S-HCLTECH HCLTECH 2026-12-29 1440 CE\"], \"BANKNIFTY bul"
   },
   {
    "sa": "SA 550",
-   "item": "Stress: index -3%% and IV x1.3 at once (correlated short puts)",
-   "evidence": "loss Rs -73836 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10118), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42179), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9160), ('I10', "
+   "item": "Stress: index -3% and IV x1.3 at once (correlated short puts)",
+   "evidence": "loss Rs -73838 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10118), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42179), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9160), ('I10', "
   },
   {
    "sa": "SA 570",
@@ -303,39 +354,39 @@
    "evidence": "paper uses Rs 579997 margin+premium - 23x the budget; real money could not run this book"
   },
   {
+   "sa": "SA 580",
+   "item": "Written representations requested from the user (listed in the report)",
+   "evidence": "4 representations - PENDING the user's confirmation"
+  },
+  {
    "sa": "ITGC - Business continuity",
    "item": "Second data source / failover",
    "evidence": "Upstox only - single point of failure"
-  },
-  {
-   "sa": "SA 450",
-   "item": "Uncorrected misstatements accumulated vs performance materiality Rs 1875 (FAIL at overall Rs 2500)",
-   "evidence": "total Rs 2142: [('Index close-rule entries taken at 15:22 on 30-Nov (before the official', 2142)]"
   }
  ],
  "rows": [
   {
    "sa": "SA 200",
    "procedure": "Objective, scope, framework and independence stated",
-   "result": "PASS",
+   "result": "DONE",
    "evidence": "Independence limited (self-review) - disclosed; mitigated by re-performance + separate agent."
   },
   {
    "sa": "SA 300",
    "procedure": "Audit strategy and plan documented (populations, timing, team)",
-   "result": "PASS",
-   "evidence": "{\"runs\": 71, \"signals\": 237, \"trades\": 10, \"exits\": 6, \"skips\": 101}"
+   "result": "DONE",
+   "evidence": "{\"runs\": 72, \"signals\": 237, \"trades\": 10, \"exits\": 6, \"skips\": 101}"
   },
   {
    "sa": "SA 315",
    "procedure": "Risks identified and assessed (10 risks, 3 significant/fraud)",
-   "result": "PASS",
+   "result": "DONE",
    "evidence": "R1 High; R2 High; R3 Medium; R4 Medium; R5 Medium; R6 Medium; R7 Low; R8 Medium; R9 Medium; R10 Medium"
   },
   {
    "sa": "SA 320",
    "procedure": "Materiality set: overall Rs 2500, performance Rs 1875, trivial Rs 200",
-   "result": "PASS",
+   "result": "DONE",
    "evidence": "10% of the user's Rs 25,000 risk budget (the amount a non-trader would act on); performance = 75%; trivial = the Rs 200 flat cost."
   },
   {
@@ -370,20 +421,20 @@
   },
   {
    "sa": "SA 240",
-   "procedure": "Look-ahead test: no close-rule index entry before the official close was known (after the gate: none allowed)",
+   "procedure": "Look-ahead test: no close-rule entry (index or stock) before the official close was known (after the 1-Dec control: none allowed)",
    "result": "PASS",
-   "evidence": "3 early entries, all before the 2026-12-05 gate: [('I7', '2026-11-30 15:22', 503.6, 521.9, 1189), ('I8', '2026-11-30 15:22', 326.8, 320.15, 432), ('I9', '2026-11-30 15:22', 1096.95, 1079.6, 521)]; booked P&L overstated by Rs 2142 vs entering at the auction close"
+   "evidence": "4 early entries, all before the 2026-12-01 control: [('I7', '2026-11-30 15:22', 503.6, 534.55, 2012, [1189, 2034]), ('I8', '2026-11-30 15:22', 326.8, 316.2, 689, [432, 855]), ('I9', '2026-11-30 15:22', 1096.95, 1063.05, 1017, [521, 1275]), ('S-ADANIENT', '2026-11-30 15:22', 119.1, 91.9, -8405, [-9857, -8374])] (id, time, price, rule-time price, Rs effect, range); net booked P&L effect Rs -4687, gross Rs 12123"
   },
   {
    "sa": "SA 500",
    "procedure": "Evidence sources listed with reliability; derived figures re-performed, not relied on",
-   "result": "PASS",
+   "result": "DONE",
    "evidence": "Upstox v2 quotes / v3 candles=High; Upstox margin calculator=High; NSE CAS circular=High; System ledger=Medium-High; paper_state.json / app=Medium - re-performed below"
   },
   {
    "sa": "SA 330",
    "procedure": "Every assessed risk has a planned response (R1-R10)",
-   "result": "PASS",
+   "result": "DONE",
    "evidence": "R1, R2, R3, R4, R5, R6, R7, R8, R9, R10"
   },
   {
@@ -406,9 +457,9 @@
   },
   {
    "sa": "SA 540",
-   "procedure": "Open P&L (estimate at LTP) re-measured from fresh quotes",
+   "procedure": "Open P&L (estimate at LTP, less Rs 200 cost) re-measured from fresh quotes",
    "result": "PASS",
-   "evidence": "recomputed Rs -156 vs app Rs -1156 (diff Rs 1000; prices move between runs, threshold = performance materiality)"
+   "evidence": "recomputed Rs -1156 vs app Rs -1156 (diff Rs 0; on a market day prices also move between the app run and this check)"
   },
   {
    "sa": "SA 540",
@@ -442,14 +493,14 @@
   },
   {
    "sa": "SA 530",
-   "procedure": "Attribute sample (seed 530, n=25 of 71 runs): run used the right day's data",
+   "procedure": "Attribute sample (seed 530, n=25 of 72 runs): run used the right day's data",
    "result": "PASS",
    "evidence": "1 deviations (1 before the 5-Dec fix, 0 after); upper deviation limit at 95% = 17.6%; deviations [{'run': '2026-12-03 15:33', 'data': '2026-12-02', 'expected': '2026-12-03', 'before_fix': True}]"
   },
   {
    "sa": "SA 530",
-   "procedure": "Prior-audit key items (100% closing runs) carried forward",
-   "result": "PASS",
+   "procedure": "Prior-audit key items (100% closing runs): 2 deviations of 13 (3-4 Dec, before the fix)",
+   "result": "WARN",
    "evidence": "{\"tested\": 13, \"method\": \"100% (closing runs decide entries)\", \"deviations\": 2, \"actual_rate_pct\": 15.4}"
   },
   {
@@ -472,9 +523,9 @@
   },
   {
    "sa": "SA 550",
-   "procedure": "Stress: index -3%% and IV x1.3 at once (correlated short puts)",
+   "procedure": "Stress: index -3% and IV x1.3 at once (correlated short puts)",
    "result": "WARN",
-   "evidence": "loss Rs -73836 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10118), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42179), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9160), ('I10', 'NIFTY 2026-12-15 24650 PE', -12380)]"
+   "evidence": "loss Rs -73838 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10118), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42179), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9160), ('I10', 'NIFTY 2026-12-15 24650 PE', -12381)]"
   },
   {
    "sa": "SA 570",
@@ -515,8 +566,8 @@
   {
    "sa": "SA 580",
    "procedure": "Written representations requested from the user (listed in the report)",
-   "result": "PASS",
-   "evidence": "4 representations - pending the user's confirmation"
+   "result": "WARN",
+   "evidence": "4 representations - PENDING the user's confirmation"
   },
   {
    "sa": "SA 610",
@@ -534,13 +585,13 @@
    "sa": "SA 610",
    "procedure": "Automated tests re-run",
    "result": "PASS",
-   "evidence": "50 passed, 1 warning in 45.47s"
+   "evidence": "50 passed, 1 warning in 46.13s"
   },
   {
    "sa": "ITGC - Change management",
    "procedure": "Every system change has a version entry (SYS-x in commits and MODEL_VERSION_HISTORY)",
    "result": "PASS",
-   "evidence": "61 commits, 26 SYS-tagged"
+   "evidence": "64 commits, 27 SYS-tagged"
   },
   {
    "sa": "ITGC - Change management",
@@ -558,7 +609,7 @@
    "sa": "ITGC - Logical access",
    "procedure": "Kotak MPIN never stored",
    "result": "PASS",
-   "evidence": "worker has no stored MPIN"
+   "evidence": "no MPIN value or MPIN variable in the app or system code"
   },
   {
    "sa": "ITGC - Data integrity",
@@ -604,10 +655,10 @@
   },
   {
    "sa": "SA 450",
-   "procedure": "Uncorrected misstatements accumulated vs performance materiality Rs 1875 (FAIL at overall Rs 2500)",
-   "result": "WARN",
-   "evidence": "total Rs 2142: [('Index close-rule entries taken at 15:22 on 30-Nov (before the official', 2142)]"
+   "procedure": "Uncorrected misstatements (gross, both directions) vs overall materiality Rs 2500",
+   "result": "FAIL",
+   "evidence": "gross Rs 12123, net Rs -4687 (+ = booked looks better): [('I7 entered 2026-11-30 15:22, before the ', 2012, [1189, 2034]), ('I8 entered 2026-11-30 15:22, before the ', 689, [432, 855]), ('I9 entered 2026-11-30 15:22, before the ', 1017, [521, 1275]), ('S-ADANIENT entered 2026-11-30 15:22, bef', -8405, [-9857, -8374])]. Limitation: Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated."
   }
  ],
- "generated": "2026-12-06 10:49"
+ "generated": "2026-12-06 11:05"
 }
