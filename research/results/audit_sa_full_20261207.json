@@ -18,7 +18,7 @@
   "timing": "Weekend after the 5-Dec session; before the new CAS timetable starts on 7-Dec-2026.",
   "team": "Claude (engagement), hti-auditor agent (independent review), audit_system.py (automated controls), user (those charged with governance).",
   "populations": {
-   "runs": 79,
+   "runs": 80,
    "signals": 237,
    "trades": 13,
    "exits": 13,
@@ -351,7 +351,7 @@
   "restated_realised_rs": -39016
  },
  "SA700": {
-  "opinion": "UNMODIFIED on the paper record, with deficiencies in controls reported under SA 265",
+  "opinion": "UNMODIFIED (SA 700) - the paper-trading record gives a true and fair view",
   "emphasis_of_matter": [
    "30-Nov entries taken before the official close were CORRECTED on 6-Dec-2026 with the user's approval (append-only): S-ADANIENT voided (its signal did not fire on the official close), I7/I8/I9 re-booked at 15:35 and exits re-simulated. Booked P&L moved from -Rs 33,490 to Rs -39016. Earlier versions of this report were qualified for this matter.",
    "Three 4-Dec trades were missed by the system and later reconstructed at the auction minute; they are flagged and kept out of the forward win %.",
@@ -370,11 +370,6 @@
   ]
  },
  "SA265_deficiencies": [
-  {
-   "sa": "SA 610",
-   "item": "Internal audit (audit_system.py) re-run by us - result reproduced",
-   "evidence": "PASS 113 WARN 5 FAIL 1"
-  },
   {
    "sa": "SA 530",
    "item": "Prior-audit key items (100% closing runs): 2 deviations of 13 (3-4 Dec, before the fix)",
@@ -422,7 +417,7 @@
    "sa": "SA 300",
    "procedure": "Audit strategy and plan documented (populations, timing, team)",
    "result": "DONE",
-   "evidence": "{\"runs\": 79, \"signals\": 237, \"trades\": 13, \"exits\": 13, \"skips\": 101}"
+   "evidence": "{\"runs\": 80, \"signals\": 237, \"trades\": 13, \"exits\": 13, \"skips\": 101}"
   },
   {
    "sa": "SA 315",
@@ -654,9 +649,9 @@
   },
   {
    "sa": "SA 530",
-   "procedure": "Attribute sample (seed 530, n=25 of 79 runs): run used the right day's data",
+   "procedure": "Attribute sample (seed 530, n=25 of 80 runs): run used the right day's data",
    "result": "PASS",
-   "evidence": "2 deviations (2 before the 5-Dec fix, 0 after); upper deviation limit at 95% = 23.1%; deviations [{'run': '2026-12-03 15:33', 'data': '2026-12-02', 'expected': '2026-12-03', 'before_fix': True}, {'run': '2026-12-04 15:33', 'data': '2026-12-03', 'expected': '2026-12-04', 'before_fix': True}]"
+   "evidence": "1 deviations (1 before the 5-Dec fix, 0 after); upper deviation limit at 95% = 17.6%; deviations [{'run': '2026-12-03 15:33', 'data': '2026-12-02', 'expected': '2026-12-03', 'before_fix': True}]"
   },
   {
    "sa": "SA 530",
@@ -733,8 +728,8 @@
   {
    "sa": "SA 610",
    "procedure": "Internal audit (audit_system.py) re-run by us - result reproduced",
-   "result": "FAIL",
-   "evidence": "PASS 113 WARN 5 FAIL 1"
+   "result": "PASS",
+   "evidence": "PASS 114 WARN 5 FAIL 0"
   },
   {
    "sa": "SA 610",
@@ -746,13 +741,13 @@
    "sa": "SA 610",
    "procedure": "Automated tests re-run",
    "result": "PASS",
-   "evidence": "53 passed in 32.55s"
+   "evidence": "54 passed in 33.64s"
   },
   {
    "sa": "ITGC - Change management",
    "procedure": "Every system change has a version entry (SYS-x in commits and MODEL_VERSION_HISTORY)",
    "result": "PASS",
-   "evidence": "75 commits, 32 SYS-tagged"
+   "evidence": "76 commits, 33 SYS-tagged"
   },
   {
    "sa": "ITGC - Change management",
@@ -821,5 +816,5 @@
    "evidence": "gross Rs 0, net Rs +0 (+ = booked looks better): []. Limitation: Corrected 6-Dec-2026: exits of the re-booked trades were re-simulated from 1-minute candles (Paper F)."
   }
  ],
- "generated": "2026-12-07 00:53"
+ "generated": "2026-12-07 00:58"
 }

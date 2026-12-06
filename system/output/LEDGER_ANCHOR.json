@@ -1,5 +1,5 @@
 {
- "anchored_at_utc": "2026-12-06 07:14:33.478817+00:00",
+ "anchored_at_utc": "2026-12-06 19:27:28.477524+00:00",
  "heads": {
   "audit_reports.jsonl": "07ceac012c63a17871289152fd2a300063dec13bfd9c6ec3cafa5b2ccaa0d83c",
   "decisions.jsonl": "dc90715306285266f70db1a38fa287c2bb2ecfdf4d50eb08d9345879cd4a35b1",
@@ -8,7 +8,7 @@
   "paper_exits.jsonl": "0648ef2bb53adcd94beecba40c5cf53918de7af2d25d69d309f635b60346a3f5",
   "paper_skips.jsonl": "ae0dc1a78fc735cf1a141c34894bcd4aa357503f2746d40298959a56a24b26c1",
   "paper_trades.jsonl": "fd34d0773d7e0bda9405835111919633a2d18b84189713154d2bbebc703dbdcd",
-  "strategy_runs.jsonl": "ec033c8f3531893486d1e99db42a4ffb1c9f6ec6e5e80b48fb76d245dfd83ba8",
+  "strategy_runs.jsonl": "611235bf5b2b79564f7b4f99556b48a6cc28869fcf46b2c17ef11d69f0991a97",
   "strategy_signals.jsonl": "51dbb8506a9404f435077dee79853a4b1e51cd55d7c60798fe777908bb01e8fe"
  },
  "verify": {
@@ -41,7 +41,7 @@
    "chain_intact": true
   },
   "strategy_runs.jsonl": {
-   "records": 79,
+   "records": 80,
    "chain_intact": true
   },
   "strategy_signals.jsonl": {
