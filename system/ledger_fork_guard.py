@@ -42,7 +42,7 @@ def check(snap=SNAP, cur=ROOT + "ledger/", tag=None):
                 for l in miss:
                     r = json.loads(l)
                     if r["hash"] in have: continue
-                    r["_orphaned"] = dict(at=str(datetime.datetime.utcnow())[:19], source=tag or "repo copy overwritten by the KV restore"); o.write(json.dumps(r, sort_keys=True) + "\n"); lost += 1
+                    r["_orphaned"] = dict(at=str(datetime.datetime.now(datetime.timezone.utc))[:19], source=tag or "repo copy overwritten by the KV restore"); o.write(json.dumps(r, sort_keys=True) + "\n"); lost += 1
     print("ledger fork guard: %d line(s) kept in ledger_orphans/" % lost); return lost
 
 if __name__ == "__main__":

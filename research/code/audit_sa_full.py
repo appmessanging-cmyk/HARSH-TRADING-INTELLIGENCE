@@ -115,7 +115,8 @@ if la:
                                  range_rs=x["range_rs"], basis="15:35 minute, worse side (system reconstruction convention); range = closes 15:30-15:39"))
 E["SA450_limitation"] = "Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated."
 row("SA 240", "Look-ahead test: no close-rule entry (index or stock) before the official close was known (after the 1-Dec control: none allowed)", all(x["before_gate"] for x in la),
-    "%d early entries, all before the %s control: %s (id, time, price, rule-time price, Rs effect, range); net booked P&L effect Rs %+d, gross Rs %d" % (len(la), GATE_DAY, [(x["id"], x["entry"], x["price"], x["rule_time_price"], x["pnl_overstated_rs"], x["range_rs"]) for x in la], ov, gross_la), warn=True)
+    "%d early entries, all before the %s control: %s (id, time, price, rule-time price, Rs effect, range); net booked P&L effect Rs %+d, gross Rs %d" % (len(la), GATE_DAY, [(x["id"], x["entry"], x["price"], x["rule_time_price"], x["pnl_overstated_rs"], x["range_rs"]) for x in la], ov, gross_la), warn=True) if not la else \
+    row("SA 240", "Look-ahead entries found (all before the control; quantified under SA 450)", False, "%d early entries; net Rs %+d, gross Rs %d - see SA 450" % (len(la), ov, gross_la), warn=True)
 
 # ======================= SA 330 / 500 - responses and evidence =======================
 SRC = [("Upstox v2 quotes / v3 candles (prices, ltt)", "External, broker API", "High"),
@@ -261,7 +262,7 @@ gc.append(("Holiday calendar covers next year", "2027" in " ".join(common.NSE_HO
 gc.append(("CAS phase-2 timetable coded (from 7-Dec-2026)", common.cas(pd.Timestamp("2026-12-07").date())["close_known"] == (15, 40), str(common.cas(pd.Timestamp("2026-12-07").date()))))
 gc.append(("Capital needed vs user's Rs 25,000 budget", TOT["capital_in_use_rs"] <= budget,
            "paper uses Rs %d margin+premium - %dx the budget; real money could not run this book" % (TOT["capital_in_use_rs"], TOT["capital_in_use_rs"] // budget)))
-gc.append(("Drawdown within materiality", -dd <= MAT["overall"] * 20, "Rs %d total so far" % dd))
+gc.append(("Total paper loss within the user's Rs 25,000 risk budget", -dd <= budget, "Rs %d total so far (booked + open) vs budget Rs %d" % (dd, budget)))
 for p_, ok, ev in gc: row("SA 570", p_, ok, ev, warn=True)
 E["SA570"] = dict(conclusion="No material uncertainty about the SOFTWARE continuing (scheduler, ledger, data feed work; CAS change coded). MATERIAL UNCERTAINTY about the STRATEGY BOOK as a real-money plan: capital needed is far above the Rs 25,000 budget and the forward results so far are negative. Paper only - as already decided.",
                   dependencies=["Upstox API + daily token", "Cloudflare Worker/KV free tier", "Claude scheduled tasks", "GitHub repo"])

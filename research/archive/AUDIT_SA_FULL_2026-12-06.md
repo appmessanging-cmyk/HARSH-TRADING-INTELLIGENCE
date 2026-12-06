@@ -1,6 +1,6 @@
 # SA audit report - Harsh Trading Intelligence (paper system)
 
-Generated 2026-12-06 11:05 IST by `python research/code/audit_sa_full.py` (re-run any time; evidence in `research/results/audit_sa_full_20261206.json`).
+Generated 2026-12-06 11:22 IST by `python research/code/audit_sa_full.py` (re-run any time; evidence in `research/results/audit_sa_full_20261206.json`).
 
 ## Independent auditor's report (SA 700)
 
@@ -57,7 +57,7 @@ No material uncertainty about the SOFTWARE continuing (scheduler, ledger, data f
 | # | SA | Procedure | Result | Evidence |
 |---|---|---|---|---|
 | 1 | SA 200 | Objective, scope, framework and independence stated | DONE | Independence limited (self-review) - disclosed; mitigated by re-performance + separate agent. |
-| 2 | SA 300 | Audit strategy and plan documented (populations, timing, team) | DONE | {"runs": 72, "signals": 237, "trades": 10, "exits": 6, "skips": 101} |
+| 2 | SA 300 | Audit strategy and plan documented (populations, timing, team) | DONE | {"runs": 74, "signals": 237, "trades": 10, "exits": 6, "skips": 101} |
 | 3 | SA 315 | Risks identified and assessed (10 risks, 3 significant/fraud) | DONE | R1 High; R2 High; R3 Medium; R4 Medium; R5 Medium; R6 Medium; R7 Low; R8 Medium; R9 Medium; R10 Medium |
 | 4 | SA 320 | Materiality set: overall Rs 2500, performance Rs 1875, trivial Rs 200 | DONE | 10% of the user's Rs 25,000 risk budget (the amount a non-trader would act on); performance = 75%; trivial = the Rs 200 flat cost. |
 | 5 | SA 240 | Hash chain of every ledger file intact (no edit / delete / insert) | PASS | {"audit_reports.jsonl": true, "decisions.jsonl": true, "forecasts.jsonl": true, "outcomes.jsonl": true, "paper_exits.jsonl": true, "paper_skips.jsonl": true, "paper_trades.jsonl": true, "strategy_runs.jsonl": true, "strategy_signals.jsonl": true} |
@@ -65,7 +65,7 @@ No material uncertainty about the SOFTWARE continuing (scheduler, ledger, data f
 | 7 | SA 240 | Back-dating test: trades written >15 min after their entry time are all flagged reconstructed/manual | PASS | 3 late-written trades, 0 unflagged: [('I9', '2026-12-04 15:35', 2105), ('SELL-80 #4', '2026-12-04 15:35', 2105), ('I10', '2026-12-04 15:35', 2105)] |
 | 8 | SA 240 | Win % re-computed: manual/reconstructed trades excluded, losers not excluded | PASS | re-computed 1/4 = 25.0% vs app 25.0% |
 | 9 | SA 240 | Journal-entry test: every VOID / correction has a reason and is disclosed | PASS | 1 VOID, 1 corrections: ['VOID - duplicate entry (system bug: same strategy, new strik', 'stop-loss (gapped through the stop: filled at the open) - CO'] |
-| 10 | SA 240 | Look-ahead test: no close-rule entry (index or stock) before the official close was known (after the 1-Dec control: none allowed) | PASS | 4 early entries, all before the 2026-12-01 control: [('I7', '2026-11-30 15:22', 503.6, 534.55, 2012, [1189, 2034]), ('I8', '2026-11-30 15:22', 326.8, 316.2, 689, [432, 855]), ('I9', '2026-11-30 15:22', 1096.95, 1063.05, 1017, [521, 1275]), ('S-ADANIENT', '2026-11-30 15:22', 119.1, 91.9, -8405, [-9857, -8374])] (id, time, price, rule-time price, Rs effect, range); net booked P&L effect Rs -4687, gr |
+| 10 | SA 240 | Look-ahead entries found (all before the control; quantified under SA 450) | WARN | 4 early entries; net Rs -4687, gross Rs 12123 - see SA 450 |
 | 11 | SA 500 | Evidence sources listed with reliability; derived figures re-performed, not relied on | DONE | Upstox v2 quotes / v3 candles=High; Upstox margin calculator=High; NSE CAS circular=High; System ledger=Medium-High; paper_state.json / app=Medium - re-performed below |
 | 12 | SA 330 | Every assessed risk has a planned response (R1-R10) | DONE | R1, R2, R3, R4, R5, R6, R7, R8, R9, R10 |
 | 13 | SA 330 | Closed P&L re-performed 100%: (exit-entry) x qty x side - Rs 200, ties to app total | PASS | 4 trades, recomputed total Rs -33490 vs app Rs -33490; mismatches [] |
@@ -77,23 +77,23 @@ No material uncertainty about the SOFTWARE continuing (scheduler, ledger, data f
 | 19 | SA 520 | Expectation vs actual: forward win rate vs history win rate | PASS | forward 1/4 wins vs history avg 70%; chance of <=1 wins if history holds = 8.5% (below 5% = investigate, below 1% = significant) |
 | 20 | SA 520 | Runs per trading day vs expectation (>=8: 7 hourly + close runs) | PASS | per day {'2026-11-30': 18, '2026-12-01': 9, '2026-12-02': 11, '2026-12-03': 10, '2026-12-04': 11}; low days {} |
 | 21 | SA 520 | Total paper result vs materiality (trend signal, not an error) | PASS | booked Rs -33490 + open Rs -1156 = Rs -34646; return on capital -7.61% |
-| 22 | SA 530 | Attribute sample (seed 530, n=25 of 72 runs): run used the right day's data | PASS | 1 deviations (1 before the 5-Dec fix, 0 after); upper deviation limit at 95% = 17.6%; deviations [{'run': '2026-12-03 15:33', 'data': '2026-12-02', 'expected': '2026-12-03', 'before_fix': True}] |
+| 22 | SA 530 | Attribute sample (seed 530, n=25 of 74 runs): run used the right day's data | PASS | 1 deviations (1 before the 5-Dec fix, 0 after); upper deviation limit at 95% = 17.6%; deviations [{'run': '2026-12-03 15:33', 'data': '2026-12-02', 'expected': '2026-12-03', 'before_fix': True}] |
 | 23 | SA 530 | Prior-audit key items (100% closing runs): 2 deviations of 13 (3-4 Dec, before the fix) | WARN | {"tested": 13, "method": "100% (closing runs decide entries)", "deviations": 2, "actual_rate_pct": 15.4} |
 | 24 | SA 550 | No duplicate ledger entries (unique hashes) and no two open trades on the same strategy+underlying+expiry | PASS | duplicate hashes 0; duplicate open keys none |
 | 25 | SA 550 | No contract held by two strategies at once (hidden double exposure) | PASS | none |
 | 26 | SA 550 | Overlap / concentration: open trades by market view | WARN | {"NIFTY bullish": ["I10 NIFTY 2026-12-08 24800 PE", "SELL-80 #4 NIFTY 2026-12-15 24400 PE", "I10 NIFTY 2026-12-15 24650 PE"], "stocks bullish": ["S-HCLTECH HCLTECH 2026-12-29 1440 CE"], "BANKNIFTY bullish": ["I9 BANKNIFTY 2026-12-29 64100 PE"]} |
-| 27 | SA 550 | Stress: index -3% and IV x1.3 at once (correlated short puts) | WARN | loss Rs -73838 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10118), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42179), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9160), ('I10', 'NIFTY 2026-12-15 24650 PE', -12381)] |
+| 27 | SA 550 | Stress: index -3% and IV x1.3 at once (correlated short puts) | WARN | loss Rs -73840 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10119), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42180), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9160), ('I10', 'NIFTY 2026-12-15 24650 PE', -12381)] |
 | 28 | SA 570 | Data source alive (Upstox quote returned now) | PASS | single source - no backup feed |
 | 29 | SA 570 | Data fresh to the last session | PASS | {"data_date": "2026-12-04", "expected_date": "2026-12-04", "fresh": true} |
 | 30 | SA 570 | Holiday calendar covers next year | WARN | NSE_HOLIDAYS=['2026-12-25'] |
 | 31 | SA 570 | CAS phase-2 timetable coded (from 7-Dec-2026) | PASS | {'close_known': (15, 40), 'deriv_close': (15, 44), 'rule': 'CAS revised (reported): auction 3:30-3:40, options to 3:45'} |
 | 32 | SA 570 | Capital needed vs user's Rs 25,000 budget | WARN | paper uses Rs 579997 margin+premium - 23x the budget; real money could not run this book |
-| 33 | SA 570 | Drawdown within materiality | PASS | Rs -34646 total so far |
+| 33 | SA 570 | Total paper loss within the user's Rs 25,000 risk budget | WARN | Rs -34646 total so far (booked + open) vs budget Rs 25000 |
 | 34 | SA 580 | Written representations requested from the user (listed in the report) | WARN | 4 representations - PENDING the user's confirmation |
 | 35 | SA 610 | Internal audit (audit_system.py) re-run by us - result reproduced | PASS | PASS 114 WARN 5 FAIL 0 |
 | 36 | SA 610 | Automated audit gate (Stop hook) and independent auditor agent exist and are wired | PASS | hook=True agent=True |
-| 37 | SA 610 | Automated tests re-run | PASS | 50 passed, 1 warning in 46.13s |
-| 38 | ITGC - Change management | Every system change has a version entry (SYS-x in commits and MODEL_VERSION_HISTORY) | PASS | 64 commits, 27 SYS-tagged |
+| 37 | SA 610 | Automated tests re-run | PASS | 51 passed in 45.66s |
+| 38 | ITGC - Change management | Every system change has a version entry (SYS-x in commits and MODEL_VERSION_HISTORY) | PASS | 67 commits, 28 SYS-tagged |
 | 39 | ITGC - Change management | Tests + audit gate run before finishing (Stop hook) | PASS | .claude/hooks/audit_gate.sh |
 | 40 | ITGC - Logical access | App behind PIN; broker token injected by proxy, not stored in repo | PASS | secret-pattern hits in repo: 0 |
 | 41 | ITGC - Logical access | Kotak MPIN never stored | PASS | no MPIN value or MPIN variable in the app or system code |
@@ -124,12 +124,14 @@ No material uncertainty about the SOFTWARE continuing (scheduler, ledger, data f
 ## Deficiencies communicated (SA 260 / 265)
 
 - [SA 450] Uncorrected misstatements (gross, both directions) vs overall materiality Rs 2500 - gross Rs 12123, net Rs -4687 (+ = booked looks better): [('I7 entered 2026-11-30 15:22, before the ', 2012, [1189, 2034]), ('I8 entered 2026-11-30 15:22, before the ', 689, [432, 855]), ('I9 entered 2
+- [SA 240] Look-ahead entries found (all before the control; quantified under SA 450) - 4 early entries; net Rs -4687, gross Rs 12123 - see SA 450
 - [SA 530] Prior-audit key items (100% closing runs): 2 deviations of 13 (3-4 Dec, before the fix) - {"tested": 13, "method": "100% (closing runs decide entries)", "deviations": 2, "actual_rate_pct": 15.4}
 - [SA 550] Overlap / concentration: open trades by market view - {"NIFTY bullish": ["I10 NIFTY 2026-12-08 24800 PE", "SELL-80 #4 NIFTY 2026-12-15 24400 PE", "I10 NIFTY 2026-12-15 24650 PE"], "stocks bullish": ["S-HCLTECH HCLTECH 2026-12-29 1440 CE"], "BANKNIFTY bul
-- [SA 550] Stress: index -3% and IV x1.3 at once (correlated short puts) - loss Rs -73838 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10118), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42179), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9160), ('I10', 
+- [SA 550] Stress: index -3% and IV x1.3 at once (correlated short puts) - loss Rs -73840 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10119), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42180), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9160), ('I10', 
 - [SA 570] Holiday calendar covers next year - NSE_HOLIDAYS=['2026-12-25']
 - [SA 570] Capital needed vs user's Rs 25,000 budget - paper uses Rs 579997 margin+premium - 23x the budget; real money could not run this book
+- [SA 570] Total paper loss within the user's Rs 25,000 risk budget - Rs -34646 total so far (booked + open) vs budget Rs 25000
 - [SA 580] Written representations requested from the user (listed in the report) - 4 representations - PENDING the user's confirmation
 - [ITGC - Business continuity] Second data source / failover - Upstox only - single point of failure
 
-Summary: PASS 35 · WARN 7 · FAIL 1 · documentation steps DONE 6
+Summary: PASS 33 · WARN 9 · FAIL 1 · documentation steps DONE 6

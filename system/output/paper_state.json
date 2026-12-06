@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 11:15",
+ "updated": "2026-12-06 11:26",
  "open": [
   {
    "entry": 18.6,
@@ -49,11 +49,11 @@
    "future_today_pct": 0.16,
    "why": {
     "underlying_entry": 25853.36,
-    "underlying_now": 25820.79,
+    "underlying_now": 25820.82,
     "underlying_move_pct": -0.13,
-    "move_rs": -132,
+    "move_rs": -131,
     "time_rs": 1325,
-    "iv_rs": -163,
+    "iv_rs": -164,
     "iv_entry": 18.5,
     "iv_now": 24.6,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -116,8 +116,8 @@
     "underlying_now": 1438.8,
     "underlying_move_pct": 0.0,
     "move_rs": 0,
-    "time_rs": -711,
-    "iv_rs": 751,
+    "time_rs": -714,
+    "iv_rs": 754,
     "iv_entry": 27.8,
     "iv_now": 29.1,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
@@ -164,11 +164,11 @@
    "future_today_pct": 1.62,
    "why": {
     "underlying_entry": 64349.91,
-    "underlying_now": 64327.95,
+    "underlying_now": 64328.03,
     "underlying_move_pct": -0.03,
-    "move_rs": -275,
-    "time_rs": 955,
-    "iv_rs": -1841,
+    "move_rs": -274,
+    "time_rs": 959,
+    "iv_rs": -1846,
     "iv_entry": 16.7,
     "iv_now": 17.7,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -218,11 +218,11 @@
    "future_today_pct": 0.16,
    "why": {
     "underlying_entry": 25778.17,
-    "underlying_now": 25788.62,
+    "underlying_now": 25788.66,
     "underlying_move_pct": 0.04,
     "move_rs": 18,
     "time_rs": 210,
-    "iv_rs": -266,
+    "iv_rs": -267,
     "iv_entry": 17.1,
     "iv_now": 19.0,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -272,11 +272,11 @@
    "future_today_pct": 0.16,
    "why": {
     "underlying_entry": 25778.17,
-    "underlying_now": 25788.62,
+    "underlying_now": 25788.66,
     "underlying_move_pct": 0.04,
     "move_rs": 31,
-    "time_rs": 319,
-    "iv_rs": -376,
+    "time_rs": 320,
+    "iv_rs": -377,
     "iv_entry": 16.1,
     "iv_now": 17.8,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -1465,6 +1465,7 @@
    "overall_rs": 2500,
    "restated_realised_rs": -28803,
    "opinion": "QUALIFIED (SA 705)",
+   "limitation": "Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated.",
    "audit": "audit_sa_full_20261206.json"
   }
  ],
