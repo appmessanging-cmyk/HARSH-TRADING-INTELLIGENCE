@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 10:25",
+ "updated": "2026-12-06 10:52",
  "open": [
   {
    "entry": 18.6,
@@ -49,13 +49,13 @@
    "future_today_pct": 0.16,
    "why": {
     "underlying_entry": 25853.36,
-    "underlying_now": 25820.63,
+    "underlying_now": 25820.72,
     "underlying_move_pct": -0.13,
     "move_rs": -132,
     "time_rs": 1325,
-    "iv_rs": -162,
+    "iv_rs": -163,
     "iv_entry": 18.5,
-    "iv_now": 24.4,
+    "iv_now": 24.5,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
     "basis": "futures (continuous market, carry removed)",
     "future_entry": 25891.4,
@@ -116,8 +116,8 @@
     "underlying_now": 1438.8,
     "underlying_move_pct": 0.0,
     "move_rs": 0,
-    "time_rs": -698,
-    "iv_rs": 738,
+    "time_rs": -705,
+    "iv_rs": 745,
     "iv_entry": 27.8,
     "iv_now": 29.1,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
@@ -164,11 +164,11 @@
    "future_today_pct": 1.62,
    "why": {
     "underlying_entry": 64349.91,
-    "underlying_now": 64327.55,
+    "underlying_now": 64327.77,
     "underlying_move_pct": -0.03,
-    "move_rs": -280,
-    "time_rs": 937,
-    "iv_rs": -1817,
+    "move_rs": -277,
+    "time_rs": 947,
+    "iv_rs": -1830,
     "iv_entry": 16.7,
     "iv_now": 17.7,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -218,11 +218,11 @@
    "future_today_pct": 0.16,
    "why": {
     "underlying_entry": 25778.17,
-    "underlying_now": 25788.46,
+    "underlying_now": 25788.55,
     "underlying_move_pct": 0.04,
     "move_rs": 18,
-    "time_rs": 206,
-    "iv_rs": -263,
+    "time_rs": 208,
+    "iv_rs": -265,
     "iv_entry": 17.1,
     "iv_now": 19.0,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -272,13 +272,13 @@
    "future_today_pct": 0.16,
    "why": {
     "underlying_entry": 25778.17,
-    "underlying_now": 25788.46,
+    "underlying_now": 25788.55,
     "underlying_move_pct": 0.04,
-    "move_rs": 30,
-    "time_rs": 313,
-    "iv_rs": -370,
+    "move_rs": 31,
+    "time_rs": 316,
+    "iv_rs": -373,
     "iv_entry": 16.1,
-    "iv_now": 17.7,
+    "iv_now": 17.8,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
     "basis": "futures (continuous market, carry removed)",
     "future_entry": 25828.7,
@@ -1424,5 +1424,12 @@
   "cas_probe_2026-12-04"
  ],
  "pending": [],
+ "disclosures": [
+  {
+   "item": "Index close-rule entries taken at 15:22 on 30-Nov (before the official close; hourly run, before the close gate existed)",
+   "rs": 2142,
+   "audit": "audit_sa_full_20261206.json"
+  }
+ ],
  "note": "Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed."
 }

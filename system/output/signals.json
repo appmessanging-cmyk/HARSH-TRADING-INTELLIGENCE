@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06 10:25 IST",
+ "generated_at": "2026-12-06 10:52 IST",
  "version": "SYS-4.6",
  "freshness": {
   "data_date": "2026-12-04",
@@ -471,10 +471,11 @@
    "plan": {
     "do": "NIFTY CALL, strike ~80% of spot, expiry ~215 days (Mar/Jun/Dec quarterly; avoid Sep)",
     "target": "none required; optional early booking at +25% (reached in 8/8 crashes)",
-    "stop": "NO STOP - a -30% stop would have cut wins from 8/8 to 5/8 (option fell -35% to -",
+    "stop": "NO STOP - a -30% stop would have cut wins from 8/8 to 5/8 (option fell -35% to -54% in 2011, 2020, 2022 before recovering)",
     "hold": "hold ~215 days = until expiry",
     "max_profit": "unlimited (history best +312% in 2009; average +87%)",
-    "max_loss": "the full premium (\u224824% of index value per unit)"
+    "max_loss": "the full premium (\u224824% of index value per unit)",
+    "rr": "risk = the premium paid (capped) : reward = open, no fixed target - history win 100%"
    },
    "rating": {
     "stars": 5,
@@ -513,7 +514,8 @@
     "stop": "none (stops would exit in normal drawdowns)",
     "hold": "~1,250 days, until expiry",
     "max_profit": "unlimited (history average +82%)",
-    "max_loss": "full premium (\u224835% of index value); worst history -83% (bought at the 2007 top)"
+    "max_loss": "full premium (\u224835% of index value); worst history -83% (bought at the 2007 top)",
+    "rr": "risk = the premium paid (capped) : reward = open, no fixed target - history win 90%"
    },
    "rating": {
     "stars": 2,
@@ -552,7 +554,8 @@
     "stop": "none",
     "hold": "~1,000 days, until expiry",
     "max_profit": "unlimited (average +90%)",
-    "max_loss": "full premium; worst history -60%"
+    "max_loss": "full premium; worst history -60%",
+    "rr": "risk = the premium paid (capped) : reward = open, no fixed target - history win 92%"
    },
    "rating": {
     "stars": 3,
@@ -591,7 +594,8 @@
     "stop": "none",
     "hold": "~90 days, until expiry",
     "max_profit": "unlimited (average +78%)",
-    "max_loss": "full premium; worst -44%"
+    "max_loss": "full premium; worst -44%",
+    "rr": "risk = the premium paid (capped) : reward = open, no fixed target - history win 88%"
    },
    "rating": {
     "stars": 3,
@@ -630,7 +634,8 @@
     "stop": "none",
     "hold": "~1,250 days, until expiry",
     "max_profit": "unlimited (average win +100%)",
-    "max_loss": "full premium; average loss -7.6%, worst -14%"
+    "max_loss": "full premium; average loss -7.6%, worst -14%",
+    "rr": "risk = the premium paid (capped) : reward = open, no fixed target - history win 96%"
    },
    "rating": {
     "stars": 3,
@@ -667,7 +672,8 @@
     "stop": "none",
     "hold": "~1,250 days, until expiry",
     "max_profit": "unlimited (average win +162%)",
-    "max_loss": "full premium; average loss -8.7%, worst -16.7%"
+    "max_loss": "full premium; average loss -8.7%, worst -16.7%",
+    "rr": "risk = the premium paid (capped) : reward = open, no fixed target - history win 94%"
    },
    "rating": {
     "stars": 3,
@@ -822,7 +828,8 @@
     "stop": "none tested",
     "hold": "to monthly expiry (~20 sessions)",
     "max_profit": "unlimited",
-    "max_loss": "full premium (~\u20b980k per lot today)"
+    "max_loss": "full premium (~\u20b980k per lot today)",
+    "rr": "risk = the premium paid (capped) : reward = open, no fixed target - history win 46%"
    },
    "rating": {
     "stars": 1,
