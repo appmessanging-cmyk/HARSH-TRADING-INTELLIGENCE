@@ -21,7 +21,7 @@
   "HINDALCO": "2026-12-06",
   "HCLTECH": "2026-12-06",
   "ASIANPAINT": "2026-12-06",
-  "TECHM": "2026-12-06",
+  "TECHM": "2026-12-06|235394",
   "TITAN": "2026-12-06",
   "BAJAJFINSV": "2026-12-06",
   "ULTRACEMCO": "2026-12-06",
@@ -30,9 +30,16 @@
   "POWERGRID": "2026-12-06",
   "SUNPHARMA": "2026-12-06",
   "ONGC": "2026-12-06",
-  "DIVISLAB": "2026-12-06"
+  "DIVISLAB": "2026-12-06|328670"
  },
  "TECHM": [
+  {
+   "factor": 0.5,
+   "up_to": "2026-11-27",
+   "rows": 5018,
+   "applied": "2026-12-06",
+   "basis": "Upstox adjusted daily candles"
+  },
   {
    "factor": 0.5,
    "up_to": "2026-11-27",

@@ -36,11 +36,12 @@ def adjust_corporate_actions(sym, key, force=False):
     try: log = json.load(open(lf))
     except Exception: log = {}
     today = str(pd.Timestamp.today().date())
-    if not force and log.get("_checked", {}).get(sym) == today: return 0
+    sig_ = "%s|%s" % (today, os.path.getsize(f) if os.path.exists(f) else 0)        # re-check when the file changed (e.g. the KV restore brought an old copy)
+    if not force and log.get("_checked", {}).get(sym) == sig_: return 0
     try:
         d = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/{urllib.parse.quote(key, safe='')}/days/1/{today}/{(pd.Timestamp.today() - pd.Timedelta(days=21)):%Y-%m-%d}") or "{}").get("data", {}).get("candles") or []
     except Exception: d = []
-    log.setdefault("_checked", {})[sym] = today
+    log.setdefault("_checked", {})
     if not d or not os.path.exists(f): json.dump(log, open(lf, "w"), indent=1); return 0
     up = pd.Series({pd.Timestamp(r[0][:10]): float(r[4]) for r in d}); old = pd.read_csv(f, parse_dates=["t"]); oc = old.set_index("t").c
     both = up.index.intersection(oc.index); r_ = (up[both] / oc[both]).sort_index()
@@ -52,6 +53,7 @@ def adjust_corporate_actions(sym, key, force=False):
         if "v" in old.columns: old.loc[m, "v"] = (old.loc[m, "v"] / k).round().astype(int)
         old.to_csv(f, index=False); n = int(m.sum())
         log.setdefault(sym, []).append(dict(factor=round(k, 5), up_to=str(cut.date()), rows=n, applied=today, basis="Upstox adjusted daily candles"))
+    log["_checked"][sym] = "%s|%s" % (today, os.path.getsize(f))
     json.dump(log, open(lf, "w"), indent=1); return n
 
 def refresh_stock(sym, key):
