@@ -319,7 +319,7 @@ def _disclosures():
     items = [dict(item=x["item"], rs=x["rs"], range_rs=x.get("range_rs")) for x in m.get("misstatements", []) if x.get("rs")]
     if not items: return []
     return [dict(items=items, gross_rs=m.get("gross_rs"), net_rs=m.get("net_rs"), overall_rs=m.get("overall"), restated_realised_rs=m.get("restated_realised_rs"),
-                 opinion=(d.get("SA700") or {}).get("opinion", "")[:40], audit=os.path.basename(f[-1]))]
+                 opinion=(d.get("SA700") or {}).get("opinion", "").split(" - ")[0], audit=os.path.basename(f[-1]))]
 
 def build_state(sig, marks, now):
     trades, exits = state(); ex = exits

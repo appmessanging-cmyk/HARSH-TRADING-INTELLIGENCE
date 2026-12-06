@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 10:52",
+ "updated": "2026-12-06 11:15",
  "open": [
   {
    "entry": 18.6,
@@ -49,13 +49,13 @@
    "future_today_pct": 0.16,
    "why": {
     "underlying_entry": 25853.36,
-    "underlying_now": 25820.72,
+    "underlying_now": 25820.79,
     "underlying_move_pct": -0.13,
     "move_rs": -132,
     "time_rs": 1325,
     "iv_rs": -163,
     "iv_entry": 18.5,
-    "iv_now": 24.5,
+    "iv_now": 24.6,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
     "basis": "futures (continuous market, carry removed)",
     "future_entry": 25891.4,
@@ -116,8 +116,8 @@
     "underlying_now": 1438.8,
     "underlying_move_pct": 0.0,
     "move_rs": 0,
-    "time_rs": -705,
-    "iv_rs": 745,
+    "time_rs": -711,
+    "iv_rs": 751,
     "iv_entry": 27.8,
     "iv_now": 29.1,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
@@ -164,11 +164,11 @@
    "future_today_pct": 1.62,
    "why": {
     "underlying_entry": 64349.91,
-    "underlying_now": 64327.77,
+    "underlying_now": 64327.95,
     "underlying_move_pct": -0.03,
-    "move_rs": -277,
-    "time_rs": 947,
-    "iv_rs": -1830,
+    "move_rs": -275,
+    "time_rs": 955,
+    "iv_rs": -1841,
     "iv_entry": 16.7,
     "iv_now": 17.7,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -218,11 +218,11 @@
    "future_today_pct": 0.16,
    "why": {
     "underlying_entry": 25778.17,
-    "underlying_now": 25788.55,
+    "underlying_now": 25788.62,
     "underlying_move_pct": 0.04,
     "move_rs": 18,
-    "time_rs": 208,
-    "iv_rs": -265,
+    "time_rs": 210,
+    "iv_rs": -266,
     "iv_entry": 17.1,
     "iv_now": 19.0,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -272,11 +272,11 @@
    "future_today_pct": 0.16,
    "why": {
     "underlying_entry": 25778.17,
-    "underlying_now": 25788.55,
+    "underlying_now": 25788.62,
     "underlying_move_pct": 0.04,
     "move_rs": 31,
-    "time_rs": 316,
-    "iv_rs": -373,
+    "time_rs": 319,
+    "iv_rs": -376,
     "iv_entry": 16.1,
     "iv_now": 17.8,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -1426,8 +1426,45 @@
  "pending": [],
  "disclosures": [
   {
-   "item": "Index close-rule entries taken at 15:22 on 30-Nov (before the official close; hourly run, before the close gate existed)",
-   "rs": 2142,
+   "items": [
+    {
+     "item": "I7 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control)",
+     "rs": 2012,
+     "range_rs": [
+      1189,
+      2034
+     ]
+    },
+    {
+     "item": "I8 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control)",
+     "rs": 689,
+     "range_rs": [
+      432,
+      855
+     ]
+    },
+    {
+     "item": "I9 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control)",
+     "rs": 1017,
+     "range_rs": [
+      521,
+      1275
+     ]
+    },
+    {
+     "item": "S-ADANIENT entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control)",
+     "rs": -8405,
+     "range_rs": [
+      -9857,
+      -8374
+     ]
+    }
+   ],
+   "gross_rs": 12123,
+   "net_rs": -4687,
+   "overall_rs": 2500,
+   "restated_realised_rs": -28803,
+   "opinion": "QUALIFIED (SA 705)",
    "audit": "audit_sa_full_20261206.json"
   }
  ],
