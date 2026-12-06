@@ -442,5 +442,32 @@ def test_stock_signals_recorded_in_signal_ledger(tmp_path, monkeypatch):
 def test_app_hindi_mode_summary_and_compact_card():
     """UI 9/10 items: language switch (English / हिंदी), today's summary card, 4-line essentials on every card (full plan folded, nothing removed)."""
     w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
-    for x in ('localStorage.getItem("hti_lang")', 'data-lang="toggle"', 'const HI={', "function sumCard(R)", "function ess(p)", "More: rating, today, full plan &amp; proof", "keyLine(a.plan||{})+planH(a.plan||{})"):
+    for x in ('localStorage.getItem("hti_lang")', 'data-lang="toggle"', 'const HI={', "function sumCard(R,NT)", "function ess(p)", "More: rating, today, full plan &amp; proof", "keyLine(a.plan||{})+planH(a.plan||{})"):
         assert x in w, x
+
+def test_daily_report_check_uses_last_trading_day():
+    """6-Dec-2026 auditor: no paper report on weekends/holidays, so the audit must look for the last trading day's report, not today's."""
+    a = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../audit_system.py")).read()
+    assert 'reports/{common.expected_session(ist).date()}.json' in a and 'reports/{ist.date()}.json' not in a
+    import common, pandas as pd
+    assert str(common.expected_session(pd.Timestamp("2026-12-12 10:00", tz="Asia/Kolkata")).date()) == "2026-12-11"   # Saturday -> Friday
+    assert str(common.expected_session(pd.Timestamp("2026-12-25 18:00", tz="Asia/Kolkata")).date()) == "2026-12-24"   # NSE holiday -> day before
+    p = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../paper.py")).read()
+    assert "if common.is_trading_day(now.date()): rep = daily_report(" in p
+
+def test_ledger_fork_guard_keeps_lines(tmp_path, monkeypatch):
+    """SA 240 (6-Dec-2026): a KV restore must never silently drop a repo-only ledger line."""
+    import importlib, json as _j
+    import ledger_fork_guard as G
+    snap = tmp_path / "snap"; cur = tmp_path / "cur"; snap.mkdir(); cur.mkdir()
+    a = _j.dumps({"hash": "a" * 64, "x": 1}); b = _j.dumps({"hash": "b" * 64, "x": 2})
+    (snap / "strategy_runs.jsonl").write_text(a + "\n" + b + "\n"); (cur / "strategy_runs.jsonl").write_text(a + "\n")
+    monkeypatch.setattr(G, "ORPH", str(tmp_path / "orph") + "/")
+    assert G.check(str(snap) + "/", str(cur) + "/") == 1 and G.check(str(snap) + "/", str(cur) + "/") == 0     # kept once, no duplicates
+    assert "b" * 64 in (tmp_path / "orph" / "strategy_runs.jsonl").read_text()
+    assert "ledger_fork_guard.py check" in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../cloud_run.sh")).read()
+
+def test_paper_tab_shows_audit_disclosures():
+    w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
+    p = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../paper.py")).read()
+    assert "disclosures=_disclosures()" in p and "Audit note (SA 450)" in w

@@ -22,7 +22,9 @@ echo "python: $PY ($("$PY" -V 2>&1))"
 
 # 2. restore the newest saved state (data + ledger) if it is newer than the repo copy
 if curl -s -f "$CF/state" -o /tmp/hti_state.tgz && [ -s /tmp/hti_state.tgz ]; then
+  "$PY" system/ledger_fork_guard.py save || true
   tar xzf /tmp/hti_state.tgz && echo "state restored from KV"
+  "$PY" system/ledger_fork_guard.py check || true     # keeps any repo-only ledger line (SA 240, 6-Dec-2026)
 fi
 
 # 3. run

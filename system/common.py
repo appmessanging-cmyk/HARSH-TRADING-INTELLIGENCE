@@ -105,8 +105,10 @@ def option_expiries(u="NIFTY"):
 def expected_session(now=None):
     """The session whose close the signals SHOULD be built on right now: today after the close is known, else the previous weekday."""
     now = now or pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata"); d = pd.Timestamp(now.date())
-    if now.weekday() < 5 and (now.hour, now.minute) >= cas(now.date())["close_known"]: return d
-    return d - pd.offsets.BDay(1)
+    if is_trading_day(d) and (now.hour, now.minute) >= cas(now.date())["close_known"]: return d
+    d = d - pd.Timedelta(days=1)
+    while not is_trading_day(d): d -= pd.Timedelta(days=1)          # skip weekends AND NSE holidays (6-Dec-2026 audit)
+    return d
 
 def data_freshness():
     """(data_date, expected_date, fresh) for NIFTY/BANKNIFTY - shown on the phone app so stale data is visible (incident 3-4 Dec-2026)."""

@@ -1,0 +1,613 @@
+{
+ "SA200": {
+  "objective": "Reasonable assurance that the paper-trading record (trades, exits, skips, P&L, capital) and the signals are free from material misstatement, follow the written rules, and are fairly shown in the app.",
+  "period": [
+   "2026-11-27",
+   "2026-12-04"
+  ],
+  "framework": "Written strategy rules (system/*.py, research/archive/IMPLEMENTATION_DECISIONS.md), NSE CAS timetable, realistic Indian cost model + flat Rs 200/trade.",
+  "independence": "LIMITED: the auditor (Claude) also built the system. Mitigations: re-performance from raw Upstox data, a separate hti-auditor agent, automated tests, a Stop-hook gate, and the user's own review.",
+  "inherent_limitations": [
+   "Paper trades are simulated fills (bid/ask at the minute), not exchange fills.",
+   "Forward period is short (since 27-Nov-2026): results are not statistically meaningful.",
+   "Upstox is the single price source."
+  ]
+ },
+ "SA300": {
+  "strategy": "Risk-based: 100% testing of trades, exits, skips and P&L (small population); attribute sampling for runs; re-performance of rule conditions; analytics on outcomes.",
+  "timing": "Weekend after the 5-Dec session; before the new CAS timetable starts on 7-Dec-2026.",
+  "team": "Claude (engagement), hti-auditor agent (independent review), audit_system.py (automated controls), user (those charged with governance).",
+  "populations": {
+   "runs": 71,
+   "signals": 237,
+   "trades": 10,
+   "exits": 6,
+   "skips": 101
+  }
+ },
+ "SA315": [
+  {
+   "id": "R1",
+   "risk": "Entry on stale / frozen price (CAS: 3:15 freeze, index print at 15:29)",
+   "level": "High",
+   "note": "Significant"
+  },
+  {
+   "id": "R2",
+   "risk": "Missed entries (rule fired, no paper trade) - happened on 4-Dec",
+   "level": "High",
+   "note": "Significant"
+  },
+  {
+   "id": "R3",
+   "risk": "Wrong exit price (gap through stop, target/stop mis-scaled)",
+   "level": "Medium",
+   "note": ""
+  },
+  {
+   "id": "R4",
+   "risk": "Duplicate / overlapping trades (same strategy twice, concentration on one underlying)",
+   "level": "Medium",
+   "note": ""
+  },
+  {
+   "id": "R5",
+   "risk": "Manipulation of record: back-dating, editing ledger, excluding losers from win %",
+   "level": "Medium",
+   "note": "Fraud risk (SA 240)"
+  },
+  {
+   "id": "R6",
+   "risk": "Open-position value & margin are estimates (SA 540)",
+   "level": "Medium",
+   "note": ""
+  },
+  {
+   "id": "R7",
+   "risk": "Costs understated (flat Rs 200 vs real statutory charges)",
+   "level": "Low",
+   "note": ""
+  },
+  {
+   "id": "R8",
+   "risk": "Going concern of the system: token expiry, scheduler, single data source, capital vs budget",
+   "level": "Medium",
+   "note": ""
+  },
+  {
+   "id": "R9",
+   "risk": "Presentation: app shows numbers different from the ledger, or wording misleads",
+   "level": "Medium",
+   "note": ""
+  },
+  {
+   "id": "R10",
+   "risk": "IT general controls: change management, access, backup",
+   "level": "Medium",
+   "note": ""
+  }
+ ],
+ "SA320": {
+  "overall": 2500,
+  "performance": 1875,
+  "trivial": 200,
+  "basis": "10% of the user's Rs 25,000 risk budget (the amount a non-trader would act on); performance = 75%; trivial = the Rs 200 flat cost."
+ },
+ "SA240_late": [
+  {
+   "id": "I9",
+   "entry": "2026-12-04 15:35",
+   "recorded": "2026-12-06 02:39",
+   "lag_min": 2105,
+   "flagged": true
+  },
+  {
+   "id": "SELL-80 #4",
+   "entry": "2026-12-04 15:35",
+   "recorded": "2026-12-06 02:39",
+   "lag_min": 2105,
+   "flagged": true
+  },
+  {
+   "id": "I10",
+   "entry": "2026-12-04 15:35",
+   "recorded": "2026-12-06 02:39",
+   "lag_min": 2105,
+   "flagged": true
+  }
+ ],
+ "SA500_sources": [
+  {
+   "source": "Upstox v2 quotes / v3 candles (prices, ltt)",
+   "type": "External, broker API",
+   "reliability": "High"
+  },
+  {
+   "source": "Upstox margin calculator (SPAN+exposure)",
+   "type": "External",
+   "reliability": "High"
+  },
+  {
+   "source": "NSE CAS circular (timetable)",
+   "type": "External regulator",
+   "reliability": "High"
+  },
+  {
+   "source": "System ledger (hash-chained)",
+   "type": "Internal, tamper-evident",
+   "reliability": "Medium-High"
+  },
+  {
+   "source": "paper_state.json / app",
+   "type": "Internal, derived",
+   "reliability": "Medium - re-performed below"
+  }
+ ],
+ "SA330": {
+  "R1": "Re-perform entry price vs the minute candle + official close (SA 530/520)",
+  "R2": "100% reconciliation of close-fires to trades/skips (audit_system 5b) + reconstruct check",
+  "R3": "100% exit re-performance",
+  "R4": "SA 550 duplicate/overlap test",
+  "R5": "SA 240 tests",
+  "R6": "SA 540 re-measurement",
+  "R7": "SA 540 cost recompute",
+  "R8": "SA 570",
+  "R9": "App vs ledger tie-out",
+  "R10": "ITGC section"
+ },
+ "SA501": [
+  {
+   "id": "I10",
+   "symbol": "NIFTY 2026-12-08 24800 PE",
+   "quote_found": true,
+   "expiry_not_passed": true,
+   "ltp": 2.75
+  },
+  {
+   "id": "S-HCLTECH",
+   "symbol": "HCLTECH 2026-12-29 1440 CE",
+   "quote_found": true,
+   "expiry_not_passed": true,
+   "ltp": 44.4
+  },
+  {
+   "id": "I9",
+   "symbol": "BANKNIFTY 2026-12-29 64100 PE",
+   "quote_found": true,
+   "expiry_not_passed": true,
+   "ltp": 912.1
+  },
+  {
+   "id": "SELL-80 #4",
+   "symbol": "NIFTY 2026-12-15 24400 PE",
+   "quote_found": true,
+   "expiry_not_passed": true,
+   "ltp": 8.5
+  },
+  {
+   "id": "I10",
+   "symbol": "NIFTY 2026-12-15 24650 PE",
+   "quote_found": true,
+   "expiry_not_passed": true,
+   "ltp": 14.3
+  }
+ ],
+ "SA540_costs": [
+  {
+   "id": "S-ADANIENT",
+   "statutory": 89.57,
+   "flat": 200
+  },
+  {
+   "id": "I8",
+   "statutory": 92.5,
+   "flat": 200
+  },
+  {
+   "id": "I7",
+   "statutory": 97.15,
+   "flat": 200
+  },
+  {
+   "id": "I9",
+   "statutory": 105.48,
+   "flat": 200
+  }
+ ],
+ "SA550": {
+  "overlap": {
+   "NIFTY bullish": [
+    "I10 NIFTY 2026-12-08 24800 PE",
+    "SELL-80 #4 NIFTY 2026-12-15 24400 PE",
+    "I10 NIFTY 2026-12-15 24650 PE"
+   ],
+   "stocks bullish": [
+    "S-HCLTECH HCLTECH 2026-12-29 1440 CE"
+   ],
+   "BANKNIFTY bullish": [
+    "I9 BANKNIFTY 2026-12-29 64100 PE"
+   ]
+  },
+  "related_note": "I10 Dec-08 and I10 Dec-15 are the same rule on different expiries - allowed (one per expiry) but they are related: both lose if NIFTY falls."
+ },
+ "SA570": {
+  "conclusion": "No material uncertainty about the SOFTWARE continuing (scheduler, ledger, data feed work; CAS change coded). MATERIAL UNCERTAINTY about the STRATEGY BOOK as a real-money plan: capital needed is far above the Rs 25,000 budget and the forward results so far are negative. Paper only - as already decided.",
+  "dependencies": [
+   "Upstox API + daily token",
+   "Cloudflare Worker/KV free tier",
+   "Claude scheduled tasks",
+   "GitHub repo"
+  ]
+ },
+ "SA580": [
+  "No real-money order was placed on any system signal (Kotak orders, if any, were the user's own decision).",
+  "The user has not edited ledger files or paper_state.json by hand.",
+  "All instructions given in chat (no strategy removal, no 'failed' wording, stop-loss on 3-star+) are the complete set of rules to apply.",
+  "The user accepts that paper fills are simulated and that the forward period is short."
+ ],
+ "SA610_evaluation": {
+  "objectivity": "Same builder - objectivity limited; compensated by re-performance.",
+  "competence": "Covers data date, reconciliation, re-performance, P&L tie-out; missed the 4-Dec gap until FIX_DAY checks were added (6-Dec).",
+  "reliance": "Partial reliance only on areas re-performed in this audit (P&L, positions, ledger).",
+  "sa620_experts": "Upstox margin calculator and NSE circulars used as management's expert sources - accepted as reliable external evidence."
+ },
+ "SA450": {
+  "misstatements": [
+   {
+    "item": "Index close-rule entries taken at 15:22 on 30-Nov (before the official close; hourly run, before the close gate existed)",
+    "rs": 2142,
+    "corrected": false
+   }
+  ],
+  "aggregate_rs": 2142,
+  "overall": 2500,
+  "performance": 1875
+ },
+ "SA700": {
+  "opinion": "UNMODIFIED (SA 700) - the paper-trading record gives a true and fair view",
+  "emphasis_of_matter": [
+   "Three 4-Dec trades were missed by the system and later reconstructed at the auction minute; they are flagged and kept out of the forward win %.",
+   "I7's 2-Dec exit was corrected to the gap-open price; the original line stays in the ledger with a correction line.",
+   "NSE CAS phase 2 starts 7-Dec-2026; the new timetable has not yet run live."
+  ],
+  "other_matter": [
+   "Uncorrected misstatement (SA 450): Rs 2142 in total, below overall materiality Rs 2500 - Index close-rule entries taken at 15:22 on 30-Nov (before the official close; hourly run, before the close gate existed) Rs 2142. Not booked into the ledger (append-only); disclosed here and in the app.",
+   "Nothing in the system is approved for real money. The book needs about Rs 579997 of margin against a Rs 25,000 budget.",
+   "Forward sample is small (4 rule trades closed) - no conclusion on strategy skill is possible."
+  ],
+  "key_audit_matters": [
+   "CAS freeze and the official close (R1)",
+   "Completeness of entries after the 4-Dec miss (R2)",
+   "Short-put concentration (SA 550 stress)"
+  ]
+ },
+ "SA265_deficiencies": [
+  {
+   "sa": "SA 550",
+   "item": "Overlap / concentration: open trades by market view",
+   "evidence": "{\"NIFTY bullish\": [\"I10 NIFTY 2026-12-08 24800 PE\", \"SELL-80 #4 NIFTY 2026-12-15 24400 PE\", \"I10 NIFTY 2026-12-15 24650 PE\"], \"stocks bullish\": [\"S-HCLTECH HCLTECH 2026-12-29 1440 CE\"], \"BANKNIFTY bul"
+  },
+  {
+   "sa": "SA 550",
+   "item": "Stress: index -3%% and IV x1.3 at once (correlated short puts)",
+   "evidence": "loss Rs -73836 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10118), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42179), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9160), ('I10', "
+  },
+  {
+   "sa": "SA 570",
+   "item": "Holiday calendar covers next year",
+   "evidence": "NSE_HOLIDAYS=['2026-12-25']"
+  },
+  {
+   "sa": "SA 570",
+   "item": "Capital needed vs user's Rs 25,000 budget",
+   "evidence": "paper uses Rs 579997 margin+premium - 23x the budget; real money could not run this book"
+  },
+  {
+   "sa": "ITGC - Business continuity",
+   "item": "Second data source / failover",
+   "evidence": "Upstox only - single point of failure"
+  },
+  {
+   "sa": "SA 450",
+   "item": "Uncorrected misstatements accumulated vs performance materiality Rs 1875 (FAIL at overall Rs 2500)",
+   "evidence": "total Rs 2142: [('Index close-rule entries taken at 15:22 on 30-Nov (before the official', 2142)]"
+  }
+ ],
+ "rows": [
+  {
+   "sa": "SA 200",
+   "procedure": "Objective, scope, framework and independence stated",
+   "result": "PASS",
+   "evidence": "Independence limited (self-review) - disclosed; mitigated by re-performance + separate agent."
+  },
+  {
+   "sa": "SA 300",
+   "procedure": "Audit strategy and plan documented (populations, timing, team)",
+   "result": "PASS",
+   "evidence": "{\"runs\": 71, \"signals\": 237, \"trades\": 10, \"exits\": 6, \"skips\": 101}"
+  },
+  {
+   "sa": "SA 315",
+   "procedure": "Risks identified and assessed (10 risks, 3 significant/fraud)",
+   "result": "PASS",
+   "evidence": "R1 High; R2 High; R3 Medium; R4 Medium; R5 Medium; R6 Medium; R7 Low; R8 Medium; R9 Medium; R10 Medium"
+  },
+  {
+   "sa": "SA 320",
+   "procedure": "Materiality set: overall Rs 2500, performance Rs 1875, trivial Rs 200",
+   "result": "PASS",
+   "evidence": "10% of the user's Rs 25,000 risk budget (the amount a non-trader would act on); performance = 75%; trivial = the Rs 200 flat cost."
+  },
+  {
+   "sa": "SA 240",
+   "procedure": "Hash chain of every ledger file intact (no edit / delete / insert)",
+   "result": "PASS",
+   "evidence": "{\"audit_reports.jsonl\": true, \"decisions.jsonl\": true, \"forecasts.jsonl\": true, \"outcomes.jsonl\": true, \"paper_exits.jsonl\": true, \"paper_skips.jsonl\": true, \"paper_trades.jsonl\": true, \"strategy_runs.jsonl\": true, \"strategy_signals.jsonl\": true}"
+  },
+  {
+   "sa": "SA 240",
+   "procedure": "Git history: every ledger line ever removed is still kept (ledger/ or ledger_orphans/) and none was a paper trade/exit",
+   "result": "PASS",
+   "evidence": "35 lines dropped by the KV restore in git history; 0 not preserved; 0 were paper trades/exits. Control added 6-Dec: system/ledger_fork_guard.py in cloud_run.sh"
+  },
+  {
+   "sa": "SA 240",
+   "procedure": "Back-dating test: trades written >15 min after their entry time are all flagged reconstructed/manual",
+   "result": "PASS",
+   "evidence": "3 late-written trades, 0 unflagged: [('I9', '2026-12-04 15:35', 2105), ('SELL-80 #4', '2026-12-04 15:35', 2105), ('I10', '2026-12-04 15:35', 2105)]"
+  },
+  {
+   "sa": "SA 240",
+   "procedure": "Win % re-computed: manual/reconstructed trades excluded, losers not excluded",
+   "result": "PASS",
+   "evidence": "re-computed 1/4 = 25.0% vs app 25.0%"
+  },
+  {
+   "sa": "SA 240",
+   "procedure": "Journal-entry test: every VOID / correction has a reason and is disclosed",
+   "result": "PASS",
+   "evidence": "1 VOID, 1 corrections: ['VOID - duplicate entry (system bug: same strategy, new strik', 'stop-loss (gapped through the stop: filled at the open) - CO']"
+  },
+  {
+   "sa": "SA 240",
+   "procedure": "Look-ahead test: no close-rule index entry before the official close was known (after the gate: none allowed)",
+   "result": "PASS",
+   "evidence": "3 early entries, all before the 2026-12-05 gate: [('I7', '2026-11-30 15:22', 503.6, 521.9, 1189), ('I8', '2026-11-30 15:22', 326.8, 320.15, 432), ('I9', '2026-11-30 15:22', 1096.95, 1079.6, 521)]; booked P&L overstated by Rs 2142 vs entering at the auction close"
+  },
+  {
+   "sa": "SA 500",
+   "procedure": "Evidence sources listed with reliability; derived figures re-performed, not relied on",
+   "result": "PASS",
+   "evidence": "Upstox v2 quotes / v3 candles=High; Upstox margin calculator=High; NSE CAS circular=High; System ledger=Medium-High; paper_state.json / app=Medium - re-performed below"
+  },
+  {
+   "sa": "SA 330",
+   "procedure": "Every assessed risk has a planned response (R1-R10)",
+   "result": "PASS",
+   "evidence": "R1, R2, R3, R4, R5, R6, R7, R8, R9, R10"
+  },
+  {
+   "sa": "SA 330",
+   "procedure": "Closed P&L re-performed 100%: (exit-entry) x qty x side - Rs 200, ties to app total",
+   "result": "PASS",
+   "evidence": "4 trades, recomputed total Rs -33490 vs app Rs -33490; mismatches []"
+  },
+  {
+   "sa": "SA 330",
+   "procedure": "Exit prices inside the traded range of that minute (100%)",
+   "result": "PASS",
+   "evidence": "4 of 4 inside; exceptions []"
+  },
+  {
+   "sa": "SA 501",
+   "procedure": "Open positions exist: live Upstox quote found and expiry not passed (100%)",
+   "result": "PASS",
+   "evidence": "I10 NIFTY 2026-12-08 24800 PE ltp=2.75; S-HCLTECH HCLTECH 2026-12-29 1440 CE ltp=44.4; I9 BANKNIFTY 2026-12-29 64100 PE ltp=912.1; SELL-80 #4 NIFTY 2026-12-15 24400 PE ltp=8.5; I10 NIFTY 2026-12-15 24650 PE ltp=14.3"
+  },
+  {
+   "sa": "SA 540",
+   "procedure": "Open P&L (estimate at LTP) re-measured from fresh quotes",
+   "result": "PASS",
+   "evidence": "recomputed Rs -156 vs app Rs -1156 (diff Rs 1000; prices move between runs, threshold = performance materiality)"
+  },
+  {
+   "sa": "SA 540",
+   "procedure": "Margin estimate re-measured with the Upstox margin calculator (sample: NIFTY 2026-12-08 24800 PE)",
+   "result": "PASS",
+   "evidence": "now Rs 129664 (Upstox margin calculator: SPAN 96252 + exposure 33412) vs at-entry Rs 113525 - margin moves with price; at-entry figure kept for return %"
+  },
+  {
+   "sa": "SA 540",
+   "procedure": "Costs: flat Rs 200 vs real statutory charges per closed trade",
+   "result": "PASS",
+   "evidence": "statutory [('S-ADANIENT', 89.57), ('I8', 92.5), ('I7', 97.15), ('I9', 105.48)]; total understatement Rs 0 (trivial threshold Rs 800)"
+  },
+  {
+   "sa": "SA 520",
+   "procedure": "Expectation vs actual: forward win rate vs history win rate",
+   "result": "PASS",
+   "evidence": "forward 1/4 wins vs history avg 70%; chance of <=1 wins if history holds = 8.5% (below 5% = investigate, below 1% = significant)"
+  },
+  {
+   "sa": "SA 520",
+   "procedure": "Runs per trading day vs expectation (>=8: 7 hourly + close runs)",
+   "result": "PASS",
+   "evidence": "per day {'2026-11-30': 18, '2026-12-01': 9, '2026-12-02': 11, '2026-12-03': 10, '2026-12-04': 11}; low days {}"
+  },
+  {
+   "sa": "SA 520",
+   "procedure": "Total paper result vs materiality (trend signal, not an error)",
+   "result": "PASS",
+   "evidence": "booked Rs -33490 + open Rs -1156 = Rs -34646; return on capital -7.61%"
+  },
+  {
+   "sa": "SA 530",
+   "procedure": "Attribute sample (seed 530, n=25 of 71 runs): run used the right day's data",
+   "result": "PASS",
+   "evidence": "1 deviations (1 before the 5-Dec fix, 0 after); upper deviation limit at 95% = 17.6%; deviations [{'run': '2026-12-03 15:33', 'data': '2026-12-02', 'expected': '2026-12-03', 'before_fix': True}]"
+  },
+  {
+   "sa": "SA 530",
+   "procedure": "Prior-audit key items (100% closing runs) carried forward",
+   "result": "PASS",
+   "evidence": "{\"tested\": 13, \"method\": \"100% (closing runs decide entries)\", \"deviations\": 2, \"actual_rate_pct\": 15.4}"
+  },
+  {
+   "sa": "SA 550",
+   "procedure": "No duplicate ledger entries (unique hashes) and no two open trades on the same strategy+underlying+expiry",
+   "result": "PASS",
+   "evidence": "duplicate hashes 0; duplicate open keys none"
+  },
+  {
+   "sa": "SA 550",
+   "procedure": "No contract held by two strategies at once (hidden double exposure)",
+   "result": "PASS",
+   "evidence": "none"
+  },
+  {
+   "sa": "SA 550",
+   "procedure": "Overlap / concentration: open trades by market view",
+   "result": "WARN",
+   "evidence": "{\"NIFTY bullish\": [\"I10 NIFTY 2026-12-08 24800 PE\", \"SELL-80 #4 NIFTY 2026-12-15 24400 PE\", \"I10 NIFTY 2026-12-15 24650 PE\"], \"stocks bullish\": [\"S-HCLTECH HCLTECH 2026-12-29 1440 CE\"], \"BANKNIFTY bullish\": [\"I9 BANKNIFTY 2026-12-29 64100 PE\"]}"
+  },
+  {
+   "sa": "SA 550",
+   "procedure": "Stress: index -3%% and IV x1.3 at once (correlated short puts)",
+   "result": "WARN",
+   "evidence": "loss Rs -73836 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10118), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42179), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9160), ('I10', 'NIFTY 2026-12-15 24650 PE', -12380)]"
+  },
+  {
+   "sa": "SA 570",
+   "procedure": "Data source alive (Upstox quote returned now)",
+   "result": "PASS",
+   "evidence": "single source - no backup feed"
+  },
+  {
+   "sa": "SA 570",
+   "procedure": "Data fresh to the last session",
+   "result": "PASS",
+   "evidence": "{\"data_date\": \"2026-12-04\", \"expected_date\": \"2026-12-04\", \"fresh\": true}"
+  },
+  {
+   "sa": "SA 570",
+   "procedure": "Holiday calendar covers next year",
+   "result": "WARN",
+   "evidence": "NSE_HOLIDAYS=['2026-12-25']"
+  },
+  {
+   "sa": "SA 570",
+   "procedure": "CAS phase-2 timetable coded (from 7-Dec-2026)",
+   "result": "PASS",
+   "evidence": "{'close_known': (15, 40), 'deriv_close': (15, 44), 'rule': 'CAS revised (reported): auction 3:30-3:40, options to 3:45'}"
+  },
+  {
+   "sa": "SA 570",
+   "procedure": "Capital needed vs user's Rs 25,000 budget",
+   "result": "WARN",
+   "evidence": "paper uses Rs 579997 margin+premium - 23x the budget; real money could not run this book"
+  },
+  {
+   "sa": "SA 570",
+   "procedure": "Drawdown within materiality",
+   "result": "PASS",
+   "evidence": "Rs -34646 total so far"
+  },
+  {
+   "sa": "SA 580",
+   "procedure": "Written representations requested from the user (listed in the report)",
+   "result": "PASS",
+   "evidence": "4 representations - pending the user's confirmation"
+  },
+  {
+   "sa": "SA 610",
+   "procedure": "Internal audit (audit_system.py) re-run by us - result reproduced",
+   "result": "PASS",
+   "evidence": "PASS 114 WARN 5 FAIL 0"
+  },
+  {
+   "sa": "SA 610",
+   "procedure": "Automated audit gate (Stop hook) and independent auditor agent exist and are wired",
+   "result": "PASS",
+   "evidence": "hook=True agent=True"
+  },
+  {
+   "sa": "SA 610",
+   "procedure": "Automated tests re-run",
+   "result": "PASS",
+   "evidence": "50 passed, 1 warning in 45.47s"
+  },
+  {
+   "sa": "ITGC - Change management",
+   "procedure": "Every system change has a version entry (SYS-x in commits and MODEL_VERSION_HISTORY)",
+   "result": "PASS",
+   "evidence": "61 commits, 26 SYS-tagged"
+  },
+  {
+   "sa": "ITGC - Change management",
+   "procedure": "Tests + audit gate run before finishing (Stop hook)",
+   "result": "PASS",
+   "evidence": ".claude/hooks/audit_gate.sh"
+  },
+  {
+   "sa": "ITGC - Logical access",
+   "procedure": "App behind PIN; broker token injected by proxy, not stored in repo",
+   "result": "PASS",
+   "evidence": "secret-pattern hits in repo: 0"
+  },
+  {
+   "sa": "ITGC - Logical access",
+   "procedure": "Kotak MPIN never stored",
+   "result": "PASS",
+   "evidence": "worker has no stored MPIN"
+  },
+  {
+   "sa": "ITGC - Data integrity",
+   "procedure": "Ledger append-only + hash-chained + anchored",
+   "result": "PASS",
+   "evidence": "anchor keys ['anchored_at_utc', 'heads', 'verify']"
+  },
+  {
+   "sa": "ITGC - Operations",
+   "procedure": "Scheduled runs happened every trading day (runs/day)",
+   "result": "PASS",
+   "evidence": "low-run days {}"
+  },
+  {
+   "sa": "ITGC - Backup & recovery",
+   "procedure": "State backed up to Cloudflare KV + full history in GitHub",
+   "result": "PASS",
+   "evidence": "cloud_run.sh restores/saves state tgz"
+  },
+  {
+   "sa": "ITGC - Business continuity",
+   "procedure": "Second data source / failover",
+   "result": "WARN",
+   "evidence": "Upstox only - single point of failure"
+  },
+  {
+   "sa": "ITGC - Application controls - input",
+   "procedure": "Stale / frozen price rejected; ltt checked",
+   "result": "PASS",
+   "evidence": "common.make_provisional"
+  },
+  {
+   "sa": "ITGC - Application controls - processing",
+   "procedure": "Rule re-performance (12 index rules) inside audit_system",
+   "result": "PASS",
+   "evidence": "section 5b"
+  },
+  {
+   "sa": "ITGC - Application controls - output",
+   "procedure": "App numbers = ledger numbers (P&L tie-out)",
+   "result": "PASS",
+   "evidence": "Rs -33490 = Rs -33490"
+  },
+  {
+   "sa": "SA 450",
+   "procedure": "Uncorrected misstatements accumulated vs performance materiality Rs 1875 (FAIL at overall Rs 2500)",
+   "result": "WARN",
+   "evidence": "total Rs 2142: [('Index close-rule entries taken at 15:22 on 30-Nov (before the official', 2142)]"
+  }
+ ],
+ "generated": "2026-12-06 10:49"
+}

@@ -98,15 +98,20 @@ def build(rep):
             ev = "NOT TRADABLE"
             tr = ["NSE lists BANKNIFTY options only about 10 months ahead, so a 3.4-year BANKNIFTY call does not exist; shown for history only"] if i == "I13" else ["NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"]
         allr.append(dict(id=i, name=name, family=fam, status=status or "WAITING", prob=prob, today=today, win=win, evidence=ev, testing=i in ("SELL-80 #5", "SELL-80 #6", "SELL-80 #7", "SELL-80 #8"),
-                         truth=tr, never=list(t.get("not_tested") or []), has_order=i in have, plan=PLAN.get(i, {}), rating=STARS.get(i)))
+                         truth=tr, never=list(t.get("not_tested") or []), has_order=i in have, plan=_with_rr(PLAN.get(i, {}), win), rating=STARS.get(i)))
     try: STARS = json.load(open(__import__("common").ROOT + "research/results/results_h42_stars.json"))["strategies"]
     except Exception: STARS = {}
     try: R40 = json.load(open(__import__("common").ROOT + "research/results/results_h40_round4.json"))
     except Exception: R40 = {}
     PLAN = {}
+    def _with_rr(p, win):      # every card shows risk : reward up front (auditor 6-Dec-2026); buy-and-hold options have a capped risk and no fixed target
+        if not p or p.get("rr"): return p
+        if "premium" in str(p.get("max_loss", "")).lower() and str(p.get("target", "")).lower().startswith("none"):
+            return dict(p, rr="risk = the premium paid (capped) : reward = open, no fixed target" + (" - history win {:.0f}%".format(win) if win is not None else ""))
+        return p
     for rid, r in R.items():
         if r.get("target") or r.get("stop"):
-            PLAN[rid] = dict(do=(r.get("buy") or "")[:110], target=(r.get("target") or "")[:80], stop=(r.get("stop") or "")[:80], hold=(r.get("hold") or "")[:60],
+            PLAN[rid] = dict(do=(r.get("buy") or "")[:110], target=(r.get("target") or "")[:80], stop=(r.get("stop") or "")[:220], hold=(r.get("hold") or "")[:60],
                              max_profit=(r.get("max_profit") or "")[:80], max_loss=(r.get("max_loss") or "")[:90])
     PLAN.setdefault("I7", {})["rr"] = "risk 1 : reward 2 (-20% / +40% of premium)"
     for rid in ("I8", "I9"): PLAN.setdefault(rid, {})["rr"] = "risk 3 : reward 1 (+60% / -20% of premium) - high win rate pays for it"

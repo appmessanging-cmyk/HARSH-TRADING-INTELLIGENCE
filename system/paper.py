@@ -309,6 +309,15 @@ def pending_entries(sig, now):
         out.append(dict(id=o["id"], name=o["name"], family=o["family"], side=o["side"], symbol=o["symbol"], price=o.get("price"), reason=why))
     return out
 
+def _disclosures():
+    """Audit findings the user must see next to the P&L (SA 450 uncorrected misstatements, from the latest SA audit)."""
+    import glob as _g
+    f = sorted(_g.glob(common.ROOT + "research/results/audit_sa_full_*.json"))
+    try: d = json.load(open(f[-1])) if f else {}
+    except Exception: d = {}
+    m = (d.get("SA450") or {})
+    return [dict(item=x["item"], rs=x["rs"], audit=os.path.basename(f[-1])) for x in m.get("misstatements", []) if x.get("rs")]
+
 def build_state(sig, marks, now):
     trades, exits = state(); ex = exits
     op = [dict(t, **marks.get(t["hash"], {})) for t in trades if t["hash"] not in ex]
@@ -376,7 +385,7 @@ def build_state(sig, marks, now):
                           premium_received_rs=int(sum(o["entry"] * o["qty"] for o in op if o["side"] == "SELL")),
                           closed_capital_rs=int(sum(c.get("capital_rs") or 0 for c in cl)),
                           return_on_capital_pct=round(sum(allp) / sum(c.get("capital_rs") or 0 for c in cl) * 100, 2) if sum(c.get("capital_rs") or 0 for c in cl) else None),
-              skips=_live_skips()[-50:], reports=reps[-120:], pending=pending_entries(sig, now), note="Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed.")
+              skips=_live_skips()[-50:], reports=reps[-120:], pending=pending_entries(sig, now), disclosures=_disclosures(), note="Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed.")
     json.dump(st, open(OUT + "paper_state.json", "w"), indent=1, default=str); return st
 
 def daily_report(sig, st, now, final):
