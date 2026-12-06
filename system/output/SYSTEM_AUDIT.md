@@ -1,6 +1,6 @@
-# Harsh_Trading_Intelligence - System Audit (2026-12-06 12:45 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-12-07 00:53 IST)
 
-**PASS 114 · WARN 5 · FAIL 0** (last completed session: 2026-12-04)
+**PASS 113 · WARN 5 · FAIL 1** (last completed session: 2026-12-04)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
@@ -108,7 +108,7 @@
 | Stars | Every phone strategy carries its rating | ✅ PASS |  |
 | Stars | Dashboard shows stars and sorts best first | ✅ PASS | 31 |
 | Links | Link to Harsh Gangrade Finance site in app and dashboard | ✅ PASS |  |
-| Paper | Paper trading state written this run | ✅ PASS | 2026-12-06 12:44 |
+| Paper | Paper trading state written this run | ❌ FAIL | 2026-12-06 12:44 |
 | Paper | Every strategy has a forward scorecard line | ✅ PASS | 31 |
 | Paper | Daily audit report exists for the last trading day | ✅ PASS | ['cas_probe_2026-12-04'] |
 | Paper | Phone app has the Paper tab and report viewer | ✅ PASS |  |
@@ -122,4 +122,4 @@
 | Reconciliation | Index-rule decisions re-performed from official closes match the system | ✅ PASS | 58 of 60 compared rule-days match; known before the fix: 2 mismatches, 12 rule-days without a run on that day's data |
 | Reconciliation | Booked P&L in the app = sum of ledger exits | ✅ PASS | ledger -39016 vs app -39016 |
 | Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 7, 'chain_intact': True}, 'decisions.jsonl': {'records': 20, 'chain_intact': True},  |
-| Tests | Automated test suite | ✅ PASS | 53 passed in 44.04s |
+| Tests | Automated test suite | ✅ PASS | 53 passed in 32.84s |

@@ -1,0 +1,193 @@
+{
+ "created": "2026-12-06",
+ "purpose": "CLAUDE.md rule 2: map every strategy card to its nearest blocked method. 'exact' = the same method -> guard.check blocks it; 'related' = shares a part with a blocked method but differs (trigger / expiry / tested separately) -> shown as a caution; 'none' = no overlap.",
+ "decision": "User asked to see the mapping on 6-Dec-2026. No card is an exact match, so nothing is blocked; related ones are flagged for the user's decision.",
+ "cards": {
+  "I7": {
+   "nearest_blocked": "long_atm_call_as_options_edge",
+   "match": "related",
+   "why": "Buys a NIFTY call like H-01's long-call test, but only after a +0.80% close (trigger). H-01 tested unconditional long ATM calls; the trigger was not part of it.",
+   "recommendation": "Keep (1 star, paper). Do not upgrade without a test against futures with the same trigger (H-01 says directional exposure is cheaper via futures)."
+  },
+  "I8": {
+   "nearest_blocked": "monthly_short_premium_unfiltered",
+   "match": "related",
+   "why": "Sells a monthly NIFTY put, but filtered by the +0.80% trigger; blocked method is UNFILTERED short premium (allowed: paper only).",
+   "recommendation": "Keep paper only (already 1 star)."
+  },
+  "I9": {
+   "nearest_blocked": "monthly_short_premium_unfiltered",
+   "match": "related",
+   "why": "Same as I8 on BANKNIFTY monthly.",
+   "recommendation": "Keep paper only."
+  },
+  "I1": {
+   "nearest_blocked": "long_atm_call_as_options_edge",
+   "match": "none",
+   "why": "Deep ITM long-dated call bought only on a VIX >= 30 crash; tested separately as rare-event buying (H-15/H-17), not an ATM weekly/monthly call.",
+   "recommendation": "No change."
+  },
+  "I2": {
+   "nearest_blocked": "long_atm_call_as_options_edge",
+   "match": "related",
+   "why": "Long-dated deep ITM call bought ANY day - no trigger, so it is plain directional exposure, which H-01 says is cheaper through futures.",
+   "recommendation": "Candidate to block or relabel as 'directional exposure - use futures'. Your decision (2 star today)."
+  },
+  "I3": {
+   "nearest_blocked": "trend_filter_standalone",
+   "match": "related",
+   "why": "Uses 'NIFTY below 200-DMA' as the only trigger; a standalone trend filter is blocked except inside a risk overlay. Option leg tested in H-17 (long-horizon buying).",
+   "recommendation": "Keep; note that the 200-DMA filter alone is not validated."
+  },
+  "I4": {
+   "nearest_blocked": "long_atm_call_as_options_edge",
+   "match": "none",
+   "why": "3-month call after a deep fall + fear: rare-event test (H-15/H-19), not the H-01 construct.",
+   "recommendation": "No change."
+  },
+  "I12": {
+   "nearest_blocked": "regime_conditional_option_selection",
+   "match": "related",
+   "why": "VIX > 25 (a volatility regime) selects the option trade; H-04 found 0/51 regime x option pairs passed. The VIX>25 long-horizon call was tested separately (H-15/H-17).",
+   "recommendation": "Keep; show 'regime-triggered - H-04 caution'."
+  },
+  "I13": {
+   "nearest_blocked": "regime_conditional_option_selection",
+   "match": "related",
+   "why": "Deep-fall trigger selects a 3.4-year BANKNIFTY call; contract not listed by NSE.",
+   "recommendation": "Already NOT TRADABLE - no change."
+  },
+  "I10": {
+   "nearest_blocked": "weekly_short_strangle",
+   "match": "related",
+   "why": "Weekly NIFTY short put 4% OTM - one leg of the blocked weekly short-premium family (strangle / bull put spread).",
+   "recommendation": "Already REJECTED (high crash risk) - keep as is."
+  },
+  "I11": {
+   "nearest_blocked": "monthly_short_premium_unfiltered",
+   "match": "related",
+   "why": "Stock short puts 10% OTM without a filter.",
+   "recommendation": "Already REJECTED - keep as is."
+  },
+  "I5": {
+   "nearest_blocked": "trend_filter_standalone",
+   "match": "related",
+   "why": "Monthly call when NIFTY is below its 200-DMA - the trend filter is the only gate; plus long call (H-01).",
+   "recommendation": "Keep 1 star / paper; do not upgrade."
+  },
+  "I6": {
+   "nearest_blocked": null,
+   "match": "none",
+   "why": "BANKNIFTY monthly long straddle = risk-module family 'long_volatility_straddle' (Category B, no blocked key). The blocked one is the WEEKLY unconditional straddle.",
+   "recommendation": "No change."
+  },
+  "SELL-80 #1": {
+   "nearest_blocked": "win_rate_as_selection_criterion",
+   "match": "related",
+   "why": "Chosen by an 80%+ history win rate on NIFTY short puts (weekly family); blocked rule: never select by win rate - use expectancy after costs, tail loss, holdout.",
+   "recommendation": "Already REJECTED (crash risk) - keep; never present the win rate as the reason to trade."
+  },
+  "SELL-80 #2": {
+   "nearest_blocked": "win_rate_as_selection_criterion",
+   "match": "related",
+   "why": "Chosen by an 80%+ history win rate on NIFTY short puts (weekly family); blocked rule: never select by win rate - use expectancy after costs, tail loss, holdout.",
+   "recommendation": "Already REJECTED (crash risk) - keep; never present the win rate as the reason to trade."
+  },
+  "SELL-80 #3": {
+   "nearest_blocked": "win_rate_as_selection_criterion",
+   "match": "related",
+   "why": "Chosen by an 80%+ history win rate on NIFTY short puts (weekly family); blocked rule: never select by win rate - use expectancy after costs, tail loss, holdout.",
+   "recommendation": "Already REJECTED (crash risk) - keep; never present the win rate as the reason to trade."
+  },
+  "SELL-80 #4": {
+   "nearest_blocked": "win_rate_as_selection_criterion",
+   "match": "related",
+   "why": "Chosen by an 80%+ history win rate on NIFTY short puts (weekly family); blocked rule: never select by win rate - use expectancy after costs, tail loss, holdout.",
+   "recommendation": "Already REJECTED (crash risk) - keep; never present the win rate as the reason to trade."
+  },
+  "SELL-80 #5": {
+   "nearest_blocked": "monthly_short_premium_unfiltered",
+   "match": "related",
+   "why": "BANKNIFTY MONTHLY short put with a filter and a +200% stop; also an 80% win-rate selection (win_rate_as_selection_criterion).",
+   "recommendation": "Keep TESTING / paper only (matches the allowed use 'paper only')."
+  },
+  "SELL-80 #6": {
+   "nearest_blocked": "monthly_short_premium_unfiltered",
+   "match": "related",
+   "why": "BANKNIFTY MONTHLY short put with a filter and a +200% stop; also an 80% win-rate selection (win_rate_as_selection_criterion).",
+   "recommendation": "Keep TESTING / paper only (matches the allowed use 'paper only')."
+  },
+  "SELL-80 #7": {
+   "nearest_blocked": "monthly_short_premium_unfiltered",
+   "match": "related",
+   "why": "BANKNIFTY MONTHLY short put with a filter and a +200% stop; also an 80% win-rate selection (win_rate_as_selection_criterion).",
+   "recommendation": "Keep TESTING / paper only (matches the allowed use 'paper only')."
+  },
+  "SELL-80 #8": {
+   "nearest_blocked": "monthly_short_premium_unfiltered",
+   "match": "related",
+   "why": "BANKNIFTY MONTHLY short put with a filter and a +200% stop; also an 80% win-rate selection (win_rate_as_selection_criterion).",
+   "recommendation": "Keep TESTING / paper only (matches the allowed use 'paper only')."
+  },
+  "SELL-80 #9": {
+   "nearest_blocked": "win_rate_as_selection_criterion",
+   "match": "related",
+   "why": "Stock short puts picked by 80% win rate.",
+   "recommendation": "Already REJECTED - keep."
+  },
+  "SELL-80 #10": {
+   "nearest_blocked": "win_rate_as_selection_criterion",
+   "match": "related",
+   "why": "Stock short puts picked by 80% win rate.",
+   "recommendation": "Already REJECTED - keep."
+  },
+  "SELL-80 #11": {
+   "nearest_blocked": "win_rate_as_selection_criterion",
+   "match": "related",
+   "why": "Stock short puts picked by 80% win rate.",
+   "recommendation": "Already REJECTED - keep."
+  },
+  "BUY-80 #1": {
+   "nearest_blocked": "regime_conditional_option_selection",
+   "match": "related",
+   "why": "VIX > 25 selects a long call (volatility regime as selector, H-04 caution); the rare-event buy was tested in H-15.",
+   "recommendation": "Keep; label the regime trigger; no upgrade without forward evidence."
+  },
+  "BUY-80 #2": {
+   "nearest_blocked": "regime_conditional_option_selection",
+   "match": "related",
+   "why": "VIX > 25 selects a long call (volatility regime as selector, H-04 caution); the rare-event buy was tested in H-15.",
+   "recommendation": "Keep; label the regime trigger; no upgrade without forward evidence."
+  },
+  "BUY-80 #3": {
+   "nearest_blocked": "regime_conditional_option_selection",
+   "match": "related",
+   "why": "VIX > 25 selects a long call (volatility regime as selector, H-04 caution); the rare-event buy was tested in H-15.",
+   "recommendation": "Keep; label the regime trigger; no upgrade without forward evidence."
+  },
+  "BUY-80 #4": {
+   "nearest_blocked": "regime_conditional_option_selection",
+   "match": "related",
+   "why": "VIX > 25 selects a long call (volatility regime as selector, H-04 caution); the rare-event buy was tested in H-15.",
+   "recommendation": "Keep; label the regime trigger; no upgrade without forward evidence."
+  },
+  "BUY-80 #5": {
+   "nearest_blocked": "regime_conditional_option_selection",
+   "match": "related",
+   "why": "VIX > 25 selects a long call (volatility regime as selector, H-04 caution); the rare-event buy was tested in H-15.",
+   "recommendation": "Keep; label the regime trigger; no upgrade without forward evidence."
+  },
+  "BUY-80 #6": {
+   "nearest_blocked": "regime_conditional_option_selection",
+   "match": "related",
+   "why": "VIX > 25 selects a long call (volatility regime as selector, H-04 caution); the rare-event buy was tested in H-15.",
+   "recommendation": "Keep; label the regime trigger; no upgrade without forward evidence."
+  },
+  "SWING #1": {
+   "nearest_blocked": "stock_momentum_selection",
+   "match": "none",
+   "why": "Buys DIVISLAB after a close near the day's low - a reversal rule, not momentum stock selection.",
+   "recommendation": "No change."
+  }
+ }
+}

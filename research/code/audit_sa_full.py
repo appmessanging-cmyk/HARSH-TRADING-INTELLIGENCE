@@ -249,8 +249,10 @@ row("System - wording (user rule)", "No history-passed strategy is called 'faile
 prev_n = 31
 row("System - completeness", "No strategy removed (31 strategies, user rule)", len(AS) >= prev_n, "%d strategies" % len(AS))
 gmods = [f for f in __import__("glob").glob(ROOT + "system/*.py") if "guard.check(" in open(f).read()]
-row("System - governance", "Method guard: risk-module families are mapped to blocked-method keys; the 31 strategy cards are NOT yet mapped (guard.check(id/family) is called but cannot match a blocked key)", False,
-    "modules calling guard.check: %s. Card -> method-key mapping needs a research decision per strategy (could block existing strategies) - left for the user" % [_os.path.basename(f) for f in gmods], warn=True)
+_mm = json.load(open(ROOT + "system/method_map.json"))["cards"] if _os.path.exists(ROOT + "system/method_map.json") else {}
+_unm = [a["id"] for a in AS if a["id"] not in _mm]; _ex = [k for k, v in _mm.items() if v.get("match") == "exact"]
+row("System - governance", "Method guard: every strategy card mapped to its nearest blocked method (system/method_map.json); exact matches are blocked by guard.check", not _unm and "method_map.json" in open(ROOT + "system/export_signals.py").read(),
+    "mapped %d/%d; exact %s; related %d (caution, user decision); none %d" % (len(AS) - len(_unm), len(AS), _ex or "none", sum(v["match"] == "related" for v in _mm.values()), sum(v["match"] == "none" for v in _mm.values())))
 sealed_use = [f for f in __import__("glob").glob(ROOT + "system/*.py") if "data/sealed" in open(f).read()]
 row("System - governance", "Sealed / consumed data not used by the live system (Part 8)", not sealed_use, sealed_use or "no system module reads data/sealed")
 row("System - governance", "Forward-only rule enforced in audit/selection code (guard.assert_forward_only)", "assert_forward_only" in open(ROOT + "research/code/audit_sa_full.py").read(), "called at the top of this audit")
@@ -391,7 +393,8 @@ E["SA580"] = ["No real-money order was placed on any system signal (Kotak orders
               "The user has not edited ledger files or paper_state.json by hand.",
               "All instructions given in chat (no strategy removal, no 'failed' wording, stop-loss on 3-star+) are the complete set of rules to apply.",
               "The user accepts that paper fills are simulated and that the forward period is short."]
-row("SA 580", "Written representations requested from the user (listed in the report)", False, "%d representations - PENDING the user's confirmation" % len(E["SA580"]), warn=True)
+_rep = json.load(open(ROOT + "research/archive/SA580_REPRESENTATIONS.json")) if _os.path.exists(ROOT + "research/archive/SA580_REPRESENTATIONS.json") else {}
+row("SA 580", "Written representations received from the user", bool(_rep.get("representations")), ("confirmed on %s: %s" % (_rep.get("date"), _rep.get("given_by"))) if _rep else "%d representations - PENDING the user's confirmation" % len(E["SA580"]), warn=True)
 
 # ======================= SA 600-series - using the work of internal audit / experts =======================
 au = subprocess.run([sys.executable, ROOT + "system/audit_system.py"], capture_output=True, text=True, cwd=ROOT, env=dict(_os.environ, SL_TEST_MODE="1")).stdout
@@ -442,7 +445,7 @@ if fin_fail and pervasive: opinion = "ADVERSE (SA 705) - misstatements are mater
 elif fin_fail: opinion = ("QUALIFIED (SA 705) - except for the effect of the 30-Nov entries taken before the official close (gross Rs %d, net Rs %+d; %s closed rule trades affected; one day, cause fixed on 1-Dec, so material but not pervasive), the paper-trading record gives a true and fair view"
                           % (agg, net, E["SA450"]["closed_rule_trades_affected"])) if agg >= MAT["overall"] else "QUALIFIED (SA 705) - material but not pervasive: " + "; ".join(r["procedure"] for r in fin_fail)
 elif fails: opinion = "UNMODIFIED on the paper record, with deficiencies in controls reported under SA 265"
-else: opinion = "UNMODIFIED (SA 700) - the paper-trading record gives a true and fair view, subject to the user's written representations (SA 580), which are still pending"
+else: opinion = "UNMODIFIED (SA 700) - the paper-trading record gives a true and fair view" + ("" if _os.path.exists(ROOT + "research/archive/SA580_REPRESENTATIONS.json") else ", subject to the user's written representations (SA 580), which are still pending")
 E["SA700"] = dict(opinion=opinion,
     emphasis_of_matter=["30-Nov entries taken before the official close were CORRECTED on 6-Dec-2026 with the user's approval (append-only): S-ADANIENT voided (its signal did not fire on the official close), I7/I8/I9 re-booked at 15:35 and exits re-simulated. Booked P&L moved from -Rs 33,490 to Rs %d. Earlier versions of this report were qualified for this matter." % TOT["realised_pnl_rs"] if E.get("SA450_corrected") else "","Three 4-Dec trades were missed by the system and later reconstructed at the auction minute; they are flagged and kept out of the forward win %.",
                         "I7's 2-Dec exit was corrected to the gap-open price; the original line stays in the ledger with a correction line.",
@@ -463,7 +466,7 @@ L = ["# SA audit report - Harsh Trading Intelligence (paper system)", "", "Gener
      "Independence is limited because the auditor also built the system (SA 200); this is offset by re-performance from raw Upstox data and an independent agent.", "",
      "### Key audit matters (SA 701)", ""] + ["- " + x for x in E["SA700"]["key_audit_matters"]] + ["", "### Emphasis of matter (SA 706)", ""] + ["- " + x for x in E["SA700"]["emphasis_of_matter"]] + \
     ["", "### Other matter (SA 706)", ""] + ["- " + x for x in E["SA700"]["other_matter"]] + ["", "### Going concern (SA 570)", "", E["SA570"]["conclusion"], "",
-     "### Written representations requested (SA 580)", ""] + ["- " + x for x in E["SA580"]] + ["", "### Reliance on internal audit (SA 610 / 620)", ""] + ["- **%s:** %s" % (k_, v_) for k_, v_ in E["SA610_evaluation"].items()] + \
+     "### Written representations (SA 580)", "", ("Received from the user on %s." % _rep.get("date")) if _rep else "Requested - pending.", ""] + ["- " + x for x in E["SA580"]] + ["", "### Reliance on internal audit (SA 610 / 620)", ""] + ["- **%s:** %s" % (k_, v_) for k_, v_ in E["SA610_evaluation"].items()] + \
     ["", "## Step-by-step procedures", "", "| # | SA | Procedure | Result | Evidence |", "|---|---|---|---|---|"]
 for i, r in enumerate(R, 1): L.append("| %d | %s | %s | %s | %s |" % (i, r["sa"], r["procedure"].replace("|", "/"), r["result"], str(r["evidence"]).replace("|", "/").replace("\n", " ")[:400]))
 L += ["", "## Why earlier audits did not raise the 30-Nov entry issue (root cause)", "",

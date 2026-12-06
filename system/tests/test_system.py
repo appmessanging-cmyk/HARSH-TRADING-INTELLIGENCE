@@ -501,3 +501,14 @@ def test_split_bonus_guard_wired():
     import pandas as pd
     t = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../data/stk/TECHM.csv"), parse_dates=["t"]).set_index("t").c
     assert abs(t.loc["2026-11-30"] / t.loc["2026-11-27"] - 1) < 0.10       # no fake -50% day after the bonus/split
+
+def test_method_map_covers_every_card():
+    """CLAUDE.md rule 2 (6-Dec-2026): every strategy card is mapped to its nearest blocked method; 'exact' ones are guarded."""
+    import json as _j
+    here = os.path.dirname(os.path.abspath(__file__))
+    M = _j.load(open(os.path.join(here, "../method_map.json")))["cards"]
+    S = _j.load(open(os.path.join(here, "../output/signals.json")))["all_strategies"]
+    assert all(a["id"] in M for a in S) and all(v["match"] in ("exact", "related", "none") for v in M.values())
+    B = _j.load(open(os.path.join(here, "../../research/registry/blocked_methods.json")))["blocked"]
+    assert all(v["nearest_blocked"] in B for v in M.values() if v["nearest_blocked"])
+    assert 'if _mm.get("match") == "exact"' in open(os.path.join(here, "../export_signals.py")).read()

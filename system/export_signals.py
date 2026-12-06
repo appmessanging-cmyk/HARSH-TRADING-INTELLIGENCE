@@ -100,6 +100,8 @@ def build(rep):
         try:                                   # CLAUDE.md rule 2: guard.check() for every method (id and family); a blocked one is shown, never traded
             import sys as _sys; _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../research/code")); import guard as _guard
             _guard.check(i); _guard.check(str(fam))
+            _mm = (json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "method_map.json")))["cards"].get(i) or {})   # 6-Dec-2026 mapping
+            if _mm.get("match") == "exact" and _mm.get("nearest_blocked"): _guard.check(_mm["nearest_blocked"])
         except PermissionError as _e: ev = "NOT TRADABLE"; status = "NOT TRADABLE"; tr = ["BLOCKED by the method guard: " + str(_e)[:200]] + list(tr)
         except Exception: pass
         allr.append(dict(id=i, name=name, family=fam, status=status or "WAITING", prob=prob, today=today, win=win, evidence=ev, testing=i in ("SELL-80 #5", "SELL-80 #6", "SELL-80 #7", "SELL-80 #8"),

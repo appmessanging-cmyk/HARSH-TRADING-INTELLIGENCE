@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-06",
+ "given_by": "user (owner, those charged with governance) in the chat: 'HAAN SA 580 CONFIRM'",
+ "representations": [
+  "No real-money order was placed on any system signal (Kotak orders, if any, were the user's own decision).",
+  "The user has not edited ledger files or paper_state.json by hand.",
+  "All instructions given in chat (no strategy removal, no 'failed' wording, stop-loss on 3-star+) are the complete set of rules to apply.",
+  "The user accepts that paper fills are simulated and that the forward period is short."
+ ]
+}
