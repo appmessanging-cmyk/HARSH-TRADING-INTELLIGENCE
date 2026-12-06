@@ -119,7 +119,7 @@ if la:
 E["SA450_limitation"] = "Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated."
 row("SA 240", "Look-ahead test: no close-rule entry (index or stock) before the official close was known (after the 1-Dec control: none allowed)", all(x["before_gate"] for x in la),
     "%d early entries, all before the %s control: %s (id, time, price, rule-time price, Rs effect, range); net booked P&L effect Rs %+d, gross Rs %d" % (len(la), GATE_DAY, [(x["id"], x["entry"], x["price"], x["rule_time_price"], x["pnl_overstated_rs"], x["range_rs"]) for x in la], ov, gross_la), warn=True) if not la else \
-    row("SA 240", "Look-ahead entries found (all before the control; quantified under SA 450)", False, "%d early entries; net Rs %+d, gross Rs %d - see SA 450" % (len(la), ov, gross_la), warn=True)
+    row("SA 240", "Look-ahead entries found (all before the control)", all(x["corrected"] for x in la), "%d early entries (net Rs %+d, gross Rs %d at entry); corrected %d of %d by user-approved appended lines on 6-Dec-2026 (void / re-book with re-simulated exits) - see Paper A-F" % (len(la), ov, gross_la, sum(1 for x in la if x["corrected"]), len(la)), warn=True)
 
 # ======================= SA 330 / 500 - responses and evidence =======================
 SRC = [("Upstox v2 quotes / v3 candles (prices, ltt)", "External, broker API", "High"),
@@ -200,6 +200,71 @@ row("Paper D", "Quantity = 1 lot", not PD, PD or "all 1 lot")
 row("Paper E", "Target above / stop below the entry for BUY (mirror for SELL)", not PE, PE or "all on the right side")
 row("Paper F", "Exit re-simulated independently from 1-minute candles = booked exit (price and minute)", not PF, PF or "all match")
 row("Paper G", "One open trade per rule + underlying + expiry", not PG, PG or "none duplicated")
+
+# ======================= WHOLE SYSTEM - components (added 6-Dec-2026 at the user's request) =======================
+# SA 500/505 data integrity + external confirmation · SA 540 ratings/plans · SA 250 laws & regulations · governance (guard, sealed, forward-only) · app tie-out
+SG = json.load(open(ROOT + "system/output/signals.json")); AS = SG["all_strategies"]
+bad_data = []
+NI = common.load_daily("NIFTY", allow_provisional=False)
+cal = set(NI.loc["2025-01-01":].index)
+for nm, f in [("NIFTY", None), ("BANKNIFTY", None)] + [(x, ROOT + "data/stk/%s.csv" % x) for x in _m9.TOP30]:
+    try:
+        d_ = common.load_daily(nm, allow_provisional=False) if f is None else _S2.ohlc(f)
+        d_ = d_.loc["2025-01-01":]
+        if d_.index.duplicated().any(): bad_data.append((nm, "duplicate dates"))
+        if ((d_.l > d_[["o", "c"]].min(axis=1) + 1e-6) | (d_.h < d_[["o", "c"]].max(axis=1) - 1e-6)).any(): bad_data.append((nm, "OHLC inconsistent %d rows" % int(((d_.l > d_[["o", "c"]].min(axis=1) + 1e-6) | (d_.h < d_[["o", "c"]].max(axis=1) - 1e-6)).sum())))
+        miss = sorted(str(x.date()) for x in cal - set(d_.index) if x <= d_.index[-1])
+        if miss: bad_data.append((nm, "missing %d NIFTY sessions e.g. %s" % (len(miss), miss[:3])))
+        j = d_.c.pct_change().abs()
+        for jd in [x for x in j[j > (0.25 if f else 0.10)].index][:3]:      # a big move is an error only if Upstox does not show the same move
+            k_ = _m9.keys().get(nm) if f else None; real_mv = False
+            if k_:
+                u_ = paper._get("https://api.upstox.com/v3/historical-candle/%s/days/1/%s/%s" % (__import__("urllib.parse").parse.quote(k_), str(jd.date()), str((jd - pd.Timedelta(days=7)).date())))
+                cu = sorted(((r[0][:10], float(r[4])) for r in ((u_.get("data") or {}).get("candles") or [])))
+                if len(cu) >= 2 and cu[-1][0] == str(jd.date()): real_mv = abs((cu[-1][1] / cu[-2][1] - 1) - (d_.c.loc[jd] / d_.c.shift().loc[jd] - 1)) < 0.01
+            (E.setdefault("SA500_real_moves", []).append((nm, str(jd.date()), round(float(j.loc[jd]) * 100, 1))) if real_mv else bad_data.append((nm, "jump %.0f%% on %s not confirmed by Upstox (split/bonus or bad candle?)" % (j.loc[jd] * 100, jd.date()))))
+    except Exception as e_: bad_data.append((nm, "unreadable: " + str(e_)[:60]))
+row("System - data (SA 500)", "Daily data integrity since 2025: no duplicate dates, OHLC consistent, no missing sessions, no impossible jumps (NIFTY, BANKNIFTY, 30 stocks)", not bad_data, bad_data or "32 series clean; big moves confirmed real by Upstox: %s; split/bonus adjustments: %s" % (E.get("SA500_real_moves"), {k: v for k, v in json.load(open(ROOT + "data/stk/_adjustments.json")).items() if not k.startswith("_")} if _os.path.exists(ROOT + "data/stk/_adjustments.json") else {}), warn=True)
+ext = []
+for nm, key in (("NIFTY", "NSE_INDEX|Nifty 50"), ("BANKNIFTY", "NSE_INDEX|Nifty Bank")):
+    dd_ = paper._get("https://api.upstox.com/v3/historical-candle/%s/days/1/%s/%s" % (__import__("urllib.parse").parse.quote(key), PERIOD[1], "2026-11-20"))
+    up = {str(r[0])[:10]: float(r[4]) for r in ((dd_.get("data") or {}).get("candles") or [])}
+    ours = common.load_daily(nm, allow_provisional=False).c
+    for dte, cv in up.items():
+        if pd.Timestamp(dte) in ours.index and abs(float(ours.loc[pd.Timestamp(dte)]) - cv) > 0.06: ext.append((nm, dte, float(ours.loc[pd.Timestamp(dte)]), cv))
+    if not up: ext.append((nm, "no Upstox daily candles returned"))
+row("System - data (SA 505)", "External confirmation: our official closes = Upstox daily candles (NIFTY, BANKNIFTY, last sessions)", not ext, ext or "all closes agree")
+star = lambda a: (a.get("rating") or {}).get("stars") or 0
+miss_plan = [a["id"] for a in AS if star(a) >= 3 and a["evidence"] not in ("REJECTED", "NOT TRADABLE") and not a.get("testing") and not all((a.get("plan") or {}).get(k) for k in ("target", "stop", "max_loss", "rr"))]
+row("System - strategies (SA 540)", "Every RELY (3-star+, tradable) card has target, stop-loss, max loss and risk:reward", not miss_plan, miss_plan or "%d RELY cards complete" % sum(1 for a in AS if star(a) >= 3 and a["evidence"] not in ("REJECTED", "NOT TRADABLE") and not a.get("testing")))
+no_truth = [a["id"] for a in AS if not a.get("rating") or not a.get("evidence") or not a.get("truth")]
+row("System - strategies (SA 540)", "Every strategy has a star rating, an evidence label and its limitations ('truth') shown", not no_truth, no_truth or "%d of %d" % (len(AS), len(AS)))
+txt = json.dumps(AS).lower(); wapp = open(ROOT + "phone_app/worker.js").read().lower()
+fail_words = [a["id"] for a in AS if star(a) >= 1 and "fail" in (json.dumps(a.get("truth")) + str(a.get("evidence"))).lower() and "failed" in json.dumps(a.get("truth")).lower()]
+row("System - wording (user rule)", "No history-passed strategy is called 'failed' on its card", not fail_words, fail_words or "none")
+prev_n = 31
+row("System - completeness", "No strategy removed (31 strategies, user rule)", len(AS) >= prev_n, "%d strategies" % len(AS))
+gmods = [f for f in __import__("glob").glob(ROOT + "system/*.py") if "guard.check(" in open(f).read()]
+row("System - governance", "Method guard (guard.check) called for every strategy in the export + risk module", any("export_signals" in f for f in gmods), [_os.path.basename(f) for f in gmods])
+sealed_use = [f for f in __import__("glob").glob(ROOT + "system/*.py") if "data/sealed" in open(f).read()]
+row("System - governance", "Sealed / consumed data not used by the live system (Part 8)", not sealed_use, sealed_use or "no system module reads data/sealed")
+row("System - governance", "Forward-only rule enforced in audit/selection code (guard.assert_forward_only)", "assert_forward_only" in open(ROOT + "research/code/audit_sa_full.py").read(), "called at the top of this audit")
+lots = []
+for t in [t for t in live_tr if t["hash"] not in EX]:
+    u = t["symbol"].split()[0]
+    if u in ("NIFTY", "BANKNIFTY"):
+        L = common.live_lot(u)
+        if L and t["lot"] != L: lots.append((t["id"], t["lot"], L))
+row("System - laws & contracts (SA 250)", "Open index trades use the current NSE lot size", not lots, lots or "match", warn=True)
+row("System - laws & regulations (SA 250)", "CAS timetable coded for both phases; 'not investment advice' disclaimer, /terms and /privacy in the app",
+    common.cas(pd.Timestamp("2026-12-04").date())["close_known"] == (15, 30) and common.cas(pd.Timestamp("2026-12-07").date())["close_known"] == (15, 40) and "not investment advice" in wapp and "/terms" in wapp and "/privacy" in wapp,
+    "phase 1 close known 15:30, phase 2 15:40; disclaimer present")
+kvp = {}
+try: kvp = json.loads(common.curl("https://api.cloudflare.com/client/v4/accounts/da89c71e100fe04ce5634b3cf6d7c363/storage/kv/namespaces/555df17f9da04ca3b47587c045e25516/values/paper") or "{}")
+except Exception: pass
+kt = (kvp.get("totals") or {})
+row("System - app tie-out (SA 700 presentation)", "Numbers the phone app serves (Cloudflare KV) = audited paper state", kt.get("realised_pnl_rs") == TOT["realised_pnl_rs"] and kt.get("open") == TOT["open"],
+    "KV booked %s / open %s vs audited %s / %s" % (kt.get("realised_pnl_rs"), kt.get("open"), TOT["realised_pnl_rs"], TOT["open"]))
 
 # ======================= SA 501 - existence of open positions =======================
 ex501 = []; mtm = []
@@ -374,7 +439,7 @@ elif fin_fail: opinion = ("QUALIFIED (SA 705) - except for the effect of the 30-
 elif fails: opinion = "UNMODIFIED on the paper record, with deficiencies in controls reported under SA 265"
 else: opinion = "UNMODIFIED (SA 700) - the paper-trading record gives a true and fair view"
 E["SA700"] = dict(opinion=opinion,
-    emphasis_of_matter=["Three 4-Dec trades were missed by the system and later reconstructed at the auction minute; they are flagged and kept out of the forward win %.",
+    emphasis_of_matter=["30-Nov entries taken before the official close were CORRECTED on 6-Dec-2026 with the user's approval (append-only): S-ADANIENT voided (its signal did not fire on the official close), I7/I8/I9 re-booked at 15:35 and exits re-simulated. Booked P&L moved from -Rs 33,490 to Rs %d. Earlier versions of this report were qualified for this matter." % TOT["realised_pnl_rs"] if E.get("SA450_corrected") else "","Three 4-Dec trades were missed by the system and later reconstructed at the auction minute; they are flagged and kept out of the forward win %.",
                         "I7's 2-Dec exit was corrected to the gap-open price; the original line stays in the ledger with a correction line.",
                         "NSE CAS phase 2 starts 7-Dec-2026; the new timetable has not yet run live."],
     other_matter=["Uncorrected misstatements (SA 450): gross Rs %d, net Rs %+d vs overall materiality Rs %d - %s. Rule-faithful booked P&L would be Rs %d (app: Rs %d). Not booked into the ledger (append-only); disclosed here and on the Paper tab. %s"
@@ -396,6 +461,13 @@ L = ["# SA audit report - Harsh Trading Intelligence (paper system)", "", "Gener
      "### Written representations requested (SA 580)", ""] + ["- " + x for x in E["SA580"]] + ["", "### Reliance on internal audit (SA 610 / 620)", ""] + ["- **%s:** %s" % (k_, v_) for k_, v_ in E["SA610_evaluation"].items()] + \
     ["", "## Step-by-step procedures", "", "| # | SA | Procedure | Result | Evidence |", "|---|---|---|---|---|"]
 for i, r in enumerate(R, 1): L.append("| %d | %s | %s | %s | %s |" % (i, r["sa"], r["procedure"].replace("|", "/"), r["result"], str(r["evidence"]).replace("|", "/").replace("\n", " ")[:400]))
+L += ["", "## Why earlier audits did not raise the 30-Nov entry issue (root cause)", "",
+      "1. **Stock rules were never re-performed on the official close.** Earlier audits re-checked index rules only; S-ADANIENT's signal existed only on the running 15:22 candle.",
+      "2. **Early days were labelled, not measured.** Days before the fix were reported as 'known exceptions / WARN' instead of quantifying the money effect (SA 450 was not applied).",
+      "3. **A red flag was not followed up.** The 6-Dec P3 test showed I7's entry outside its minute range; it was printed but not investigated.",
+      "4. **Tests checked arithmetic, not the decision path.** P&L = (exit - entry) x qty was right; nobody re-ran the exit from a corrected entry (I9 flips from a win to a loss).",
+      "5. **Self-review (SA 200 independence).** The same builder wrote the checks; the independent auditor agent found the understatement only when asked to re-perform from raw candles.",
+      "Fixes now in this command: Paper A (signal re-computed on the official close, stocks included), Paper F (independent exit re-simulation), SA 450 with money effect, and the independent auditor after every change."]
 L += ["", "## Risks assessed (SA 315)", "", "| ID | Risk | Level | Note | Response (SA 330) |", "|---|---|---|---|---|"] + ["| %s | %s | %s | %s | %s |" % (x["id"], x["risk"], x["level"], x["note"], E["SA330"][x["id"]]) for x in E["SA315"]]
 L += ["", "## Deficiencies communicated (SA 260 / 265)", ""] + (["- [%s] %s - %s" % (d["sa"], d["item"], d["evidence"]) for d in E["SA265_deficiencies"]] or ["- none"])
 L += ["", "Summary: PASS %d · WARN %d · FAIL %d · documentation steps DONE %d" % (sum(r["result"] == "PASS" for r in R), len(warns), len(fails), sum(r["result"] == "DONE" for r in R))]

@@ -1,0 +1,44 @@
+{
+ "_checked": {
+  "HDFCBANK": "2026-12-06",
+  "RELIANCE": "2026-12-06",
+  "ICICIBANK": "2026-12-06",
+  "INFY": "2026-12-06",
+  "SBIN": "2026-12-06",
+  "AXISBANK": "2026-12-06",
+  "TCS": "2026-12-06",
+  "KOTAKBANK": "2026-12-06",
+  "TATASTEEL": "2026-12-06",
+  "ADANIENT": "2026-12-06",
+  "MARUTI": "2026-12-06",
+  "BHARTIARTL": "2026-12-06",
+  "LT": "2026-12-06",
+  "ITC": "2026-12-06",
+  "ADANIPORTS": "2026-12-06",
+  "HINDUNILVR": "2026-12-06",
+  "INDUSINDBK": "2026-12-06",
+  "M&M": "2026-12-06",
+  "HINDALCO": "2026-12-06",
+  "HCLTECH": "2026-12-06",
+  "ASIANPAINT": "2026-12-06",
+  "TECHM": "2026-12-06",
+  "TITAN": "2026-12-06",
+  "BAJAJFINSV": "2026-12-06",
+  "ULTRACEMCO": "2026-12-06",
+  "WIPRO": "2026-12-06",
+  "NTPC": "2026-12-06",
+  "POWERGRID": "2026-12-06",
+  "SUNPHARMA": "2026-12-06",
+  "ONGC": "2026-12-06",
+  "DIVISLAB": "2026-12-06"
+ },
+ "TECHM": [
+  {
+   "factor": 0.5,
+   "up_to": "2026-11-27",
+   "rows": 5018,
+   "applied": "2026-12-06",
+   "basis": "Upstox adjusted daily candles"
+  }
+ ]
+}

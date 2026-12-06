@@ -1,10 +1,10 @@
-# Harsh_Trading_Intelligence - System Audit (2026-12-06 11:26 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-12-06 12:24 IST)
 
 **PASS 114 · WARN 5 · FAIL 0** (last completed session: 2026-12-04)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
-| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-06 05:56 |
+| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-06 06:40 |
 | Data | NIFTY daily data up to last session | ✅ PASS | last 2026-12-04 vs session 2026-12-04 |
 | Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-12-04 vs session 2026-12-04 |
 | Data | India VIX up to last session | ✅ PASS | 2026-12-04 |
@@ -100,15 +100,15 @@
 | Round 4 | Every strategy on the phone has target/stop/risk-reward/max-loss shown up front | ✅ PASS | 31 strategies |
 | Round 4 | Phone: Buy/Sell button only when the strategy FIRES (client) | ✅ PASS |  |
 | Round 4 | Phone: server blocks orders for non-firing / mismatched strategies | ✅ PASS |  |
-| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 75, 'missing': [], 'complete': True} |
-| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-12-06 05:56:43.105417+00:00 |
+| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 76, 'missing': [], 'complete': True} |
+| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-12-06 06:40:34.671253+00:00 |
 | Stars | Star rating covers every strategy | ✅ PASS | {'5': 3, '4': 2, '3': 11, '2': 7, '1': 8} |
 | Stars | Audited 2-star swing strategy present with its audit (SWING #1, H-46) | ✅ PASS |  |
 | Stars | I13 shown as NOT TRADABLE (BANKNIFTY options listed ~10 months) | ✅ PASS |  |
 | Stars | Every phone strategy carries its rating | ✅ PASS |  |
 | Stars | Dashboard shows stars and sorts best first | ✅ PASS | 31 |
 | Links | Link to Harsh Gangrade Finance site in app and dashboard | ✅ PASS |  |
-| Paper | Paper trading state written this run | ✅ PASS | 2026-12-06 11:26 |
+| Paper | Paper trading state written this run | ✅ PASS | 2026-12-06 12:10 |
 | Paper | Every strategy has a forward scorecard line | ✅ PASS | 31 |
 | Paper | Daily audit report exists for the last trading day | ✅ PASS | ['cas_probe_2026-12-04'] |
 | Paper | Phone app has the Paper tab and report viewer | ✅ PASS |  |
@@ -120,6 +120,6 @@
 | Reconciliation | Index entries were made on the official close (within 0.15%) | ⚠️ WARN | 0 entries testable yet (no non-manual index entry with a recorded underlying) |
 | Reconciliation | I10 entries only exactly 7 sessions before expiry | ⚠️ WARN | 0 rule-made I10 entries yet |
 | Reconciliation | Index-rule decisions re-performed from official closes match the system | ✅ PASS | 58 of 60 compared rule-days match; known before the fix: 2 mismatches, 12 rule-days without a run on that day's data |
-| Reconciliation | Booked P&L in the app = sum of ledger exits | ✅ PASS | ledger -33490 vs app -33490 |
+| Reconciliation | Booked P&L in the app = sum of ledger exits | ✅ PASS | ledger -39016 vs app -39016 |
 | Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 7, 'chain_intact': True}, 'decisions.jsonl': {'records': 20, 'chain_intact': True},  |
-| Tests | Automated test suite | ✅ PASS | 51 passed in 45.05s |
+| Tests | Automated test suite | ✅ PASS | 53 passed in 50.22s |

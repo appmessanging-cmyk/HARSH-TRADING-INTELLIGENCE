@@ -18,10 +18,10 @@
   "timing": "Weekend after the 5-Dec session; before the new CAS timetable starts on 7-Dec-2026.",
   "team": "Claude (engagement), hti-auditor agent (independent review), audit_system.py (automated controls), user (those charged with governance).",
   "populations": {
-   "runs": 74,
+   "runs": 76,
    "signals": 237,
-   "trades": 10,
-   "exits": 6,
+   "trades": 13,
+   "exits": 13,
    "skips": 101
   }
  },
@@ -114,6 +114,81 @@
    "recorded": "2026-12-06 02:39",
    "lag_min": 2105,
    "flagged": true
+  },
+  {
+   "id": "I7",
+   "entry": "2026-11-30 15:35",
+   "recorded": "2026-12-06 12:10",
+   "lag_min": 8435,
+   "flagged": true
+  },
+  {
+   "id": "I8",
+   "entry": "2026-11-30 15:35",
+   "recorded": "2026-12-06 12:10",
+   "lag_min": 8435,
+   "flagged": true
+  },
+  {
+   "id": "I9",
+   "entry": "2026-11-30 15:35",
+   "recorded": "2026-12-06 12:10",
+   "lag_min": 8435,
+   "flagged": true
+  }
+ ],
+ "SA450_corrected": [
+  {
+   "id": "I7",
+   "entry": "2026-11-30 15:22",
+   "price": 503.6,
+   "rule_time_price": 534.55,
+   "pnl_overstated_rs": 2012,
+   "range_rs": [
+    1189,
+    2034
+   ],
+   "before_gate": true,
+   "corrected": "rebook"
+  },
+  {
+   "id": "I8",
+   "entry": "2026-11-30 15:22",
+   "price": 326.8,
+   "rule_time_price": 316.2,
+   "pnl_overstated_rs": 689,
+   "range_rs": [
+    432,
+    855
+   ],
+   "before_gate": true,
+   "corrected": "rebook"
+  },
+  {
+   "id": "I9",
+   "entry": "2026-11-30 15:22",
+   "price": 1096.95,
+   "rule_time_price": 1063.05,
+   "pnl_overstated_rs": 1017,
+   "range_rs": [
+    521,
+    1275
+   ],
+   "before_gate": true,
+   "corrected": "rebook"
+  },
+  {
+   "id": "S-ADANIENT",
+   "entry": "2026-11-30 15:22",
+   "price": 119.1,
+   "rule_time_price": 91.9,
+   "pnl_overstated_rs": -8405,
+   "range_rs": [
+    -9857,
+    -8374
+   ],
+   "before_gate": true,
+   "corrected": "void"
   }
  ],
  "SA450_limitation": "Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated.",
@@ -156,6 +231,23 @@
   "R9": "App vs ledger tie-out",
   "R10": "ITGC section"
  },
+ "PAPER_PARTS": {
+  "A": [],
+  "B": [],
+  "C": [],
+  "D": [],
+  "E": [],
+  "F": [],
+  "G": {},
+  "trades_tested": 8
+ },
+ "SA500_real_moves": [
+  [
+   "INDUSINDBK",
+   "2025-03-11",
+   27.2
+  ]
+ ],
  "SA501": [
   {
    "id": "I10",
@@ -195,23 +287,18 @@
  ],
  "SA540_costs": [
   {
-   "id": "S-ADANIENT",
-   "statutory": 89.57,
+   "id": "I9",
+   "statutory": 114.99,
    "flat": 200
   },
   {
    "id": "I8",
-   "statutory": 92.5,
+   "statutory": 90.89,
    "flat": 200
   },
   {
    "id": "I7",
-   "statutory": 97.15,
-   "flat": 200
-  },
-  {
-   "id": "I9",
-   "statutory": 105.48,
+   "statutory": 101.96,
    "flat": 200
   }
  ],
@@ -253,68 +340,28 @@
   "sa620_experts": "Upstox margin calculator and NSE circulars used as management's expert sources - accepted as reliable external evidence."
  },
  "SA450": {
-  "misstatements": [
-   {
-    "item": "I7 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control)",
-    "rs": 2012,
-    "corrected": false,
-    "range_rs": [
-     1189,
-     2034
-    ],
-    "basis": "15:35 minute, worse side (system reconstruction convention); range = closes 15:30-15:39"
-   },
-   {
-    "item": "I8 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control)",
-    "rs": 689,
-    "corrected": false,
-    "range_rs": [
-     432,
-     855
-    ],
-    "basis": "15:35 minute, worse side (system reconstruction convention); range = closes 15:30-15:39"
-   },
-   {
-    "item": "I9 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control)",
-    "rs": 1017,
-    "corrected": false,
-    "range_rs": [
-     521,
-     1275
-    ],
-    "basis": "15:35 minute, worse side (system reconstruction convention); range = closes 15:30-15:39"
-   },
-   {
-    "item": "S-ADANIENT entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control)",
-    "rs": -8405,
-    "corrected": false,
-    "range_rs": [
-     -9857,
-     -8374
-    ],
-    "basis": "15:35 minute, worse side (system reconstruction convention); range = closes 15:30-15:39"
-   }
-  ],
-  "gross_rs": 12123,
-  "net_rs": -4687,
-  "aggregate_rs": 12123,
+  "misstatements": [],
+  "gross_rs": 0,
+  "net_rs": 0,
+  "aggregate_rs": 0,
   "overall": 2500,
   "performance": 1875,
-  "closed_rule_trades_affected": "4 of 4",
+  "closed_rule_trades_affected": "0 of 3",
   "pervasive": false,
-  "restated_realised_rs": -28803
+  "restated_realised_rs": -39016
  },
  "SA700": {
-  "opinion": "QUALIFIED (SA 705) - except for the effect of the 30-Nov entries taken before the official close (gross Rs 12123, net Rs -4687; 4 of 4 closed rule trades affected; one day, cause fixed on 1-Dec, so material but not pervasive), the paper-trading record gives a true and fair view",
+  "opinion": "UNMODIFIED (SA 700) - the paper-trading record gives a true and fair view",
   "emphasis_of_matter": [
+   "30-Nov entries taken before the official close were CORRECTED on 6-Dec-2026 with the user's approval (append-only): S-ADANIENT voided (its signal did not fire on the official close), I7/I8/I9 re-booked at 15:35 and exits re-simulated. Booked P&L moved from -Rs 33,490 to Rs -39016. Earlier versions of this report were qualified for this matter.",
    "Three 4-Dec trades were missed by the system and later reconstructed at the auction minute; they are flagged and kept out of the forward win %.",
    "I7's 2-Dec exit was corrected to the gap-open price; the original line stays in the ledger with a correction line.",
    "NSE CAS phase 2 starts 7-Dec-2026; the new timetable has not yet run live."
   ],
   "other_matter": [
-   "Uncorrected misstatements (SA 450): gross Rs 12123, net Rs -4687 vs overall materiality Rs 2500 - I7 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control) Rs +2012 (range [1189, 2034]); I8 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control) Rs +689 (range [432, 855]); I9 entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control) Rs +1017 (range [521, 1275]); S-ADANIENT entered 2026-11-30 15:22, before the official close (hourly run, before the close-window control) Rs -8405 (range [-9857, -8374]). Rule-faithful booked P&L would be Rs -28803 (app: Rs -33490). Not booked into the ledger (append-only); disclosed here and on the Paper tab. Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated.",
+   "No uncorrected misstatement.",
    "Nothing in the system is approved for real money. The book needs about Rs 579997 of margin against a Rs 25,000 budget.",
-   "Forward sample is small (4 rule trades closed) - no conclusion on strategy skill is possible."
+   "Forward sample is small (3 rule trades closed) - no conclusion on strategy skill is possible."
   ],
   "key_audit_matters": [
    "CAS freeze and the official close (R1)",
@@ -323,16 +370,6 @@
   ]
  },
  "SA265_deficiencies": [
-  {
-   "sa": "SA 450",
-   "item": "Uncorrected misstatements (gross, both directions) vs overall materiality Rs 2500",
-   "evidence": "gross Rs 12123, net Rs -4687 (+ = booked looks better): [('I7 entered 2026-11-30 15:22, before the ', 2012, [1189, 2034]), ('I8 entered 2026-11-30 15:22, before the ', 689, [432, 855]), ('I9 entered 2"
-  },
-  {
-   "sa": "SA 240",
-   "item": "Look-ahead entries found (all before the control; quantified under SA 450)",
-   "evidence": "4 early entries; net Rs -4687, gross Rs 12123 - see SA 450"
-  },
   {
    "sa": "SA 530",
    "item": "Prior-audit key items (100% closing runs): 2 deviations of 13 (3-4 Dec, before the fix)",
@@ -346,7 +383,7 @@
   {
    "sa": "SA 550",
    "item": "Stress: index -3% and IV x1.3 at once (correlated short puts)",
-   "evidence": "loss Rs -73840 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10119), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42180), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9160), ('I10', "
+   "evidence": "loss Rs -73847 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10122), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42182), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9161), ('I10', "
   },
   {
    "sa": "SA 570",
@@ -361,7 +398,7 @@
   {
    "sa": "SA 570",
    "item": "Total paper loss within the user's Rs 25,000 risk budget",
-   "evidence": "Rs -34646 total so far (booked + open) vs budget Rs 25000"
+   "evidence": "Rs -40172 total so far (booked + open) vs budget Rs 25000"
   },
   {
    "sa": "SA 580",
@@ -385,7 +422,7 @@
    "sa": "SA 300",
    "procedure": "Audit strategy and plan documented (populations, timing, team)",
    "result": "DONE",
-   "evidence": "{\"runs\": 74, \"signals\": 237, \"trades\": 10, \"exits\": 6, \"skips\": 101}"
+   "evidence": "{\"runs\": 76, \"signals\": 237, \"trades\": 13, \"exits\": 13, \"skips\": 101}"
   },
   {
    "sa": "SA 315",
@@ -415,25 +452,25 @@
    "sa": "SA 240",
    "procedure": "Back-dating test: trades written >15 min after their entry time are all flagged reconstructed/manual",
    "result": "PASS",
-   "evidence": "3 late-written trades, 0 unflagged: [('I9', '2026-12-04 15:35', 2105), ('SELL-80 #4', '2026-12-04 15:35', 2105), ('I10', '2026-12-04 15:35', 2105)]"
+   "evidence": "6 late-written trades, 0 unflagged: [('I9', '2026-12-04 15:35', 2105), ('SELL-80 #4', '2026-12-04 15:35', 2105), ('I10', '2026-12-04 15:35', 2105), ('I7', '2026-11-30 15:35', 8435), ('I8', '2026-11-30 15:35', 8435), ('I9', '2026-11-30 15:35', 8435)]"
   },
   {
    "sa": "SA 240",
    "procedure": "Win % re-computed: manual/reconstructed trades excluded, losers not excluded",
    "result": "PASS",
-   "evidence": "re-computed 1/4 = 25.0% vs app 25.0%"
+   "evidence": "re-computed 0/3 = 0.0% vs app 0.0%"
   },
   {
    "sa": "SA 240",
    "procedure": "Journal-entry test: every VOID / correction has a reason and is disclosed",
    "result": "PASS",
-   "evidence": "1 VOID, 1 corrections: ['VOID - duplicate entry (system bug: same strategy, new strik', 'stop-loss (gapped through the stop: filled at the open) - CO']"
+   "evidence": "5 VOID, 5 corrections: ['VOID - duplicate entry (system bug: same strategy, new strik', 'VOID - ENTRY CORRECTION (void): Entered at 15:22 on the runn', 'VOID - ENTRY CORRECTION (rebook): Entered at 15:22 by the ho', 'VOID - ENTRY CORRECTION (rebook): Entered at 15:22 by the ho', 'VOID - ENTRY CORRECTION (rebook): Entered at 15:22 by the ho', 'stop-loss (gapped through the stop: filled at the open) - CO', 'VOID - ENTRY CORRECTION (void): Entered at 15:22 on the runn', 'VOID - ENTRY CORRECTION (rebook): Entered at 15:22 by the ho', 'VOID - ENTRY CORRECTION (rebook): Entered at 15:22 by the ho', 'VOID - ENTRY CORRECTION (rebook): Entered at 15:22 by the ho']"
   },
   {
    "sa": "SA 240",
-   "procedure": "Look-ahead entries found (all before the control; quantified under SA 450)",
-   "result": "WARN",
-   "evidence": "4 early entries; net Rs -4687, gross Rs 12123 - see SA 450"
+   "procedure": "Look-ahead entries found (all before the control)",
+   "result": "PASS",
+   "evidence": "4 early entries (net Rs -4687, gross Rs 12123 at entry); corrected 4 of 4 by user-approved appended lines on 6-Dec-2026 (void / re-book with re-simulated exits) - see Paper A-F"
   },
   {
    "sa": "SA 500",
@@ -451,13 +488,130 @@
    "sa": "SA 330",
    "procedure": "Closed P&L re-performed 100%: (exit-entry) x qty x side - Rs 200, ties to app total",
    "result": "PASS",
-   "evidence": "4 trades, recomputed total Rs -33490 vs app Rs -33490; mismatches []"
+   "evidence": "3 trades, recomputed total Rs -39016 vs app Rs -39016; mismatches []"
   },
   {
    "sa": "SA 330",
    "procedure": "Exit prices inside the traded range of that minute (100%)",
    "result": "PASS",
-   "evidence": "4 of 4 inside; exceptions []"
+   "evidence": "3 of 3 inside; exceptions []"
+  },
+  {
+   "sa": "Paper A",
+   "procedure": "Signal valid on the OFFICIAL close (index: FIRES record after the close; stock: pattern re-computed on the official candle) - 8 trades",
+   "result": "PASS",
+   "evidence": "all valid"
+  },
+  {
+   "sa": "Paper B",
+   "procedure": "Rule entries inside the CAS close window (close known .. options close)",
+   "result": "PASS",
+   "evidence": "all inside"
+  },
+  {
+   "sa": "Paper C",
+   "procedure": "Entry price inside the traded range of its minute",
+   "result": "PASS",
+   "evidence": "all inside"
+  },
+  {
+   "sa": "Paper D",
+   "procedure": "Quantity = 1 lot",
+   "result": "PASS",
+   "evidence": "all 1 lot"
+  },
+  {
+   "sa": "Paper E",
+   "procedure": "Target above / stop below the entry for BUY (mirror for SELL)",
+   "result": "PASS",
+   "evidence": "all on the right side"
+  },
+  {
+   "sa": "Paper F",
+   "procedure": "Exit re-simulated independently from 1-minute candles = booked exit (price and minute)",
+   "result": "PASS",
+   "evidence": "all match"
+  },
+  {
+   "sa": "Paper G",
+   "procedure": "One open trade per rule + underlying + expiry",
+   "result": "PASS",
+   "evidence": "none duplicated"
+  },
+  {
+   "sa": "System - data (SA 500)",
+   "procedure": "Daily data integrity since 2025: no duplicate dates, OHLC consistent, no missing sessions, no impossible jumps (NIFTY, BANKNIFTY, 30 stocks)",
+   "result": "PASS",
+   "evidence": "32 series clean; big moves confirmed real by Upstox: [('INDUSINDBK', '2025-03-11', 27.2)]; split/bonus adjustments: {'TECHM': [{'factor': 0.5, 'up_to': '2026-11-27', 'rows': 5018, 'applied': '2026-12-06', 'basis': 'Upstox adjusted daily candles'}]}"
+  },
+  {
+   "sa": "System - data (SA 505)",
+   "procedure": "External confirmation: our official closes = Upstox daily candles (NIFTY, BANKNIFTY, last sessions)",
+   "result": "PASS",
+   "evidence": "all closes agree"
+  },
+  {
+   "sa": "System - strategies (SA 540)",
+   "procedure": "Every RELY (3-star+, tradable) card has target, stop-loss, max loss and risk:reward",
+   "result": "PASS",
+   "evidence": "7 RELY cards complete"
+  },
+  {
+   "sa": "System - strategies (SA 540)",
+   "procedure": "Every strategy has a star rating, an evidence label and its limitations ('truth') shown",
+   "result": "PASS",
+   "evidence": "31 of 31"
+  },
+  {
+   "sa": "System - wording (user rule)",
+   "procedure": "No history-passed strategy is called 'failed' on its card",
+   "result": "PASS",
+   "evidence": "none"
+  },
+  {
+   "sa": "System - completeness",
+   "procedure": "No strategy removed (31 strategies, user rule)",
+   "result": "PASS",
+   "evidence": "31 strategies"
+  },
+  {
+   "sa": "System - governance",
+   "procedure": "Method guard (guard.check) called for every strategy in the export + risk module",
+   "result": "PASS",
+   "evidence": [
+    "export_signals.py",
+    "m4_risk.py"
+   ]
+  },
+  {
+   "sa": "System - governance",
+   "procedure": "Sealed / consumed data not used by the live system (Part 8)",
+   "result": "PASS",
+   "evidence": "no system module reads data/sealed"
+  },
+  {
+   "sa": "System - governance",
+   "procedure": "Forward-only rule enforced in audit/selection code (guard.assert_forward_only)",
+   "result": "PASS",
+   "evidence": "called at the top of this audit"
+  },
+  {
+   "sa": "System - laws & contracts (SA 250)",
+   "procedure": "Open index trades use the current NSE lot size",
+   "result": "PASS",
+   "evidence": "match"
+  },
+  {
+   "sa": "System - laws & regulations (SA 250)",
+   "procedure": "CAS timetable coded for both phases; 'not investment advice' disclaimer, /terms and /privacy in the app",
+   "result": "PASS",
+   "evidence": "phase 1 close known 15:30, phase 2 15:40; disclaimer present"
+  },
+  {
+   "sa": "System - app tie-out (SA 700 presentation)",
+   "procedure": "Numbers the phone app serves (Cloudflare KV) = audited paper state",
+   "result": "PASS",
+   "evidence": "KV booked -39016 / open 5 vs audited -39016 / 5"
   },
   {
    "sa": "SA 501",
@@ -481,13 +635,13 @@
    "sa": "SA 540",
    "procedure": "Costs: flat Rs 200 vs real statutory charges per closed trade",
    "result": "PASS",
-   "evidence": "statutory [('S-ADANIENT', 89.57), ('I8', 92.5), ('I7', 97.15), ('I9', 105.48)]; total understatement Rs 0 (trivial threshold Rs 800)"
+   "evidence": "statutory [('I9', 114.99), ('I8', 90.89), ('I7', 101.96)]; total understatement Rs 0 (trivial threshold Rs 600)"
   },
   {
    "sa": "SA 520",
    "procedure": "Expectation vs actual: forward win rate vs history win rate",
    "result": "PASS",
-   "evidence": "forward 1/4 wins vs history avg 70%; chance of <=1 wins if history holds = 8.5% (below 5% = investigate, below 1% = significant)"
+   "evidence": "forward 0/3 wins vs history avg 70%; chance of <=0 wins if history holds = 2.8% (below 5% = investigate, below 1% = significant)"
   },
   {
    "sa": "SA 520",
@@ -499,11 +653,11 @@
    "sa": "SA 520",
    "procedure": "Total paper result vs materiality (trend signal, not an error)",
    "result": "PASS",
-   "evidence": "booked Rs -33490 + open Rs -1156 = Rs -34646; return on capital -7.61%"
+   "evidence": "booked Rs -39016 + open Rs -1156 = Rs -40172; return on capital -9.1%"
   },
   {
    "sa": "SA 530",
-   "procedure": "Attribute sample (seed 530, n=25 of 74 runs): run used the right day's data",
+   "procedure": "Attribute sample (seed 530, n=25 of 76 runs): run used the right day's data",
    "result": "PASS",
    "evidence": "1 deviations (1 before the 5-Dec fix, 0 after); upper deviation limit at 95% = 17.6%; deviations [{'run': '2026-12-03 15:33', 'data': '2026-12-02', 'expected': '2026-12-03', 'before_fix': True}]"
   },
@@ -535,7 +689,7 @@
    "sa": "SA 550",
    "procedure": "Stress: index -3% and IV x1.3 at once (correlated short puts)",
    "result": "WARN",
-   "evidence": "loss Rs -73840 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10119), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42180), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9160), ('I10', 'NIFTY 2026-12-15 24650 PE', -12381)]"
+   "evidence": "loss Rs -73847 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10122), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42182), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9161), ('I10', 'NIFTY 2026-12-15 24650 PE', -12383)]"
   },
   {
    "sa": "SA 570",
@@ -571,7 +725,7 @@
    "sa": "SA 570",
    "procedure": "Total paper loss within the user's Rs 25,000 risk budget",
    "result": "WARN",
-   "evidence": "Rs -34646 total so far (booked + open) vs budget Rs 25000"
+   "evidence": "Rs -40172 total so far (booked + open) vs budget Rs 25000"
   },
   {
    "sa": "SA 580",
@@ -595,13 +749,13 @@
    "sa": "SA 610",
    "procedure": "Automated tests re-run",
    "result": "PASS",
-   "evidence": "51 passed in 45.66s"
+   "evidence": "53 passed in 50.16s"
   },
   {
    "sa": "ITGC - Change management",
    "procedure": "Every system change has a version entry (SYS-x in commits and MODEL_VERSION_HISTORY)",
    "result": "PASS",
-   "evidence": "67 commits, 28 SYS-tagged"
+   "evidence": "69 commits, 29 SYS-tagged"
   },
   {
    "sa": "ITGC - Change management",
@@ -661,14 +815,14 @@
    "sa": "ITGC - Application controls - output",
    "procedure": "App numbers = ledger numbers (P&L tie-out)",
    "result": "PASS",
-   "evidence": "Rs -33490 = Rs -33490"
+   "evidence": "Rs -39016 = Rs -39016"
   },
   {
    "sa": "SA 450",
    "procedure": "Uncorrected misstatements (gross, both directions) vs overall materiality Rs 2500",
-   "result": "FAIL",
-   "evidence": "gross Rs 12123, net Rs -4687 (+ = booked looks better): [('I7 entered 2026-11-30 15:22, before the ', 2012, [1189, 2034]), ('I8 entered 2026-11-30 15:22, before the ', 689, [432, 855]), ('I9 entered 2026-11-30 15:22, before the ', 1017, [521, 1275]), ('S-ADANIENT entered 2026-11-30 15:22, bef', -8405, [-9857, -8374])]. Limitation: Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated."
+   "result": "PASS",
+   "evidence": "gross Rs 0, net Rs +0 (+ = booked looks better): []. Limitation: Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated."
   }
  ],
- "generated": "2026-12-06 11:22"
+ "generated": "2026-12-06 12:24"
 }

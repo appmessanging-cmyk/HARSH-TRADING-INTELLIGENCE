@@ -493,3 +493,11 @@ def test_entry_corrections_are_append_only_and_once():
     assert "reconstruct_missed(); correct_entries(); correct_gap_fills();" in p
     assert 'done_void = {e["trade_hash"] for e in ex if e.get("entry_correction")}' in p and 'done_new = {t.get("corrects_trade")' in p   # idempotent
     assert "if not len(C): continue          # no candle yet" in p        # never void without the replacement
+
+def test_split_bonus_guard_wired():
+    """6-Dec-2026 SA 500 finding: TECHM history was not adjusted after its 30-Nov action (fake -50% day)."""
+    m = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../m9_pattern_scanner.py")).read()
+    assert "def adjust_corporate_actions(" in m and "def refresh_stock(sym, key):\n    adjust_corporate_actions(sym, key)" in m
+    import pandas as pd
+    t = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../data/stk/TECHM.csv"), parse_dates=["t"]).set_index("t").c
+    assert abs(t.loc["2026-11-30"] / t.loc["2026-11-27"] - 1) < 0.10       # no fake -50% day after the bonus/split

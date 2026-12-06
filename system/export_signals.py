@@ -97,6 +97,11 @@ def build(rep):
         if status == "NOT TRADABLE":
             ev = "NOT TRADABLE"
             tr = ["NSE lists BANKNIFTY options only about 10 months ahead, so a 3.4-year BANKNIFTY call does not exist; shown for history only"] if i == "I13" else ["NSE stopped BANKNIFTY weekly options (Nov 2024); shown for history only - cannot be traded now"]
+        try:                                   # CLAUDE.md rule 2: guard.check() for every method (id and family); a blocked one is shown, never traded
+            import sys as _sys; _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../research/code")); import guard as _guard
+            _guard.check(i); _guard.check(str(fam))
+        except PermissionError as _e: ev = "NOT TRADABLE"; status = "NOT TRADABLE"; tr = ["BLOCKED by the method guard: " + str(_e)[:200]] + list(tr)
+        except Exception: pass
         allr.append(dict(id=i, name=name, family=fam, status=status or "WAITING", prob=prob, today=today, win=win, evidence=ev, testing=i in ("SELL-80 #5", "SELL-80 #6", "SELL-80 #7", "SELL-80 #8"),
                          truth=tr, never=list(t.get("not_tested") or []), has_order=i in have, plan=_with_rr(PLAN.get(i, {}), win), rating=STARS.get(i)))
     try: STARS = json.load(open(__import__("common").ROOT + "research/results/results_h42_stars.json"))["strategies"]

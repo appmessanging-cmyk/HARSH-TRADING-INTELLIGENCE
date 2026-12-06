@@ -28,7 +28,34 @@ def keys():
     p = DATA + "nse.json.gz"
     if not os.path.exists(p): return {}
     return {x["trading_symbol"]: x["instrument_key"] for x in json.load(gzip.open(p)) if x.get("segment") == "NSE_EQ" and x.get("instrument_type") == "EQ" and x["trading_symbol"] in TOP30}
+def adjust_corporate_actions(sym, key, force=False):
+    """Split / bonus guard (6-Dec-2026 audit: TECHM history stayed unadjusted after its 30-Nov action, so the file showed a fake -50% day).
+    Once a day: compare our closes with Upstox's (adjusted) daily candles for the last ~3 weeks. If Upstox differs by one steady ratio on
+    the older dates, rescale every row up to the last differing date (prices x ratio, volume / ratio) and log it in stk/_adjustments.json."""
+    f = DATA + f"stk/{sym}.csv"; lf = DATA + "stk/_adjustments.json"
+    try: log = json.load(open(lf))
+    except Exception: log = {}
+    today = str(pd.Timestamp.today().date())
+    if not force and log.get("_checked", {}).get(sym) == today: return 0
+    try:
+        d = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/{urllib.parse.quote(key, safe='')}/days/1/{today}/{(pd.Timestamp.today() - pd.Timedelta(days=21)):%Y-%m-%d}") or "{}").get("data", {}).get("candles") or []
+    except Exception: d = []
+    log.setdefault("_checked", {})[sym] = today
+    if not d or not os.path.exists(f): json.dump(log, open(lf, "w"), indent=1); return 0
+    up = pd.Series({pd.Timestamp(r[0][:10]): float(r[4]) for r in d}); old = pd.read_csv(f, parse_dates=["t"]); oc = old.set_index("t").c
+    both = up.index.intersection(oc.index); r_ = (up[both] / oc[both]).sort_index()
+    off = r_[(r_ - 1).abs() > 0.02]
+    n = 0
+    if len(off) >= 2 and off.std() < 0.002 and float((r_.loc[off.index[-1]:].iloc[1:] - 1).abs().max() if len(r_.loc[off.index[-1]:]) > 1 else 0) < 0.005:
+        k = float(off.median()); cut = off.index[-1]; m = old.t <= cut
+        for c in ("o", "h", "l", "c"): old.loc[m, c] = (old.loc[m, c] * k).round(2)
+        if "v" in old.columns: old.loc[m, "v"] = (old.loc[m, "v"] / k).round().astype(int)
+        old.to_csv(f, index=False); n = int(m.sum())
+        log.setdefault(sym, []).append(dict(factor=round(k, 5), up_to=str(cut.date()), rows=n, applied=today, basis="Upstox adjusted daily candles"))
+    json.dump(log, open(lf, "w"), indent=1); return n
+
 def refresh_stock(sym, key):
+    adjust_corporate_actions(sym, key)
     f = DATA + f"stk/{sym}.csv"
     if not os.path.exists(f): return 0
     old = pd.read_csv(f, parse_dates=["t"]); last = old.t.max(); today = pd.Timestamp.today().normalize()
