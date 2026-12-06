@@ -421,7 +421,9 @@ def main():
     now = IST(); sig = json.load(open(OUT + "signals.json"))
     v = void_duplicates(now); reconstruct_missed(); correct_gap_fills(); correct_skips(); reinstate_skips(); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
     final = (now.hour, now.minute) >= (15, 40) or now.weekday() >= 5
-    rep = daily_report(sig, st, now, final); st = build_state(sig, marks, now)
+    if common.is_trading_day(now.date()): rep = daily_report(sig, st, now, final)     # no report on weekends / NSE holidays (6-Dec-2026)
+    else: rep = dict(date=str(now.date()), issues=["non-trading day - no report"])
+    st = build_state(sig, marks, now)
     ledger.anchor(OUT + "LEDGER_ANCHOR.json")
     print(f"paper: {a} new, {b} closed, {st['totals']['open']} open, {st['totals']['closed']} closed in total; report {rep['date']} ({'final' if final else 'so far'}); issues: {rep['issues']}")
 
