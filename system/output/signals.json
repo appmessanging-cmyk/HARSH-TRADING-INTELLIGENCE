@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06 12:32 IST",
+ "generated_at": "2026-12-06 12:44 IST",
  "version": "SYS-4.6",
  "freshness": {
   "data_date": "2026-12-04",
@@ -808,7 +808,7 @@
    "family": "OTHER",
    "status": "WAITING",
    "prob": "46.5% win, average +\u20b94,704/lot, 127 monthly trades 2016-2026; holdout PF 4.3 (15 trades)",
-   "today": "REJECTED: tested entry rule: enter only on the first trading day after the monthly expiry (last expiry 2026-11-23; next entry day is the day after 2026-12-29); one lot max loss Rs67,136 exceeds per-trade max-loss budget Rs62,500",
+   "today": "REJECTED: tested entry rule: enter only on the first trading day after the monthly expiry (last expiry 2026-11-23; next entry day is the day after 2026-12-29); one lot max loss Rs67,136 exceeds per-trade max-loss budget Rs62,500; capital-at-risk budget exhausted",
    "win": 46.5,
    "evidence": "CONDITIONAL",
    "testing": false,

@@ -45,8 +45,7 @@
    "up_to": "2026-11-27",
    "rows": 5018,
    "applied": "2026-12-06",
-   "basis": "Upstox adjusted daily candles",
-   "note": "re-applied after a KV restore brought back the unadjusted file; net factor 0.5 applied once to the current data"
+   "basis": "Upstox adjusted daily candles"
   }
  ]
 }
