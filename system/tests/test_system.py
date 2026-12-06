@@ -482,3 +482,14 @@ def test_audit_last_session_is_holiday_aware():
     assert str(common.expected_session(pd.Timestamp("2026-12-07 15:37", tz="Asia/Kolkata")).date()) == "2026-12-04"   # CAS phase 2: close known only at 15:40
     c = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../cloud_run.sh")).read()
     assert "common.cas(now.date())['close_known']" in c and "ledger ledger_orphans" in c
+
+def test_entry_corrections_are_append_only_and_once():
+    """6-Dec-2026 (user-approved, after the SA audit): 30-Nov entries taken before the official close are corrected by appended lines only."""
+    import json as _j
+    here = os.path.dirname(os.path.abspath(__file__))
+    C = _j.load(open(os.path.join(here, "../paper_entry_corrections.json")))
+    assert {c["id"]: c["action"] for c in C} == {"S-ADANIENT": "void", "I7": "rebook", "I8": "rebook", "I9": "rebook"}
+    p = open(os.path.join(here, "../paper.py")).read()
+    assert "reconstruct_missed(); correct_entries(); correct_gap_fills();" in p
+    assert 'done_void = {e["trade_hash"] for e in ex if e.get("entry_correction")}' in p and 'done_new = {t.get("corrects_trade")' in p   # idempotent
+    assert "if not len(C): continue          # no candle yet" in p        # never void without the replacement

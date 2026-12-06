@@ -156,6 +156,35 @@ def reconstruct_missed():
         n += 1
     return n
 
+def correct_entries():
+    """Entries corrected after the 6-Dec-2026 SA audit (system/paper_entry_corrections.json, user-approved). Append-only:
+    - action "void": the original trade gets a VOID exit (the rule never fired on the official close) - excluded from all totals;
+    - action "rebook": the original gets a VOID exit and a corrected trade is appended at the rule time (that minute's worse side), with
+      target/stop re-scaled from the new fill using the rule's own percentages; update() then simulates its exit from the 1-minute candles.
+    The corrected trade is a rule trade (counts in the forward win %), flagged entry_corrected with a link to the original."""
+    try: REQ = json.load(open(common.SYS + "paper_entry_corrections.json"))
+    except Exception: return 0
+    trades = {t["hash"]: t for t in ledger.read("paper_trades")}; ex = ledger.read("paper_exits"); last = {e["trade_hash"]: e for e in ex}
+    done_void = {e["trade_hash"] for e in ex if e.get("entry_correction")}; done_new = {t.get("corrects_trade") for t in trades.values() if t.get("corrects_trade")}; n = 0
+    for r in REQ:
+        o = trades.get(r["original_hash"])
+        if not o: continue
+        if r["action"] == "rebook" and r["original_hash"] not in done_new:
+            at = pd.Timestamp(o["entry_date"] + " " + r["time"], tz="Asia/Kolkata"); C = candles(o["instrument_key"], at - pd.Timedelta(minutes=1)); C = C[C.t == at]
+            if not len(C): continue          # no candle yet - retry next run, and do not void the original without its replacement
+            px = float(C.h.iloc[0]) if o["side"] == "BUY" else float(C.l.iloc[0]); base = o.get("signal_price") or o["entry"]
+            tg = round(px * o["target"] / base, 2) if o.get("target") else None; st_ = round(px * o["stop"] / base, 2) if o.get("stop") else None
+            keep = {k: o[k] for k in ("id", "name", "family", "side", "symbol", "instrument_key", "lot", "qty", "entry_date", "hold_till", "expiry", "stars", "evidence", "history_win") if k in o}
+            ledger.append("paper_trades", dict(keep, entry=px, entry_basis="entry correction: %s minute %s (worse side of the candle)" % (r["time"], "low" if o["side"] == "SELL" else "high"), quote={},
+                                               signal_price=o.get("signal_price"), entry_time=str(at), target=tg, stop=st_, model_version=ledger.model_version(common.CFG),
+                                               manual=False, reconstructed=False, entry_corrected=True, corrects_trade=o["hash"], note=r["why"])); n += 1
+        if r["original_hash"] not in done_void:
+            e0 = last.get(o["hash"]) or {}
+            ledger.append("paper_exits", dict(trade_hash=o["hash"], id=o["id"], symbol=o["symbol"], side=o["side"], entry=o["entry"], exit=o["entry"], exit_time=e0.get("exit_time") or o["entry_time"],
+                                              corrects=e0.get("hash"), entry_correction=r["action"], reason="VOID - ENTRY CORRECTION (%s): %s" % (r["action"], r["why"]),
+                                              pnl_rs=0, worst_open_rs=0, win=False, void=True)); n += 1
+    return n
+
 def correct_gap_fills():
     """Stop-loss exits booked at the stop price although the minute OPENED beyond the stop (2-Dec-2026: I7 gapped down to 385.0 at
     9:15 but was booked at its stop 400.68). An appended correction exit with the open price replaces it (ledger stays append-only)."""
@@ -317,8 +346,13 @@ def _disclosures():
     except Exception: d = {}
     m = (d.get("SA450") or {})
     items = [dict(item=x["item"], rs=x["rs"], range_rs=x.get("range_rs")) for x in m.get("misstatements", []) if x.get("rs")]
-    if not items: return []
-    return [dict(items=items, gross_rs=m.get("gross_rs"), net_rs=m.get("net_rs"), overall_rs=m.get("overall"), restated_realised_rs=m.get("restated_realised_rs"),
+    out = []
+    ex = ledger.read("paper_exits"); tr = {t["hash"]: t for t in ledger.read("paper_trades")}
+    cor = [dict(id=e["id"], action=e["entry_correction"], old_pnl_rs=next((x["pnl_rs"] for x in ex if x["trade_hash"] == e["trade_hash"] and not x.get("void")), None),
+                new=next((dict(entry=t["entry"], time=t["entry_time"][11:16]) for t in tr.values() if t.get("corrects_trade") == e["trade_hash"]), None)) for e in ex if e.get("entry_correction")]
+    if cor: out.append(dict(kind="corrections", items=cor, date="2026-12-06", why="SA audit: entries taken before the official close (30-Nov). Re-booked at the rule time and exits re-simulated; S-ADANIENT voided because its signal did not fire on the official close. Original lines stay in the ledger as VOID."))
+    if not items: return out
+    return out + [dict(items=items, gross_rs=m.get("gross_rs"), net_rs=m.get("net_rs"), overall_rs=m.get("overall"), restated_realised_rs=m.get("restated_realised_rs"),
                  opinion=(d.get("SA700") or {}).get("opinion", "").split(" - ")[0], limitation=d.get("SA450_limitation", ""), audit=os.path.basename(f[-1]))]
 
 def build_state(sig, marks, now):
@@ -431,7 +465,7 @@ def daily_report(sig, st, now, final):
 def main():
     if os.environ.get("SL_TEST_MODE"): return
     now = IST(); sig = json.load(open(OUT + "signals.json"))
-    v = void_duplicates(now); reconstruct_missed(); correct_gap_fills(); correct_skips(); reinstate_skips(); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
+    v = void_duplicates(now); reconstruct_missed(); correct_entries(); correct_gap_fills(); correct_skips(); reinstate_skips(); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
     final = (now.hour, now.minute) >= (15, 40) or now.weekday() >= 5
     if common.is_trading_day(now.date()): rep = daily_report(sig, st, now, final)     # no report on weekends / NSE holidays (6-Dec-2026)
     else: rep = dict(date=str(now.date()), issues=["non-trading day - no report"])

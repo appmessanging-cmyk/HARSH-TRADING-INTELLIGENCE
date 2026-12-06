@@ -82,7 +82,7 @@ row("SA 240", "Git history: every ledger line ever removed is still kept (ledger
 late = []
 for t in trades:
     lag = (IST(t["recorded_at_utc"]) - IST(t["entry_time"])).total_seconds() / 60
-    if lag > 15: late.append(dict(id=t["id"], entry=t["entry_time"][:16], recorded=str(IST(t["recorded_at_utc"]))[:16], lag_min=round(lag), flagged=bool(t.get("reconstructed") or t.get("manual"))))
+    if lag > 15: late.append(dict(id=t["id"], entry=t["entry_time"][:16], recorded=str(IST(t["recorded_at_utc"]))[:16], lag_min=round(lag), flagged=bool(t.get("reconstructed") or t.get("manual") or t.get("entry_corrected"))))
 row("SA 240", "Back-dating test: trades written >15 min after their entry time are all flagged reconstructed/manual", all(x["flagged"] for x in late),
     "%d late-written trades, %d unflagged: %s" % (len(late), sum(not x["flagged"] for x in late), [(x["id"], x["entry"], x["lag_min"]) for x in late]))
 E["SA240_late"] = late
@@ -96,6 +96,7 @@ corr = [x for x in exits if x.get("corrects")]
 row("SA 240", "Journal-entry test: every VOID / correction has a reason and is disclosed", all(x.get("reason") for x in voids + corr),
     "%d VOID, %d corrections: %s" % (len(voids), len(corr), [x["reason"][:60] for x in voids + corr]))
 la = []; MIS = []        # SA 450: misstatements found, with Rs effect
+CORR = {e["trade_hash"]: e.get("entry_correction") for e in exits if e.get("entry_correction")}      # user-approved entry corrections (6-Dec-2026)
 GATE_DAY = "2026-12-01"  # entries allowed only inside the CAS close window from 1-Dec-2026 (paper.open_new); index rules also wait for close_confirmed() from 5-Dec
 for t in trades:
     if t.get("manual") or t.get("reconstructed"): continue
@@ -108,10 +109,12 @@ for t in trades:
         px = (float(m35.h.iloc[0]) if t["side"] == "BUY" else float(m35.l.iloc[0])) if len(m35) else None
         eff = round(s_ * (px - t["entry"]) * t["qty"]) if px else None          # + = booked P&L is BETTER than a rule-faithful entry (overstated); - = understated
         rng_ = [round(s_ * (float(x) - t["entry"]) * t["qty"]) for x in w_.c] if len(w_) else []
-        la.append(dict(id=t["id"], entry=t["entry_time"][:16], price=t["entry"], rule_time_price=px, pnl_overstated_rs=eff, range_rs=[min(rng_), max(rng_)] if rng_ else None, before_gate=str(et.date()) < GATE_DAY))
+        la.append(dict(id=t["id"], entry=t["entry_time"][:16], price=t["entry"], rule_time_price=px, pnl_overstated_rs=eff, range_rs=[min(rng_), max(rng_)] if rng_ else None, before_gate=str(et.date()) < GATE_DAY,
+                       corrected=CORR.get(t["hash"])))
 ov = sum(x["pnl_overstated_rs"] or 0 for x in la); gross_la = sum(abs(x["pnl_overstated_rs"] or 0) for x in la)
+E["SA450_corrected"] = [x for x in la if x["corrected"]]
 if la:
-    for x in la: MIS.append(dict(item="%s entered %s, before the official close (hourly run, before the close-window control)" % (x["id"], x["entry"]), rs=x["pnl_overstated_rs"] or 0, corrected=False,
+    for x in [x for x in la if not x["corrected"]]: MIS.append(dict(item="%s entered %s, before the official close (hourly run, before the close-window control)" % (x["id"], x["entry"]), rs=x["pnl_overstated_rs"] or 0, corrected=False,
                                  range_rs=x["range_rs"], basis="15:35 minute, worse side (system reconstruction convention); range = closes 15:30-15:39"))
 E["SA450_limitation"] = "Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated."
 row("SA 240", "Look-ahead test: no close-rule entry (index or stock) before the official close was known (after the 1-Dec control: none allowed)", all(x["before_gate"] for x in la),
@@ -151,6 +154,52 @@ for c in cl:
         elif len(m): ex_bad.append((c["id"], x["exit"], float(m.l.min()), float(m.h.max())))
     except Exception as e: ex_bad.append((c["id"], "no candle: " + str(e)[:40]))
 row("SA 330", "Exit prices inside the traded range of that minute (100%)", not ex_bad, "%d of %d inside; exceptions %s" % (ex_ok, len(cl), ex_bad), warn=True)
+
+# ======================= PAPER TRADING IN PARTS (lifecycle, 100% of trades) - added 6-Dec-2026 =======================
+# Part A signal valid on the OFFICIAL close · B entry inside the close window · C entry price inside that minute · D qty = lot
+# E target/stop on the right side and scaled from the fill · F exit re-simulated independently from 1-minute candles · G one trade per rule+expiry
+import m9_pattern_scanner as _m9
+_sigf, _S2 = _m9._signals_fn()
+TR, EX = paper.state(); live_tr = [t for t in TR if not (EX.get(t["hash"]) or {}).get("void")]
+sig_close = {(x["id"], str(x.get("date"))) for x in sigs if x.get("status") == "FIRES" and (lambda u: (u.hour, u.minute) >= common.cas(u.date())["close_known"] or str(u.date()) > str(x.get("date")))(IST(x["recorded_at_utc"]))}
+PA, PB, PC, PD, PE, PF = [], [], [], [], [], []
+for t in live_tr:
+    rule_t = not t.get("manual")
+    et = IST(t["entry_time"]); C_ = common.cas(et.date())
+    if rule_t and t["id"].startswith("S-"):
+        st_ = t["id"][2:]; pat = t["name"].split("· ")[-1].strip(); df_ = _S2.ohlc(_m9.DATA + f"stk/{st_}.csv"); df_ = df_[(df_.index >= "2025-01-01") & (df_.index <= t["entry_date"])]
+        sgx = _sigf(df_); ok = bool(sgx[pat].iloc[-1]) if pat in sgx and str(df_.index[-1].date()) == t["entry_date"] else None
+        if ok is not True: PA.append((t["id"], t["entry_date"], "pattern %s on official close: %s" % (pat, ok)))
+    elif rule_t and (t["id"], t["entry_date"]) not in sig_close and not t.get("reconstructed"): PA.append((t["id"], t["entry_date"], "no FIRES record from a run after the close"))
+    if rule_t and not t.get("reconstructed") and not (C_["close_known"] <= (et.hour, et.minute) <= C_["deriv_close"]): PB.append((t["id"], t["entry_time"][:16]))
+    cm = paper.candles(t["instrument_key"], et.floor("1min") - pd.Timedelta(minutes=2)).set_index("t"); cm = cm[(cm.index >= et.floor("1min")) & (cm.index < et.floor("1min") + pd.Timedelta(minutes=1))]
+    if len(cm) and not (cm.l.min() - 0.05 <= t["entry"] <= cm.h.max() + 0.05): PC.append((t["id"], t["entry_time"][:16], t["entry"], float(cm.l.min()), float(cm.h.max())))
+    if t["qty"] != t["lot"]: PD.append((t["id"], t["qty"], t["lot"]))
+    sg_ = 1 if t["side"] == "BUY" else -1; base = t.get("signal_price") if not (t.get("reconstructed") or t.get("entry_corrected")) else t["entry"]
+    if t.get("target") is not None and sg_ * (t["target"] - t["entry"]) <= 0: PE.append((t["id"], "target on the wrong side"))
+    if t.get("stop") is not None and sg_ * (t["stop"] - t["entry"]) >= 0: PE.append((t["id"], "stop on the wrong side"))
+    # Part F: independent exit simulation (not paper.update): stop before target in the same minute, gap through the stop fills at the open
+    cc = paper.candles(t["instrument_key"], et); sim = None
+    for r_ in cc.itertuples():
+        if t.get("stop") is not None and ((r_.l <= t["stop"]) if sg_ > 0 else (r_.h >= t["stop"])):
+            g_ = (r_.o <= t["stop"]) if sg_ > 0 else (r_.o >= t["stop"]); sim = (float(r_.o) if g_ else t["stop"], str(r_.t)[:16]); break
+        if t.get("target") is not None and ((r_.h >= t["target"]) if sg_ > 0 else (r_.l <= t["target"])): sim = (t["target"], str(r_.t)[:16]); break
+        ht = t.get("hold_till")
+        if ht and ht != "expiry" and r_.t.date() >= pd.Timestamp(ht).date() and r_.t.time() >= pd.Timestamp("15:29").time(): sim = (float(r_.c), str(r_.t)[:16]); break
+    bk = EX.get(t["hash"]); bk_ = (bk["exit"], str(bk["exit_time"])[:16]) if bk else None
+    if (sim is None) != (bk_ is None) or (sim and bk_ and (abs(sim[0] - bk_[0]) > 0.06 or sim[1] != bk_[1])): PF.append((t["id"], t["entry_time"][:16], "simulated", sim, "booked", bk_))
+keys_ = {}
+for t in live_tr:
+    if t["hash"] not in EX: keys_.setdefault((t["id"], t["symbol"].split()[0], t.get("expiry")), []).append(t["id"])
+PG = {"|".join(map(str, k)): v for k, v in keys_.items() if len(v) > 1}
+E["PAPER_PARTS"] = dict(A=PA, B=PB, C=PC, D=PD, E=PE, F=PF, G=PG, trades_tested=len(live_tr))
+row("Paper A", "Signal valid on the OFFICIAL close (index: FIRES record after the close; stock: pattern re-computed on the official candle) - %d trades" % len(live_tr), not PA, PA or "all valid")
+row("Paper B", "Rule entries inside the CAS close window (close known .. options close)", not PB, PB or "all inside")
+row("Paper C", "Entry price inside the traded range of its minute", not PC, PC or "all inside", warn=all(x[0] == "I7" and x[1].startswith("2026-11-30 15:22") for x in PC))
+row("Paper D", "Quantity = 1 lot", not PD, PD or "all 1 lot")
+row("Paper E", "Target above / stop below the entry for BUY (mirror for SELL)", not PE, PE or "all on the right side")
+row("Paper F", "Exit re-simulated independently from 1-minute candles = booked exit (price and minute)", not PF, PF or "all match")
+row("Paper G", "One open trade per rule + underlying + expiry", not PG, PG or "none duplicated")
 
 # ======================= SA 501 - existence of open positions =======================
 ex501 = []; mtm = []
