@@ -18,7 +18,7 @@
   "timing": "Weekend after the 5-Dec session; before the new CAS timetable starts on 7-Dec-2026.",
   "team": "Claude (engagement), hti-auditor agent (independent review), audit_system.py (automated controls), user (those charged with governance).",
   "populations": {
-   "runs": 76,
+   "runs": 78,
    "signals": 237,
    "trades": 13,
    "exits": 13,
@@ -383,7 +383,7 @@
   {
    "sa": "SA 550",
    "item": "Stress: index -3% and IV x1.3 at once (correlated short puts)",
-   "evidence": "loss Rs -73847 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10122), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42182), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9161), ('I10', "
+   "evidence": "loss Rs -73848 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10122), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42183), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9161), ('I10', "
   },
   {
    "sa": "SA 570",
@@ -422,7 +422,7 @@
    "sa": "SA 300",
    "procedure": "Audit strategy and plan documented (populations, timing, team)",
    "result": "DONE",
-   "evidence": "{\"runs\": 76, \"signals\": 237, \"trades\": 13, \"exits\": 13, \"skips\": 101}"
+   "evidence": "{\"runs\": 78, \"signals\": 237, \"trades\": 13, \"exits\": 13, \"skips\": 101}"
   },
   {
    "sa": "SA 315",
@@ -542,7 +542,7 @@
    "sa": "System - data (SA 500)",
    "procedure": "Daily data integrity since 2025: no duplicate dates, OHLC consistent, no missing sessions, no impossible jumps (NIFTY, BANKNIFTY, 30 stocks)",
    "result": "PASS",
-   "evidence": "32 series clean; big moves confirmed real by Upstox: [('INDUSINDBK', '2025-03-11', 27.2)]; split/bonus adjustments: {'TECHM': [{'factor': 0.5, 'up_to': '2026-11-27', 'rows': 5018, 'applied': '2026-12-06', 'basis': 'Upstox adjusted daily candles'}]}"
+   "evidence": "32 series clean; big moves confirmed real by Upstox: [('INDUSINDBK', '2025-03-11', 27.2)]; split/bonus adjustments: {'TECHM': [{'factor': 0.5, 'up_to': '2026-11-27', 'rows': 5018, 'applied': '2026-12-06', 'basis': 'Upstox adjusted daily candles'}, {'factor': 0.5, 'up_to': '2026-11-27', 'rows': 5018, 'applied': '2026-12-06', 'basis': 'Upstox adjusted daily candles'}]}"
   },
   {
    "sa": "System - data (SA 505)",
@@ -657,7 +657,7 @@
   },
   {
    "sa": "SA 530",
-   "procedure": "Attribute sample (seed 530, n=25 of 76 runs): run used the right day's data",
+   "procedure": "Attribute sample (seed 530, n=25 of 78 runs): run used the right day's data",
    "result": "PASS",
    "evidence": "1 deviations (1 before the 5-Dec fix, 0 after); upper deviation limit at 95% = 17.6%; deviations [{'run': '2026-12-03 15:33', 'data': '2026-12-02', 'expected': '2026-12-03', 'before_fix': True}]"
   },
@@ -689,7 +689,7 @@
    "sa": "SA 550",
    "procedure": "Stress: index -3% and IV x1.3 at once (correlated short puts)",
    "result": "WARN",
-   "evidence": "loss Rs -73847 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10122), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42182), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9161), ('I10', 'NIFTY 2026-12-15 24650 PE', -12383)]"
+   "evidence": "loss Rs -73848 vs Rs 25000 budget; by trade [('I10', 'NIFTY 2026-12-08 24800 PE', -10122), ('I9', 'BANKNIFTY 2026-12-29 64100 PE', -42183), ('SELL-80 #4', 'NIFTY 2026-12-15 24400 PE', -9161), ('I10', 'NIFTY 2026-12-15 24650 PE', -12383)]"
   },
   {
    "sa": "SA 570",
@@ -749,13 +749,13 @@
    "sa": "SA 610",
    "procedure": "Automated tests re-run",
    "result": "PASS",
-   "evidence": "53 passed in 50.16s"
+   "evidence": "53 passed in 46.99s"
   },
   {
    "sa": "ITGC - Change management",
    "procedure": "Every system change has a version entry (SYS-x in commits and MODEL_VERSION_HISTORY)",
    "result": "PASS",
-   "evidence": "69 commits, 29 SYS-tagged"
+   "evidence": "71 commits, 30 SYS-tagged"
   },
   {
    "sa": "ITGC - Change management",
@@ -824,5 +824,5 @@
    "evidence": "gross Rs 0, net Rs +0 (+ = booked looks better): []. Limitation: Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated."
   }
  ],
- "generated": "2026-12-06 12:24"
+ "generated": "2026-12-06 12:34"
 }
