@@ -4,6 +4,16 @@ from common import CFG, SYS, tag, guard
 LOG = SYS + "output/paper_log.csv"
 
 def portfolio_state(capital):
+    """Paper portfolio for the dashboard: from the forward paper ledger state (paper_state.json, 6-Dec-2026 audit: paper_log.csv no
+    longer exists, so the dashboard showed Rs 0 and 0% while the ledger had -39,016). Drawdown = worst cumulative booked P&L vs capital."""
+    try:
+        P = json.load(open(SYS + "output/paper_state.json")); T = P.get("totals") or {}
+        cl = sorted([c for c in P.get("closed", []) if not c["exit"].get("void")], key=lambda c: str(c["exit"]["exit_time"]))
+        eq = capital + pd.Series([c["exit"]["pnl_rs"] for c in cl]).cumsum() if cl else pd.Series([capital])
+        eq = pd.concat([pd.Series([capital]), eq]); dd = float((eq / eq.cummax() - 1).min() * 100)
+        risk = sum(abs(o.get("worst_open_rs") or 0) for o in P.get("open", []))
+        return dict(open_positions=int(T.get("open", 0)), capital_at_risk_rs=float(T.get("capital_in_use_rs") or risk), realised_pnl_rs=float(T.get("realised_pnl_rs", 0)), drawdown_pct=round(dd, 2), source="paper ledger")
+    except Exception: pass
     if not os.path.exists(LOG): return dict(open_positions=0, capital_at_risk_rs=0.0, realised_pnl_rs=0.0, drawdown_pct=0.0)
     L = pd.read_csv(LOG); op = L[L.status == "OPEN"]; cl = L[L.status == "CLOSED"]
     eq = capital + cl.sort_values("exit_date").pnl_rs.cumsum() if len(cl) else pd.Series([capital])

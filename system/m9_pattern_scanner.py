@@ -52,7 +52,8 @@ def adjust_corporate_actions(sym, key, force=False):
         for c in ("o", "h", "l", "c"): old.loc[m, c] = (old.loc[m, c] * k).round(2)
         if "v" in old.columns: old.loc[m, "v"] = (old.loc[m, "v"] / k).round().astype(int)
         old.to_csv(f, index=False); n = int(m.sum())
-        log.setdefault(sym, []).append(dict(factor=round(k, 5), up_to=str(cut.date()), rows=n, applied=today, basis="Upstox adjusted daily candles"))
+        log.setdefault(sym, []).append(dict(factor=round(k, 5), up_to=str(cut.date()), rows=n, applied=today, basis="Upstox adjusted daily candles",
+                                            **({"note": "re-applied after a KV restore brought back the unadjusted file; net factor applied once to the current data"} if log.get(sym) else {})))
     log["_checked"][sym] = "%s|%s" % (today, os.path.getsize(f))
     json.dump(log, open(lf, "w"), indent=1); return n
 

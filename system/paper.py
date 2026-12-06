@@ -348,9 +348,12 @@ def _disclosures():
     items = [dict(item=x["item"], rs=x["rs"], range_rs=x.get("range_rs")) for x in m.get("misstatements", []) if x.get("rs")]
     out = []
     ex = ledger.read("paper_exits"); tr = {t["hash"]: t for t in ledger.read("paper_trades")}
-    cor = [dict(id=e["id"], action=e["entry_correction"], old_pnl_rs=next((x["pnl_rs"] for x in ex if x["trade_hash"] == e["trade_hash"] and not x.get("void")), None),
+    cor = [dict(id=e["id"], action=e["entry_correction"], old_pnl_rs=next((x["pnl_rs"] for x in ex if x["hash"] == e.get("corrects")), None),     # the booked exit the VOID replaced (I7: the gap-corrected -7,909)
                 new=next((dict(entry=t["entry"], time=t["entry_time"][11:16]) for t in tr.values() if t.get("corrects_trade") == e["trade_hash"]), None)) for e in ex if e.get("entry_correction")]
-    if cor: out.append(dict(kind="corrections", items=cor, date="2026-12-06", why="SA audit: entries taken before the official close (30-Nov). Re-booked at the rule time and exits re-simulated; S-ADANIENT voided because its signal did not fire on the official close. Original lines stay in the ledger as VOID."))
+    if cor:
+        old_tot = sum(c["old_pnl_rs"] or 0 for c in cor) + sum(x["pnl_rs"] for t_, x in {x["trade_hash"]: x for x in ex}.items() if not x.get("void") and t_ not in {e["trade_hash"] for e in ex if e.get("entry_correction")} and not tr.get(t_, {}).get("corrects_trade"))
+        new_tot = sum(x["pnl_rs"] for x in {x["trade_hash"]: x for x in ex}.values() if not x.get("void"))
+        out.append(dict(kind="corrections", items=cor, old_total_rs=old_tot, new_total_rs=new_tot, date="2026-12-06", why="SA audit: entries taken before the official close (30-Nov). Re-booked at the rule time and exits re-simulated; S-ADANIENT voided because its signal did not fire on the official close. Original lines stay in the ledger as VOID."))
     if not items: return out
     return out + [dict(items=items, gross_rs=m.get("gross_rs"), net_rs=m.get("net_rs"), overall_rs=m.get("overall"), restated_realised_rs=m.get("restated_realised_rs"),
                  opinion=(d.get("SA700") or {}).get("opinion", "").split(" - ")[0], limitation=d.get("SA450_limitation", ""), audit=os.path.basename(f[-1]))]

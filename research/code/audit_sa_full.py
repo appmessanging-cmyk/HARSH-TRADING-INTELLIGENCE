@@ -116,7 +116,7 @@ E["SA450_corrected"] = [x for x in la if x["corrected"]]
 if la:
     for x in [x for x in la if not x["corrected"]]: MIS.append(dict(item="%s entered %s, before the official close (hourly run, before the close-window control)" % (x["id"], x["entry"]), rs=x["pnl_overstated_rs"] or 0, corrected=False,
                                  range_rs=x["range_rs"], basis="15:35 minute, worse side (system reconstruction convention); range = closes 15:30-15:39"))
-E["SA450_limitation"] = "Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated."
+E["SA450_limitation"] = ("Corrected 6-Dec-2026: exits of the re-booked trades were re-simulated from 1-minute candles (Paper F)." if E.get("SA450_corrected") and not MIS else "Exits are left as booked. Stops/targets scale from the fill, so a rule-time entry could also have changed the exit time/price (I8, I9) - effect not re-simulated.")
 row("SA 240", "Look-ahead test: no close-rule entry (index or stock) before the official close was known (after the 1-Dec control: none allowed)", all(x["before_gate"] for x in la),
     "%d early entries, all before the %s control: %s (id, time, price, rule-time price, Rs effect, range); net booked P&L effect Rs %+d, gross Rs %d" % (len(la), GATE_DAY, [(x["id"], x["entry"], x["price"], x["rule_time_price"], x["pnl_overstated_rs"], x["range_rs"]) for x in la], ov, gross_la), warn=True) if not la else \
     row("SA 240", "Look-ahead entries found (all before the control)", all(x["corrected"] for x in la), "%d early entries (net Rs %+d, gross Rs %d at entry); corrected %d of %d by user-approved appended lines on 6-Dec-2026 (void / re-book with re-simulated exits) - see Paper A-F" % (len(la), ov, gross_la, sum(1 for x in la if x["corrected"]), len(la)), warn=True)
@@ -178,6 +178,10 @@ for t in live_tr:
     sg_ = 1 if t["side"] == "BUY" else -1; base = t.get("signal_price") if not (t.get("reconstructed") or t.get("entry_corrected")) else t["entry"]
     if t.get("target") is not None and sg_ * (t["target"] - t["entry"]) <= 0: PE.append((t["id"], "target on the wrong side"))
     if t.get("stop") is not None and sg_ * (t["stop"] - t["entry"]) >= 0: PE.append((t["id"], "stop on the wrong side"))
+    if t.get("corrects_trade"):                     # scaling: the re-booked target/stop keep the rule's own % of the original (signal-price based)
+        o_ = next((x for x in TR if x["hash"] == t["corrects_trade"]), None); b_ = (o_ or {}).get("signal_price") or (o_ or {}).get("entry")
+        for k_ in ("target", "stop"):
+            if o_ and o_.get(k_) and t.get(k_) and abs(t[k_] / t["entry"] - o_[k_] / b_) > 0.002: PE.append((t["id"], k_ + " not scaled with the rule %"))
     # Part F: independent exit simulation (not paper.update): stop before target in the same minute, gap through the stop fills at the open
     cc = paper.candles(t["instrument_key"], et); sim = None
     for r_ in cc.itertuples():
@@ -197,8 +201,8 @@ row("Paper A", "Signal valid on the OFFICIAL close (index: FIRES record after th
 row("Paper B", "Rule entries inside the CAS close window (close known .. options close)", not PB, PB or "all inside")
 row("Paper C", "Entry price inside the traded range of its minute", not PC, PC or "all inside", warn=all(x[0] == "I7" and x[1].startswith("2026-11-30 15:22") for x in PC))
 row("Paper D", "Quantity = 1 lot", not PD, PD or "all 1 lot")
-row("Paper E", "Target above / stop below the entry for BUY (mirror for SELL)", not PE, PE or "all on the right side")
-row("Paper F", "Exit re-simulated independently from 1-minute candles = booked exit (price and minute)", not PF, PF or "all match")
+row("Paper E", "Target above / stop below the entry for BUY (mirror for SELL); re-booked trades keep the rule's target/stop %", not PE, PE or "all on the right side")
+row("Paper F", "Exit re-performed from 1-minute candles = booked exit (price and minute) - exit logic re-coded in the audit, same Upstox candles (not an independent price source)", not PF, PF or "all match")
 row("Paper G", "One open trade per rule + underlying + expiry", not PG, PG or "none duplicated")
 
 # ======================= WHOLE SYSTEM - components (added 6-Dec-2026 at the user's request) =======================
@@ -245,7 +249,8 @@ row("System - wording (user rule)", "No history-passed strategy is called 'faile
 prev_n = 31
 row("System - completeness", "No strategy removed (31 strategies, user rule)", len(AS) >= prev_n, "%d strategies" % len(AS))
 gmods = [f for f in __import__("glob").glob(ROOT + "system/*.py") if "guard.check(" in open(f).read()]
-row("System - governance", "Method guard (guard.check) called for every strategy in the export + risk module", any("export_signals" in f for f in gmods), [_os.path.basename(f) for f in gmods])
+row("System - governance", "Method guard: risk-module families are mapped to blocked-method keys; the 31 strategy cards are NOT yet mapped (guard.check(id/family) is called but cannot match a blocked key)", False,
+    "modules calling guard.check: %s. Card -> method-key mapping needs a research decision per strategy (could block existing strategies) - left for the user" % [_os.path.basename(f) for f in gmods], warn=True)
 sealed_use = [f for f in __import__("glob").glob(ROOT + "system/*.py") if "data/sealed" in open(f).read()]
 row("System - governance", "Sealed / consumed data not used by the live system (Part 8)", not sealed_use, sealed_use or "no system module reads data/sealed")
 row("System - governance", "Forward-only rule enforced in audit/selection code (guard.assert_forward_only)", "assert_forward_only" in open(ROOT + "research/code/audit_sa_full.py").read(), "called at the top of this audit")
@@ -437,7 +442,7 @@ if fin_fail and pervasive: opinion = "ADVERSE (SA 705) - misstatements are mater
 elif fin_fail: opinion = ("QUALIFIED (SA 705) - except for the effect of the 30-Nov entries taken before the official close (gross Rs %d, net Rs %+d; %s closed rule trades affected; one day, cause fixed on 1-Dec, so material but not pervasive), the paper-trading record gives a true and fair view"
                           % (agg, net, E["SA450"]["closed_rule_trades_affected"])) if agg >= MAT["overall"] else "QUALIFIED (SA 705) - material but not pervasive: " + "; ".join(r["procedure"] for r in fin_fail)
 elif fails: opinion = "UNMODIFIED on the paper record, with deficiencies in controls reported under SA 265"
-else: opinion = "UNMODIFIED (SA 700) - the paper-trading record gives a true and fair view"
+else: opinion = "UNMODIFIED (SA 700) - the paper-trading record gives a true and fair view, subject to the user's written representations (SA 580), which are still pending"
 E["SA700"] = dict(opinion=opinion,
     emphasis_of_matter=["30-Nov entries taken before the official close were CORRECTED on 6-Dec-2026 with the user's approval (append-only): S-ADANIENT voided (its signal did not fire on the official close), I7/I8/I9 re-booked at 15:35 and exits re-simulated. Booked P&L moved from -Rs 33,490 to Rs %d. Earlier versions of this report were qualified for this matter." % TOT["realised_pnl_rs"] if E.get("SA450_corrected") else "","Three 4-Dec trades were missed by the system and later reconstructed at the auction minute; they are flagged and kept out of the forward win %.",
                         "I7's 2-Dec exit was corrected to the gap-open price; the original line stays in the ledger with a correction line.",
