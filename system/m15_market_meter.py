@@ -65,7 +65,7 @@ def build(live):
         except Exception as e: r["error"] = str(e)[:120]
         out[n] = r
     probe = None
-    if now.weekday() < 5 and (15, 15) <= hm <= (15, 41):          # learn what Upstox shows during the auction
+    if now.weekday() < 5 and (15, 15) <= hm <= C_["deriv_close"]:  # learn what Upstox shows during the auction (window follows the CAS phase)
         try:
             probe = dict(time=str(now)[:19], quotes={n: _quote(k) for n, k in PROBE.items()})
             os.makedirs(common.SYS + "output/reports/", exist_ok=True)

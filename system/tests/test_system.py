@@ -512,3 +512,18 @@ def test_method_map_covers_every_card():
     B = _j.load(open(os.path.join(here, "../../research/registry/blocked_methods.json")))["blocked"]
     assert all(v["nearest_blocked"] in B for v in M.values() if v["nearest_blocked"])
     assert 'if _mm.get("match") == "exact"' in open(os.path.join(here, "../export_signals.py")).read()
+
+
+def test_cas_probe_window_follows_cas_phase():
+    # 7-Dec-2026: the closing run is at 3:42 PM (close known 3:40); the old fixed 3:41 cut-off skipped the probe at the close
+    src = open(os.path.join(os.path.dirname(__file__), "..", "m15_market_meter.py")).read()
+    assert '<= C_["deriv_close"]' in src and "(15, 41)" not in src
+
+
+def test_config_version_matches_history():
+    import re, json
+    cfg = json.load(open(os.path.join(os.path.dirname(__file__), "..", "config.json")))
+    hist = open(os.path.join(os.path.dirname(__file__), "..", "..", "research", "archive", "MODEL_VERSION_HISTORY.md")).read()
+    vs = re.findall(r"^\| (SYS-4\.\d+) \|", hist, re.M)
+    latest = max(vs, key=lambda v: int(v.split(".")[1]))
+    assert cfg["version"] == latest

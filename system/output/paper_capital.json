@@ -58,5 +58,35 @@
   "rs": 202455,
   "basis": "Upstox margin calculator: SPAN 163436 + exposure 39018 (measured after the trade closed)",
   "measured": "2026-12-06 12:10"
+ },
+ "a85327128eed646c61f602dfe6aeca89c5ca6d9981753c042f19acc5425b4e92": {
+  "rs": 31047,
+  "basis": "premium paid (entry x qty)",
+  "measured": "2026-12-07 15:42"
+ },
+ "6da0aa6fda61ce146da3baddfee85ccb8e790acc1a4b825ec4f9c1fa4a7eb232": {
+  "rs": 186859,
+  "basis": "Upstox margin calculator: SPAN 152729 + exposure 34130",
+  "measured": "2026-12-07 15:42"
+ },
+ "f45828cd9c7890a1f37b1134220d5ff68b4a8c5c89974334d7fcdbcadd906a88": {
+  "rs": 15260,
+  "basis": "premium paid (entry x qty)",
+  "measured": "2026-12-07 15:42"
+ },
+ "4414cbf743bef73c5878f87797a27178d8d14fe6dae1ca910df1fb0c00fd0b78": {
+  "rs": 18124,
+  "basis": "premium paid (entry x qty)",
+  "measured": "2026-12-07 15:42"
+ },
+ "6730db4e4aac490099517f40fa053909a40ad47b2bdbfb15a096c427ccd99070": {
+  "rs": 16800,
+  "basis": "premium paid (entry x qty)",
+  "measured": "2026-12-07 15:42"
+ },
+ "c59579be36a2544baca2513a0e93faa02abaeef39caffffd1cff7c8d7d112675": {
+  "rs": 35820,
+  "basis": "premium paid (entry x qty)",
+  "measured": "2026-12-07 15:42"
  }
 }

@@ -330,6 +330,9 @@ add("AUD-SA-FULL-2026-12-06-R", "User request (2026-12-06): correct the qualific
 add("AUD-SA-SYSTEM-2026-12-06", "User request (2026-12-06): audit the whole system under the SAs", "Whole-system components: data, strategies, wording, governance, laws/contracts, app tie-out", "System components reliable", "32 daily series, 31 strategy cards, app KV", "daily", "2025-01 .. 2026-12", "32 series, 31 cards", "100% automated checks + external confirmation (Upstox)",
     "One data error found and fixed: TECHM history unadjusted after its 30-Nov split/bonus (fake -50% day); automatic split/bonus guard added. INDUSINDBK -27% on 11-Mar-2025 confirmed real by Upstox. Official closes agree with Upstox. All RELY cards carry target/stop/max loss/R:R. guard.check now runs for every strategy in the export. App KV numbers equal the audited state.", "-", "-", "n/a", "Data fixed; control added; nothing removed", "No", "Daily automatic check", "audit_sa_full_20261206.json, AUDIT_SA_FULL_2026-12-06.md", "negative")
 
+add("PAPER-CAS2-2026-12-07", "Scheduled check: first day of revised CAS (close known 3:40, options to 3:45)", "Paper entries on 7-Dec-2026", "Entries on the official close only", "7 close-fires, 6 entries, 1 open-key hold", "1-minute", "2026-12-07", "7 strategies", "Full re-performance against Upstox 1-minute candles",
+    "All 6 entries at 3:42 PM on the official close (NIFTY 25,921.2 +0.87% vs +0.80% trigger; 3:35 value would not have fired). I9 not re-entered because its 4-Dec trade is open (correct). Fixed: CAS probe window tied to the CAS phase; stale SYS-4.6 version label in manifests.", "-", "-", "n/a", "Verified; 2 small fixes", "No", "Daily automatic check", "SYS-4.30", "positive")
+
 # ---------------- PART 2 categories (A strong / B promising / C failed / D insufficient)
 CAT = {
  "A04": ("B", "F1 trend state: C5 sealed full-period pass but 2021-26 fail (inconclusive); use only inside risk overlay"),
