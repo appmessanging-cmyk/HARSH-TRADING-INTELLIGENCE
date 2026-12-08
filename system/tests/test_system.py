@@ -488,7 +488,7 @@ def test_entry_corrections_are_append_only_and_once():
     import json as _j
     here = os.path.dirname(os.path.abspath(__file__))
     C = _j.load(open(os.path.join(here, "../paper_entry_corrections.json")))
-    assert {c["id"]: c["action"] for c in C} == {"S-ADANIENT": "void", "I7": "rebook", "I8": "rebook", "I9": "rebook"}
+    assert {c["id"]: c["action"] for c in C} == {"S-ADANIENT": "void", "I7": "rebook", "I8": "rebook", "I9": "rebook", "SWING #1": "rebook"}   # SWING #1 added 8-Dec-2026 (auction-price rebook)
     p = open(os.path.join(here, "../paper.py")).read()
     assert "reconstruct_missed(); correct_entries(); correct_gap_fills();" in p
     assert 'done_void = {e["trade_hash"] for e in ex if e.get("entry_correction")}' in p and 'done_new = {t.get("corrects_trade")' in p   # idempotent
@@ -534,3 +534,11 @@ def test_no_hardcoded_close_times_in_entry_path():
     for f in ("m9_pattern_scanner.py", "paper.py", "data_quality.py"):
         src = open(os.path.join(os.path.dirname(__file__), "..", f)).read()
         assert not re.search(r"\(15, ?(3[0-9]|4[0-9])\)", src), f
+
+def test_stock_close_uses_auction_print_and_stale_signal_guard():
+    # 8-Dec-2026 audit: 1-minute candles stop at 15:39 with zero volume (no auction print); today's stock close must come from the quote,
+    # and paper.py must not act on a signals.json from another day (it wrote false skips)
+    d = os.path.dirname(__file__)
+    m9 = open(os.path.join(d, "..", "m9_pattern_scanner.py")).read(); pp = open(os.path.join(d, "..", "paper.py")).read()
+    assert "_quote_close_bar" in m9 and 'C_["auction_start"]' in m9 and "off.t < today" in m9
+    assert "[:10] != str(now.date())" in pp and "did NOT fire" in pp

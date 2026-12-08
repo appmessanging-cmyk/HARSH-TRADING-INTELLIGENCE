@@ -25,5 +25,6 @@
   "action": "rebook",
   "time": "15:35",
   "why": "Entered at 15:22 by the hourly run on a running price, before the official close (CAS). The rule fired on the official close too (15:52 run), so it is re-booked at the rule time: 15:35 minute, worse side (same convention as the 4-Dec reconstruction); target/stop re-scaled from the new fill and the exit re-simulated from 1-minute candles. User approved the correction on 6-Dec-2026 after the SA audit qualification."
- }
+ },
+ {"original_hash": "da8cd4effd05645f9ac1a89b18be310cbdbc3838f76029f95d805fe66aa84c4f", "id": "SWING #1", "action": "rebook", "time": "15:40", "price": 12705.0, "price_basis": "official closing-auction price 12,705 (Upstox quote ohlc.close, 8-Dec-2026; the 1-minute candles stop at 15:39 with zero volume and miss the auction print)", "why": "8-Dec-2026 SA audit (SYS-4.31 review): the reconstructed SWING #1 entry used the 15:39 1-minute high 12,696 - a zero-volume frozen candle with no trade possible. A stock BUY at the close fills at the closing-auction price 12,705. Re-booked at 12,705; stays a reconstructed trade, kept out of the forward win %."}
 ]

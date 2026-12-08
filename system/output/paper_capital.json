@@ -93,5 +93,10 @@
   "rs": 1269600,
   "basis": "premium paid (entry x qty)",
   "measured": "2026-12-08 16:02"
+ },
+ "48db2624ac50e1a4765cd662877d94a6e4bccb220e4b34e45a6b76f8fdb54636": {
+  "rs": 1270500,
+  "basis": "premium paid (entry x qty)",
+  "measured": "2026-12-08 16:15"
  }
 }

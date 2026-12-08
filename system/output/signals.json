@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 16:02 IST",
+ "generated_at": "2026-12-08 16:21 IST",
  "version": "SYS-4.31",
  "freshness": {
   "data_date": "2026-12-08",
@@ -306,7 +306,7 @@
    "hold_till": "2027-03-02",
    "product": "D",
    "prob": "68% won \u00b7 R:R 2.8 : 1",
-   "today": "DIVISLAB close 12696.0 on 2026-12-08: day-range position 3% (needs < 10%), above 200-DMA 7993",
+   "today": "DIVISLAB close 12705.0 on 2026-12-08: day-range position 6% (needs < 10%), above 200-DMA 7993",
    "evidence": "CONDITIONAL",
    "truth": ""
   }
@@ -1205,7 +1205,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "84%+ won \u00b7 win:loss 4 : 1+ \u00b7 391 trades",
-   "today": "12 stock(s) meet the condition: RELIANCE, SBIN, AXISBANK, KOTAKBANK, ADANIENT, BHARTIARTL, ITC, ADANIPORTS, TECHM, NTPC, POWERGRID, ONGC \u00b7 monthly expiry 2026-12-29 is 15 sessions away (enter \u2248 2026-12-18)",
+   "today": "13 stock(s) meet the condition: RELIANCE, SBIN, AXISBANK, KOTAKBANK, ADANIENT, BHARTIARTL, ITC, ADANIPORTS, HINDALCO, TECHM, NTPC, POWERGRID \u00b7 monthly expiry 2026-12-29 is 15 sessions away (enter \u2248 2026-12-18)",
    "win": 84.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1542,7 +1542,7 @@
    "family": "SWING",
    "status": "FIRES",
    "prob": "68% won \u00b7 R:R 2.8 : 1 \u00b7 35 trades",
-   "today": "DIVISLAB close 12696.0 on 2026-12-08: day-range position 3% (needs < 10%), above 200-DMA 7993",
+   "today": "DIVISLAB close 12705.0 on 2026-12-08: day-range position 6% (needs < 10%), above 200-DMA 7993",
    "win": 68.0,
    "evidence": "CONDITIONAL",
    "testing": false,

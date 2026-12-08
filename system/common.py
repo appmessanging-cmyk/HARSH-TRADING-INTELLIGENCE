@@ -37,9 +37,9 @@ def cas(day):
     derivatives to 3:45 PM (one press source; not confirmed from the circular - the paper engine also checks that the option is
     still trading). close_known = first minute the official close can be used; deriv_close = last minute options trade."""
     d = pd.Timestamp(str(day)[:10])
-    if d >= pd.Timestamp("2026-12-07"): return dict(close_known=(15, 40), deriv_close=(15, 44), rule="CAS revised (reported): auction 3:30-3:40, options to 3:45")
-    if d >= pd.Timestamp("2026-08-03"): return dict(close_known=(15, 30), deriv_close=(15, 39), rule="CAS: F&O stocks auction 3:15-3:30, options to 3:40")
-    return dict(close_known=(15, 15), deriv_close=(15, 30), rule="pre-CAS: normal trading to 3:30")
+    if d >= pd.Timestamp("2026-12-07"): return dict(close_known=(15, 40), deriv_close=(15, 44), auction_start=(15, 30), rule="CAS revised (reported): auction 3:30-3:40, options to 3:45")
+    if d >= pd.Timestamp("2026-08-03"): return dict(close_known=(15, 30), deriv_close=(15, 39), auction_start=(15, 15), rule="CAS: F&O stocks auction 3:15-3:30, options to 3:40")
+    return dict(close_known=(15, 15), deriv_close=(15, 30), auction_start=(15, 15), rule="pre-CAS: normal trading to 3:30")
 
 # ---------------- daily data
 PROVISIONAL = {}

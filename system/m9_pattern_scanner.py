@@ -57,30 +57,56 @@ def adjust_corporate_actions(sym, key, force=False):
     log["_checked"][sym] = "%s|%s" % (today, os.path.getsize(f))
     json.dump(log, open(lf, "w"), indent=1); return n
 
+def _quote_close_bar(key, now):
+    """Today's official daily bar from the Upstox quote (8-Dec-2026 audit: the 1-minute candles stop at 15:39 with zero volume and miss the
+    closing-auction print - DIVISLAB 1-minute 12,696 vs official close 12,705). Used only once the close is known and the quote's last trade
+    is today at/after the auction start (the auction or post-close trade carries the official close)."""
+    C_ = common.cas(now.date())
+    if (now.hour, now.minute) < C_["close_known"]: return None
+    try:
+        q = list((json.loads(curl("https://api.upstox.com/v2/market-quote/quotes?instrument_key=" + urllib.parse.quote(key, safe="")) or "{}").get("data") or {}).values())
+        q = q[0] if q else None
+        td = pd.Timestamp(int(q["last_trade_time"]) / 1000, unit="s", tz="UTC").tz_convert("Asia/Kolkata")
+    except Exception: return None
+    if not q or not q.get("ohlc") or td.date() != now.date() or (td.hour, td.minute) < C_["auction_start"]: return None
+    o = q["ohlc"]; return [pd.Timestamp(now.date()), o["open"], o["high"], o["low"], o["close"], q.get("volume") or 0, 0]
+
+# refresh_stock: append missing sessions to data/stk/<sym>.csv. Past sessions come from Upstox's official daily candles; rows of the last
+# ~3 weeks are re-checked against them every run and replaced if they differ (a stop-gap row built from 1-minute candles or the quote is
+# overwritten once the official candle is published - 8-Dec-2026 audit). Today's row (after the close is known) comes from the quote close.
 def refresh_stock(sym, key):
     adjust_corporate_actions(sym, key)
     f = DATA + f"stk/{sym}.csv"
     if not os.path.exists(f): return 0
     old = pd.read_csv(f, parse_dates=["t"]); last = old.t.max(); today = pd.Timestamp.today().normalize()
-    if last >= today: return 0
+    now = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata"); cols = list(old.columns[:7])
+    since = min(last + pd.Timedelta(days=1), today - pd.Timedelta(days=21))
     try:
-        d = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/{urllib.parse.quote(key, safe='')}/days/1/{(today + pd.Timedelta(days=1)):%Y-%m-%d}/{last + pd.Timedelta(days=1):%Y-%m-%d}")).get("data", {}).get("candles", [])
-    except Exception: return 0
-    new = pd.DataFrame([[pd.Timestamp(r[0][:10]), r[1], r[2], r[3], r[4], r[5], r[6] if len(r) > 6 else 0] for r in d], columns=list(old.columns[:7])); new = new[new.t > last]
-    # Upstox publishes stock DAILY candles late (often the next morning). Fallback (3-Dec-2026): build each missing finished session
-    # from its 1-minute candles (the 3:29 PM candle carries the closing-auction price, i.e. the official close).
-    now = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata"); have = set(new.t) | {last}
-    for day in pd.bdate_range(last + pd.Timedelta(days=1), now.normalize().tz_localize(None)):
-        if day in have or (day.date() == now.date() and (now.hour, now.minute) < common.cas(now.date())["close_known"]): continue   # CAS-aware (was a fixed 15:45: on 8-Dec-2026 the 3:42 PM run still saw the 7-Dec close and SWING #1 was missed)
-        try:
-            m = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/{urllib.parse.quote(key, safe='')}/minutes/1/{day:%Y-%m-%d}/{day:%Y-%m-%d}") or "{}").get("data", {}).get("candles") or []
-            if not m and day.date() == now.date(): m = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/intraday/{urllib.parse.quote(key, safe='')}/minutes/1") or "{}").get("data", {}).get("candles") or []
+        d = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/{urllib.parse.quote(key, safe='')}/days/1/{(today + pd.Timedelta(days=1)):%Y-%m-%d}/{since:%Y-%m-%d}") or "{}").get("data", {}).get("candles", [])
+    except Exception: d = []
+    off = pd.DataFrame([[pd.Timestamp(r[0][:10]), r[1], r[2], r[3], r[4], r[5], r[6] if len(r) > 6 else 0] for r in d], columns=cols)
+    off = off[off.t < today]                                    # today's daily candle can be partial (pre-auction); today comes from the quote
+    x = old.set_index("t"); n = 0
+    for _, r in off.iterrows():
+        if r.t in x.index:
+            if abs(float(x.loc[r.t, "c"]) - float(r.c)) > 1e-6 or abs(float(x.loc[r.t, "h"]) - float(r.h)) > 1e-6 or abs(float(x.loc[r.t, "l"]) - float(r.l)) > 1e-6:
+                x.loc[r.t, cols[1:]] = r[cols[1:]].values; n += 1
+        else: x.loc[r.t] = r[cols[1:]].values; n += 1
+    # Upstox often publishes stock DAILY candles only the next morning. Stop-gap for missing finished PAST sessions: build the row from
+    # 1-minute candles (replaced above once the official candle appears).
+    have = set(x.index)
+    for day in pd.bdate_range(last + pd.Timedelta(days=1), today - pd.Timedelta(days=1)):
+        if day in have or not common.is_trading_day(day.date()): continue
+        try: m = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/{urllib.parse.quote(key, safe='')}/minutes/1/{day:%Y-%m-%d}/{day:%Y-%m-%d}") or "{}").get("data", {}).get("candles") or []
         except Exception: m = []
-        m = sorted(x for x in m if x[0][:10] == f"{day:%Y-%m-%d}")
-        if len(m) >= 300:
-            new = pd.concat([new, pd.DataFrame([[day, m[0][1], max(x[2] for x in m), min(x[3] for x in m), m[-1][4], sum(x[5] for x in m), 0]], columns=list(old.columns[:7]))])
-    if len(new): pd.concat([old, new]).sort_values("t").to_csv(f, index=False)
-    return len(new)
+        m = sorted(z for z in m if z[0][:10] == f"{day:%Y-%m-%d}")
+        if len(m) >= 300: x.loc[day] = [m[0][1], max(z[2] for z in m), min(z[3] for z in m), m[-1][4], sum(z[5] for z in m), 0]; n += 1
+    if common.is_trading_day(today.date()):
+        b = _quote_close_bar(key, now)                          # CAS-aware: only after close_known, only with an auction/post-close trade
+        if b and (today not in x.index or abs(float(x.loc[today, "c"]) - float(b[4])) > 1e-6 or abs(float(x.loc[today, "l"]) - float(b[3])) > 1e-6):
+            x.loc[b[0]] = b[1:]; n += 1                         # also corrects a stop-gap row for today built from stuck 1-minute candles
+    if n: x.reset_index().rename(columns={"index": "t"})[cols + list(old.columns[7:])].sort_values("t").to_csv(f, index=False, date_format="%Y-%m-%d %H:%M:%S")
+    return n
 def _signals_fn():
     import s2_common as S2
     src = open(common.ROOT + "research/code/h11_stock_techniques.py").read(); ns = {"S2": S2, "np": np, "pd": pd}

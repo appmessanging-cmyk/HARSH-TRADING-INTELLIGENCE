@@ -143,14 +143,18 @@ def reconstruct_missed():
     trades = ledger.read("paper_trades"); have = {(t["id"], t.get("entry_date"), t.get("instrument_key")) for t in trades}; n = 0
     for r in REQ:
         if (r["id"], r["date"], r["instrument_key"]) in have: continue
-        at = pd.Timestamp(r["date"] + " " + r["time"], tz="Asia/Kolkata"); C = candles(r["instrument_key"], at - pd.Timedelta(minutes=1)); C = C[C.t == at]
-        if not len(C): continue
-        px = float(C.l.iloc[0]) if r["side"] == "SELL" else float(C.h.iloc[0]); ps = parse(r["symbol"])
+        at = pd.Timestamp(r["date"] + " " + r["time"], tz="Asia/Kolkata")
+        if r.get("price") is not None: px = float(r["price"])            # 8-Dec-2026: an official closing-auction price (cash stocks: the 1-minute candles miss the auction print)
+        else:
+            C = candles(r["instrument_key"], at - pd.Timedelta(minutes=1)); C = C[C.t == at]
+            if not len(C): continue
+            px = float(C.l.iloc[0]) if r["side"] == "SELL" else float(C.h.iloc[0])
+        ps = parse(r["symbol"])
         tg = r.get("target"); st_ = r.get("stop")
         if r.get("target_pct") is not None: tg = round(px * (1 + r["target_pct"] / 100), 2)
         if r.get("stop_pct") is not None: st_ = round(px * (1 + r["stop_pct"] / 100), 2)
         ledger.append("paper_trades", dict(id=r["id"], name=r.get("name", r["id"]), family=r.get("family", ""), side=r["side"], symbol=r["symbol"], instrument_key=r["instrument_key"], lot=r["lot"], qty=r["lot"],
-                                           entry=px, entry_basis="reconstructed: %s minute %s (worse side of the candle)" % (r["time"], "low" if r["side"] == "SELL" else "high"), quote={}, signal_price=None,
+                                           entry=px, entry_basis=r.get("price_basis") or "reconstructed: %s minute %s (worse side of the candle)" % (r["time"], "low" if r["side"] == "SELL" else "high"), quote={}, signal_price=None,
                                            entry_time=str(at), entry_date=r["date"], target=tg, stop=st_, hold_till=r.get("hold_till"), expiry=str(ps[1].date()) if ps else None,
                                            model_version=ledger.model_version(common.CFG), manual=True, reconstructed=True, note=r["why"]))
         n += 1
@@ -170,14 +174,18 @@ def correct_entries():
         o = trades.get(r["original_hash"])
         if not o: continue
         if r["action"] == "rebook" and r["original_hash"] not in done_new:
-            at = pd.Timestamp(o["entry_date"] + " " + r["time"], tz="Asia/Kolkata"); C = candles(o["instrument_key"], at - pd.Timedelta(minutes=1)); C = C[C.t == at]
-            if not len(C): continue          # no candle yet - retry next run, and do not void the original without its replacement
-            px = float(C.h.iloc[0]) if o["side"] == "BUY" else float(C.l.iloc[0]); base = o.get("signal_price") or o["entry"]
+            at = pd.Timestamp(o["entry_date"] + " " + r["time"], tz="Asia/Kolkata")
+            if r.get("price") is not None: px = float(r["price"])          # 8-Dec-2026: explicit official price (closing auction)
+            else:
+                C = candles(o["instrument_key"], at - pd.Timedelta(minutes=1)); C = C[C.t == at]
+                if not len(C): continue          # no candle yet - retry next run, and do not void the original without its replacement
+                px = float(C.h.iloc[0]) if o["side"] == "BUY" else float(C.l.iloc[0])
+            base = o.get("signal_price") or o["entry"]
             tg = round(px * o["target"] / base, 2) if o.get("target") else None; st_ = round(px * o["stop"] / base, 2) if o.get("stop") else None
             keep = {k: o[k] for k in ("id", "name", "family", "side", "symbol", "instrument_key", "lot", "qty", "entry_date", "hold_till", "expiry", "stars", "evidence", "history_win") if k in o}
-            ledger.append("paper_trades", dict(keep, entry=px, entry_basis="entry correction: %s minute %s (worse side of the candle)" % (r["time"], "low" if o["side"] == "SELL" else "high"), quote={},
+            ledger.append("paper_trades", dict(keep, entry=px, entry_basis=r.get("price_basis") or "entry correction: %s minute %s (worse side of the candle)" % (r["time"], "low" if o["side"] == "SELL" else "high"), quote={},
                                                signal_price=o.get("signal_price"), entry_time=str(at), target=tg, stop=st_, model_version=ledger.model_version(common.CFG),
-                                               manual=False, reconstructed=False, entry_corrected=True, corrects_trade=o["hash"], note=r["why"])); n += 1
+                                               manual=bool(o.get("manual", False)), reconstructed=bool(o.get("reconstructed", False)), entry_corrected=True, corrects_trade=o["hash"], note=r["why"])); n += 1
         if r["original_hash"] not in done_void:
             e0 = last.get(o["hash"]) or {}
             ledger.append("paper_exits", dict(trade_hash=o["hash"], id=o["id"], symbol=o["symbol"], side=o["side"], entry=o["entry"], exit=o["entry"], exit_time=e0.get("exit_time") or o["entry_time"],
@@ -209,11 +217,14 @@ def correct_skips():
     correction line; build_state and the report then ignore the original."""
     trades = ledger.read("paper_trades"); done = {(t["id"], t["entry_date"]) for t in trades}
     sk = ledger.read("paper_skips"); fixed = {x.get("corrects") for x in sk if x.get("corrects")}; n = 0
+    sg = ledger.read("strategy_signals"); fired = {(g["id"], g["date"]) for g in sg if g.get("status") == "FIRES"}
     for x in sk:
         if x.get("corrects") or x["hash"] in fixed: continue
         wrong = (x["id"], x["date"]) in done and ("after 3:30" in x.get("reason", "") or "options stopped trading" in x.get("reason", ""))     # 5-Dec-2026: also the CAS-era text
         if wrong:
             ledger.append("paper_skips", dict(id=x["id"], date=x["date"], corrects=x["hash"], reason="CORRECTION: the skip above is superseded - a paper trade of this strategy exists for that day (entered, or reconstructed after a system bug)")); n += 1
+        elif (x["id"], x["date"]) not in fired and "options stopped trading" in x.get("reason", ""):
+            ledger.append("paper_skips", dict(id=x["id"], date=x["date"], corrects=x["hash"], reason="CORRECTION: the skip above is void - the strategy did NOT fire on that day's official close (every recorded run shows it waiting); the skip was written from a stale signals file (8-Dec-2026 audit)")); n += 1
     return n
 
 def reinstate_skips():
@@ -222,14 +233,15 @@ def reinstate_skips():
     sk = ledger.read("paper_skips"); done = {(t["id"], t["entry_date"]) for t in ledger.read("paper_trades")}
     orig = {x["hash"]: x for x in sk}; reinst = {x.get("reinstates") for x in sk if x.get("reinstates")}; n = 0
     for c in sk:
-        if not c.get("corrects") or c["hash"] in reinst: continue
+        if not c.get("corrects") or c["hash"] in reinst or "did NOT fire" in c.get("reason", ""): continue     # a no-fire void is not a next-day-buy correction (8-Dec-2026)
         o = orig.get(c["corrects"])
         if o and (o["id"], o["date"]) not in done:
             ledger.append("paper_skips", dict(id=o["id"], date=o["date"], reinstates=c["hash"], reason="REINSTATED: the correction above was itself wrong - this rule enters at the signal day's close, so a signal confirmed after 3:30 PM is a real skip")); n += 1
     return n
 
 def _live_skips():
-    sk = ledger.read("paper_skips"); reinst = {x.get("reinstates") for x in sk if x.get("reinstates")}
+    sk = ledger.read("paper_skips"); nofire = {x["hash"] for x in sk if x.get("corrects") and "did NOT fire" in x.get("reason", "")}
+    reinst = {x.get("reinstates") for x in sk if x.get("reinstates") and x.get("reinstates") not in nofire}     # 8-Dec-2026: a reinstatement of a no-fire void is itself void
     bad = {x.get("corrects") for x in sk if x.get("corrects") and x["hash"] not in reinst}
     return [x for x in sk if not x.get("corrects") and not x.get("reinstates") and x["hash"] not in bad]
 
@@ -239,6 +251,8 @@ def state():
 
 def open_new(sig, now):
     trades, exits = state(); n = 0
+    if sig.get("generated_at") and str(sig["generated_at"])[:10] != str(now.date()):     # 8-Dec-2026 audit: a stale signals.json wrote false skips; act only on today's signals
+        print("paper: signals.json is from %s, not today - no entries or skips" % str(sig.get("generated_at", "?"))[:16]); return 0
     openkey = {(t["id"], _und(t["symbol"]), t.get("expiry")) for t in trades if t["hash"] not in exits}     # + expiry (5-Dec-2026): next week's trade of the same rule is a new trade
     daykey = {(t["id"], _und(t["symbol"]), t["entry_date"]) for t in trades}
     firing = [a for a in sig.get("all_strategies", []) if a["status"] == "FIRES"]
