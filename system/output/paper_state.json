@@ -1,54 +1,6 @@
 {
- "updated": "2026-12-08 16:21",
+ "updated": "2026-12-08 16:36",
  "open": [
-  {
-   "entry": 18.6,
-   "entry_basis": "bid",
-   "entry_date": "2026-11-30",
-   "entry_time": "2026-11-30 09:22:04.836381+05:30",
-   "evidence": "REJECTED",
-   "expiry": "2026-12-08",
-   "family": "LOST",
-   "hash": "805a625810b51f7a0585ac7af6b2a4b3ad4f6055db4b99f8d8e66e73fb99cf40",
-   "history_win": 92.2,
-   "hold_till": "expiry",
-   "id": "I10",
-   "instrument_key": "NSE_FO|42705",
-   "lot": 65,
-   "manual": true,
-   "model_version": {
-    "code_and_models_sha256_16": "25131d8d0ef64502",
-    "git_head": "8db1b71",
-    "system": "SYS-4.6"
-   },
-   "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
-   "note": "user-requested morning entry; the rule itself enters at the close - kept out of the forward win %",
-   "prev_hash": "GENESIS",
-   "qty": 65,
-   "quote": {
-    "ask": 18.75,
-    "bid": 18.6,
-    "ltp": 18.7,
-    "ltt": "2026-11-30 09:22:04.434000015+05:30"
-   },
-   "recorded_at_utc": "2026-11-30 03:52:05.296098+00:00",
-   "side": "SELL",
-   "signal_price": 18.55,
-   "stars": 1,
-   "stop": null,
-   "symbol": "NIFTY 2026-12-08 24800 PE",
-   "target": null,
-   "ltp": 0.05,
-   "open_pnl_rs": 1006,
-   "worst_open_rs": -250,
-   "candles": 2697,
-   "capital_rs": 151703,
-   "capital_basis": "Upstox margin calculator: SPAN 84271 + exposure 67432",
-   "capital_at_entry_rs": 113525,
-   "underlying_today_pct": 0.05,
-   "future_today_pct": 0.4,
-   "why": null
-  },
   {
    "entry": 7.9,
    "entry_basis": "reconstructed: 15:35 minute low (worse side of the candle)",
@@ -83,6 +35,10 @@
    "open_pnl_rs": 128,
    "worst_open_rs": -39,
    "candles": 784,
+   "segment": "Index",
+   "method": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "prob_pct": 91.7,
+   "prob_basis": "historical win rate, 130 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
    "capital_rs": 108410,
    "capital_basis": "Upstox margin calculator: SPAN 74690 + exposure 33719",
    "capital_at_entry_rs": 111921,
@@ -90,10 +46,10 @@
    "future_today_pct": 0.4,
    "why": {
     "underlying_entry": 25778.17,
-    "underlying_now": 26062.66,
+    "underlying_now": 26062.71,
     "underlying_move_pct": 1.1,
     "move_rs": 327,
-    "time_rs": 160,
+    "time_rs": 161,
     "iv_rs": -160,
     "iv_entry": 17.1,
     "iv_now": 21.3,
@@ -137,6 +93,10 @@
    "open_pnl_rs": 460,
    "worst_open_rs": -195,
    "candles": 784,
+   "segment": "Index",
+   "method": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "prob_pct": 92.2,
+   "prob_basis": "historical win rate, 408 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
    "capital_rs": 114152,
    "capital_basis": "Upstox margin calculator: SPAN 80431 + exposure 33720",
    "capital_at_entry_rs": 118237,
@@ -144,11 +104,11 @@
    "future_today_pct": 0.4,
    "why": {
     "underlying_entry": 25778.17,
-    "underlying_now": 26062.66,
+    "underlying_now": 26062.71,
     "underlying_move_pct": 1.1,
     "move_rs": 572,
-    "time_rs": 270,
-    "iv_rs": -182,
+    "time_rs": 271,
+    "iv_rs": -183,
     "iv_entry": 16.1,
     "iv_now": 19.2,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -202,6 +162,10 @@
    "open_pnl_rs": 2829,
    "worst_open_rs": -627,
    "candles": 392,
+   "segment": "Index",
+   "method": "+0.80 Strategy (BUY CALL, 1:2)",
+   "prob_pct": 45.5,
+   "prob_basis": "historical win rate, 165 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "capital_rs": 31047,
    "capital_basis": "premium paid (entry x qty)",
    "capital_at_entry_rs": 31047,
@@ -209,11 +173,11 @@
    "future_today_pct": 0.4,
    "why": {
     "underlying_entry": 26026.48,
-    "underlying_now": 26134.53,
+    "underlying_now": 26134.58,
     "underlying_move_pct": 0.42,
-    "move_rs": 4585,
-    "time_rs": -554,
-    "iv_rs": -1002,
+    "move_rs": 4587,
+    "time_rs": -559,
+    "iv_rs": -998,
     "iv_entry": 11.4,
     "iv_now": 10.8,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -267,6 +231,10 @@
    "open_pnl_rs": 2460,
    "worst_open_rs": -3660,
    "candles": 392,
+   "segment": "Stock",
+   "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
+   "prob_pct": 31.7,
+   "prob_basis": "historical win rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades)",
    "capital_rs": 15260,
    "capital_basis": "premium paid (entry x qty)",
    "capital_at_entry_rs": 15260,
@@ -276,8 +244,8 @@
     "underlying_now": 1228.9,
     "underlying_move_pct": 0.57,
     "move_rs": 1569,
-    "time_rs": -374,
-    "iv_rs": 1464,
+    "time_rs": -378,
+    "iv_rs": 1468,
     "iv_entry": 29.1,
     "iv_now": 32.3,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
@@ -328,6 +296,10 @@
    "open_pnl_rs": 992,
    "worst_open_rs": -5299,
    "candles": 392,
+   "segment": "Stock",
+   "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
+   "prob_pct": 31.7,
+   "prob_basis": "historical win rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades)",
    "capital_rs": 18124,
    "capital_basis": "premium paid (entry x qty)",
    "capital_at_entry_rs": 18124,
@@ -337,8 +309,8 @@
     "underlying_now": 2667.1,
     "underlying_move_pct": 0.09,
     "move_rs": 309,
-    "time_rs": -442,
-    "iv_rs": 1326,
+    "time_rs": -447,
+    "iv_rs": 1331,
     "iv_entry": 28.0,
     "iv_now": 30.3,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
@@ -389,6 +361,10 @@
    "open_pnl_rs": 9400,
    "worst_open_rs": -4400,
    "candles": 392,
+   "segment": "Stock",
+   "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
+   "prob_pct": 31.7,
+   "prob_basis": "historical win rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades)",
    "capital_rs": 16800,
    "capital_basis": "premium paid (entry x qty)",
    "capital_at_entry_rs": 16800,
@@ -398,8 +374,8 @@
     "underlying_now": 1555.0,
     "underlying_move_pct": 2.84,
     "move_rs": 10049,
-    "time_rs": -454,
-    "iv_rs": 5,
+    "time_rs": -459,
+    "iv_rs": 10,
     "iv_entry": 29.0,
     "iv_now": 29.1,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
@@ -441,6 +417,10 @@
    "open_pnl_rs": -200,
    "worst_open_rs": 0,
    "candles": 0,
+   "segment": "Stock",
+   "method": "SWING #1 \u00b7 DIVISLAB: closes near the day's low (bottom 10% of the day's range) while above its 200-day average",
+   "prob_pct": 68.2,
+   "prob_basis": "historical win rate, 35 trades (weaker of 2006-15 / 2016-26, NSE daily prices, 0.15% cost; passed the H-46 audit)",
    "capital_rs": 1270500,
    "capital_basis": "premium paid (entry x qty)",
    "capital_at_entry_rs": 1270500,
@@ -497,7 +477,72 @@
     "void": true,
     "win": false,
     "worst_open_rs": 0
-   }
+   },
+   "segment": "Stock",
+   "method": "SWING #1 \u00b7 DIVISLAB: closes near the day's low (bottom 10% of the day's range) while above its 200-day average",
+   "prob_pct": 68.2,
+   "prob_basis": "historical win rate, 35 trades (weaker of 2006-15 / 2016-26, NSE daily prices, 0.15% cost; passed the H-46 audit)"
+  },
+  {
+   "entry": 18.6,
+   "entry_basis": "bid",
+   "entry_date": "2026-11-30",
+   "entry_time": "2026-11-30 09:22:04.836381+05:30",
+   "evidence": "REJECTED",
+   "expiry": "2026-12-08",
+   "family": "LOST",
+   "hash": "805a625810b51f7a0585ac7af6b2a4b3ad4f6055db4b99f8d8e66e73fb99cf40",
+   "history_win": 92.2,
+   "hold_till": "expiry",
+   "id": "I10",
+   "instrument_key": "NSE_FO|42705",
+   "lot": 65,
+   "manual": true,
+   "model_version": {
+    "code_and_models_sha256_16": "25131d8d0ef64502",
+    "git_head": "8db1b71",
+    "system": "SYS-4.6"
+   },
+   "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "note": "user-requested morning entry; the rule itself enters at the close - kept out of the forward win %",
+   "prev_hash": "GENESIS",
+   "qty": 65,
+   "quote": {
+    "ask": 18.75,
+    "bid": 18.6,
+    "ltp": 18.7,
+    "ltt": "2026-11-30 09:22:04.434000015+05:30"
+   },
+   "recorded_at_utc": "2026-11-30 03:52:05.296098+00:00",
+   "side": "SELL",
+   "signal_price": 18.55,
+   "stars": 1,
+   "stop": null,
+   "symbol": "NIFTY 2026-12-08 24800 PE",
+   "target": null,
+   "exit": {
+    "entry": 18.6,
+    "exit": 0,
+    "exit_time": "2026-12-08 15:30:00+05:30",
+    "hash": "cec2b7ad86d268fba7b2dff33d83b2771cbdc2e90b86c3387a2bbf3b7899f337",
+    "id": "I10",
+    "pnl_rs": 1009,
+    "prev_hash": "1bdf4272403482dbbd05203faf59eba5e5a05e426cbff11276f708846f3aff9a",
+    "reason": "expiry settlement (index 3:00-3:30 PM average 25930.02 (approx. of the exchange VWAP settlement))",
+    "recorded_at_utc": "2026-12-08 11:05:34.136624+00:00",
+    "side": "SELL",
+    "symbol": "NIFTY 2026-12-08 24800 PE",
+    "trade_hash": "805a625810b51f7a0585ac7af6b2a4b3ad4f6055db4b99f8d8e66e73fb99cf40",
+    "win": true,
+    "worst_open_rs": -250
+   },
+   "segment": "Index",
+   "method": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "prob_pct": 92.2,
+   "prob_basis": "historical win rate, 408 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
+   "capital_rs": 113525,
+   "capital_basis": "Upstox margin calculator: SPAN 79857 + exposure 33668",
+   "return_pct": 0.89
   },
   {
    "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
@@ -556,6 +601,10 @@
     "win": true,
     "worst_open_rs": 0
    },
+   "segment": "Index",
+   "method": "+0.80 Sell-Put (SELL PUT, high win rate)",
+   "prob_pct": 83.8,
+   "prob_basis": "historical win rate, 233 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "capital_rs": 186859,
    "capital_basis": "Upstox margin calculator: SPAN 152729 + exposure 34130",
    "return_pct": 2.22
@@ -606,6 +655,10 @@
     "win": true,
     "worst_open_rs": -6798
    },
+   "segment": "Index",
+   "method": "+0.80 BankNifty Sell-Put",
+   "prob_pct": 80.0,
+   "prob_basis": "historical win rate, 266 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "capital_rs": 202455,
    "capital_basis": "Upstox margin calculator: SPAN 163436 + exposure 39018",
    "return_pct": 2.49
@@ -667,6 +720,10 @@
     "win": false,
     "worst_open_rs": -18720
    },
+   "segment": "Stock",
+   "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
+   "prob_pct": 31.7,
+   "prob_basis": "historical win rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades)",
    "capital_rs": 35820,
    "capital_basis": "premium paid (entry x qty)",
    "return_pct": -50.58
@@ -728,6 +785,10 @@
     "win": true,
     "worst_open_rs": -160
    },
+   "segment": "Stock",
+   "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
+   "prob_pct": 31.7,
+   "prob_basis": "historical win rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades)",
    "capital_rs": 17720,
    "capital_basis": "premium paid (entry x qty)",
    "return_pct": 98.42
@@ -783,6 +844,10 @@
     "win": false,
     "worst_open_rs": -21508
    },
+   "segment": "Index",
+   "method": "+0.80 BankNifty Sell-Put",
+   "prob_pct": 80.0,
+   "prob_basis": "historical win rate, 266 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "capital_rs": 202455,
    "capital_basis": "Upstox margin calculator: SPAN 163436 + exposure 39018 (measured after the trade closed)",
    "return_pct": -9.55
@@ -842,7 +907,11 @@
     "void": true,
     "win": false,
     "worst_open_rs": 0
-   }
+   },
+   "segment": "Stock",
+   "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
+   "prob_pct": 31.7,
+   "prob_basis": "historical win rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades)"
   },
   {
    "entry": 326.8,
@@ -899,7 +968,11 @@
     "void": true,
     "win": false,
     "worst_open_rs": 0
-   }
+   },
+   "segment": "Index",
+   "method": "+0.80 Sell-Put (SELL PUT, high win rate)",
+   "prob_pct": 83.8,
+   "prob_basis": "historical win rate, 233 trades (weaker of 2016-22 / 2023-26, real NSE prices)"
   },
   {
    "corrects_trade": "1f05d130f3d6b45508b04d433119c31d52d010bde872e8ba8732e63f31cef718",
@@ -952,6 +1025,10 @@
     "win": false,
     "worst_open_rs": -12415
    },
+   "segment": "Index",
+   "method": "+0.80 Sell-Put (SELL PUT, high win rate)",
+   "prob_pct": 83.8,
+   "prob_basis": "historical win rate, 233 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "capital_rs": 191571,
    "capital_basis": "Upstox margin calculator: SPAN 157619 + exposure 33951 (measured after the trade closed)",
    "return_pct": -6.54
@@ -1011,7 +1088,11 @@
     "void": true,
     "win": false,
     "worst_open_rs": 0
-   }
+   },
+   "segment": "Index",
+   "method": "+0.80 Strategy (BUY CALL, 1:2)",
+   "prob_pct": 45.5,
+   "prob_basis": "historical win rate, 165 trades (weaker of 2016-22 / 2023-26, real NSE prices)"
   },
   {
    "entry": 1096.95,
@@ -1068,7 +1149,11 @@
     "void": true,
     "win": false,
     "worst_open_rs": 0
-   }
+   },
+   "segment": "Index",
+   "method": "+0.80 BankNifty Sell-Put",
+   "prob_pct": 80.0,
+   "prob_basis": "historical win rate, 266 trades (weaker of 2016-22 / 2023-26, real NSE prices)"
   },
   {
    "corrects_trade": "29bc035863382dcbe5652162c4f7ea6f56d9e9497f1aef00529a1cdaf3d1179b",
@@ -1121,6 +1206,10 @@
     "win": false,
     "worst_open_rs": -7085
    },
+   "segment": "Index",
+   "method": "+0.80 Strategy (BUY CALL, 1:2)",
+   "prob_pct": 45.5,
+   "prob_basis": "historical win rate, 165 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "capital_rs": 34746,
    "capital_basis": "premium paid (entry x qty) (measured after the trade closed)",
    "return_pct": -20.58
@@ -1178,7 +1267,11 @@
     "void": true,
     "win": false,
     "worst_open_rs": 0
-   }
+   },
+   "segment": "Index",
+   "method": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "prob_pct": 92.2,
+   "prob_basis": "historical win rate, 408 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)"
   }
  ],
  "scorecard": {
@@ -1351,7 +1444,7 @@
    "history_win": 92.2,
    "signals": 5,
    "closed": 0,
-   "open": 2,
+   "open": 1,
    "wins": 0,
    "win_pct": null,
    "total_pnl_rs": 0,
@@ -1359,7 +1452,7 @@
    "return_on_capital_pct": null,
    "avg_win_rs": null,
    "avg_loss_rs": null,
-   "avg_entry_vs_signal": 0.05,
+   "avg_entry_vs_signal": null,
    "verdict": "no forward trades yet"
   },
   "I11": {
@@ -1742,20 +1835,20 @@
   }
  },
  "totals": {
-  "open": 8,
-  "closed": 7,
-  "wins": 3,
+  "open": 7,
+  "closed": 8,
+  "wins": 4,
   "win_pct": 33.3,
-  "win_pct_all": 42.9,
+  "win_pct_all": 50.0,
   "rule_closed": 6,
-  "realised_pnl_rs": -30509,
-  "open_pnl_rs": 17075,
+  "realised_pnl_rs": -29500,
+  "open_pnl_rs": 16069,
   "invested_premium_rs": 1351731,
-  "margin_blocked_rs": 374265,
-  "capital_in_use_rs": 1725996,
-  "premium_received_rs": 2626,
-  "closed_capital_rs": 871626,
-  "return_on_capital_pct": -3.5
+  "margin_blocked_rs": 222562,
+  "capital_in_use_rs": 1574293,
+  "premium_received_rs": 1417,
+  "closed_capital_rs": 985151,
+  "return_on_capital_pct": -2.99
  },
  "skips": [
   {
@@ -2084,8 +2177,8 @@
      }
     }
    ],
-   "old_total_rs": -24983,
-   "new_total_rs": -30509,
+   "old_total_rs": -23974,
+   "new_total_rs": -29500,
    "date": "2026-12-06",
    "why": "SA audit: entries taken before the official close (30-Nov). Re-booked at the rule time and exits re-simulated; S-ADANIENT voided because its signal did not fire on the official close. Original lines stay in the ledger as VOID."
   }

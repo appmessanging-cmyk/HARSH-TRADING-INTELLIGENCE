@@ -542,3 +542,23 @@ def test_stock_close_uses_auction_print_and_stale_signal_guard():
     m9 = open(os.path.join(d, "..", "m9_pattern_scanner.py")).read(); pp = open(os.path.join(d, "..", "paper.py")).read()
     assert "_quote_close_bar" in m9 and 'C_["auction_start"]' in m9 and "off.t < today" in m9
     assert "[:10] != str(now.date())" in pp and "did NOT fire" in pp
+
+def test_cas_expiring_index_and_vwap_settlement():
+    # 8-Dec-2026: revised CAS (Kotak Neo summary; Upstox volume on the expiring NIFTY weekly is zero from 3:30)
+    import sys; sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+    import common
+    c = common.cas("2026-12-08"); assert c["expiring_index_close"] == (15, 29) and c["settlement"] == "vwap_1500_1530" and c["deriv_close"] == (15, 44)
+    assert common.cas("2026-12-04")["settlement"] == "close"
+    pp = open(os.path.join(os.path.dirname(__file__), "..", "paper.py")).read()
+    assert "settlement_price(t[\"symbol\"], e)" in pp and 'C_["expiring_index_close"]' in pp
+
+def test_app_design_and_segment_pnl():
+    # 8-Dec-2026 user feedback: neutral professional look, no emoji/Hinglish on the home page, P&L split index vs stock with probability and method
+    w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
+    assert "SYS-4.32 design" in w and "function segTables(P)" in w and "hist. win" in w and "#splash{display:none!important}" in w
+    home = w[w.index("async function homeTab(){"):w.index("function sumCard(R,NT){")]
+    for bad in ("📈", "🧪", "🧾", "📊", "Aaj koi", "kijiye", "hhero"):
+        assert bad not in home, bad
+    assert home.index("segTables(P)") < home.index('<div class="notes">')        # notes come last
+    pp = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../paper.py")).read()
+    assert "def _method_meta(t, sig)" in pp and "prob_pct" in pp

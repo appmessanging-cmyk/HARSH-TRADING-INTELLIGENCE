@@ -7,7 +7,7 @@
 - REPORT: system/output/reports/<date>.json - signals, entries, exits, open trades, per-strategy forward scorecard vs history, expiry section,
   data and ledger checks. Uploaded to the phone app by cloud_run.sh.
 Nothing here places a real order."""
-import os, sys, json, re, urllib.parse, hashlib, glob
+import os, sys, json, re, gzip, urllib.parse, hashlib, glob
 import pandas as pd, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common, ledger
@@ -52,6 +52,33 @@ def underlying_close(sym, day):
         if len(s) and d < s.index[-1]: return float(s.asof(d))      # exchange holiday on the expiry date: last close before it
         return None                                                    # expiry close not in the data yet - settle on a later run
     except Exception: return None
+
+def _eq_key(u):
+    try: return next(x["instrument_key"] for x in json.load(gzip.open(common.DATA + "nse.json.gz")) if x.get("trading_symbol") == u and x.get("segment") == "NSE_EQ" and x.get("instrument_type") == "EQ")
+    except Exception: return None
+
+def settlement_price(sym, day):
+    """Final settlement price of the underlying for an expiring contract. From 7-Dec-2026 (revised CAS) expiring F&O contracts settle
+    on the underlying's 3:00-3:30 PM VWAP instead of the official close (Kotak Neo summary of the NSE change, 8-Dec-2026). Stocks: volume-
+    weighted typical price of the 1-minute candles 15:00-15:29. Indices have no traded volume, so the 15:00-15:29 average of the 1-minute
+    index values is used (an approximation of the exchange figure, which is built from the constituents' VWAPs). Returns (price, basis)."""
+    d = pd.Timestamp(str(day)[:10])
+    if common.cas(d.date()).get("settlement") != "vwap_1500_1530":
+        S = underlying_close(sym, d); return S, "underlying close %s" % ("%.2f" % S if S is not None else "?")
+    u = sym.split()[0]; key = _UK.get(u) or _eq_key(u)
+    if not key: return None, ""
+    try:
+        k = urllib.parse.quote(key, safe=""); rows = (_get(f"https://api.upstox.com/v3/historical-candle/{k}/minutes/1/{d:%Y-%m-%d}/{d:%Y-%m-%d}").get("data") or {}).get("candles") or []
+        if d.date() == IST().date(): rows += (_get(f"https://api.upstox.com/v3/historical-candle/intraday/{k}/minutes/1").get("data") or {}).get("candles") or []
+    except Exception: rows = []
+    w = {r[0][:16]: r for r in rows if r[0][:10] == f"{d:%Y-%m-%d}" and "15:00" <= r[0][11:16] <= "15:29"}
+    if len(w) < 25: return None, ""                                    # window not complete in the data yet - settle on a later run
+    w = list(w.values())
+    if u in _UK:
+        S = sum(r[4] for r in w) / len(w); return round(S, 2), "index 3:00-3:30 PM average %.2f (approx. of the exchange VWAP settlement)" % S
+    v = sum(r[5] for r in w)
+    if not v: return None, ""
+    S = sum((r[2] + r[3] + r[4]) / 3 * r[5] for r in w) / v; return round(S, 2), "3:00-3:30 PM VWAP %.2f" % S
 
 def parse(sym):
     p = str(sym).split()
@@ -263,6 +290,8 @@ def open_new(sig, now):
     def allowed(o):
         # rules are decided on the official CLOSING price. Since the closing auction (CAS, Aug-2026) that price is known only after the
         # auction, so paper entries are made after it, while options still trade (fixed 1-Dec-2026; before: 3:15-3:30 on frozen prices)
+        _q = parse(o["symbol"])
+        if _q and _und(o["symbol"]) in _UK and str(_q[1].date()) == str(now.date()) and hm > C_["expiring_index_close"]: return False   # expiring index contracts stop at 3:30 on expiry day (7-Dec-2026)
         return close_window
     try: REQ = json.load(open(common.SYS + "paper_requests.json"))      # one-off entries the user asked for (outside the rule's own entry time)
     except Exception: REQ = []
@@ -322,10 +351,10 @@ def update(now):
         if ex is None and t.get("expiry"):
             e = pd.Timestamp(t["expiry"]).date()
             if now.date() > e or (now.date() == e and (now.hour, now.minute) >= common.cas(e)["close_known"]):
-                ps = parse(t["symbol"]); S = underlying_close(t["symbol"], e)
+                ps = parse(t["symbol"]); S, sb = settlement_price(t["symbol"], e)     # 3:00-3:30 PM VWAP from 7-Dec-2026, official close before
                 if ps and S is not None:
                     pay = max(S - ps[2], 0) if ps[3] == "CE" else max(ps[2] - S, 0)
-                    ex = dict(reason="expiry settlement (underlying close %.2f)" % S, price=round(pay, 2), time=str(pd.Timestamp(e).tz_localize("Asia/Kolkata") + pd.Timedelta(hours=15, minutes=30)))
+                    ex = dict(reason="expiry settlement (%s)" % sb, price=round(pay, 2), time=str(pd.Timestamp(e).tz_localize("Asia/Kolkata") + pd.Timedelta(hours=15, minutes=30)))
         if ex:
             pnl = (ex["price"] - t["entry"]) * sgn * t["qty"] - COST
             ledger.append("paper_exits", dict(trade_hash=t["hash"], id=t["id"], symbol=t["symbol"], side=t["side"], entry=t["entry"], exit=ex["price"], reason=ex["reason"], exit_time=ex["time"],
@@ -372,11 +401,30 @@ def _disclosures():
     return out + [dict(items=items, gross_rs=m.get("gross_rs"), net_rs=m.get("net_rs"), overall_rs=m.get("overall"), restated_realised_rs=m.get("restated_realised_rs"),
                  opinion=(d.get("SA700") or {}).get("opinion", "").split(" - ")[0], limitation=d.get("SA450_limitation", ""), audit=os.path.basename(f[-1]))]
 
+def _method_meta(t, sig):
+    """8-Dec-2026 (user): show every paper trade with its segment (index / stock), the method used and the historical probability."""
+    u = _und(t.get("symbol")); kind = "Index" if u in _UK else "Stock"
+    a = next((x for x in (sig or {}).get("all_strategies", []) if x.get("id") == t.get("id")), None)
+    if a:
+        r = a.get("rating") or {}
+        return dict(segment=kind, method=a.get("name") or t.get("name"), prob_pct=r.get("win"), prob_basis="historical win rate, %s trades (%s)" % (r.get("trades", "?"), r.get("basis", "")))
+    if str(t.get("id", "")).startswith("S-"):
+        pat = str(t.get("name", "")).split(" · ")[-1]
+        try:
+            import m9_pattern_scanner as m9; pl = m9.RRPLAN.get(pat)
+        except Exception: pl = None
+        if pl:
+            return dict(segment=kind, method="Stock call option, 1:2 target/stop, after a '%s' candle" % pat, prob_pct=round(min(pl["win_dev"], pl["win_rec"]), 1),
+                        prob_basis="historical win rate of the 1:2 plan, weaker of 2016-24 (%d trades) and Jul-2024+ (%d trades)" % (pl["n_dev"], pl["n_rec"]))
+        return dict(segment=kind, method="Stock call option after a '%s' candle" % pat, prob_pct=None, prob_basis="")
+    return dict(segment=kind, method=t.get("name"), prob_pct=t.get("history_win"), prob_basis="")
+
 def build_state(sig, marks, now):
     trades, exits = state(); ex = exits
     op = [dict(t, **marks.get(t["hash"], {})) for t in trades if t["hash"] not in ex]
     cl_all = [dict(t, exit=ex[t["hash"]]) for t in trades if t["hash"] in ex]
     cl = [c for c in cl_all if not c["exit"].get("void")]
+    for x in op + cl_all: x.update(_method_meta(x, sig))
     cf = OUT + "paper_capital.json"   # capital at entry: measured the first time a trade is seen, then kept (return % uses it)
     try: cap = json.load(open(cf))
     except Exception: cap = {}

@@ -35,11 +35,15 @@ def cas(day):
     NIFTY 25,971.55 frozen 3:15-3:29, official close 26,150.55; ADANIENT 2,722 frozen, auction close 2,639.1). Index/stock options
     keep trading until 3:40 PM (Upstox 1-minute candles to 3:39). Reported SEBI revision from 7-Dec-2026: auction 3:30-3:40 PM,
     derivatives to 3:45 PM (one press source; not confirmed from the circular - the paper engine also checks that the option is
-    still trading). close_known = first minute the official close can be used; deriv_close = last minute options trade."""
+    still trading). close_known = first minute the official close can be used; deriv_close = last minute options trade.
+    8-Dec-2026 (Kotak Neo breakdown, confirmed on Upstox 1-minute volume: the expiring NIFTY weekly had zero volume from 3:30): from 7-Dec
+    the CAS is 3:30-3:31 reference price, 3:31-3:36 market+limit, 3:36 limit only, random close 3:38-3:40; stock derivatives and
+    NON-expiring index derivatives trade to 3:45; EXPIRING index derivatives stop at 3:30 on expiry day (expiring_index_close = last
+    minute, 3:29); expiring F&O contracts settle on the underlying's 3:00-3:30 PM VWAP, not the official close."""
     d = pd.Timestamp(str(day)[:10])
-    if d >= pd.Timestamp("2026-12-07"): return dict(close_known=(15, 40), deriv_close=(15, 44), auction_start=(15, 30), rule="CAS revised (reported): auction 3:30-3:40, options to 3:45")
-    if d >= pd.Timestamp("2026-08-03"): return dict(close_known=(15, 30), deriv_close=(15, 39), auction_start=(15, 15), rule="CAS: F&O stocks auction 3:15-3:30, options to 3:40")
-    return dict(close_known=(15, 15), deriv_close=(15, 30), auction_start=(15, 15), rule="pre-CAS: normal trading to 3:30")
+    if d >= pd.Timestamp("2026-12-07"): return dict(close_known=(15, 40), deriv_close=(15, 44), auction_start=(15, 30), expiring_index_close=(15, 29), settlement="vwap_1500_1530", rule="CAS revised (reported): auction 3:30-3:40, options to 3:45")
+    if d >= pd.Timestamp("2026-08-03"): return dict(close_known=(15, 30), deriv_close=(15, 39), auction_start=(15, 15), expiring_index_close=(15, 39), settlement="close", rule="CAS: F&O stocks auction 3:15-3:30, options to 3:40")
+    return dict(close_known=(15, 15), deriv_close=(15, 30), auction_start=(15, 15), expiring_index_close=(15, 30), settlement="close", rule="pre-CAS: normal trading to 3:30")
 
 # ---------------- daily data
 PROVISIONAL = {}
