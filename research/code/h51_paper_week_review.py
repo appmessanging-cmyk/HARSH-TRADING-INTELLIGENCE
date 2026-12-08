@@ -88,8 +88,8 @@ out["C_stop_regret_index_proxy"] = dict(by_rule=creg, read="'recovered' = index 
 # ---------- D. option prices available here (Jun-2025..Dec-2026): premium stop on intraday high vs on close vs no stop
 dres = {}
 for und in ("NIFTY", "BANKNIFTY"):
-    O = pd.read_parquet(_SLR + f"data/opt_{und}.parquet", columns=["date", "expiry", "strike", "type", "high", "close", "settle", "contracts", "S"])
-    O = O[O.type == "PE"]; O["px"] = np.where(O.contracts > 0, O.close, O.settle); O["hi"] = np.where(O.contracts > 0, O.high, O.px)
+    O = pd.read_parquet(_SLR + f"data/opt_{und}.parquet", columns=["date", "expiry", "strike", "type", "open", "high", "close", "settle", "contracts", "S"])
+    O = O[O.type == "PE"]; O["px"] = np.where(O.contracts > 0, O.close, O.settle); O["hi"] = np.where(O.contracts > 0, O.high, O.px); O["op"] = np.where((O.contracts > 0) & (O.open > 0), O.open, O.px)
     sp = idx[und]; r1 = idx["NIFTY"].pct_change()
     days = sorted(O.date.unique()); rows = []; last = None
     for d in days:
@@ -106,7 +106,7 @@ for und in ("NIFTY", "BANKNIFTY"):
         def run(stop_on):
             for j, (_, x) in enumerate(path.iterrows()):
                 lvl = x.hi if stop_on == "high" else x.px
-                if stop_on != "none" and lvl >= p0 * 1.6: return -60.0 if stop_on == "high" else -(x.px / p0 - 1) * 100, "STOP"
+                if stop_on != "none" and lvl >= p0 * 1.6: return -(max(1.6, x.op / p0) - 1) * 100 if stop_on == "high" else -(x.px / p0 - 1) * 100, "STOP"   # a gap through the stop fills at the open (H-50 / SYS-4.10 convention)
                 if x.px <= p0 * 0.8: return 20.0, "TARGET"        # daily data: target checked on the close (conservative)
             return -(path.px.iloc[-1] / p0 - 1) * 100, "TIME"
         a, oa = run("high"); b, ob = run("close"); c, oc = run("none")
@@ -126,6 +126,13 @@ for k in ("I7", "I8", "I9"):
     d["vix_b"] = pd.cut(d.vix, [0, 13, 16, 20, 99], labels=["<13", "13-16", "16-20", ">20"]); d["mv_b"] = pd.cut(d.nifty_move_pct, [0, 1.0, 1.5, 99], labels=["0.8-1.0", "1.0-1.5", ">1.5"])
     prof[k] = dict(by_vix={str(b): dict(n=int(len(g)), lose_pct=round(float(g.lose.mean() * 100), 1), avg_rs=round(float(g.rs.mean()))) for b, g in d.groupby("vix_b", observed=True)},
                    by_trigger_size={str(b): dict(n=int(len(g)), lose_pct=round(float(g.lose.mean() * 100), 1), avg_rs=round(float(g.rs.mean()))) for b, g in d.groupby("mv_b", observed=True)})
+d9 = L["I9"].copy(); d9["big"] = d9.nifty_move_pct > 1.5; d9["per"] = np.where(d9.date >= "2023-01-01", "2023-26", "2016-22")
+rng = np.random.default_rng(7); x9 = d9.rs.values; b9 = d9.big.values; obs = x9[~b9].mean() - x9[b9].mean(); NPERM = 20000
+perm = np.array([(lambda b: x9[~b].mean() - x9[b].mean())(rng.permutation(b9)) for _ in range(NPERM)]); p1 = float((perm >= obs).mean())
+NCELLS = sum(len(v["by_vix"]) + len(v["by_trigger_size"]) for v in prof.values())
+out["E_I9_big_trigger_split"] = dict(by_period={f"{per} {'NIFTY>1.5%' if b else 'other'}": dict(n=int(len(g)), avg_rs=round(float(g.rs.mean()))) for (per, b), g in d9.groupby(["per", "big"])},
+    diff_rs=round(float(obs)), permutation=dict(seed=7, n=NPERM, p_one_sided=round(p1, 4)), cells_looked_at=NCELLS, bonferroni_p=round(min(1.0, p1 * NCELLS), 3),
+    verdict="not significant after correction -> forward hypothesis H-2026-12-08-52 only")
 out["E_loser_profile_descriptive"] = dict(profile=prof, regime_selection_allowed=REGIME_OK, guard=None if REGIME_OK else REGIME_MSG,
                                           note="Shown to understand the losses, NOT to pick trades: regime filters on option selling are a blocked method; any filter idea must be pre-registered and earn its place on the forward ledger.")
 json.dump(out, open(R + "results_h51_paper_week.json", "w"), indent=1, default=str)

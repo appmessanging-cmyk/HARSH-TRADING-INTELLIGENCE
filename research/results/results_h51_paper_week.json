@@ -104,10 +104,10 @@
   "by_index": {
    "NIFTY": {
     "trades": 29,
-    "avg_pct_intraday_stop": -1.4,
+    "avg_pct_intraday_stop": -5.4,
     "avg_pct_close_stop": -4.8,
     "avg_pct_no_stop": -4.7,
-    "worst_pct_intraday_stop": -60.0,
+    "worst_pct_intraday_stop": -148.7,
     "worst_pct_close_stop": -133.1,
     "worst_pct_no_stop": -208.1,
     "stops_intraday": 7,
@@ -115,10 +115,10 @@
    },
    "BANKNIFTY": {
     "trades": 29,
-    "avg_pct_intraday_stop": -4.0,
+    "avg_pct_intraday_stop": -4.2,
     "avg_pct_close_stop": -6.1,
     "avg_pct_no_stop": -17.6,
-    "worst_pct_intraday_stop": -60.0,
+    "worst_pct_intraday_stop": -63.8,
     "worst_pct_close_stop": -132.6,
     "worst_pct_no_stop": -342.2,
     "stops_intraday": 8,
@@ -127,6 +127,35 @@
   },
   "category": "D (insufficient: about a year of option data in this container)",
   "note": "Same-day target and stop cannot be ordered on daily data; the target is checked on the close only, so these numbers are conservative for every variant."
+ },
+ "E_I9_big_trigger_split": {
+  "by_period": {
+   "2016-22 other": {
+    "n": 112,
+    "avg_rs": 1574
+   },
+   "2016-22 NIFTY>1.5%": {
+    "n": 48,
+    "avg_rs": -792
+   },
+   "2023-26 other": {
+    "n": 56,
+    "avg_rs": 1798
+   },
+   "2023-26 NIFTY>1.5%": {
+    "n": 16,
+    "avg_rs": -706
+   }
+  },
+  "diff_rs": 2420,
+  "permutation": {
+   "seed": 7,
+   "n": 20000,
+   "p_one_sided": 0.0132
+  },
+  "cells_looked_at": 21,
+  "bonferroni_p": 0.277,
+  "verdict": "not significant after correction -> forward hypothesis H-2026-12-08-52 only"
  },
  "E_loser_profile_descriptive": {
   "profile": {

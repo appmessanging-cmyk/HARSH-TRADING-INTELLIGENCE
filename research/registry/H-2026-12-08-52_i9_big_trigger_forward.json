@@ -1,7 +1,7 @@
 {
  "id": "H-2026-12-08-52",
  "registered_at": "2026-12-08, BEFORE any forward observation of this split",
- "origin": "Hindsight: the 30-Nov-2026 trigger (NIFTY +2.12%) produced the I9/I8/I7 stops. In 2016-2026, I9 on NIFTY trigger days > +1.5% averaged -Rs 792 (2016-22, n=48) and -Rs 706 (2023-26, n=16) vs +Rs 1,574 / +1,798 otherwise; one-sided permutation p=0.013, about 0.20 after correcting for ~15 cells looked at -> NOT significant. Same data was used to find it, so it is a forward hypothesis only.",
+ "origin": "Hindsight: the 30-Nov-2026 trigger (NIFTY +2.12%) produced the I9/I8/I7 stops. In 2016-2026, I9 on NIFTY trigger days > +1.5% averaged -Rs 792 (2016-22, n=48) and -Rs 706 (2023-26, n=16) vs +Rs 1,574 / +1,798 otherwise; one-sided permutation p=0.0132 (seed 7, 20,000), 0.277 after Bonferroni over the 21 cells looked at (results_h51_paper_week.json E_I9_big_trigger_split) -> NOT significant. Same data was used to find it, so it is a forward hypothesis only.",
  "hypothesis": "For I9 (+0.80 BANKNIFTY sell-put), trigger days with NIFTY > +1.5% have a lower average result than the other trigger days.",
  "forward_test": "Paper engine keeps taking every I9 signal unchanged; each forward I9 trade is tagged by its trigger size from signals/ledger. Evaluate only with guard.assert_forward_only('2026-12-09'). Decision needs >= 10 forward big-trigger I9 trades (expected several years at ~4 per year); until then no change to the rule.",
  "also_tracked": "Concentration: I8 and I9 count as ONE downside bet for risk (P(I9 stop | I8 stop) = 70% vs 15% unconditional). Any future live sizing must cap the combined +0.80 sell-put risk per trigger day; paper records both unchanged.",
