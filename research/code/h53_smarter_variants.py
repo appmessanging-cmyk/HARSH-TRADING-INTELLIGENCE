@@ -19,7 +19,7 @@ C = {k: g.set_index("date")[["op", "hi", "lo", "px"]].sort_index() for k, g in O
 BYDAY = {k: g for k, g in O.groupby(["sym", "date"])}
 CAL = SP["NIFTY"].index; r1 = SP["NIFTY"].pct_change()
 first, last = O.date.min(), O.date.max()
-trig = [d for d in CAL if first <= d <= last - pd.Timedelta(days=20) and r1.get(d, 0) >= 0.008]
+trig = [d for d in CAL if first <= d <= last and r1.get(d, 0) >= 0.008]
 def nonoverlap(ds, gap):
     keep, prev = [], None
     for d in ds:
@@ -35,7 +35,8 @@ def pick(sym, d, typ, target_strike):
 def path(key, d, W):
     s = C.get(key)
     if s is None or d not in s.index: return None, None
-    nxt = CAL[CAL > d][:W]
+    nxt = CAL[(CAL > d) & (CAL <= last)][:W]
+    if len(nxt) < W: return None, None          # only trades whose whole holding window is in the data
     return float(s.loc[d, "px"]), s.reindex(nxt).dropna()
 def single(key, d, W, tg, sl, seller, mode):
     """seller: buy back at p0*tg (tg<1) / stop p0*sl (sl>1). buyer: sell at p0*tg (tg>1) / stop p0*sl (sl<1)."""
@@ -138,3 +139,12 @@ for rule in S:
         a = S[rule][var]
         print(f"{var:22s}", " | ".join(f"{p}: n{a[p]['n']} win{a[p]['win_pct']} avg{a[p]['avg_rs']} avgL{a[p]['avg_loss_rs']} worst{a[p]['worst_rs']} P/DD{a[p]['profit_to_dd']}" for p in ("2016-22", "2023-26") if p in a))
 print(json.dumps(verdict, indent=1))
+# ---- forward-only view (Part 8 governance): the same variants on trigger days from the forward start, for the H-54 shadow test
+fw = T[pd.to_datetime(T.date) >= pd.Timestamp(guard.FORWARD_START)]
+if len(fw):
+    guard.assert_forward_only(guard.FORWARD_START, "H-54 shadow comparison")
+    fwd = {f"{r} {v}": stats(g.pnl) for (r, v), g in fw.groupby(["rule", "variant"])}
+    out["forward_since_" + guard.FORWARD_START] = fwd; json.dump(out, open(R + "results_h53_smarter_variants.json", "w"), indent=1, default=str)
+    print("forward:", json.dumps(fwd))
+else:
+    print("forward: no trigger day with a full path since", guard.FORWARD_START)
