@@ -7,3 +7,4 @@ backups/
 system/output/pipeline_state.json
 system/output/20*/
 .claude/.audit_state
+data/opt_hist/

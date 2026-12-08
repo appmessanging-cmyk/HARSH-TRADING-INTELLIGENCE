@@ -1,0 +1,20 @@
+{
+ "id": "H-2026-12-08-53",
+ "registered_at": "2026-12-08, BEFORE computing (option data still downloading)",
+ "question": "User (8-Dec-2026): after the first paper week, find smarter versions of the +0.80 rules that cut the loss per lot and improve risk:reward without killing the edge.",
+ "data": "NIFTY/BANKNIFTY daily option bhavcopies 2016-01..2025-05 (rebuilt from NSE archives, h53_fetch_index_options.py) + data/opt_*.parquet 2025-06..2026-12; trigger = NIFTY close >= +0.8% vs previous close; non-overlapping per variant; lots NIFTY 65 / BANKNIFTY 30 (current); cost Rs 200 per leg.",
+ "path_rules": "Daily data: a day that touches both target and stop counts as the stop; a gap through the stop fills at the open. Spreads use closes only (leg highs/lows are not simultaneous); every baseline is ALSO run on closes only so each variant is compared with its own-mode baseline.",
+ "variants": {
+  "S0": "baseline I8/I9: sell ATM put, nearest monthly >= 20 days; buy back at -20% (target) / +60% (stop) of premium; max 5 sessions",
+  "S1": "hedged: S0 + buy a put 3% (NIFTY) / 4% (BANKNIFTY) below spot, same expiry (bull put spread); target/stop on the net credit; closes only",
+  "S2": "OTM: sell the put ~2% (NIFTY) / ~2.5% (BANKNIFTY) below spot instead of ATM; same % rules",
+  "S3": "index stop: no premium stop; exit when the index CLOSES 1.5% (NIFTY) / 2% (BANKNIFTY) below the entry level; same target",
+  "S5": "tighter stop: +40% of premium instead of +60%",
+  "C0": "baseline I7: buy ATM call, nearest monthly >= 20 days; +40% / -20%; max 10 sessions",
+  "C1": "bull call spread: buy ATM call, sell a call 3% above spot; +40% / -20% of the debit; closes only",
+  "C2": "wider: +60% / -30% (same 1:2)"
+ },
+ "pass_rule": "A variant passes only if, in BOTH 2016-22 and 2023-26 vs its own-mode baseline: worst trade is smaller, average losing trade is smaller, profit / max drawdown is higher, and average Rs per trade is at least 80% of the baseline. Passing = candidate for a PAPER shadow test on the forward ledger (guard.assert_forward_only), never a live change.",
+ "guard": "bull_put_credit_spread_weekly is blocked; these spreads are MONTHLY hedges of the +0.80 rules (different method), checked with guard.check before running.",
+ "status": "registered"
+}
