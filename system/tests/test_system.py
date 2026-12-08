@@ -328,7 +328,7 @@ def test_app_publish_readiness_items():
     """UI audit (3-Dec-2026): disclaimer footer on tabs, privacy/terms pages, hash aliases (#trade), SEO title/meta, high-risk cards demoted."""
     w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
     for x in ('role="contentinfo"', 'p === "/privacy" || p === "/terms"', 'ALIAS={trade:"signals"', 'addEventListener("hashchange"', '<meta name="description"', 'og:title',
-              'Harsh Trading Intelligence – Options signals for NIFTY', "article.sc.dem", "not shown as a rating because one crash"):
+              '<title>HTI Paper Desk – NIFTY, BANKNIFTY and stock options</title>', "article.sc.dem", "not shown as a rating because one crash"):
         assert x in w, x
     assert "<h3" not in w and "Harsh_Trading_Intelligence</title>" not in w
 
@@ -555,7 +555,7 @@ def test_cas_expiring_index_and_vwap_settlement():
 def test_app_design_and_segment_pnl():
     # 8-Dec-2026 user feedback: neutral professional look, no emoji/Hinglish on the home page, P&L split index vs stock with probability and method
     w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
-    assert "SYS-4.32 design" in w and "function segTables(P)" in w and "hist. win" in w and "#splash{display:none!important}" in w
+    assert "IBM+Plex+Sans" in w and "function segTables(P)" in w and "backtest win rate" in w and "#splash{display:none!important}" in w
     home = w[w.index("async function homeTab(){"):w.index("function sumCard(R,NT){")]
     for bad in ("📈", "🧪", "🧾", "📊", "Aaj koi", "kijiye", "hhero"):
         assert bad not in home, bad

@@ -37,7 +37,6 @@ def h_status(s):
 CSS = """
 <title>Harsh_Trading_Intelligence</title>
 <meta http-equiv="refresh" content="1200">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: sticky tab bar over a single column of panels; overview = two index columns + decision board */
