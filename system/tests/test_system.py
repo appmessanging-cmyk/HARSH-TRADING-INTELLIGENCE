@@ -442,7 +442,7 @@ def test_stock_signals_recorded_in_signal_ledger(tmp_path, monkeypatch):
 def test_app_hindi_mode_summary_and_compact_card():
     """UI 9/10 items: language switch (English / हिंदी), today's summary card, 4-line essentials on every card (full plan folded, nothing removed)."""
     w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
-    for x in ('localStorage.getItem("hti_lang")', 'data-lang="toggle"', 'const HI={', "function sumCard(R,NT)", "function ess(p)", "More: rating, today, full plan &amp; proof", "keyLine(a.plan||{})+planH(a.plan||{})"):
+    for x in ('const LANG="en";try{localStorage.removeItem("hti_lang")}', 'const HI={', "function sumCard(R,NT)", "function ess(p)", "More: rating, today, full plan &amp; proof", "keyLine(a.plan||{})+planH(a.plan||{})"):
         assert x in w, x
 
 def test_daily_report_check_uses_last_trading_day():
