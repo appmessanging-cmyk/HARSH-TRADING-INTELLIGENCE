@@ -131,7 +131,16 @@ for rule, vs in S.items():
             for k, c in checks.items():
                 if not c: ok = False; why.append(f"{per}: {k} FAILED")
         verdict[f"{rule} {var}"] = dict(passed=ok, failed_checks=why)
-out = dict(hypothesis="H-2026-12-08-53", data=f"{first.date()}..{last.date()}", triggers=len(trig), stats=S, verdict=verdict)
+RPR = {}
+for rule, und, w in [("I8", "NIFTY", 0.03), ("I9", "BANKNIFTY", 0.04)]:
+    for per in ("2016-22", "2023-26", "all"):
+        q = T[(T.rule == rule) & ((T.per == per) | (per == "all"))]; sp_ = pd.to_datetime(q.date).map(SP[und])
+        h = q[q.variant == "S1_hedged_close"]; hs = sp_[h.index]; maxloss = ((hs * w - h.entry) * LOT[und]).mean()
+        n = q[q.variant == "S0_intraday"]; marg = (0.10 * sp_[n.index] * LOT[und]).mean()
+        RPR[f"{rule} {per}"] = dict(spread_avg_max_loss_rs=round(float(maxloss)), spread_return_per_trade_pct=round(float(h.pnl.mean() / maxloss * 100), 2),
+                                    naked_margin_assumed_rs=round(float(marg)), naked_return_per_trade_pct=round(float(n.pnl.mean() / marg * 100), 2))
+out = dict(return_per_rupee_at_risk=dict(note="spread: capital = (strike width - credit) x lot; naked: ASSUMED margin 10% of notional (estimate, not broker data)", by=RPR),
+           hypothesis="H-2026-12-08-53", data=f"{first.date()}..{last.date()}", triggers=len(trig), stats=S, verdict=verdict)
 json.dump(out, open(R + "results_h53_smarter_variants.json", "w"), indent=1, default=str)
 for rule in S:
     print("\n==", rule)
@@ -140,11 +149,12 @@ for rule in S:
         print(f"{var:22s}", " | ".join(f"{p}: n{a[p]['n']} win{a[p]['win_pct']} avg{a[p]['avg_rs']} avgL{a[p]['avg_loss_rs']} worst{a[p]['worst_rs']} P/DD{a[p]['profit_to_dd']}" for p in ("2016-22", "2023-26") if p in a))
 print(json.dumps(verdict, indent=1))
 # ---- forward-only view (Part 8 governance): the same variants on trigger days from the forward start, for the H-54 shadow test
-fw = T[pd.to_datetime(T.date) >= pd.Timestamp(guard.FORWARD_START)]
+H54_START = "2026-12-09"      # first session after H-54 was registered (30-Nov-2026 was already seen, so it is excluded)
+fw = T[pd.to_datetime(T.date) >= pd.Timestamp(H54_START)]
 if len(fw):
-    guard.assert_forward_only(guard.FORWARD_START, "H-54 shadow comparison")
+    guard.assert_forward_only(H54_START, "H-54 shadow comparison")
     fwd = {f"{r} {v}": stats(g.pnl) for (r, v), g in fw.groupby(["rule", "variant"])}
-    out["forward_since_" + guard.FORWARD_START] = fwd; json.dump(out, open(R + "results_h53_smarter_variants.json", "w"), indent=1, default=str)
+    out["forward_since_" + H54_START] = fwd; json.dump(out, open(R + "results_h53_smarter_variants.json", "w"), indent=1, default=str)
     print("forward:", json.dumps(fwd))
 else:
-    print("forward: no trigger day with a full path since", guard.FORWARD_START)
+    print("forward: no trigger day with a full path since", H54_START)

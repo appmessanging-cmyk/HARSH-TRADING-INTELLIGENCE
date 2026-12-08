@@ -1,10 +1,10 @@
 {
  "id": "H-2026-12-08-54",
- "registered_at": "2026-12-08, after H-53 results, BEFORE any forward observation",
+ "registered_at": "2026-12-08, after H-53 results; 30-Nov-2026 (the only forward trigger so far) was already seen, so the forward window starts 2026-12-09",
  "hypotheses": {
   "54a": "I7 as a bull call spread (buy ATM call, sell a call 3% above spot, same monthly expiry; +40% / -20% of the debit on closes; 10 sessions) beats I7 as a naked call on loss per losing trade, worst trade and profit/drawdown. Passed the pre-registered H-53 rule in 2016-22 and 2023-26.",
   "54b": "I8/I9 as bull put spreads (hedge 3% / 4% below spot) earn more per rupee of capital at risk than the naked sell-puts, while capping the worst trade. FAILED H-53's pre-registered rule (average Rs per lot fell about 45-55%); the capital view was added after seeing the results, so it is a new forward hypothesis only."
  },
- "forward_test": "Recomputed from public end-of-day option prices on every +0.80 trigger day from 2026-11-27 (research/code/h53_smarter_variants.py, forward section, guard.assert_forward_only). The paper engine and the ledger are NOT changed. Decision after >= 20 forward trigger days per rule (about 1 year).",
+ "forward_test": "Recomputed from public end-of-day option prices on every +0.80 trigger day from 2026-12-09 (research/code/h53_smarter_variants.py, forward section, guard.assert_forward_only). The paper engine and the ledger are NOT changed. Decision after >= 20 forward trigger days per rule (about 1 year).",
  "status": "registered - forward only"
 }

@@ -1,4 +1,45 @@
 {
+ "return_per_rupee_at_risk": {
+  "note": "spread: capital = (strike width - credit) x lot; naked: ASSUMED margin 10% of notional (estimate, not broker data)",
+  "by": {
+   "I8 2016-22": {
+    "spread_avg_max_loss_rs": 16026,
+    "spread_return_per_trade_pct": 4.17,
+    "naked_margin_assumed_rs": 79466,
+    "naked_return_per_trade_pct": 1.87
+   },
+   "I8 2023-26": {
+    "spread_avg_max_loss_rs": 32548,
+    "spread_return_per_trade_pct": 1.77,
+    "naked_margin_assumed_rs": 147984,
+    "naked_return_per_trade_pct": 0.55
+   },
+   "I8 all": {
+    "spread_avg_max_loss_rs": 21296,
+    "spread_return_per_trade_pct": 3.0,
+    "naked_margin_assumed_rs": 101227,
+    "naked_return_per_trade_pct": 1.26
+   },
+   "I9 2016-22": {
+    "spread_avg_max_loss_rs": 22284,
+    "spread_return_per_trade_pct": 4.9,
+    "naked_margin_assumed_rs": 83580,
+    "naked_return_per_trade_pct": 2.49
+   },
+   "I9 2023-26": {
+    "spread_avg_max_loss_rs": 46044,
+    "spread_return_per_trade_pct": 1.07,
+    "naked_margin_assumed_rs": 154422,
+    "naked_return_per_trade_pct": 1.04
+   },
+   "I9 all": {
+    "spread_avg_max_loss_rs": 29722,
+    "spread_return_per_trade_pct": 3.05,
+    "naked_margin_assumed_rs": 105871,
+    "naked_return_per_trade_pct": 1.82
+   }
+  }
+ },
  "hypothesis": "H-2026-12-08-53",
  "data": "2016-01-01..2026-12-07",
  "triggers": 452,
@@ -870,184 +911,6 @@
     "2023-26: profit/DD higher FAILED",
     "2023-26: avg Rs >= 80% of base FAILED"
    ]
-  }
- },
- "forward_since_2026-11-27": {
-  "I8 S0_close": {
-   "n": 1,
-   "win_pct": 0.0,
-   "avg_rs": -830,
-   "avg_loss_rs": -830,
-   "worst_rs": -830,
-   "total_rs": -830,
-   "max_dd_rs": -830,
-   "profit_to_dd": -1.0,
-   "pf": 0.0
-  },
-  "I8 S0_intraday": {
-   "n": 1,
-   "win_pct": 0.0,
-   "avg_rs": -15077,
-   "avg_loss_rs": -15077,
-   "worst_rs": -15077,
-   "total_rs": -15077,
-   "max_dd_rs": -15077,
-   "profit_to_dd": -1.0,
-   "pf": 0.0
-  },
-  "I8 S1_hedged_close": {
-   "n": 1,
-   "win_pct": 0.0,
-   "avg_rs": -3208,
-   "avg_loss_rs": -3208,
-   "worst_rs": -3208,
-   "total_rs": -3208,
-   "max_dd_rs": -3208,
-   "profit_to_dd": -1.0,
-   "pf": 0.0
-  },
-  "I8 S2_otm_close": {
-   "n": 1,
-   "win_pct": 0.0,
-   "avg_rs": -8156,
-   "avg_loss_rs": -8156,
-   "worst_rs": -8156,
-   "total_rs": -8156,
-   "max_dd_rs": -8156,
-   "profit_to_dd": -1.0,
-   "pf": 0.0
-  },
-  "I8 S2_otm_intraday": {
-   "n": 1,
-   "win_pct": 0.0,
-   "avg_rs": -8059,
-   "avg_loss_rs": -8059,
-   "worst_rs": -8059,
-   "total_rs": -8059,
-   "max_dd_rs": -8059,
-   "profit_to_dd": -1.0,
-   "pf": 0.0
-  },
-  "I8 S3_indexstop_close": {
-   "n": 1,
-   "win_pct": 0.0,
-   "avg_rs": -13876,
-   "avg_loss_rs": -13876,
-   "worst_rs": -13876,
-   "total_rs": -13876,
-   "max_dd_rs": -13876,
-   "profit_to_dd": -1.0,
-   "pf": 0.0
-  },
-  "I8 S5_tight_close": {
-   "n": 1,
-   "win_pct": 0.0,
-   "avg_rs": -13876,
-   "avg_loss_rs": -13876,
-   "worst_rs": -13876,
-   "total_rs": -13876,
-   "max_dd_rs": -13876,
-   "profit_to_dd": -1.0,
-   "pf": 0.0
-  },
-  "I8 S5_tight_intraday": {
-   "n": 1,
-   "win_pct": 0.0,
-   "avg_rs": -13106,
-   "avg_loss_rs": -13106,
-   "worst_rs": -13106,
-   "total_rs": -13106,
-   "max_dd_rs": -13106,
-   "profit_to_dd": -1.0,
-   "pf": 0.0
-  },
-  "I9 S0_close": {
-   "n": 1,
-   "win_pct": 100.0,
-   "avg_rs": 5259,
-   "avg_loss_rs": 0,
-   "worst_rs": 5259,
-   "total_rs": 5259,
-   "max_dd_rs": 0,
-   "profit_to_dd": null,
-   "pf": null
-  },
-  "I9 S0_intraday": {
-   "n": 1,
-   "win_pct": 0.0,
-   "avg_rs": -25558,
-   "avg_loss_rs": -25558,
-   "worst_rs": -25558,
-   "total_rs": -25558,
-   "max_dd_rs": -25558,
-   "profit_to_dd": -1.0,
-   "pf": 0.0
-  },
-  "I9 S1_hedged_close": {
-   "n": 1,
-   "win_pct": 100.0,
-   "avg_rs": 1138,
-   "avg_loss_rs": 0,
-   "worst_rs": 1138,
-   "total_rs": 1138,
-   "max_dd_rs": 0,
-   "profit_to_dd": null,
-   "pf": null
-  },
-  "I9 S2_otm_close": {
-   "n": 1,
-   "win_pct": 100.0,
-   "avg_rs": 4564,
-   "avg_loss_rs": 0,
-   "worst_rs": 4564,
-   "total_rs": 4564,
-   "max_dd_rs": 0,
-   "profit_to_dd": null,
-   "pf": null
-  },
-  "I9 S2_otm_intraday": {
-   "n": 1,
-   "win_pct": 100.0,
-   "avg_rs": 4254,
-   "avg_loss_rs": 0,
-   "worst_rs": 4254,
-   "total_rs": 4254,
-   "max_dd_rs": 0,
-   "profit_to_dd": null,
-   "pf": null
-  },
-  "I9 S3_indexstop_close": {
-   "n": 1,
-   "win_pct": 0.0,
-   "avg_rs": -12701,
-   "avg_loss_rs": -12701,
-   "worst_rs": -12701,
-   "total_rs": -12701,
-   "max_dd_rs": -12701,
-   "profit_to_dd": -1.0,
-   "pf": 0.0
-  },
-  "I9 S5_tight_close": {
-   "n": 1,
-   "win_pct": 100.0,
-   "avg_rs": 5259,
-   "avg_loss_rs": 0,
-   "worst_rs": 5259,
-   "total_rs": 5259,
-   "max_dd_rs": 0,
-   "profit_to_dd": null,
-   "pf": null
-  },
-  "I9 S5_tight_intraday": {
-   "n": 1,
-   "win_pct": 0.0,
-   "avg_rs": -17105,
-   "avg_loss_rs": -17105,
-   "worst_rs": -17105,
-   "total_rs": -17105,
-   "max_dd_rs": -17105,
-   "profit_to_dd": -1.0,
-   "pf": 0.0
   }
  }
 }

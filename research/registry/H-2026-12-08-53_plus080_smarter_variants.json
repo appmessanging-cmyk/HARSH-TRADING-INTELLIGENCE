@@ -16,5 +16,6 @@
  },
  "pass_rule": "A variant passes only if, in BOTH 2016-22 and 2023-26 vs its own-mode baseline: worst trade is smaller, average losing trade is smaller, profit / max drawdown is higher, and average Rs per trade is at least 80% of the baseline. Passing = candidate for a PAPER shadow test on the forward ledger (guard.assert_forward_only), never a live change.",
  "guard": "bull_put_credit_spread_weekly is blocked; these spreads are MONTHLY hedges of the +0.80 rules (different method), checked with guard.check before running.",
- "status": "registered"
+ "status": "registered",
+ "post_run_changes": "After the first run: the full holding window must be in the data, and the 20-day trigger cutoff was removed. The pre-registered version (commit eb6b6df) gives the same verdicts. 'Nearest monthly' in the variant text means nearest expiry >= 20 days (weekly series included), as in H-27."
 }
