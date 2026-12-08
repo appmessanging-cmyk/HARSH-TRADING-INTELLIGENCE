@@ -78,7 +78,7 @@ def settlement_price(sym, day):
         S = sum(r[4] for r in w) / len(w); return round(S, 2), "index 3:00-3:30 PM average %.2f (approx. of the exchange VWAP settlement)" % S
     v = sum(r[5] for r in w)
     if not v: return None, ""
-    S = sum((r[2] + r[3] + r[4]) / 3 * r[5] for r in w) / v; return round(S, 2), "3:00-3:30 PM VWAP %.2f" % S
+    S = sum((r[2] + r[3] + r[4]) / 3 * r[5] for r in w) / v; return round(S, 2), "3:00-3:30 PM VWAP %.2f (approx., 1-minute typical price x volume)" % S
 
 def parse(sym):
     p = str(sym).split()
