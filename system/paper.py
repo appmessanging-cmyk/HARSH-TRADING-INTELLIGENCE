@@ -325,16 +325,86 @@ def open_new(sig, now):
                                            underlying_at_entry=uq.get("ltp"), underlying_time=uq.get("ltt"),
                                            manual=bool(manual and not allowed(o)), note=("user-requested morning entry; the rule itself enters at the close - kept out of the forward win %" if manual and not allowed(o) else None)))
         n += 1
+        if o["id"] in SPREAD_OF:      # 8-Dec-2026 (user): the I7 spread version (H-53 C1 PASSED) is also paper-traded, as its own strategy I7S
+            try: n += open_spread(o, px, basis, q, uq, ps, now, bool(manual and not allowed(o)), trades, exits)
+            except Exception as e_: print("paper: spread entry failed:", str(e_)[:120])
     seen = {(s["id"], s["date"]) for s in ledger.read("paper_skips")}
     for a in firing:
         if close_window and a["id"] not in have and (a["id"], str(now.date())) not in seen:
             ledger.append("paper_skips", dict(id=a["id"], date=str(now.date()), reason="strategy fired but no tradable contract was found (no live quote for the required strike/expiry)", today=a.get("today")))
     return n
 
+SPREAD_OF = {"I7": dict(id="I7S", typ="CE", off=0.03, W=10, tg=1.4, sl=0.8, hist_win=52.7,
+                         name="+0.80 Strategy as a bull call spread (I7 + sell a call ~3% higher)",
+                         evidence="H-53 C1 PASSED (2016-2026 option bhavcopies, 165 trades, 52.7% won, profit/drawdown 5.6 vs naked 0.68-0.57 on closes); forward test H-54a")}
+
+def open_spread(o, px, basis, q, uq, ps, now, manual, trades, exits):
+    """Paper entry of the spread version next to its parent rule's entry (same minute, same expiry). BUY the parent's call at its fill,
+    SELL the listed call nearest to spot x 1.03 at its live BID. Net debit = the trade's entry; target/stop/time are H-53's closes-only rules."""
+    R = SPREAD_OF[o["id"]]; S0 = uq.get("ltp")
+    common.guard.check("i7_bull_call_spread")       # CLAUDE.md rule 2 (not a blocked method; raises if it ever is)
+    if not ps or not S0: return 0
+    if any(t["id"] == R["id"] and t.get("expiry") == str(ps[1].date()) and t["hash"] not in exits for t in trades): return 0
+    import shadow_spreads as SS
+    hs, hk = SS._key(_und(o["symbol"]), str(ps[1].date()), float(S0) * (1 + R["off"]), R["typ"], sys.modules[__name__])
+    if not hk or hs <= ps[2]:
+        ledger.append("paper_skips", dict(id=R["id"], date=str(now.date()), reason="parent %s entered but no listed hedge call above the bought strike was found" % o["id"])); return 0
+    hq = quote(hk); hpx, hb = hq.get("bid"), "bid"
+    if not hpx: hpx, hb = hq.get("ltp"), "last traded price (no live depth)"
+    if not hpx or (hq.get("ltt") and not manual and (now - pd.Timestamp(hq["ltt"])).total_seconds() > 180):
+        ledger.append("paper_skips", dict(id=R["id"], date=str(now.date()), reason="parent %s entered but the hedge call %s had no live price" % (o["id"], hs))); return 0
+    net = round(float(px) - float(hpx), 2)
+    if net <= 0: return 0
+    hsym = "%s %s %d %s" % (_und(o["symbol"]), ps[1].date(), hs, R["typ"])
+    ledger.append("paper_trades", dict(id=R["id"], name=R["name"], family=o["family"], side="BUY", symbol=o["symbol"], instrument_key=o["instrument_key"], lot=o["lot"], qty=o["lot"],
+                                       entry=net, entry_basis="net debit: bought call %s (%s) minus sold call %s (%s)" % (px, basis, hpx, hb), quote=q, signal_price=None,
+                                       entry_time=str(now), entry_date=str(now.date()), target=round(net * R["tg"], 2), stop=round(net * R["sl"], 2), hold_till=None, hold_sessions=R["W"],
+                                       exit_rule="spread value checked at each session close (3:30 PM 1-minute close), entry day excluded; target first if both",
+                                       legs=[dict(side="BUY", symbol=o["symbol"], instrument_key=o["instrument_key"], price=float(px), basis=basis),
+                                             dict(side="SELL", symbol=hsym, instrument_key=hk, price=float(hpx), basis=hb, strike=hs)],
+                                       width=round(hs - ps[2], 2), max_loss_rs=round(net * o["lot"] + 2 * COST), max_profit_rs=round((hs - ps[2] - net) * o["lot"] - 2 * COST),
+                                       cost_rs=2 * COST, parent=o["id"], expiry=str(ps[1].date()), stars=None, history_win=R["hist_win"], evidence=R["evidence"],
+                                       model_version=ledger.model_version(common.CFG), cas=common.cas(now.date())["rule"], underlying_at_entry=uq.get("ltp"), underlying_time=uq.get("ltt"),
+                                       manual=manual, note="spread version of %s; paper only" % o["id"]))
+    return 1
+
+def update_spread(t, now):
+    """Two-leg trade: closes-only exit (H-53). Returns (exit dict or None, mark dict)."""
+    import shadow_spreads as SS
+    since = pd.Timestamp(t["entry_time"]) - pd.Timedelta(minutes=1); L = t["legs"]
+    CA, CB = candles(L[0]["instrument_key"], since), candles(L[1]["instrument_key"], since)
+    V = (SS._session_closes(CA) - SS._session_closes(CB)).dropna()
+    ed = pd.Timestamp(t["entry_date"]).date(); done_today = (now.hour, now.minute) >= common.cas(now.date())["close_known"]      # the 3:30 close is final once the auction close is known
+    V = V[[ed < d and (d < now.date() or (d == now.date() and done_today)) for d in V.index]]
+    ex = None; worst = 0.0
+    for i, (d, v) in enumerate(V.items()):
+        worst = min(worst, (v - t["entry"]) * t["qty"]); at = str(pd.Timestamp(str(d) + " 15:30", tz="Asia/Kolkata"))
+        if v >= t["target"]: ex = dict(reason="target (spread at the close)", price=round(float(v), 2), time=at); break
+        if v <= t["stop"]: ex = dict(reason="stop (spread at the close)", price=round(float(v), 2), time=at); break
+        if i + 1 >= t.get("hold_sessions", 10): ex = dict(reason="time limit (%d sessions)" % t.get("hold_sessions", 10), price=round(float(v), 2), time=at); break
+    if ex is None and t.get("expiry"):
+        e = pd.Timestamp(t["expiry"]).date()
+        if now.date() > e or (now.date() == e and (now.hour, now.minute) >= common.cas(e)["close_known"]):
+            ps = parse(t["symbol"]); S, sb = settlement_price(t["symbol"], e)
+            if ps and S is not None:
+                pay = max(S - ps[2], 0) - max(S - L[1]["strike"], 0)
+                ex = dict(reason="expiry settlement (%s)" % sb, price=round(pay, 2), time=str(pd.Timestamp(e).tz_localize("Asia/Kolkata") + pd.Timedelta(hours=15, minutes=30)))
+    last = (float(CA.c.iloc[-1]) - float(CB.c.iloc[-1])) if len(CA) and len(CB) else t["entry"]
+    return ex, dict(ltp=round(last, 2), open_pnl_rs=round((last - t["entry"]) * t["qty"] - t.get("cost_rs", 2 * COST)), worst_open_rs=round(worst), candles=min(len(CA), len(CB)),
+                    legs_now=[float(CA.c.iloc[-1]) if len(CA) else None, float(CB.c.iloc[-1]) if len(CB) else None])
+
 def update(now):
     trades, exits = state(); marks = {}; n = 0
     for t in trades:
         if t["hash"] in exits: continue
+        if t.get("legs"):
+            ex, mk = update_spread(t, now)
+            if ex:
+                pnl = (ex["price"] - t["entry"]) * t["qty"] - t.get("cost_rs", 2 * COST)
+                ledger.append("paper_exits", dict(trade_hash=t["hash"], id=t["id"], symbol=t["symbol"], side=t["side"], entry=t["entry"], exit=ex["price"], reason=ex["reason"], exit_time=ex["time"],
+                                                  pnl_rs=round(pnl), worst_open_rs=mk["worst_open_rs"], win=bool(pnl > 0))); n += 1
+            else: marks[t["hash"]] = mk
+            continue
         since = pd.Timestamp(t["entry_time"]); C = candles(t["instrument_key"], since); sgn = 1 if t["side"] == "BUY" else -1
         ex = None; worst = 0.0
         for r in C.itertuples():
@@ -442,6 +512,9 @@ def build_state(sig, marks, now):
     json.dump(cap, open(cf, "w"), indent=1)
     for o in op:          # why did it move? (underlying / time decay / IV) + today's underlying move
         uk = und_key(o.get("symbol")); uq = quote(uk) if uk else {}
+        if o.get("legs"):       # two-leg spread: the one-option Black-Scholes split does not apply
+            if uq.get("ltp") and uq.get("chg") is not None and uq["ltp"] != uq["chg"]: o["underlying_today_pct"] = round(uq["chg"] / (uq["ltp"] - uq["chg"]) * 100, 2)
+            o["why"] = None; continue
         if uq.get("ltp") and uq.get("chg") is not None:
             o["underlying_today_pct"] = round(uq["chg"] / (uq["ltp"] - uq["chg"]) * 100, 2) if uq["ltp"] != uq["chg"] else None
         fk = fut_key(o.get("symbol"))       # index options: use the same-expiry FUTURE (trades continuously; the index freezes in the auction)
@@ -465,7 +538,8 @@ def build_state(sig, marks, now):
     prem = sum(o["capital_rs"] or 0 for o in op if o["side"] == "BUY"); mrg = sum(o["capital_rs"] or 0 for o in op if o["side"] == "SELL")
     rat = {a["id"]: a for a in sig.get("all_strategies", [])}
     sc = {}
-    for a in sig.get("all_strategies", []):
+    _sp = [dict(id=R["id"], name=R["name"], family="+0.80", rating=dict(win=R["hist_win"], stars=None)) for R in SPREAD_OF.values()]
+    for a in sig.get("all_strategies", []) + [x for x in _sp if x["id"] not in rat]:
         mine = [c for c in cl if c["id"] == a["id"] and not c.get("manual")]; o_ = [o for o in op if o["id"] == a["id"]]
         pn = [c["exit"]["pnl_rs"] for c in mine]; w = [p for p in pn if p > 0]; l = [p for p in pn if p <= 0]
         sl = [c["entry"] - c["signal_price"] for c in mine + o_ if c.get("signal_price")]

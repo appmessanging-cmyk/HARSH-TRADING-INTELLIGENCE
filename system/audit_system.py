@@ -148,7 +148,7 @@ chk("Links", "Link to Harsh Gangrade Finance site in app and dashboard", "harshg
 try:
     PS = json.load(open(OUT + "paper_state.json"))
     chk("Paper", "Paper trading state written this run", PS.get("updated", "")[:10] == str(ist.date()), PS.get("updated"))
-    chk("Paper", "Every strategy has a forward scorecard line", len(PS.get("scorecard", {})) == len(sg["all_strategies"]), len(PS.get("scorecard", {})))
+    chk("Paper", "Every strategy has a forward scorecard line", {a["id"] for a in sg["all_strategies"]} <= set(PS.get("scorecard", {})), "%d lines (+ paper-only spread versions such as I7S)" % len(PS.get("scorecard", {})))
     chk("Paper", "Daily audit report exists for the last trading day", os.path.exists(OUT + f"reports/{common.expected_session(ist).date()}.json"), PS.get("reports", [])[-1:] )   # no report on weekends / NSE holidays (6-Dec-2026)
     chk("Paper", "Phone app has the Paper tab and report viewer", 'data-t="paper"' in w and "/api/report" in w, "")
 except Exception as e_: chk("Paper", "Paper trading", False, str(e_)[:150])

@@ -267,7 +267,7 @@ def test_paper_no_false_skip_after_close(tmp_path, monkeypatch):
     sig["signals"][0]["symbol"] = "NIFTY 2026-12-29 26150 CE"; sig["signals"][0]["instrument_key"] = "K2"      # strike moved by 3:47 PM
     sig["signals"].append(dict(id="S-INFY", name="S", family="STOCK 1:2", status="FIRES", side="BUY", symbol="INFY 2026-12-29 1180 CE", instrument_key="K4", lot=400, price=45, target=90, stop=22.5, hold_till="2026-12-28"))
     paper.open_new(sig, pd.Timestamp("2026-11-30 15:47", tz="Asia/Kolkata"))
-    assert [x["id"] for x in ledger.read("paper_skips")] == ["S-INFY"]          # entered ones: no false skip; a stock signal confirmed after the close: real skip
+    assert [x["id"] for x in ledger.read("paper_skips") if x["id"] != "I7S"] == ["S-INFY"]          # entered ones: no false skip; a stock signal confirmed after the close: real skip
     assert paper.open_new(sig, pd.Timestamp("2026-12-01 09:20", tz="Asia/Kolkata")) == 0                     # no next-morning entry
 
 def test_paper_capital_and_margin(monkeypatch):
@@ -598,3 +598,31 @@ def test_shadow_spreads_rules_and_app(monkeypatch, tmp_path):
     assert "function spreadBox(P)" in w and "spreadLine(P,t.hash)" in w and "Shadow only, never an order" in w
     p = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../paper.py")).read()
     assert "shadow_spreads" in p and "ledger" not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../shadow_spreads.py")).read().split('"""')[2]
+
+def test_i7s_spread_paper_trade(monkeypatch):
+    """8-Dec-2026 (user): the I7 spread version (H-53 C1) is paper-traded as I7S - entry with I7, closes-only exit, Rs 200 per leg."""
+    import paper, ledger, shadow_spreads as SS
+    book = []
+    monkeypatch.setattr(ledger, "append", lambda name, rec: book.append((name, rec)))
+    monkeypatch.setattr(ledger, "model_version", lambda cfg: "test")
+    monkeypatch.setattr(SS, "_key", lambda sym, exp, tgt, typ, P: (26800.0, "HK"))
+    monkeypatch.setattr(paper, "quote", lambda k: {"bid": 100.0, "ltp": 101.0})
+    o = dict(id="I7", symbol="NIFTY 2026-12-29 26000 CE", instrument_key="MK", lot=65, family="+0.80")
+    now = pd.Timestamp("2026-12-09 15:34", tz="Asia/Kolkata"); ps = paper.parse(o["symbol"])
+    assert paper.open_spread(o, 300.0, "ask", {}, {"ltp": 26020.0}, ps, now, False, [], {}) == 1
+    t = [r for n_, r in book if n_ == "paper_trades"][0]
+    assert t["id"] == "I7S" and t["entry"] == 200.0 and t["target"] == 280.0 and t["stop"] == 160.0 and t["legs"][1]["side"] == "SELL"
+    assert t["max_loss_rs"] == 200 * 65 + 400 and t["max_profit_rs"] == (800 - 200) * 65 - 400 and t["cost_rs"] == 400
+    # closes: entry day excluded; 10-Dec spread 230 (hold), 11-Dec 290 >= 280 -> target at the close
+    def mk(vals):
+        ts = [pd.Timestamp("2026-12-09 15:34", tz="Asia/Kolkata")] + [pd.Timestamp(d + " 15:29", tz="Asia/Kolkata") for d in ["2026-12-10", "2026-12-11"]]
+        return pd.DataFrame(dict(t=ts, o=0, h=0, l=0, c=vals))
+    C = {"MK": mk([300, 330, 390]), "HK": mk([100, 100, 100])}
+    monkeypatch.setattr(paper, "candles", lambda k, since: C[k])
+    t["hash"] = "x"; t["entry_time"] = str(now)
+    ex, mk_ = paper.update_spread(t, pd.Timestamp("2026-12-11 12:00", tz="Asia/Kolkata"))
+    assert ex is None, "today's close is not final before 3:32 PM"
+    ex, mk_ = paper.update_spread(t, pd.Timestamp("2026-12-11 15:50", tz="Asia/Kolkata"))
+    assert ex["reason"].startswith("target") and ex["price"] == 290 and (ex["price"] - t["entry"]) * 65 - t["cost_rs"] == 90 * 65 - 400
+    src = open(os.path.join(_SLR, "system/paper.py")).read()
+    assert 'common.guard.check("i7_bull_call_spread")' in src
