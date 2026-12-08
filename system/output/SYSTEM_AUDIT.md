@@ -1,15 +1,15 @@
-# Harsh_Trading_Intelligence - System Audit (2026-12-07 16:17 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-12-08 16:06 IST)
 
-**PASS 115 · WARN 4 · FAIL 0** (last completed session: 2026-12-07)
+**PASS 115 · WARN 4 · FAIL 0** (last completed session: 2026-12-08)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
-| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-07 10:47 |
-| Data | NIFTY daily data up to last session | ✅ PASS | last 2026-12-07 vs session 2026-12-07 |
-| Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-12-07 vs session 2026-12-07 |
-| Data | India VIX up to last session | ✅ PASS | 2026-12-04 |
+| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-08 10:32 |
+| Data | NIFTY daily data up to last session | ✅ PASS | last 2026-12-08 vs session 2026-12-08 |
+| Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-12-08 vs session 2026-12-08 |
+| Data | India VIX up to last session | ✅ PASS | 2026-12-07 |
 | Data | 30 scanner stocks up to last session | ✅ PASS | all 30 current |
-| Data | Forex pairs refreshed | ✅ PASS | 11 pairs, oldest 2026-12-07 |
+| Data | Forex pairs refreshed | ✅ PASS | 11 pairs, oldest 2026-12-08 |
 | Strategies | Rule I1 present with trigger/today/probability | ✅ PASS | Crash buy: VIX first close >= 30 |
 | Strategies | Rule I2 present with trigger/today/probability | ✅ PASS | Long-term deep ITM Nifty call (any day) |
 | Strategies | Rule I3 present with trigger/today/probability | ✅ PASS | Nifty below 200-DMA: long-term deep ITM call |
@@ -24,27 +24,27 @@
 | Strategies | Rule I12 present with trigger/today/probability | ✅ PASS | Fear Buy 3Y: VIX above 25 -> 3.4-year NIFTY call |
 | Strategies | Rule I13 present with trigger/today/probability | ✅ PASS | Deep Fall 3Y: NIFTY 15% down -> 3.4-year BANKNIFTY call |
 | Strategies | Rule M1 present with trigger/today/probability | ✅ PASS | Mid-trade exit warning |
-| Strategies | SELL-80 #1 evaluated | ✅ PASS | WAITING - NIFTY +0.87% · VIX 15.0 (last close) · condition MET · next entry day ≈ 2026-12-10 |
-| Strategies | SELL-80 #2 evaluated | ✅ PASS | WAITING - NIFTY +0.87% · VIX 15.0 (last close) · condition MET · next entry day ≈ 2026-12-10 |
-| Strategies | SELL-80 #3 evaluated | ✅ PASS | WAITING - NIFTY +0.87% · VIX 15.0 (last close) · condition MET · next entry day ≈ 2026-12-10 |
-| Strategies | SELL-80 #4 evaluated | ✅ PASS | WAITING - NIFTY +0.87% · VIX 15.0 (last close) · condition MET · next entry day ≈ 2026-12-11 |
-| Strategies | SELL-80 #5 evaluated | ✅ PASS | WAITING - BANKNIFTY +0.23% · VIX 15.0 · 20-day high gap -0.8% · 20-day vol 23.1% · condition MET · n |
-| Strategies | SELL-80 #6 evaluated | ✅ PASS | WAITING - BANKNIFTY +0.23% · VIX 15.0 · 20-day high gap -0.8% · 20-day vol 23.1% · condition MET · n |
-| Strategies | SELL-80 #7 evaluated | ✅ PASS | WAITING - BANKNIFTY +0.23% · VIX 15.0 · 20-day high gap -0.8% · 20-day vol 23.1% · condition not met |
-| Strategies | SELL-80 #8 evaluated | ✅ PASS | WAITING - BANKNIFTY +0.23% · VIX 15.0 · 20-day high gap -0.8% · 20-day vol 23.1% · condition MET · n |
-| Strategies | SELL-80 #9 evaluated | ✅ PASS | WAITING - 0 stock(s) meet the condition: none · monthly expiry 2026-12-29 is 16 sessions away (enter |
-| Strategies | SELL-80 #10 evaluated | ✅ PASS | WAITING - 5 stock(s) meet the condition: RELIANCE, ICICIBANK, KOTAKBANK, M&M, ASIANPAINT · monthly e |
-| Strategies | SELL-80 #11 evaluated | ✅ PASS | WAITING - 0 stock(s) meet the condition: none · monthly expiry 2026-12-29 is 16 sessions away (enter |
-| Strategies | BUY-80 #1 evaluated | ✅ PASS | WAITING - India VIX 15.0 (needs above 25) |
-| Strategies | BUY-80 #2 evaluated | ✅ PASS | WAITING - India VIX 15.0 (needs above 25) |
-| Strategies | BUY-80 #3 evaluated | ✅ PASS | WAITING - India VIX 15.0 (needs above 25) |
-| Strategies | BUY-80 #4 evaluated | ✅ PASS | WAITING - India VIX 15.0 (needs above 25) |
-| Strategies | BUY-80 #5 evaluated | ✅ PASS | WAITING - India VIX 15.0 (needs above 25) |
-| Strategies | BUY-80 #6 evaluated | ✅ PASS | WAITING - India VIX 15.0 (needs above 25) |
+| Strategies | SELL-80 #1 evaluated | ✅ PASS | WAITING - NIFTY +0.05% · VIX 14.4 (last close) · condition MET · next entry day ≈ 2026-12-10 |
+| Strategies | SELL-80 #2 evaluated | ✅ PASS | WAITING - NIFTY +0.05% · VIX 14.4 (last close) · condition not met · next entry day ≈ 2026-12-10 |
+| Strategies | SELL-80 #3 evaluated | ✅ PASS | WAITING - NIFTY +0.05% · VIX 14.4 (last close) · condition not met · next entry day ≈ 2026-12-10 |
+| Strategies | SELL-80 #4 evaluated | ✅ PASS | WAITING - NIFTY +0.05% · VIX 14.4 (last close) · condition MET · next entry day ≈ 2026-12-11 |
+| Strategies | SELL-80 #5 evaluated | ✅ PASS | WAITING - BANKNIFTY -0.17% · VIX 14.4 · 20-day high gap -1.0% · 20-day vol 23.0% · condition not met |
+| Strategies | SELL-80 #6 evaluated | ✅ PASS | WAITING - BANKNIFTY -0.17% · VIX 14.4 · 20-day high gap -1.0% · 20-day vol 23.0% · condition not met |
+| Strategies | SELL-80 #7 evaluated | ✅ PASS | WAITING - BANKNIFTY -0.17% · VIX 14.4 · 20-day high gap -1.0% · 20-day vol 23.0% · condition not met |
+| Strategies | SELL-80 #8 evaluated | ✅ PASS | WAITING - BANKNIFTY -0.17% · VIX 14.4 · 20-day high gap -1.0% · 20-day vol 23.0% · condition MET · n |
+| Strategies | SELL-80 #9 evaluated | ✅ PASS | WAITING - 0 stock(s) meet the condition: none · monthly expiry 2026-12-29 is 15 sessions away (enter |
+| Strategies | SELL-80 #10 evaluated | ✅ PASS | WAITING - 12 stock(s) meet the condition: RELIANCE, SBIN, AXISBANK, KOTAKBANK, ADANIENT, BHARTIARTL, |
+| Strategies | SELL-80 #11 evaluated | ✅ PASS | WAITING - 0 stock(s) meet the condition: none · monthly expiry 2026-12-29 is 15 sessions away (enter |
+| Strategies | BUY-80 #1 evaluated | ✅ PASS | WAITING - India VIX 14.4 (needs above 25) |
+| Strategies | BUY-80 #2 evaluated | ✅ PASS | WAITING - India VIX 14.4 (needs above 25) |
+| Strategies | BUY-80 #3 evaluated | ✅ PASS | WAITING - India VIX 14.4 (needs above 25) |
+| Strategies | BUY-80 #4 evaluated | ✅ PASS | WAITING - India VIX 14.4 (needs above 25) |
+| Strategies | BUY-80 #5 evaluated | ✅ PASS | WAITING - India VIX 14.4 (needs above 25) |
+| Strategies | BUY-80 #6 evaluated | ✅ PASS | WAITING - India VIX 14.4 (needs above 25) |
 | Strategies | SELL-80 count = 11, BUY-80 count = 6 | ✅ PASS | 11 / 6 |
 | Strategies | 95% predictions: indices (24) + 30 stocks (60) | ✅ PASS | 84 predictions |
 | Strategies | Forex scanner ran | ✅ PASS | 0 signals; refreshed 11 |
-| Strategies | Stock pattern scanner ran | ✅ PASS | 32 hits |
+| Strategies | Stock pattern scanner ran | ✅ PASS | 1 hits |
 | Numbers | +0.80 Strategy card = research (47% / +8.0%) | ✅ PASS | 46.7 / 8.0 |
 | Numbers | +0.80 Sell-Put card = research | ✅ PASS | 84.1 |
 | Numbers | +0.80 BankNifty Sell-Put card = research | ✅ PASS | 80.1 |
@@ -52,7 +52,7 @@
 | Numbers | BUY-80 #1 recomputed (85.9% / 88.0%, 5:1) | ✅ PASS | 85.9 / 88.0, rr 5.04 |
 | Numbers | Lost Strategy NIFTY card = research | ✅ PASS | 94.9 vs 94.9 |
 | Live API | Upstox NIFTY option chain | ✅ PASS | 18 expiries, 268 rows for 2026-12-08 |
-| Live API | +0.80 card shows a live contract with target/stop | ✅ PASS | NIFTY 2027-01-05 25900 CE |
+| Live API | +0.80 card shows a live contract with target/stop | ✅ PASS | NIFTY 2027-01-05 25950 CE |
 | Live API | Upstox token location | ⚠️ WARN | no local token file - fine in the cloud (proxy), needed on the laptop |
 | Dashboard | desk: all 8 tabs open exactly one section | ✅ PASS | Today->v-today, Rulebook->v-rulebook, Overview->v-overview, Options scanner->v-options, Futures scanner->v-futures, Forecasts->v-forecast, Risk->v-risk, Research & validation->v-research |
 | Dashboard | desk: no script errors | ✅ PASS | [] |
@@ -86,7 +86,7 @@
 | Truth | SELL-80 #3 card shows the Rs 1 worse-fill win rate | ✅ PASS | 78.9% |
 | Truth | SELL-80 #4 card shows the Rs 1 worse-fill win rate | ✅ PASS | 86.0% |
 | Truth | Every card shows 'Never tested' list | ✅ PASS | 28 |
-| Truth | Every phone-app signal carries an evidence label | ✅ PASS | 18 signals |
+| Truth | Every phone-app signal carries an evidence label | ✅ PASS | 14 signals |
 | Truth | Futures stop is computed from the futures price (not spot) | ✅ PASS | tabs_simple futures card |
 | Security | Phone app PIN lockout after wrong tries | ✅ PASS |  |
 | Security | Phone app never stores Kotak MPIN | ✅ PASS | no KV write contains mpin |
@@ -100,26 +100,26 @@
 | Round 4 | Every strategy on the phone has target/stop/risk-reward/max-loss shown up front | ✅ PASS | 31 strategies |
 | Round 4 | Phone: Buy/Sell button only when the strategy FIRES (client) | ✅ PASS |  |
 | Round 4 | Phone: server blocks orders for non-firing / mismatched strategies | ✅ PASS |  |
-| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 91, 'missing': [], 'complete': True} |
-| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-12-07 10:47:39.962194+00:00 |
+| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 101, 'missing': [], 'complete': True} |
+| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-12-08 10:33:17.649491+00:00 |
 | Stars | Star rating covers every strategy | ✅ PASS | {'5': 3, '4': 2, '3': 11, '2': 7, '1': 8} |
 | Stars | Audited 2-star swing strategy present with its audit (SWING #1, H-46) | ✅ PASS |  |
 | Stars | I13 shown as NOT TRADABLE (BANKNIFTY options listed ~10 months) | ✅ PASS |  |
 | Stars | Every phone strategy carries its rating | ✅ PASS |  |
 | Stars | Dashboard shows stars and sorts best first | ✅ PASS | 31 |
 | Links | Link to Harsh Gangrade Finance site in app and dashboard | ✅ PASS |  |
-| Paper | Paper trading state written this run | ✅ PASS | 2026-12-07 16:17 |
+| Paper | Paper trading state written this run | ✅ PASS | 2026-12-08 16:02 |
 | Paper | Every strategy has a forward scorecard line | ✅ PASS | 31 |
-| Paper | Daily audit report exists for the last trading day | ✅ PASS | ['cas_probe_2026-12-07'] |
+| Paper | Daily audit report exists for the last trading day | ✅ PASS | ['cas_probe_2026-12-08'] |
 | Paper | Phone app has the Paper tab and report viewer | ✅ PASS |  |
-| Reconciliation | Closing entry run used TODAY's data (every session) | ✅ PASS | 7 trading sessions checked |
+| Reconciliation | Closing entry run used TODAY's data (every session) | ✅ PASS | 8 trading sessions checked |
 | Reconciliation | Every strategy firing on the close has an entry / open trade of that expiry / valid skip | ✅ PASS | complete |
 | Reconciliation | A closing entry run happened every trading session | ✅ PASS | complete |
 | Calendar | Next year's NSE holiday list is loaded (common.NSE_HOLIDAYS) | ⚠️ WARN | add the 2027 NSE trading holidays from the NSE circular before 1 Jan |
 | Reconciliation | Known exceptions before the 5-Dec fix (corrected in the ledger) | ⚠️ WARN | 2026-11-27: no run inside the entry window; 2026-11-30: no run inside the entry window; 2026-12-01: no run inside the entry window; 2026-12-03: every entry-window run used data of 2026-12-02; 2026-12-03: I10 fired on the |
 | Reconciliation | Index entries were made on the official close (within 0.15%) | ✅ PASS | 2 entries tested, all match |
 | Reconciliation | I10 entries only exactly 7 sessions before expiry | ⚠️ WARN | 0 rule-made I10 entries yet |
-| Reconciliation | Index-rule decisions re-performed from official closes match the system | ✅ PASS | 58 of 60 compared rule-days match; known before the fix: 2 mismatches, 12 rule-days without a run on that day's data |
-| Reconciliation | Booked P&L in the app = sum of ledger exits | ✅ PASS | ledger -21576 vs app -21576 |
-| Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 8, 'chain_intact': True}, 'decisions.jsonl': {'records': 22, 'chain_intact': True},  |
-| Tests | Automated test suite | ✅ PASS | 56 passed in 45.82s |
+| Reconciliation | Index-rule decisions re-performed from official closes match the system | ✅ PASS | 70 of 72 compared rule-days match; known before the fix: 2 mismatches, 12 rule-days without a run on that day's data |
+| Reconciliation | Booked P&L in the app = sum of ledger exits | ✅ PASS | ledger -30509 vs app -30509 |
+| Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 9, 'chain_intact': True}, 'decisions.jsonl': {'records': 24, 'chain_intact': True},  |
+| Tests | Automated test suite | ✅ PASS | 57 passed in 99.36s (0:01:39) |

@@ -527,3 +527,10 @@ def test_config_version_matches_history():
     vs = re.findall(r"^\| (SYS-4\.\d+) \|", hist, re.M)
     latest = max(vs, key=lambda v: int(v.split(".")[1]))
     assert cfg["version"] == latest
+
+def test_no_hardcoded_close_times_in_entry_path():
+    # 8-Dec-2026: a fixed 15:45 in refresh_stock made the 3:42 PM run use the previous close (SWING #1 missed); times must follow common.cas()
+    import re
+    for f in ("m9_pattern_scanner.py", "paper.py", "data_quality.py"):
+        src = open(os.path.join(os.path.dirname(__file__), "..", f)).read()
+        assert not re.search(r"\(15, ?(3[0-9]|4[0-9])\)", src), f

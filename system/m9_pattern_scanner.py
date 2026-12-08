@@ -71,7 +71,7 @@ def refresh_stock(sym, key):
     # from its 1-minute candles (the 3:29 PM candle carries the closing-auction price, i.e. the official close).
     now = pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata"); have = set(new.t) | {last}
     for day in pd.bdate_range(last + pd.Timedelta(days=1), now.normalize().tz_localize(None)):
-        if day in have or (day.date() == now.date() and (now.hour, now.minute) < (15, 45)): continue
+        if day in have or (day.date() == now.date() and (now.hour, now.minute) < common.cas(now.date())["close_known"]): continue   # CAS-aware (was a fixed 15:45: on 8-Dec-2026 the 3:42 PM run still saw the 7-Dec close and SWING #1 was missed)
         try:
             m = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/{urllib.parse.quote(key, safe='')}/minutes/1/{day:%Y-%m-%d}/{day:%Y-%m-%d}") or "{}").get("data", {}).get("candles") or []
             if not m and day.date() == now.date(): m = json.loads(curl(f"https://api.upstox.com/v3/historical-candle/intraday/{urllib.parse.quote(key, safe='')}/minutes/1") or "{}").get("data", {}).get("candles") or []

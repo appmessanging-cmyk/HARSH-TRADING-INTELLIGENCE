@@ -307,7 +307,7 @@ def update(now):
                 ex = dict(reason="time limit (hold till %s)" % ht, price=float(r.c), time=str(r.t)); break
         if ex is None and t.get("expiry"):
             e = pd.Timestamp(t["expiry"]).date()
-            if now.date() > e or (now.date() == e and (now.hour, now.minute) >= (15, 35)):
+            if now.date() > e or (now.date() == e and (now.hour, now.minute) >= common.cas(e)["close_known"]):
                 ps = parse(t["symbol"]); S = underlying_close(t["symbol"], e)
                 if ps and S is not None:
                     pay = max(S - ps[2], 0) if ps[3] == "CE" else max(ps[2] - S, 0)
@@ -469,7 +469,7 @@ def main():
     if os.environ.get("SL_TEST_MODE"): return
     now = IST(); sig = json.load(open(OUT + "signals.json"))
     v = void_duplicates(now); reconstruct_missed(); correct_entries(); correct_gap_fills(); correct_skips(); reinstate_skips(); a = open_new(sig, now); b, marks = update(now); st = build_state(sig, marks, now)
-    final = (now.hour, now.minute) >= (15, 40) or now.weekday() >= 5
+    final = (now.hour, now.minute) >= common.cas(now.date())["close_known"] or now.weekday() >= 5
     if common.is_trading_day(now.date()): rep = daily_report(sig, st, now, final)     # no report on weekends / NSE holidays (6-Dec-2026)
     else: rep = dict(date=str(now.date()), issues=["non-trading day - no report"])
     st = build_state(sig, marks, now)

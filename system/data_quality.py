@@ -4,7 +4,7 @@ import common
 from common import DATA, CFG
 def _expected_last_trading_day(now_ist):
     d = now_ist.normalize().tz_localize(None)
-    if now_ist.weekday() < 5 and (now_ist.hour, now_ist.minute) >= (15, 35): last = d
+    if now_ist.weekday() < 5 and (now_ist.hour, now_ist.minute) >= common.cas(now_ist.date())["close_known"]: last = d
     else: last = d - pd.offsets.BDay(1) if now_ist.weekday() < 5 else d - pd.offsets.BDay(1)
     return pd.Timestamp(last).normalize()
 def check(spot, chains=None, live=False, futs=None):
