@@ -562,3 +562,24 @@ def test_app_design_and_segment_pnl():
     assert home.index("segTables(P)") < home.index('<div class="notes">')        # notes come last
     pp = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../paper.py")).read()
     assert "def _method_meta(t, sig)" in pp and "prob_pct" in pp
+
+def test_shadow_spreads_rules_and_app(monkeypatch, tmp_path):
+    """H-54 (8-Dec-2026): spread versions of the +0.80 paper trades - closes-only rules from H-53, no ledger use, shown in the app."""
+    import types, pandas as pd, shadow_spreads as SS
+    monkeypatch.setattr(SS, "FILE", str(tmp_path / "s.json"))
+    def mk(vals, start="2026-12-10"):
+        ts = [pd.Timestamp(d + " 15:29", tz="Asia/Kolkata") for d in pd.bdate_range(start, periods=len(vals)).strftime("%Y-%m-%d")]
+        return pd.DataFrame(dict(t=[pd.Timestamp("2026-12-09 15:36", tz="Asia/Kolkata")] + ts, o=0, h=0, l=0, c=[vals[0]] + list(vals)))
+    paths = {"MAIN": mk([300, 330, 420]), "HEDGE": mk([100, 100, 100])}     # spread 200 -> 230 -> 320 (>= 1.6 x 200 = stop on the 2nd close)
+    P = types.SimpleNamespace(parse=lambda s: ("NIFTY", pd.Timestamp("2026-12-29"), 26000.0, "PE"), underlying_close=lambda s, d: 26000.0,
+                              _UK={"NIFTY": "NSE_INDEX|Nifty 50"}, _get=lambda u: {"data": [{"strike_price": 25200.0, "put_options": {"instrument_key": "HEDGE"}}]},
+                              candles=lambda k, since: paths[k])
+    t = dict(id="I8", hash="h1", symbol="NIFTY 2026-12-29 26000 PE", instrument_key="MAIN", entry=300.0, qty=65, entry_date="2026-12-09",
+             entry_time="2026-12-09 15:36:00+05:30", underlying_at_entry=26000.0, open_pnl_rs=-500)
+    r = SS.compute([t], P, pd.Timestamp("2026-12-14 16:00", tz="Asia/Kolkata"))[0]
+    assert r["hedge"].endswith("25200 PE") and r["net"] == 200 and r["status"] == "closed" and r["reason"].startswith("stop")
+    assert r["pnl_rs"] == round(-(320 - 200) * 65 - 400) and r["counted_h54"] and r["max_loss_rs"] == round((800 - 200) * 65 + 400)
+    w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
+    assert "function spreadBox(P)" in w and "spreadLine(P,t.hash)" in w and "Shadow only, never an order" in w
+    p = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../paper.py")).read()
+    assert "shadow_spreads" in p and "ledger" not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../shadow_spreads.py")).read().split('"""')[2]

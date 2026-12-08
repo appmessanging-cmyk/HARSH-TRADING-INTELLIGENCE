@@ -488,6 +488,12 @@ def build_state(sig, marks, now):
                           closed_capital_rs=int(sum(c.get("capital_rs") or 0 for c in cl)),
                           return_on_capital_pct=round(sum(allp) / sum(c.get("capital_rs") or 0 for c in cl) * 100, 2) if sum(c.get("capital_rs") or 0 for c in cl) else None),
               skips=_live_skips()[-50:], reports=reps[-120:], pending=pending_entries(sig, now), disclosures=_disclosures(), note="Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed.")
+    if not os.environ.get("SL_TEST_MODE"):     # H-54 shadow spreads next to the +0.80 paper trades (no ledger change; see shadow_spreads.py)
+        try:
+            import shadow_spreads as SS
+            rows = SS.compute(op + cl_all, sys.modules[__name__], now); st["shadow_spreads"] = dict(rows=rows, summary=SS.summary(rows, op + cl_all),
+                note="Shadow only: the spread version of each +0.80 trade (H-53/H-54), never a real or paper order. Counted for H-54 from 9-Dec-2026.")
+        except Exception as e_: st["shadow_spreads"] = dict(rows=[], error=str(e_)[:200])
     json.dump(st, open(OUT + "paper_state.json", "w"), indent=1, default=str); return st
 
 def daily_report(sig, st, now, final):
