@@ -1,4 +1,4 @@
-# Data-Quality Report — 2026-12-08 18:13 IST
+# Data-Quality Report — 2026-12-08 22:49 IST
 
 Overall: **WARN** (expected last trading day 2026-12-08)
 
@@ -8,11 +8,11 @@ Overall: **WARN** (expected last trading day 2026-12-08)
 | NIFTY candle integrity | PASS | OHLC violations 0, duplicates 0, gaps > 6 days in last year 0 |  |
 | BANKNIFTY daily candles | PASS | last 2026-12-08 (provisional from intraday); expected 2026-12-08; 0 trading day(s) behind (NSE holidays count as lag) |  |
 | BANKNIFTY candle integrity | PASS | OHLC violations 0, duplicates 0, gaps > 6 days in last year 0 |  |
-| NIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-07 |  |
+| NIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-08 |  |
 | NIFTY live option chain | WARN | 4 expiries, 1186 quotes; IV solved 77%; two-sided bid/ask 89%; market CLOSED - post-close snapshot | re-run during market hours (9:15-15:30 IST) |
-| BANKNIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-07 |  |
+| BANKNIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-08 |  |
 | BANKNIFTY live option chain | WARN | 2 expiries, 906 quotes; IV solved 70%; two-sided bid/ask 86%; market CLOSED - post-close snapshot | re-run during market hours (9:15-15:30 IST) |
-| Index futures (bhavcopy) | PASS | last 2026-12-07; live futures quote not pulled - forward implied from option chain | optional: Upstox market-quote for live futures |
+| Index futures (bhavcopy) | PASS | last 2026-12-08; live futures quote not pulled - forward implied from option chain | optional: Upstox market-quote for live futures |
 | NIFTY intraday history (seasonality) | PASS | 1-min history 2022+ present |  |
 | BANKNIFTY intraday history (seasonality) | PASS | 1-min history 2022+ present |  |
 | MCX commodity contracts | FAIL | real MCX daily contract history not available (cloud access blocked); commodity work uses international proxies | download MCX bhavcopy history on a home PC or buy Upstox Plus |
