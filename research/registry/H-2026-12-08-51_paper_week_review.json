@@ -1,0 +1,8 @@
+{
+ "id": "H-2026-12-08-51",
+ "registered_at": "2026-12-08, review of the first paper week; parts A-D defined before computing, part E descriptive",
+ "question": "Do the first paper losses (27-Nov..8-Dec-2026) show a broken rule, and what reduces the losses: stop design, concentration, or entry filters?",
+ "method": "A exact Poisson-binomial on rule trades; B joint outcomes of I7/I8/I9 on shared trigger days (h27 lists 2016-2026); C index position 5 sessions after every historical sell-put stop; D premium stop on intraday high vs close vs no stop on Jun-2025..Dec-2026 option prices; E loser profile by VIX and trigger size (descriptive only, regime selection blocked)",
+ "status": "done - descriptive; nothing selected or promoted (holdout consumed)",
+ "results": "research/results/results_h51_paper_week.json"
+}

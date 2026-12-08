@@ -1,5 +1,5 @@
 {
- "version": "SYS-4.33",
+ "version": "SYS-4.34",
  "underlyings": {
   "NIFTY": {
    "spot_csv": "NIFTY",

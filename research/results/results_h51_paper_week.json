@@ -1,0 +1,261 @@
+{
+ "hypothesis": "H-2026-12-08-51",
+ "created": "2026-12-08",
+ "A_paper_vs_backtest": {
+  "rule_trades": [
+   [
+    "I8",
+    "NIFTY 2027-01-05 25900 PE",
+    "target",
+    4143,
+    83.8
+   ],
+   [
+    "S-TECHM",
+    "TECHM 2026-12-29 960 CE",
+    "stop-loss",
+    -18116,
+    31.7
+   ],
+   [
+    "S-HCLTECH",
+    "HCLTECH 2026-12-29 1440 CE",
+    "target",
+    17440,
+    31.7
+   ],
+   [
+    "I9",
+    "BANKNIFTY 2026-12-29 64100 PE",
+    "stop-loss",
+    -19335,
+    80.0
+   ],
+   [
+    "I8",
+    "NIFTY 2026-12-29 25950 PE",
+    "stop-loss",
+    -12532,
+    83.8
+   ],
+   [
+    "I7",
+    "NIFTY 2026-12-29 25950 CE",
+    "stop-loss",
+    -7149,
+    45.5
+   ]
+  ],
+  "wins": 2,
+  "expected_wins": 3.56,
+  "p_this_few_wins_or_fewer": 0.149,
+  "note": "A probability above 0.05 means the week is NOT evidence that the rules broke; it is within normal luck."
+ },
+ "B_concentration": {
+  "trigger_days_all_three": 135,
+  "sellput_days_both": 232,
+  "p_I9_stop": 0.151,
+  "p_I9_stop_given_I8_stop": 0.697,
+  "p_both_sellputs_stop": 0.099,
+  "p_all_three_lose": 0.119,
+  "outcome_corr_I8_I9": 0.58,
+  "rs_per_trigger_day": {
+   "all_three_avg": 2328,
+   "all_three_worst": -49128,
+   "all_three_max_drawdown": -139528,
+   "I8_only_avg": 1025,
+   "I8_only_worst": -17968,
+   "I8_only_max_drawdown": -50200,
+   "I9_only_avg": 981,
+   "I9_only_worst": -26246,
+   "I9_only_max_drawdown": -78557
+  },
+  "profit_to_drawdown": {
+   "all_three": 4.37,
+   "I8_only": 4.76,
+   "I9_only": 2.9
+  },
+  "note": "I8 and I9 are the same bet (short NIFTY/BANKNIFTY downside, same day): a dip stops both. Count them as ONE position for risk."
+ },
+ "C_stop_regret_index_proxy": {
+  "by_rule": {
+   "I8": {
+    "stops": 33,
+    "recovered_above_entry_by_day5_pct": 15.2,
+    "still_down_more_than_2pct_day5_pct": 54.5,
+    "median_index_at_stop_pct": -2.03,
+    "median_index_day5_pct": -2.28,
+    "worst_index_day10_pct": -13.01,
+    "stops_2023_26": 11
+   },
+   "I9": {
+    "stops": 35,
+    "recovered_above_entry_by_day5_pct": 8.6,
+    "still_down_more_than_2pct_day5_pct": 74.3,
+    "median_index_at_stop_pct": -2.7,
+    "median_index_day5_pct": -3.18,
+    "worst_index_day10_pct": -29.46,
+    "stops_2023_26": 10
+   }
+  },
+  "read": "'recovered' = index back at or above the entry level 5 sessions later, so the put was most likely near or below the sold price minus time decay: holding would have turned the stop into a small win. 'still down >2%' = the stop saved money."
+ },
+ "D_recent_option_prices": {
+  "by_index": {
+   "NIFTY": {
+    "trades": 29,
+    "avg_pct_intraday_stop": -1.4,
+    "avg_pct_close_stop": -4.8,
+    "avg_pct_no_stop": -4.7,
+    "worst_pct_intraday_stop": -60.0,
+    "worst_pct_close_stop": -133.1,
+    "worst_pct_no_stop": -208.1,
+    "stops_intraday": 7,
+    "stops_close": 5
+   },
+   "BANKNIFTY": {
+    "trades": 29,
+    "avg_pct_intraday_stop": -4.0,
+    "avg_pct_close_stop": -6.1,
+    "avg_pct_no_stop": -17.6,
+    "worst_pct_intraday_stop": -60.0,
+    "worst_pct_close_stop": -132.6,
+    "worst_pct_no_stop": -342.2,
+    "stops_intraday": 8,
+    "stops_close": 6
+   }
+  },
+  "category": "D (insufficient: about a year of option data in this container)",
+  "note": "Same-day target and stop cannot be ordered on daily data; the target is checked on the close only, so these numbers are conservative for every variant."
+ },
+ "E_loser_profile_descriptive": {
+  "profile": {
+   "I7": {
+    "by_vix": {
+     "<13": {
+      "n": 36,
+      "lose_pct": 36.1,
+      "avg_rs": 2265
+     },
+     "13-16": {
+      "n": 51,
+      "lose_pct": 60.8,
+      "avg_rs": 128
+     },
+     "16-20": {
+      "n": 45,
+      "lose_pct": 57.8,
+      "avg_rs": 535
+     },
+     ">20": {
+      "n": 33,
+      "lose_pct": 54.5,
+      "avg_rs": 946
+     }
+    },
+    "by_trigger_size": {
+     "0.8-1.0": {
+      "n": 56,
+      "lose_pct": 44.6,
+      "avg_rs": 1858
+     },
+     "1.0-1.5": {
+      "n": 63,
+      "lose_pct": 61.9,
+      "avg_rs": 213
+     },
+     ">1.5": {
+      "n": 46,
+      "lose_pct": 52.2,
+      "avg_rs": 564
+     }
+    }
+   },
+   "I8": {
+    "by_vix": {
+     "<13": {
+      "n": 42,
+      "lose_pct": 2.4,
+      "avg_rs": 1929
+     },
+     "13-16": {
+      "n": 70,
+      "lose_pct": 15.7,
+      "avg_rs": 866
+     },
+     "16-20": {
+      "n": 69,
+      "lose_pct": 23.2,
+      "avg_rs": 455
+     },
+     ">20": {
+      "n": 52,
+      "lose_pct": 17.3,
+      "avg_rs": 1266
+     }
+    },
+    "by_trigger_size": {
+     "0.8-1.0": {
+      "n": 87,
+      "lose_pct": 13.8,
+      "avg_rs": 1196
+     },
+     "1.0-1.5": {
+      "n": 82,
+      "lose_pct": 19.5,
+      "avg_rs": 903
+     },
+     ">1.5": {
+      "n": 64,
+      "lose_pct": 14.1,
+      "avg_rs": 950
+     }
+    }
+   },
+   "I9": {
+    "by_vix": {
+     "<13": {
+      "n": 41,
+      "lose_pct": 7.3,
+      "avg_rs": 2287
+     },
+     "13-16": {
+      "n": 70,
+      "lose_pct": 14.3,
+      "avg_rs": 1580
+     },
+     "16-20": {
+      "n": 69,
+      "lose_pct": 27.5,
+      "avg_rs": 485
+     },
+     ">20": {
+      "n": 52,
+      "lose_pct": 25.0,
+      "avg_rs": -196
+     }
+    },
+    "by_trigger_size": {
+     "0.8-1.0": {
+      "n": 86,
+      "lose_pct": 11.6,
+      "avg_rs": 2190
+     },
+     "1.0-1.5": {
+      "n": 82,
+      "lose_pct": 23.2,
+      "avg_rs": 1081
+     },
+     ">1.5": {
+      "n": 64,
+      "lose_pct": 25.0,
+      "avg_rs": -771
+     }
+    }
+   }
+  },
+  "regime_selection_allowed": false,
+  "guard": "Blocked method 'regime_conditional_option_selection': H-2026-11-26-04: 0 of 51 regime x strategy pairs (R1-R6, NIFTY/BANKNIFTY monthly, NIFTY weekly) passed development testing after BH; high-tail reg",
+  "note": "Shown to understand the losses, NOT to pick trades: regime filters on option selling are a blocked method; any filter idea must be pre-registered and earn its place on the forward ledger."
+ }
+}
