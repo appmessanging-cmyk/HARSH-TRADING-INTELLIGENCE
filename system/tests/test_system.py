@@ -328,7 +328,7 @@ def test_app_publish_readiness_items():
     """UI audit (3-Dec-2026): disclaimer footer on tabs, privacy/terms pages, hash aliases (#trade), SEO title/meta, high-risk cards demoted."""
     w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
     for x in ('role="contentinfo"', 'p === "/privacy" || p === "/terms"', 'ALIAS={trade:"signals"', 'addEventListener("hashchange"', '<meta name="description"', 'og:title',
-              '<title>HTI Paper Desk – NIFTY, BANKNIFTY and stock options</title>', "article.sc.dem", "not shown as a rating because one crash"):
+              '<title>TP</title>', "article.sc.dem", "not shown as a rating because one crash"):
         assert x in w, x
     assert "<h3" not in w and "Harsh_Trading_Intelligence</title>" not in w
 
@@ -621,7 +621,7 @@ def test_i7s_spread_paper_trade(monkeypatch):
     monkeypatch.setattr(paper, "candles", lambda k, since: C[k])
     t["hash"] = "x"; t["entry_time"] = str(now)
     ex, mk_ = paper.update_spread(t, pd.Timestamp("2026-12-11 12:00", tz="Asia/Kolkata"))
-    assert ex is None, "today's close is not final before 3:32 PM"
+    assert ex is None, "today's close is not final before the official close is known (3:40 PM)"
     ex, mk_ = paper.update_spread(t, pd.Timestamp("2026-12-11 15:50", tz="Asia/Kolkata"))
     assert ex["reason"].startswith("target") and ex["price"] == 290 and (ex["price"] - t["entry"]) * 65 - t["cost_rs"] == 90 * 65 - 400
     src = open(os.path.join(_SLR, "system/paper.py")).read()

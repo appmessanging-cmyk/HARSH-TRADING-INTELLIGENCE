@@ -209,7 +209,8 @@ def correct_entries():
                 px = float(C.h.iloc[0]) if o["side"] == "BUY" else float(C.l.iloc[0])
             base = o.get("signal_price") or o["entry"]
             tg = round(px * o["target"] / base, 2) if o.get("target") else None; st_ = round(px * o["stop"] / base, 2) if o.get("stop") else None
-            keep = {k: o[k] for k in ("id", "name", "family", "side", "symbol", "instrument_key", "lot", "qty", "entry_date", "hold_till", "expiry", "stars", "evidence", "history_win") if k in o}
+            keep = {k: o[k] for k in ("id", "name", "family", "side", "symbol", "instrument_key", "lot", "qty", "entry_date", "hold_till", "expiry", "stars", "evidence", "history_win",
+                                      "legs", "cost_rs", "width", "max_loss_rs", "max_profit_rs", "parent", "hold_sessions", "exit_rule") if k in o}     # a re-booked spread stays a spread
             ledger.append("paper_trades", dict(keep, entry=px, entry_basis=r.get("price_basis") or "entry correction: %s minute %s (worse side of the candle)" % (r["time"], "low" if o["side"] == "SELL" else "high"), quote={},
                                                signal_price=o.get("signal_price"), entry_time=str(at), target=tg, stop=st_, model_version=ledger.model_version(common.CFG),
                                                manual=bool(o.get("manual", False)), reconstructed=bool(o.get("reconstructed", False)), entry_corrected=True, corrects_trade=o["hash"], note=r["why"])); n += 1
@@ -327,7 +328,8 @@ def open_new(sig, now):
         n += 1
         if o["id"] in SPREAD_OF:      # 8-Dec-2026 (user): the I7 spread version (H-53 C1 PASSED) is also paper-traded, as its own strategy I7S
             try: n += open_spread(o, px, basis, q, uq, ps, now, bool(manual and not allowed(o)), trades, exits)
-            except Exception as e_: print("paper: spread entry failed:", str(e_)[:120])
+            except Exception as e_:
+                print("paper: spread entry failed:", str(e_)[:120]); ledger.append("paper_skips", dict(id=SPREAD_OF[o["id"]]["id"], date=str(now.date()), reason="spread entry failed: %s" % str(e_)[:120]))
     seen = {(s["id"], s["date"]) for s in ledger.read("paper_skips")}
     for a in firing:
         if close_window and a["id"] not in have and (a["id"], str(now.date())) not in seen:
@@ -336,15 +338,19 @@ def open_new(sig, now):
 
 SPREAD_OF = {"I7": dict(id="I7S", typ="CE", off=0.03, W=10, tg=1.4, sl=0.8, hist_win=52.7,
                          name="+0.80 Strategy as a bull call spread (I7 + sell a call ~3% higher)",
-                         evidence="H-53 C1 PASSED (2016-2026 option bhavcopies, 165 trades, 52.7% won, profit/drawdown 5.6 vs naked 0.68-0.57 on closes); forward test H-54a")}
+                         evidence="H-53 C1 PASSED (2016-2026 option bhavcopies, 165 trades, 52.7% won, profit/drawdown 5.6 vs naked 1.21, 2016-2026 on closes; by period 2.33 / 3.43 vs 0.68 / 0.57); forward test H-54a")}
 
 def open_spread(o, px, basis, q, uq, ps, now, manual, trades, exits):
     """Paper entry of the spread version next to its parent rule's entry (same minute, same expiry). BUY the parent's call at its fill,
-    SELL the listed call nearest to spot x 1.03 at its live BID. Net debit = the trade's entry; target/stop/time are H-53's closes-only rules."""
+    SELL the listed call nearest to spot x 1.03 at its live BID. Net debit = the trade's entry; target/stop/time are H-53's closes-only rules.
+    I7S is its own forward record: if the parent I7 entry is later voided or re-booked, I7S is NOT changed automatically - a correction
+    for it must be listed in paper_entry_corrections.json (correct_entries keeps the legs)."""
     R = SPREAD_OF[o["id"]]; S0 = uq.get("ltp")
     common.guard.check("i7_bull_call_spread")       # CLAUDE.md rule 2 (not a blocked method; raises if it ever is)
-    if not ps or not S0: return 0
-    if any(t["id"] == R["id"] and t.get("expiry") == str(ps[1].date()) and t["hash"] not in exits for t in trades): return 0
+    if not ps or not S0:
+        ledger.append("paper_skips", dict(id=R["id"], date=str(now.date()), reason="parent %s entered but the index price at entry was not available" % o["id"])); return 0
+    if any(t["id"] == R["id"] and t.get("expiry") == str(ps[1].date()) and t["hash"] not in exits for t in trades):
+        ledger.append("paper_skips", dict(id=R["id"], date=str(now.date()), reason="an %s spread of the same expiry is already open" % R["id"])); return 0
     import shadow_spreads as SS
     hs, hk = SS._key(_und(o["symbol"]), str(ps[1].date()), float(S0) * (1 + R["off"]), R["typ"], sys.modules[__name__])
     if not hk or hs <= ps[2]:
@@ -354,7 +360,8 @@ def open_spread(o, px, basis, q, uq, ps, now, manual, trades, exits):
     if not hpx or (hq.get("ltt") and not manual and (now - pd.Timestamp(hq["ltt"])).total_seconds() > 180):
         ledger.append("paper_skips", dict(id=R["id"], date=str(now.date()), reason="parent %s entered but the hedge call %s had no live price" % (o["id"], hs))); return 0
     net = round(float(px) - float(hpx), 2)
-    if net <= 0: return 0
+    if net <= 0:
+        ledger.append("paper_skips", dict(id=R["id"], date=str(now.date()), reason="spread not priceable: sold call bid %s >= bought call %s" % (hpx, px))); return 0
     hsym = "%s %s %d %s" % (_und(o["symbol"]), ps[1].date(), hs, R["typ"])
     ledger.append("paper_trades", dict(id=R["id"], name=R["name"], family=o["family"], side="BUY", symbol=o["symbol"], instrument_key=o["instrument_key"], lot=o["lot"], qty=o["lot"],
                                        entry=net, entry_basis="net debit: bought call %s (%s) minus sold call %s (%s)" % (px, basis, hpx, hb), quote=q, signal_price=None,
