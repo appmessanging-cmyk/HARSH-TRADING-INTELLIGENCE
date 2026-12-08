@@ -32,7 +32,7 @@ def _key(sym, expiry, strike_target, typ, P):
     k = min(rows, key=lambda r: abs(r[0] - strike_target)); return float(k[0]), k[1]
 
 def _session_closes(C):
-    """Last 1-minute close of each session up to 3:30 PM (the official close is set by the auction; options trade on, this is the
+    """Last 1-minute close of each session up to and including the 3:30 PM candle (the official close is set by the auction; options trade on, this is the
     closest 1-minute equivalent of the bhavcopy close H-53 used)."""
     if C is None or not len(C): return pd.Series(dtype=float)
     C = C[C.t.dt.time <= pd.Timestamp("15:30").time()]
@@ -43,46 +43,56 @@ def compute(trades, P, now):
     except Exception: done = {}
     out = []
     for t in trades:
-        r = RULES.get(t["id"]); ps = P.parse(t.get("symbol"))
-        if not r or not ps or (t.get("exit") or {}).get("void") or t.get("hash") is None: continue
-        if t["hash"] in done and done[t["hash"]].get("status") == "closed": out.append(done[t["hash"]]); continue
-        sym, e, K, _ = ps; S0 = t.get("underlying_at_entry") or P.underlying_close(t["symbol"], t["entry_date"])
-        row = dict(hash=t["hash"], id=t["id"], paper_symbol=t["symbol"], entry_date=t["entry_date"], entry_time=t["entry_time"],
-                   counted_h54=str(t["entry_date"]) >= H54_START and not (t.get("manual") or t.get("reconstructed")), manual=bool(t.get("manual") or t.get("reconstructed")), qty=t["qty"], main_entry=t["entry"], status="no data")
-        if not S0: out.append(row); continue
-        hk_strike, hk = _key(sym, str(e.date()), float(S0) * (1 + r["off"]), r["typ"], P)
-        if not hk or (r["typ"] == "PE" and hk_strike >= K) or (r["typ"] == "CE" and hk_strike <= K):
-            row["status"] = "no hedge strike found"; out.append(row); continue
-        since = pd.Timestamp(t["entry_time"]) - pd.Timedelta(minutes=1)
-        CH = P.candles(hk, since); CM = P.candles(t["instrument_key"], since)
-        if not len(CH): row["status"] = "no hedge price"; out.append(row); continue
-        h0 = float(CH.c.iloc[0]); v0 = (t["entry"] - h0) if r["seller"] else (t["entry"] - h0)
-        width = abs(K - hk_strike)
-        row.update(hedge=f"{sym} {e.date()} {hk_strike:.0f} {r['typ']}", hedge_side="BUY" if r["seller"] else "SELL", hedge_entry=round(h0, 2),
-                   net=round(v0, 2), net_kind="credit" if r["seller"] else "debit",
-                   max_loss_rs=round(((width - v0) if r["seller"] else v0) * t["qty"] + 2 * COST),
-                   max_profit_rs=round((v0 if r["seller"] else (width - v0)) * t["qty"] - 2 * COST))
-        if v0 <= 0: row["status"] = "spread not priceable (net <= 0)"; out.append(row); continue
-        A, B = _session_closes(CM), _session_closes(CH); V = (A - B).dropna()
-        V = V[[d > pd.Timestamp(t["entry_date"]).date() for d in V.index]]
-        ex = None
-        for i, (d, v) in enumerate(V.items()):
-            if r["seller"] and v >= v0 * r["sl"] or (not r["seller"]) and v <= v0 * r["sl"]: ex = (d, v, "stop (spread at the close)"); break
-            if r["seller"] and v <= v0 * r["tg"] or (not r["seller"]) and v >= v0 * r["tg"]: ex = (d, v, "target (spread at the close)"); break
-            if i + 1 >= r["W"]: ex = (d, v, "time limit (%d sessions)" % r["W"]); break
-        if ex is None and now.date() > e.date() and len(V): ex = (V.index[-1], V.iloc[-1], "expiry")
-        last = (float(CM.c.iloc[-1]) - float(CH.c.iloc[-1])) if len(CM) and len(CH) else None
-        sgn = -1 if r["seller"] else 1
-        if ex:
-            pnl = (ex[1] - v0) * sgn * t["qty"] - 2 * COST
-            row.update(status="closed", exit_date=str(ex[0]), exit_value=round(float(ex[1]), 2), reason=ex[2], pnl_rs=round(pnl))
-        elif last is not None:
-            row.update(status="open", now_value=round(last, 2), open_pnl_rs=round((last - v0) * sgn * t["qty"] - 2 * COST))
-        out.append(row)
+        try:
+            r = RULES.get(t.get("id")); ps = P.parse(t.get("symbol"))
+            if not r or not ps or (t.get("exit") or {}).get("void") or t.get("hash") is None: continue
+            if t["hash"] in done and done[t["hash"]].get("status") == "closed": out.append(done[t["hash"]]); continue
+            out.append(_one(t, r, ps, P, now))
+        except Exception as e:      # one bad trade must not blank the whole section
+            if t.get("hash") is not None and t.get("id") in RULES:
+                out.append(dict(hash=t["hash"], id=t["id"], paper_symbol=t.get("symbol"), entry_date=t.get("entry_date"), counted_h54=False,
+                                manual=bool(t.get("manual") or t.get("reconstructed")), status="error: %s" % str(e)[:80]))
     for x in out:
         if x.get("status") == "closed": done[x["hash"]] = x
     json.dump(done, open(FILE, "w"), indent=1, default=str)
     return out
+
+def _one(t, r, ps, P, now):
+    """One paper trade -> its spread row (status explains when no spread could be built)."""
+    sym, e, K, _ = ps; S0 = t.get("underlying_at_entry") or P.underlying_close(t["symbol"], t["entry_date"])
+    row = dict(hash=t["hash"], id=t["id"], paper_symbol=t["symbol"], entry_date=t["entry_date"], entry_time=t["entry_time"],
+               counted_h54=str(t["entry_date"]) >= H54_START and not (t.get("manual") or t.get("reconstructed")), manual=bool(t.get("manual") or t.get("reconstructed")), qty=t["qty"], main_entry=t["entry"], status="no data")
+    if not S0: return row
+    hk_strike, hk = _key(sym, str(e.date()), float(S0) * (1 + r["off"]), r["typ"], P)
+    if not hk or (r["typ"] == "PE" and hk_strike >= K) or (r["typ"] == "CE" and hk_strike <= K):
+        row["status"] = "no hedge strike found"; return row
+    since = pd.Timestamp(t["entry_time"]) - pd.Timedelta(minutes=1)
+    CH = P.candles(hk, since); CM = P.candles(t["instrument_key"], since)
+    if not len(CH): row["status"] = "no hedge price"; return row
+    if CH.t.iloc[0] > pd.Timestamp(t["entry_time"]) + pd.Timedelta(minutes=5): row["status"] = "no hedge price within 5 min of entry"; return row
+    h0 = float(CH.c.iloc[0]); v0 = (t["entry"] - h0) if r["seller"] else (t["entry"] - h0)
+    width = abs(K - hk_strike)
+    row.update(hedge=f"{sym} {e.date()} {hk_strike:.0f} {r['typ']}", hedge_side="BUY" if r["seller"] else "SELL", hedge_entry=round(h0, 2),
+               net=round(v0, 2), net_kind="credit" if r["seller"] else "debit",
+               max_loss_rs=round(((width - v0) if r["seller"] else v0) * t["qty"] + 2 * COST),
+               max_profit_rs=round((v0 if r["seller"] else (width - v0)) * t["qty"] - 2 * COST))
+    if v0 <= 0: row["status"] = "spread not priceable (net <= 0)"; return row
+    A, B = _session_closes(CM), _session_closes(CH); V = (A - B).dropna()
+    V = V[[d > pd.Timestamp(t["entry_date"]).date() for d in V.index]]
+    ex = None
+    for i, (d, v) in enumerate(V.items()):
+        if r["seller"] and v >= v0 * r["sl"] or (not r["seller"]) and v <= v0 * r["sl"]: ex = (d, v, "stop (spread at the close)"); break
+        if r["seller"] and v <= v0 * r["tg"] or (not r["seller"]) and v >= v0 * r["tg"]: ex = (d, v, "target (spread at the close)"); break
+        if i + 1 >= r["W"]: ex = (d, v, "time limit (%d sessions)" % r["W"]); break
+    if ex is None and now.date() > e.date() and len(V): ex = (V.index[-1], V.iloc[-1], "expiry")
+    last = (float(CM.c.iloc[-1]) - float(CH.c.iloc[-1])) if len(CM) and len(CH) else None
+    sgn = -1 if r["seller"] else 1
+    if ex:
+        pnl = (ex[1] - v0) * sgn * t["qty"] - 2 * COST
+        row.update(status="closed", exit_date=str(ex[0]), exit_value=round(float(ex[1]), 2), reason=ex[2], pnl_rs=round(pnl))
+    elif last is not None:
+        row.update(status="open", now_value=round(last, 2), open_pnl_rs=round((last - v0) * sgn * t["qty"] - 2 * COST))
+    return row
 
 def summary(rows, trades):
     """Spread vs naked, same trades. Naked = the paper result (booked or open)."""

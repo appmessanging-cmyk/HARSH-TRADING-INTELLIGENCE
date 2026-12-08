@@ -1,10 +1,10 @@
-# Harsh_Trading_Intelligence - System Audit (2026-12-08 22:28 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-12-08 23:01 IST)
 
 **PASS 115 · WARN 4 · FAIL 0** (last completed session: 2026-12-08)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
-| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-08 12:44 |
+| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-08 17:29 |
 | Data | NIFTY daily data up to last session | ✅ PASS | last 2026-12-08 vs session 2026-12-08 |
 | Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-12-08 vs session 2026-12-08 |
 | Data | India VIX up to last session | ✅ PASS | 2026-12-07 |
@@ -100,8 +100,8 @@
 | Round 4 | Every strategy on the phone has target/stop/risk-reward/max-loss shown up front | ✅ PASS | 31 strategies |
 | Round 4 | Phone: Buy/Sell button only when the strategy FIRES (client) | ✅ PASS |  |
 | Round 4 | Phone: server blocks orders for non-firing / mismatched strategies | ✅ PASS |  |
-| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 105, 'missing': [], 'complete': True} |
-| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-12-08 12:44:09.786960+00:00 |
+| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 107, 'missing': [], 'complete': True} |
+| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-12-08 17:29:51.563457+00:00 |
 | Stars | Star rating covers every strategy | ✅ PASS | {'5': 3, '4': 2, '3': 11, '2': 7, '1': 8} |
 | Stars | Audited 2-star swing strategy present with its audit (SWING #1, H-46) | ✅ PASS |  |
 | Stars | I13 shown as NOT TRADABLE (BANKNIFTY options listed ~10 months) | ✅ PASS |  |
@@ -122,4 +122,4 @@
 | Reconciliation | Index-rule decisions re-performed from official closes match the system | ✅ PASS | 70 of 72 compared rule-days match; known before the fix: 2 mismatches, 12 rule-days without a run on that day's data |
 | Reconciliation | Booked P&L in the app = sum of ledger exits | ✅ PASS | ledger -29500 vs app -29500 |
 | Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 9, 'chain_intact': True}, 'decisions.jsonl': {'records': 24, 'chain_intact': True},  |
-| Tests | Automated test suite | ✅ PASS | 60 passed in 206.96s (0:03:26) |
+| Tests | Automated test suite | ✅ PASS | 61 passed in 40.10s |

@@ -579,7 +579,22 @@ def test_shadow_spreads_rules_and_app(monkeypatch, tmp_path):
     r = SS.compute([t], P, pd.Timestamp("2026-12-14 16:00", tz="Asia/Kolkata"))[0]
     assert r["hedge"].endswith("25200 PE") and r["net"] == 200 and r["status"] == "closed" and r["reason"].startswith("stop")
     assert r["pnl_rs"] == round(-(320 - 200) * 65 - 400) and r["counted_h54"] and r["max_loss_rs"] == round((800 - 200) * 65 + 400)
+    # I7 (call buyer sells a higher call): debit 300-100=200, target 1.4x = 280 on the 1st close; manual trade -> not counted
+    paths.update(C7=mk([300, 400, 400]), H7=mk([100, 120, 120]))
+    P7 = types.SimpleNamespace(**{**vars(P), "parse": lambda s: ("NIFTY", pd.Timestamp("2026-12-29"), 26000.0, "CE"),
+                                  "_get": lambda u: {"data": [{"strike_price": 26800.0, "call_options": {"instrument_key": "H7"}}]}})
+    t7 = dict(t, id="I7", hash="h7", instrument_key="C7", manual=True)
+    r7 = SS.compute([t7], P7, pd.Timestamp("2026-12-14 16:00", tz="Asia/Kolkata"))[0]
+    assert r7["hedge_side"] == "SELL" and r7["hedge"].endswith("26800 CE") and r7["reason"].startswith("target")
+    assert r7["pnl_rs"] == round((280 - 200) * 65 - 400) and not r7["counted_h54"] and r7["max_loss_rs"] == round(200 * 65 + 400)
+    # stale hedge price (first hedge candle a day later) -> no spread; a broken trade -> error row, the others still computed
+    paths["STALE"] = mk([100, 100], start="2026-12-11").iloc[1:]
+    PS = types.SimpleNamespace(**{**vars(P), "_get": lambda u: {"data": [{"strike_price": 25200.0, "put_options": {"instrument_key": "STALE"}}]}})
+    assert SS.compute([dict(t, hash="h9")], PS, pd.Timestamp("2026-12-14 16:00", tz="Asia/Kolkata"))[0]["status"].startswith("no hedge price within")
+    rows = SS.compute([dict(t, hash="hx", qty=None), dict(t, hash="h2")], P, pd.Timestamp("2026-12-14 16:00", tz="Asia/Kolkata"))
+    assert rows[0]["status"].startswith("error") and rows[1]["status"] == "closed"
     w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
+    assert "illustration, not evidence" in w and "did not pass the profit rule" in w and "bought hedge" not in w and "not available (" in w
     assert "function spreadBox(P)" in w and "spreadLine(P,t.hash)" in w and "Shadow only, never an order" in w
     p = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../paper.py")).read()
     assert "shadow_spreads" in p and "ledger" not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../shadow_spreads.py")).read().split('"""')[2]
