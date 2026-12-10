@@ -680,3 +680,30 @@ def test_paper_analysis():
     assert PA._paper_only(dict(evidence="CONDITIONAL", exp_profit=dict(gate="EXECUTE"))) is None
     old = dict(st, closed=[dict(c, entry_date="2026-11-20") for c in st["closed"]])        # before the forward start: not counted
     assert PA.analyse(old)["exit_reasons"] == {}
+
+
+def test_shadow_exec():
+    """H-56 (user 10-Dec-2026): daily risk cap, equal-risk sizing, limit order - shadow arithmetic on the same paper trades."""
+    import shadow_exec as SE
+    def tr(h, d, tm, sp, en, stop, qty, pnl, side="BUY"):
+        return dict(id="X", hash=h, entry_date=d, entry_time=d + " " + tm + "+05:30", side=side, signal_price=sp, entry=en, stop=stop, qty=qty, lot=qty,
+                    instrument_key="K", exit=dict(pnl_rs=pnl))
+    T = [tr("a", "2026-12-11", "15:31", 100, 100, 50, 600, -30200),      # risk 30,000
+         tr("b", "2026-12-11", "15:32", 100, 100, 50, 500, 4800),        # risk 25,000 -> over the 50,000 day cap: skipped
+         tr("c", "2026-12-12", "15:31", 100, 103, 93, 65, 1100)]         # entry 3% above the signal: outside the limit band
+    class P:
+        @staticmethod
+        def candles(k, since):
+            import pandas as pd
+            return pd.DataFrame(dict(t=[pd.Timestamp("2026-12-12 15:40", tz="Asia/Kolkata")], o=[101.0], h=[101.0], l=[100.2], c=[100.5]))
+    import os as _o, tempfile; SE.FILE = _o.path.join(tempfile.mkdtemp(), "se.json")
+    rows = {r["hash"]: r for r in SE.compute(T, P)}
+    assert rows["a"]["daily"]["taken"] and not rows["b"]["daily"]["taken"] and rows["b"]["daily"]["rs"] == 0
+    e = rows["c"]["equal_risk"]; assert e["lots"] == 15 and e["rs"] == round((1100 + 200) / 65 * 975 - 200)   # risk per lot 650 -> 15 lots
+    L = rows["c"]["limit"]; assert L["filled"] and L["fill"] == 100.5 and L["rs"] == round(1100 + (103 - 100.5) * 65)
+    assert SE.summary(list(rows.values()))["counted"]["trades"] == 3
+    assert "Shadow: the same trades, executed 3 other ways" in open(os.path.join(_SLR, "phone_app/worker.js")).read()
+
+    T2 = [tr("p", "2026-12-13", "15:31", 100, 100, 50, 600, -1), tr("q", "2026-12-13", "15:31", 100, 100, 50, 500, -1)]   # same time
+    for order in (T2, T2[::-1]):
+        d = SE.daily_limit(order); assert d["q"]["taken"] and not d["p"]["taken"]   # smaller risk first, whatever the list order

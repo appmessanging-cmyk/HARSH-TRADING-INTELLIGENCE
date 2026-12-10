@@ -1,0 +1,68 @@
+{
+ "ad019a0ad3f1ac220a956356eee36b42292c969bb56a17c8dad62170853a7dad": {
+  "status": "not filled within 15 min: no trade",
+  "filled": false,
+  "fill": null,
+  "limit": 503.35
+ },
+ "e0ee5281d874d4988c1fdc9c60f1162fc8f49f573692800b3e1e709b05a7ebd8": {
+  "status": "not filled within 15 min: no trade",
+  "filled": false,
+  "fill": null,
+  "limit": 328.35
+ },
+ "fd34d0773d7e0bda9405835111919633a2d18b84189713154d2bbebc703dbdcd": {
+  "status": "not filled within 15 min: no trade",
+  "filled": false,
+  "fill": null,
+  "limit": 1094.3
+ },
+ "2ddb4a161cc8ccd9ae1cc0a8ece0be9e342f1cd1973c5f5d4dc1a49da3a46991": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 44.3,
+  "limit": 44.42
+ },
+ "a85327128eed646c61f602dfe6aeca89c5ca6d9981753c042f19acc5425b4e92": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 477.65,
+  "limit": 479.49
+ },
+ "f45828cd9c7890a1f37b1134220d5ff68b4a8c5c89974334d7fcdbcadd906a88": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 38.15,
+  "limit": 38.44
+ },
+ "6730db4e4aac490099517f40fa053909a40ad47b2bdbfb15a096c427ccd99070": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 42.0,
+  "limit": 42.46
+ },
+ "4414cbf743bef73c5878f87797a27178d8d14fe6dae1ca910df1fb0c00fd0b78": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 80.55,
+  "limit": 82.16
+ },
+ "6da0aa6fda61ce146da3baddfee85ccb8e790acc1a4b825ec4f9c1fa4a7eb232": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 334.05,
+  "limit": 332.83
+ },
+ "c59579be36a2544baca2513a0e93faa02abaeef39caffffd1cff7c8d7d112675": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 29.85,
+  "limit": 30.1
+ },
+ "ba484243afbe372e82db6281d5424a784810280081257903426e3589c0dbec7a": {
+  "status": "filled at the limit within 15 min",
+  "filled": true,
+  "fill": 23.92,
+  "limit": 23.92
+ }
+}

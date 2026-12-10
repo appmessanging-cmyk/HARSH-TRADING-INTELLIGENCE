@@ -585,6 +585,11 @@ def build_state(sig, marks, now):
             rows = SS.compute(op + cl_all, sys.modules[__name__], now); st["shadow_spreads"] = dict(rows=rows, summary=SS.summary(rows, op + cl_all),
                 note="Shadow only: the spread version of each +0.80 trade (H-53/H-54), never a real or paper order. Counted for H-54 from 9-Dec-2026.")
         except Exception as e_: st["shadow_spreads"] = dict(rows=[], error=str(e_)[:200])
+    try:          # H-56 shadow execution rules (user 10-Dec-2026 "1 2 3 shadow me banao"): daily risk limit, equal-risk sizing, limit order; no ledger change
+        import shadow_exec as SE
+        rows = SE.compute(op + cl_all, None if os.environ.get("SL_TEST_MODE") else sys.modules[__name__]); st["shadow_exec"] = dict(rows=rows, summary=SE.summary(rows),
+            note="Shadow only: the same paper trades executed three other ways (H-56). Never a real or paper order. Counted from 11-Dec-2026.")
+    except Exception as e_: st["shadow_exec"] = dict(rows=[], error=str(e_)[:200])
     try:          # 10-Dec-2026 (user): detailed result analysis for the app (read-only view of the same numbers)
         import paper_analysis; st["analysis"] = paper_analysis.analyse(st)
     except Exception as e_: st["analysis"] = dict(error=str(e_)[:200])

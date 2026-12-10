@@ -1,0 +1,17 @@
+{
+ "id": "H-2026-12-10-56",
+ "registered_at": "2026-12-10, user: 'haan 1 2 3 shadow me banao' (daily risk limit, equal-risk sizing, limit order near the signal)",
+ "hypothesis": "Executing the same paper rule trades with (1) a daily cap on new risk at the stop of 2% of capital (Rs 50,000; a no-stop trade counts Rs 25,000), (2) equal-risk sizing of Rs 10,000 at the stop per trade, or (3) a limit order at the signal price +/-0.5% valid 15 minutes, gives a better forward result than the paper execution (1 lot at the live bid/ask).",
+ "rules": {
+  "daily_cap_rs": 50000,
+  "no_stop_counts_rs": 25000,
+  "equal_risk_rs": 10000,
+  "limit_pct": 0.5,
+  "limit_minutes": 15
+ },
+ "parameters_basis": "Round values from the existing risk rule (1% of Rs 25,00,000 per trade; daily = 2 x that; equal risk = 0.4%); 0.5% and 15 min chosen as a plain limit band. Not fitted. The paper week (27-Nov..10-Dec) was seen before registration, so those trades are illustration only.",
+ "implementation": "system/shadow_exec.py, run by paper.py build_state (paper_state.shadow_exec). No ledger change, no paper or real order. Limit-order results are frozen in system/output/shadow_exec.json (in the cloud state).",
+ "forward_test": "Counted from 2026-12-11, forward ledger only (guard.assert_forward_only). Per rule: total Rs and Rs per trade vs the paper execution of the same trades. Decision after >= 30 counted trades.",
+ "status": "registered - forward only (shadow)",
+ "known_limits": "Shadow arithmetic on the paper trades: equal-risk sizing scales the paper result per unit (same Rs 200 cost per trade); a limit fill is assumed when the 1-minute low/high touches the limit (queue position ignored); the daily cap uses the paper entry order. Nothing is approved for live money. Trades entered at the same time are capped in a fixed order: smaller risk at the stop first, then the trade hash (fixed 10-Dec-2026 before any counted trade, after the auditor found the list order decided it). The limit-order window starts at the paper entry time, not the signal time."
+}
