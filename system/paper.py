@@ -492,7 +492,7 @@ def _method_meta(t, sig):
         except Exception: pl = None
         if pl:
             return dict(segment=kind, method="Stock call option, 1:2 target/stop, after a '%s' candle" % pat, prob_pct=round(min(pl["win_dev"], pl["win_rec"]), 1),
-                        prob_basis="historical win rate of the 1:2 plan, weaker of 2016-24 (%d trades) and Jul-2024+ (%d trades)" % (pl["n_dev"], pl["n_rec"]))
+                        prob_basis="historical TARGET-HIT rate of the 1:2 plan, weaker of 2016-24 (%d trades) and Jul-2024+ (%d trades). Trades that hit neither target nor stop exit at the %d-session limit, so the 1:2 breakeven of 33%% does not apply: history average per trade %+.1f%% / %+.1f%%" % (pl["n_dev"], pl["n_rec"], pl.get("hold", 20), pl["ev_dev"], pl["ev_rec"]))
         return dict(segment=kind, method="Stock call option after a '%s' candle" % pat, prob_pct=None, prob_basis="")
     return dict(segment=kind, method=t.get("name"), prob_pct=t.get("history_win"), prob_basis="")
 

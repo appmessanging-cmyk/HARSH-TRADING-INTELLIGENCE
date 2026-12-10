@@ -165,7 +165,7 @@ def _summary(rep, rb):
     tot = len(allc) + len(((rep.get("swing") or {}).get("value") or {}).get("swing", []))
     nt = sum(1 for x in s8.get("sell80", []) if x.get("status") == "NOT TRADABLE")
     o = ['<div class="actions">',
-         f'<a class="act tap" href="#firing" title="Show the strategies firing today"><span class="n" style="color:var(--g)">{len(fire)}</span><span class="l">strategies firing today <b class="go">tap to see ›</b></span></a>',
+         f'<a class="act tap" href="#firing" title="Show the strategies firing today"><span class="n" style="color:var(--g)">{len(fire)}</span><span class="l">signals on the last close (index rules, stock patterns, swing and forex alerts) <b class="go">tap to see ›</b></span></a>',
          f'<div class="act"><span class="n" style="color:var(--a)">{tot - len(fire) - nt}</span><span class="l">waiting for their trigger</span></div>',
          f'<div class="act"><span class="n" style="color:var(--fs)">{len(s8.get("sell80", []))}</span><span class="l">SELL-80 rules watched</span></div>',
          f'<div class="act"><span class="n" style="color:var(--fb)">{len(s8.get("buy80", []))}</span><span class="l">BUY-80 rules watched</span></div></div>']
@@ -184,7 +184,7 @@ def _s80b80(rep):
         if c: cl = f'<div class="why" style="border:0;padding:0">{"Example (next entry): " if x.get("contract_is_example") else ("Sell now: " if x.get("status") == "FIRES" else "If it fires: ")}<b>{e(c["contract"])}</b> at {p2(c["sell_at"])} · you receive {rs(c["receive_rs"])}/lot · break-even {c["breakeven"]:,.0f}</div>'
         if x.get("contracts"): cl = "".join(f'<div class="why" style="border:0;padding:0">Sell <b>{e(k.get("contract", k.get("error", "")))}</b> at {p2(k.get("sell_at"))} · receive {rs(k.get("receive_rs"))}/lot</div>' for k in x["contracts"])
         wmin = min(x["win_a"], x["win_b"])
-        o.append(f'''<article class="card" id="{_cid(x["id"])}"><div class="top"><div class="prob"><b>{wmin:.0f}%+</b><span>trades won<br>win : loss {e(x["rr"])}</span></div><span class="pill {pc[0]}">{pc[1]}</span></div>
+        o.append(f'''<article class="card" id="{_cid(x["id"])}"><div class="top"><div class="prob"><b>{wmin:.0f}%+</b><span>trades won<br>avg win : avg loss {e(x["rr"])}</span></div><span class="pill {pc[0]}">{pc[1]}</span></div>
 <div class="title">{e(x["id"])} <small>· {e(x["und"])}</small></div>{star_html(x["id"])}
 <div class="grid"><div><div class="k">When</div><div class="v">{e(x["when"])}</div></div><div><div class="k">Do</div><div class="v">{e(x["side"])} {x["otm"]}% {"below" if "PUT" in x["side"] else "above"} price</div></div>
 <div><div class="k">Entry</div><div class="v">{x["sessions"]} sessions before {"weekly" if x["und"] != "STOCKS" else "monthly"} expiry, at the close</div></div><div><div class="k">Exit</div><div class="v">Hold to expiry</div></div>
@@ -195,7 +195,7 @@ def _s80b80(rep):
     o.append(f'''<div class="fam" style="--fc:var(--fb);--fbg:var(--fb-bg)"><div class="famhead"><span class="famchip">BUY-80</span><p>Option-buying rules (long-dated calls bought when fear is high) that won at least 80% with the average win at least 3× the average loss, before and after 2016. Prices are modelled from India VIX; ~13 separate fear episodes 2009-2022.</p></div><div class="cards">''')
     for x in sorted(s8["buy80"], key=lambda x: _rank(x["id"])):
         pc = pill(x.get("status")); c = x.get("contract") if isinstance(x.get("contract"), dict) and not x["contract"].get("error") else None
-        o.append(f'''<article class="card" id="{_cid(x["id"])}"><div class="top"><div class="prob"><b>{min(x["win_a"], x["win_b"]):.0f}%+</b><span>trades won<br>win : loss {e(x["rr"])}</span></div><span class="pill {pc[0]}">{pc[1]}</span></div>
+        o.append(f'''<article class="card" id="{_cid(x["id"])}"><div class="top"><div class="prob"><b>{min(x["win_a"], x["win_b"]):.0f}%+</b><span>trades won<br>avg win : avg loss {e(x["rr"])}</span></div><span class="pill {pc[0]}">{pc[1]}</span></div>
 <div class="title">{e(x["id"])} <small>· {e(x["und"])}</small></div>{star_html(x["id"])}
 <div class="grid"><div><div class="k">When</div><div class="v">{e(x["when"])}</div></div><div><div class="k">Buy</div><div class="v">CALL, strike {int(x["strike"] * 100)}% of spot</div></div>
 <div><div class="k">Expiry</div><div class="v">≈ {x["days"]} days</div></div><div><div class="k">Exit</div><div class="v">Hold to expiry, no stop</div></div>

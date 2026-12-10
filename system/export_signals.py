@@ -25,12 +25,12 @@ def build(rep):
         for c in cs:
             if c.get("error"): continue
             add(id=x["id"], name=f'{x["id"]} · {x["when"]}', family="SELL-80", status=x.get("status"), side="SELL", symbol=c.get("contract"), instrument_key=c.get("instrument_key"), lot=c.get("lot"),
-                price=_num(c.get("sell_at")), target=0.0, stop=_num(c.get("stop_at")) if c.get("stop_at") else None, hold_till="expiry", product="D", prob=f'{min(x["win_a"], x["win_b"]):.0f}%+ won · win:loss {x["rr"]}', today=x.get("today"))
+                price=_num(c.get("sell_at")), target=0.0, stop=_num(c.get("stop_at")) if c.get("stop_at") else None, hold_till="expiry", product="D", prob=f'{min(x["win_a"], x["win_b"]):.0f}%+ won · avg win : avg loss {x["rr"]}', today=x.get("today"))
     for x in s8.get("buy80", []):
         c = x.get("contract") or {}
         if isinstance(c, dict) and not c.get("error"):
             add(id=x["id"], name=f'{x["id"]} · {x["when"]}', family="BUY-80", status=x.get("status"), side="BUY", symbol=c.get("contract"), instrument_key=c.get("instrument_key"), lot=c.get("lot"),
-                price=_num(c.get("ask")), target=None, stop=None, hold_till="expiry", product="D", prob=f'{min(x["win_a"], x["win_b"]):.0f}%+ won · win:loss {x["rr"]}', today=x.get("today"))
+                price=_num(c.get("ask")), target=None, stop=None, hold_till="expiry", product="D", prob=f'{min(x["win_a"], x["win_b"]):.0f}%+ won · avg win : avg loss {x["rr"]}', today=x.get("today"))
     # rare events and lost strategy
     for rid in ("I1", "I3", "I4", "I12", "I13", "I10"):
         r = R.get(rid); c = (r or {}).get("contract") or {}
@@ -48,7 +48,7 @@ def build(rep):
         p = h.get("rr_plan")
         if not p or str(h.get("timing", "")).startswith("STALE"): continue
         add(id=f'S-{h["stock"]}', name=f'{h["stock"]} 1:2 call · {h["pattern"]}', family="STOCK 1:2", status="FIRES", side="BUY", symbol=h.get("contract"), instrument_key=h.get("instrument_key"), lot=h.get("lot"),
-            price=_num(p["buy"]), target=_num(p["sell_at"]), stop=_num(p["stop_at"]), hold_till=p.get("hold_till"), product="D", prob=f'{min(p["win_dev"], p["win_rec"]):.0f}% · avg {p["ev_dev"]:+.1f}%', today=h.get("timing"))
+            price=_num(p["buy"]), target=_num(p["sell_at"]), stop=_num(p["stop_at"]), hold_till=p.get("hold_till"), product="D", prob=f'{min(p["win_dev"], p["win_rec"]):.0f}% hit the target; avg {min(p["ev_dev"], p["ev_rec"]):+.1f}% per trade (the rest exit at the time limit, so the 1:2 breakeven of 33% does not apply)', today=h.get("timing"))
     try: TR = json.load(open(__import__("common").ROOT + "research/results/results_h39_truth.json"))
     except Exception: TR = {}
     def key(o):
@@ -127,7 +127,7 @@ def build(rep):
         if x.get("monthly"):
             PLAN[x["id"]] = dict(do=f'{x["side"]} {x["otm"]}% below price, {x["sessions"]} sessions before the MONTHLY BANKNIFTY expiry, at the close',
                                  target="keep the full premium (hold to expiry)", stop="buy back if the put trades at 3x the premium you received (+200%)", hold="until expiry",
-                                 rr=f'win:loss {x["rr"]} with the stop', max_loss="about 2x the premium at the stop; a gap at the open can fill worse",
+                                 rr=f'history: average win {x["rr"]} the average loss (losses were rare and small); per trade with the stop: risk about 2x the premium to keep 1x', max_loss="about 2x the premium at the stop; a gap at the open can fill worse",
                                  worst_final=x["worst"], audit=x.get("audit", ""))
             continue
         h1 = H50.get((x["id"], "+100%")); h2 = H50.get((x["id"], "+200%"))
@@ -147,7 +147,7 @@ def build(rep):
         r = R.get(rid)
         if r: info(rid, r["name"], famof[rid], "FIRES" if r.get("active") else ("NOT TRADABLE" if r.get("tradable") is False else ("NOT AVAILABLE" if r.get("available") is False else "WAITING")), (r.get("probability") or "")[:140], r.get("today"))
     for x in s8.get("sell80", []) + s8.get("buy80", []):
-        info(x["id"], f'{x["id"]} · {x["when"]}', "SELL-80" if x["id"].startswith("SELL") else "BUY-80", x.get("status"), f'{min(x["win_a"], x["win_b"]):.0f}%+ won · win:loss {x["rr"]} · {x.get("trades", "")} trades', x.get("today"))
+        info(x["id"], f'{x["id"]} · {x["when"]}', "SELL-80" if x["id"].startswith("SELL") else "BUY-80", x.get("status"), f'{min(x["win_a"], x["win_b"]):.0f}%+ won · avg win : avg loss {x["rr"]} · {x.get("trades", "")} trades', x.get("today"))
     for x in ((rep.get("swing") or {}).get("value") or {}).get("swing", []):
         info(x["id"], f'{x["id"]} · {x["sym"]}: {x["pattern"]}', "SWING", x["status"], f'{min(x["win_a"], x["win_b"]):.0f}% won · R:R {x["rr"]} · {x["trades"]} trades', x.get("today"))
     m1 = rep.get("module1_market", {})

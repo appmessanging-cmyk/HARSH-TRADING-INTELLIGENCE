@@ -1,16 +1,16 @@
 {
- "anchored_at_utc": "2026-12-08 20:12:34.622559+00:00",
+ "anchored_at_utc": "2026-12-10 06:18:18.772146+00:00",
  "heads": {
   "audit_reports.jsonl": "395a5d2a2b96b81345f255312856fa00deb46d0ba9d94b3fc7508e344f05a7ce",
-  "decisions.jsonl": "09ef6446f82b24a1582449da6d3888f374730a110691540c83e016601dc32036",
-  "forecasts.jsonl": "b15c1cf4b8eb0dc61b3d568ba11d5b1eb158702302687db1be716c564cc4826a",
-  "outcomes.jsonl": "6b556500440d251a5ee17bfcdd94c6b2ee0c4093694888fba6eb225a03c2a7c1",
+  "decisions.jsonl": "2c95e9c27ff5e9ca62841807dc46c72ee66a2817ccfb5d302974868c01d9c36b",
+  "forecasts.jsonl": "26f5423cbec6ce3ac250440d427723a981e59e85bd14869c4d133c6acac0207f",
+  "outcomes.jsonl": "0746e80f469d5a6af032334ce2308291e7ff51154544426ffd85c872835f0744",
   "paper_exits.jsonl": "cec2b7ad86d268fba7b2dff33d83b2771cbdc2e90b86c3387a2bbf3b7899f337",
   "paper_skips.jsonl": "515178aca5674d78755700c1c025c2a83a627892e0d942f2dd5889fb7e55f8e5",
   "paper_trades.jsonl": "48db2624ac50e1a4765cd662877d94a6e4bccb220e4b34e45a6b76f8fdb54636",
   "strategy_outcomes.jsonl": "3d6d6ca80932ab622a10ad5e10dc6cf3ef74ede3a6b12800c37aa60510b076d3",
-  "strategy_runs.jsonl": "236ea9701078e5a1f70219e461eace0cfd05feea8cb58d7a877271cc2ff30ed6",
-  "strategy_signals.jsonl": "f79e26fc91e3432899fdd27aae83434abbd15d9f5c6a74daabc2237c8d547594"
+  "strategy_runs.jsonl": "6020cb37f9113d063fe78a1fd66feba91d3c028b40ee4cf209941cbad0be6f16",
+  "strategy_signals.jsonl": "49bda3fd6eda855bab952cda448d9772e42cc83003aa673ccc0619e133641279"
  },
  "verify": {
   "audit_reports.jsonl": {
@@ -18,15 +18,15 @@
    "chain_intact": true
   },
   "decisions.jsonl": {
-   "records": 24,
+   "records": 26,
    "chain_intact": true
   },
   "forecasts.jsonl": {
-   "records": 24,
+   "records": 26,
    "chain_intact": true
   },
   "outcomes.jsonl": {
-   "records": 117,
+   "records": 189,
    "chain_intact": true
   },
   "paper_exits.jsonl": {
@@ -46,11 +46,11 @@
    "chain_intact": true
   },
   "strategy_runs.jsonl": {
-   "records": 108,
+   "records": 109,
    "chain_intact": true
   },
   "strategy_signals.jsonl": {
-   "records": 313,
+   "records": 344,
    "chain_intact": true
   }
  }
