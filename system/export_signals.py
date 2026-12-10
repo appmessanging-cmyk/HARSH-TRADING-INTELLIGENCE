@@ -159,8 +159,14 @@ def build(rep):
         info(x["id"], f'{x["id"]} · {x["when"]}', "SELL-80" if x["id"].startswith("SELL") else "BUY-80", x.get("status"), f'{min(x["win_a"], x["win_b"]):.0f}%+ won · avg win : avg loss {x["rr"]} · {x.get("trades", "")} trades', x.get("today"))
     for x in ((rep.get("swing") or {}).get("value") or {}).get("swing", []):
         info(x["id"], f'{x["id"]} · {x["sym"]}: {x["pattern"]}', "SWING", x["status"], f'{min(x["win_a"], x["win_b"]):.0f}% won · R:R {x["rr"]} · {x["trades"]} trades', x.get("today"))
+    import min_profit      # 10-Dec-2026 user rule: execute only when the probable (history-average) profit is >= Rs 3,000 (H-55)
+    _ep = {}
+    for o in uniq:
+        o["exp_profit"] = min_profit.expected(o["id"], o.get("side"), o.get("price"), o.get("lot"), o.get("lot"), o.get("name"), o.get("symbol")); _ep.setdefault(o["id"], o["exp_profit"])
+    for a in allr:
+        if a["id"] in _ep: a["exp_profit"] = _ep[a["id"]]
     m1 = rep.get("module1_market", {})
-    return dict(generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
+    return dict(min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
                 nifty=_num((m1.get("NIFTY") or {}).get("price")), banknifty=_num((m1.get("BANKNIFTY") or {}).get("price")), vix=_num(s8.get("vix")),
                 firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq, all_strategies=allr)
 

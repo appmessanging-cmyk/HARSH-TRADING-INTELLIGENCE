@@ -1,0 +1,193 @@
+{
+ "id": "H-2026-12-10-55",
+ "created": "2026-12-10 07:07:13.467866+00:00",
+ "min_expected_profit_rs": 3000,
+ "rule": "expected profit of a trade = historical average result per trade x this trade's size (entry price x quantity, or lots), minus the Rs 200 cost where the history excludes it",
+ "strategies": {
+  "SELL-80 #1": {
+   "kind": "rs_lot",
+   "value": 743.0,
+   "trades": 225,
+   "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost"
+  },
+  "SELL-80 #2": {
+   "kind": "rs_lot",
+   "value": 1270.0,
+   "trades": 76,
+   "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost"
+  },
+  "SELL-80 #3": {
+   "kind": "rs_lot",
+   "value": 785.0,
+   "trades": 76,
+   "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost"
+  },
+  "SELL-80 #4": {
+   "kind": "rs_lot",
+   "value": 343.0,
+   "trades": 130,
+   "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost"
+  },
+  "I10": {
+   "kind": "rs_lot",
+   "value": 670.0,
+   "trades": 408,
+   "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost"
+  },
+  "SELL-80 #5": {
+   "kind": "rs_lot",
+   "value": 981.0,
+   "trades": 33,
+   "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg"
+  },
+  "SELL-80 #6": {
+   "kind": "rs_lot",
+   "value": 462.0,
+   "trades": 26,
+   "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg"
+  },
+  "SELL-80 #7": {
+   "kind": "rs_lot",
+   "value": 513.0,
+   "trades": 23,
+   "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg"
+  },
+  "SELL-80 #8": {
+   "kind": "rs_lot",
+   "value": 373.0,
+   "trades": 43,
+   "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg"
+  },
+  "I7": {
+   "kind": "pct_premium",
+   "value": 7.321,
+   "trades": 165,
+   "basis": "average % of premium per trade, weaker of 2016-22 (7.3%) / 2023-26 (9.4%), real NSE prices"
+  },
+  "I8": {
+   "kind": "pct_premium",
+   "value": 7.945,
+   "trades": 233,
+   "basis": "average % of premium per trade, weaker of 2016-22 (8.1%) / 2023-26 (7.9%), real NSE prices"
+  },
+  "I9": {
+   "kind": "pct_premium",
+   "value": 4.291,
+   "trades": 266,
+   "basis": "average % of premium per trade, weaker of 2016-22 (5.7%) / 2023-26 (4.3%), real NSE prices"
+  },
+  "I7S": {
+   "kind": "rs_lot",
+   "value": 637.652,
+   "trades": 165,
+   "basis": "H-53 I7 bull call spread on closes, average Rs per lot, weaker of 2016-22 (637) / 2023-26 (1882)"
+  },
+  "BUY-80 #1": {
+   "kind": "pct_premium",
+   "value": 63.728,
+   "trades": 110,
+   "basis": "average % of premium per trade, all years, model prices (long-dated options not in NSE data)"
+  },
+  "BUY-80 #2": {
+   "kind": "pct_premium",
+   "value": 58.758,
+   "trades": 110,
+   "basis": "average % of premium per trade, all years, model prices (long-dated options not in NSE data)"
+  },
+  "BUY-80 #3": {
+   "kind": "pct_premium",
+   "value": 82.762,
+   "trades": 110,
+   "basis": "average % of premium per trade, all years, model prices (long-dated options not in NSE data)"
+  },
+  "BUY-80 #4": {
+   "kind": "pct_premium",
+   "value": 101.501,
+   "trades": 111,
+   "basis": "average % of premium per trade, all years, model prices (long-dated options not in NSE data)"
+  },
+  "BUY-80 #5": {
+   "kind": "pct_premium",
+   "value": 70.093,
+   "trades": 114,
+   "basis": "average % of premium per trade, all years, model prices (long-dated options not in NSE data)"
+  },
+  "BUY-80 #6": {
+   "kind": "pct_premium",
+   "value": 85.922,
+   "trades": 110,
+   "basis": "average % of premium per trade, all years, model prices (long-dated options not in NSE data)"
+  },
+  "I12": {
+   "kind": "pct_premium",
+   "value": 95.586,
+   "trades": 110,
+   "basis": "average % of premium per trade, all years, model prices (long-dated options not in NSE data)"
+  },
+  "I13": {
+   "kind": "pct_premium",
+   "value": 151.042,
+   "trades": 129,
+   "basis": "average % of premium per trade, all years, model prices (long-dated options not in NSE data)"
+  },
+  "I3": {
+   "kind": "pct_premium",
+   "value": 90.325,
+   "trades": 235,
+   "basis": "average % of premium per trade, all years, model prices (long-dated options not in NSE data)"
+  },
+  "SELL-80 #9": {
+   "kind": "pct_spot",
+   "value": 0.14,
+   "trades": 353,
+   "basis": "average % of share value per trade, all years, real NSE closes",
+   "otm": 12,
+   "type": "PE"
+  },
+  "SELL-80 #10": {
+   "kind": "pct_spot",
+   "value": 0.15,
+   "trades": 391,
+   "basis": "average % of share value per trade, all years, real NSE closes",
+   "otm": 12,
+   "type": "CE"
+  },
+  "SELL-80 #11": {
+   "kind": "pct_spot",
+   "value": 0.112,
+   "trades": 339,
+   "basis": "average % of share value per trade, all years, real NSE closes",
+   "otm": 10,
+   "type": "PE"
+  },
+  "I1": {
+   "kind": "pct_premium",
+   "value": 86.763,
+   "trades": 8,
+   "basis": "average % of premium, 8 crash episodes 2009-2022, model prices"
+  },
+  "I4": {
+   "kind": "pct_premium",
+   "value": 56.8,
+   "trades": 8,
+   "basis": "average % of premium, 8 episodes 2000-2022, model prices"
+  },
+  "I5": {
+   "kind": "pct_premium",
+   "value": -1.06,
+   "trades": 431,
+   "basis": "rule statistics: 76.6% reach +20%, the rest -70% (431 trades 2016-24)"
+  },
+  "SWING #1": {
+   "kind": "pct_premium",
+   "value": 8.8,
+   "trades": 35,
+   "basis": "average +8.8% of the share price per trade (H-43/H-46), 0.15% cost"
+  }
+ },
+ "missing": [
+  "I11",
+  "I2",
+  "I6"
+ ]
+}

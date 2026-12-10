@@ -626,3 +626,31 @@ def test_i7s_spread_paper_trade(monkeypatch):
     assert ex["reason"].startswith("target") and ex["price"] == 290 and (ex["price"] - t["entry"]) * 65 - t["cost_rs"] == 90 * 65 - 400
     src = open(os.path.join(_SLR, "system/paper.py")).read()
     assert 'common.guard.check("i7_bull_call_spread")' in src
+
+def test_min_profit_gate():
+    """10-Dec-2026 user rule (H-55): execute only if probable profit (history average x size) >= Rs 3,000; unknown never passes."""
+    import min_profit as MP
+    assert MP.MIN_RS() == 3000
+    i7 = MP.expected("I7", "BUY", 500, 65, 65)          # ~7.3% x 500 x 65 - 200 = ~2,180 -> below
+    assert i7["gate"] == "BELOW" and 1500 < i7["rs"] < 3000
+    s1 = MP.expected("SELL-80 #1", "SELL", 6, 65, 65)   # Rs 743 per lot (H-50)
+    assert s1["rs"] == 743 and s1["gate"] == "BELOW"
+    assert MP.expected("SELL-80 #1", "SELL", 6, 130, 65)["rs"] == 1486      # per lot x lots
+    assert MP.expected("SWING #1", "BUY", 12700, 100, 100)["gate"] == "EXECUTE"
+    assert MP.expected("I6", "BUY", 500, 30, 30)["gate"] == "NOT CONFIRMED"   # no number in the repo -> never a pass
+    assert MP.expected("I7", "BUY", None, 65, 65)["gate"] == "NOT CONFIRMED"
+    w = open(common.ROOT + "phone_app/worker.js", encoding="utf-8").read()
+    assert 'ok.exp_profit.gate !== "EXECUTE"' in w and "epOk(o.exp_profit)" in w and "min_profit_book" in w
+
+def test_oi_walls_on_the_right_side(rep_eod):
+    """10-Dec-2026: ceiling = biggest call OI at/above the shown price, floor = biggest put OI at/below it; OI chart centred on the price."""
+    for u, m in rep_eod["module2_options"].items():
+        spot = float(rep_eod["module1_market"][u]["price"])
+        for x in (m["expiries"]["value"] or {}).values():
+            w = x["oi_walls"]
+            if w.get("call_wall") is not None: assert w["call_wall"] >= spot
+            if w.get("put_wall") is not None: assert w["put_wall"] <= spot
+    import tabs_simple
+    rows = [dict(strike=float(k), ce_oi=1, pe_oi=1) for k in range(50000, 70000, 100)]
+    svg = tabs_simple._oi_chart(rows, 64300)
+    assert ">64300<" in svg or ">64200<" in svg or ">64400<" in svg      # labels around the price are on the chart

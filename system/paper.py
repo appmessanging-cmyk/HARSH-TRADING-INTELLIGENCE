@@ -324,6 +324,7 @@ def open_new(sig, now):
                                            expiry=str(ps[1].date()) if ps else None, stars=(r.get("rating") or {}).get("stars"), history_win=(r.get("rating") or {}).get("win"),
                                            evidence=o.get("evidence"), model_version=ledger.model_version(common.CFG), cas=C_["rule"],
                                            underlying_at_entry=uq.get("ltp"), underlying_time=uq.get("ltt"),
+                                           exp_profit_at_entry=__import__("min_profit").expected(o["id"], o["side"], px, o["lot"], o["lot"], o.get("name"), o.get("symbol"), uq.get("ltp")),
                                            manual=bool(manual and not allowed(o)), note=("user-requested morning entry; the rule itself enters at the close - kept out of the forward win %" if manual and not allowed(o) else None)))
         n += 1
         if o["id"] in SPREAD_OF:      # 8-Dec-2026 (user): the I7 spread version (H-53 C1 PASSED) is also paper-traded, as its own strategy I7S
@@ -502,6 +503,9 @@ def build_state(sig, marks, now):
     cl_all = [dict(t, exit=ex[t["hash"]]) for t in trades if t["hash"] in ex]
     cl = [c for c in cl_all if not c["exit"].get("void")]
     for x in op + cl_all: x.update(_method_meta(x, sig))
+    import min_profit       # 10-Dec-2026 user rule (H-55): execute only if the probable profit is >= Rs 3,000; every rule trade stays in the ledger (forward test)
+    for x in op + cl_all:
+        x["exp_profit"] = x.get("exp_profit_at_entry") or min_profit.expected(x["id"], x.get("side"), x.get("entry"), x.get("qty"), x.get("lot"), x.get("name"), x.get("symbol"), x.get("underlying_at_entry"))
     cf = OUT + "paper_capital.json"   # capital at entry: measured the first time a trade is seen, then kept (return % uses it)
     try: cap = json.load(open(cf))
     except Exception: cap = {}
@@ -559,6 +563,12 @@ def build_state(sig, marks, now):
                            verdict=("no forward trades yet" if not mine else "too few trades to judge (%d of 30)" % len(mine) if len(mine) < 30 else
                                     ("in line with history" if abs(len(w) / len(mine) * 100 - ((a.get("rating") or {}).get("win") or 0)) <= 10 else "differs from history by more than 10 points")))
     allp = [c["exit"]["pnl_rs"] for c in cl]
+    _g = lambda x: (x.get("exp_profit") or {}).get("gate") == "EXECUTE"
+    gate = dict(min_rs=min_profit.MIN_RS(), closed=sum(1 for c in cl if _g(c)), wins=sum(1 for c in cl if _g(c) and c["exit"]["pnl_rs"] > 0), realised_pnl_rs=int(sum(c["exit"]["pnl_rs"] for c in cl if _g(c))),
+                open=sum(1 for o in op if _g(o)), open_pnl_rs=int(sum(o.get("open_pnl_rs", 0) for o in op if _g(o))),
+                below_closed=sum(1 for c in cl if not _g(c)), below_realised_pnl_rs=int(sum(c["exit"]["pnl_rs"] for c in cl if not _g(c))),
+                below_open=sum(1 for o in op if not _g(o)), below_open_pnl_rs=int(sum(o.get("open_pnl_rs", 0) for o in op if not _g(o))),
+                note="Every rule trade is still paper-traded and kept in the ledger (the forward test needs all of them). This view counts only the trades whose probable profit at entry (history average x size) was at least the minimum. Trades before 10-Dec-2026 are labelled the same way, from their entry price.")
     reps = sorted(os.path.basename(f)[:-5] for f in glob.glob(REP + "*.json"))
     st = dict(updated=str(now)[:16], open=op, closed=sorted(cl_all, key=lambda c: c["exit"]["exit_time"], reverse=True)[:200], scorecard=sc,
               totals=dict(open=len(op), closed=len(cl), wins=sum(1 for p in allp if p > 0), win_pct=(lambda R_: round(sum(1 for p in R_ if p > 0) / len(R_) * 100, 1) if R_ else None)([c["exit"]["pnl_rs"] for c in cl if not c.get("manual")]),
@@ -567,7 +577,7 @@ def build_state(sig, marks, now):
                           invested_premium_rs=int(prem), margin_blocked_rs=int(mrg), capital_in_use_rs=int(prem + mrg),
                           premium_received_rs=int(sum(o["entry"] * o["qty"] for o in op if o["side"] == "SELL")),
                           closed_capital_rs=int(sum(c.get("capital_rs") or 0 for c in cl)),
-                          return_on_capital_pct=round(sum(allp) / sum(c.get("capital_rs") or 0 for c in cl) * 100, 2) if sum(c.get("capital_rs") or 0 for c in cl) else None),
+                          return_on_capital_pct=round(sum(allp) / sum(c.get("capital_rs") or 0 for c in cl) * 100, 2) if sum(c.get("capital_rs") or 0 for c in cl) else None, min_profit_book=gate),
               skips=_live_skips()[-50:], reports=reps[-120:], pending=pending_entries(sig, now), disclosures=_disclosures(), note="Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed.")
     if not os.environ.get("SL_TEST_MODE"):     # H-54 shadow spreads next to the +0.80 paper trades (no ledger change; see shadow_spreads.py)
         try:

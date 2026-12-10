@@ -121,8 +121,9 @@ def rulebook_html(rep):
 
 # ------------------------------------------------------------------ OPTIONS
 def _oi_chart(rows, spot, W=640, Hh=230):
-    rows = [r for r in rows if r.get("ce_oi") is not None][:40]
+    rows = [r for r in rows if r.get("ce_oi") is not None]
     if not rows: return ""
+    c = min(range(len(rows)), key=lambda i: abs(rows[i]["strike"] - spot)); a0 = max(0, min(c - 20, len(rows) - 40)); rows = rows[a0:a0 + 40]   # 40 strikes CENTRED on the price (10-Dec-2026: was the lowest 40, so BANKNIFTY's price fell off the chart)
     mx = max(max(r["ce_oi"] or 0, r["pe_oi"] or 0) for r in rows) or 1; n = len(rows); L, R, T, B = 10, 10, 12, 34; bw = (W - L - R) / n
     X = lambda i: L + i * bw; Y = lambda v: T + (1 - v / mx) * (Hh - T - B)
     bars = "".join(f'<rect x="{X(i) + bw * .08:.1f}" y="{Y(r["ce_oi"] or 0):.1f}" width="{bw * .4:.1f}" height="{Hh - B - Y(r["ce_oi"] or 0):.1f}" fill="var(--r)" opacity=".8"/>'

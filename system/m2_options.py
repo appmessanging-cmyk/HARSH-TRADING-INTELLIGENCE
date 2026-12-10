@@ -63,7 +63,12 @@ def analyse(u, chains, P_hist, m1, asof, live=False):
         oi = ch.pivot_table(index="strike", columns="type", values="oi", aggfunc="sum").fillna(0)
         doi = ch.pivot_table(index="strike", columns="type", values="chg_oi", aggfunc="sum").fillna(0)
         pcr = float(oi.get("PE", pd.Series(0)).sum() / max(oi.get("CE", pd.Series(1)).sum(), 1))
-        walls = dict(call_wall=float(oi["CE"].idxmax()) if "CE" in oi else None, put_wall=float(oi["PE"].idxmax()) if "PE" in oi else None,
+        _S = float(m1.get("price") or F)      # the same price the app shows
+        _ce_up = oi["CE"][oi.index >= _S] if "CE" in oi else pd.Series(dtype=float); _pe_dn = oi["PE"][oi.index <= _S] if "PE" in oi else pd.Series(dtype=float)
+        # 10-Dec-2026: a ceiling is the biggest call OI AT OR ABOVE the forward and a floor the biggest put OI AT OR BELOW it (the whole-chain
+        # maximum could sit on the wrong side of the shown price, e.g. a BANKNIFTY "floor" above the price); the whole-chain maxima are kept as *_max_any
+        walls = dict(call_wall=float(_ce_up.idxmax()) if len(_ce_up) and _ce_up.max() > 0 else None, put_wall=float(_pe_dn.idxmax()) if len(_pe_dn) and _pe_dn.max() > 0 else None,
+                     call_oi_max_any=float(oi["CE"].idxmax()) if "CE" in oi else None, put_oi_max_any=float(oi["PE"].idxmax()) if "PE" in oi else None,
                      max_call_oi_add=float(doi["CE"].idxmax()) if "CE" in doi else None, max_put_oi_add=float(doi["PE"].idxmax()) if "PE" in doi else None)
         # liquidity
         near = ch[(ch.strike - F).abs() <= 0.05 * F]
