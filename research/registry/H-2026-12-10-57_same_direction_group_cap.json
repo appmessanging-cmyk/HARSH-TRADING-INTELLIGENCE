@@ -13,5 +13,5 @@
  "implementation": "system/shadow_exec.py group_cap() (shadow rule 4 next to H-56); app Net P&L breakdown. No ledger, paper or real order change.",
  "forward_test": "Shadow from 2026-12-11, forward ledger only. Compare total Rs, worst day and drawdown vs the paper execution; decision after >= 30 counted trades.",
  "status": "registered - forward only (shadow)",
- "known_limits": "Shadow uses fractional size; real orders must round to whole lots (a scale below 1 lot means skip or a spread). Stock options and index options of the same direction are one group (one market move hits both). Nothing is approved for live money."
+ "known_limits": "Shadow uses fractional size; real orders must round to whole lots (a scale below 1 lot means skip or a spread). Stock options and index options of the same direction are one group (one market move hits both). Nothing is approved for live money. A gap through the stops can still make a group lose more than Rs 25,000 (paper 30-Nov after the cap: -25,390); the history test uses closes-only stops so it never shows this. History risk includes the Rs 200 cost, the shadow's risk at the stop does not (small difference). The I8/I9 correlation 0.71 is measured on the 118 days all three rules fired."
 }

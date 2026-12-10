@@ -36,7 +36,7 @@ def _order(t):
     fixed in advance so the result never depends on the open/closed list order (auditor, 10-Dec-2026)."""
     r = risk_rs(t); return (str(t.get("entry_time")), PER_TRADE if r is None else r, t.get("hash", ""))
 
-GROUP_CAP = PER_TRADE; H57_START = "2026-12-11"
+GROUP_CAP = PER_TRADE          # H-57 is counted from the same date as H-56 (H56_START)
 
 def direction(t):
     """+1 = gains if the market rises (bought call, sold put, bought shares), -1 = gains if it falls."""
