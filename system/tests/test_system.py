@@ -702,8 +702,21 @@ def test_shadow_exec():
     e = rows["c"]["equal_risk"]; assert e["lots"] == 15 and e["rs"] == round((1100 + 200) / 65 * 975 - 200)   # risk per lot 650 -> 15 lots
     L = rows["c"]["limit"]; assert L["filled"] and L["fill"] == 100.5 and L["rs"] == round(1100 + (103 - 100.5) * 65)
     assert SE.summary(list(rows.values()))["counted"]["trades"] == 3
-    assert "Shadow: the same trades, executed 3 other ways" in open(os.path.join(_SLR, "phone_app/worker.js")).read()
+    assert "Shadow: the same trades, executed 4 other ways" in open(os.path.join(_SLR, "phone_app/worker.js")).read()
 
     T2 = [tr("p", "2026-12-13", "15:31", 100, 100, 50, 600, -1), tr("q", "2026-12-13", "15:31", 100, 100, 50, 500, -1)]   # same time
     for order in (T2, T2[::-1]):
         d = SE.daily_limit(order); assert d["q"]["taken"] and not d["p"]["taken"]   # smaller risk first, whatever the list order
+
+def test_group_cap():
+    """H-57 (user 10-Dec-2026): same-direction trades of one day are one bet, combined risk capped at Rs 25,000."""
+    import shadow_exec as SE
+    def tr(h, sym, side, en, stop, qty, pnl):
+        return dict(id=h, hash=h, entry_date="2026-12-11", entry_time="2026-12-11 15:31+05:30", symbol=sym, side=side, entry=en, stop=stop, qty=qty, exit=dict(pnl_rs=pnl))
+    T = [tr("c", "NIFTY X 26000 CE", "BUY", 100, 80, 650, -13000),    # risk 13,000, market up
+         tr("p", "NIFTY X 25500 PE", "SELL", 100, 160, 300, -18000),   # risk 18,000, market up (sold put)
+         tr("b", "NIFTY X 25500 PE", "BUY", 100, 80, 100, 500)]        # market down: its own group
+    G = SE.group_cap(T)
+    assert SE.direction(T[1]) == 1 and SE.direction(T[2]) == -1
+    assert G["c"]["group_risk_rs"] == 31000 and abs(G["c"]["scale"] - 25000 / 31000) < 1e-3 and G["b"]["scale"] == 1
+    assert G["c"]["rs"] + G["p"]["rs"] == round(-13000 * 25000 / 31000) + round(-18000 * 25000 / 31000)

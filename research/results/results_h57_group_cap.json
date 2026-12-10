@@ -1,0 +1,121 @@
+{
+ "id": "H-2026-12-10-57",
+ "note": "H-57 (user 10-Dec-2026: \"ek market move sab rules ko ek saath maarta hai - solve this issue\"). Descriptive history check of the +0.80 family\n(I7 buy call, I8 Nifty sell put, I9 BankNifty sell put) as ONE bet: how often they fire together, how correlated they are, and what a\nsame-direction group cap does. History 2016-2026 includes the consumed holdout, so this is DESCRIPTIVE ONLY (no selection); the rule is\njudged on the forward ledger (shadow, from 2026-12-11). 1 lot at today's lot sizes (NIFTY 65, BANKNIFTY 30), Rs 200 per trade.",
+ "signal_days": 325,
+ "rules_firing_per_day": {
+  "3": 118,
+  "1": 104,
+  "2": 103
+ },
+ "correlation_when_all_fire": {
+  "I7": {
+   "I7": 1.0,
+   "I8": 0.39,
+   "I9": 0.38
+  },
+  "I8": {
+   "I7": 0.39,
+   "I8": 1.0,
+   "I9": 0.71
+  },
+  "I9": {
+   "I7": 0.38,
+   "I8": 0.71,
+   "I9": 1.0
+  }
+ },
+ "variants": {
+  "A. all three, 1 lot (as now)": {
+   "total_rs": 631588,
+   "worst_day_rs": -49128,
+   "days_below_minus_25k": 11,
+   "max_drawdown_rs": -113883,
+   "losing_years": 2
+  },
+  "B. same-direction group cap Rs 25,000 (H-57)": {
+   "total_rs": 608882,
+   "worst_day_rs": -25000,
+   "days_below_minus_25k": 3,
+   "max_drawdown_rs": -88575,
+   "losing_years": 2
+  },
+  "C. skip I8 when I9 fires": {
+   "total_rs": 472679,
+   "worst_day_rs": -31159,
+   "days_below_minus_25k": 6,
+   "max_drawdown_rs": -104779,
+   "losing_years": 2
+  },
+  "D. skip I9 when I8 fires": {
+   "total_rs": 451366,
+   "worst_day_rs": -24674,
+   "days_below_minus_25k": 0,
+   "max_drawdown_rs": -65639,
+   "losing_years": 1
+  },
+  "E. I8 and I9 half size when both fire": {
+   "total_rs": 462023,
+   "worst_day_rs": -27917,
+   "days_below_minus_25k": 3,
+   "max_drawdown_rs": -85209,
+   "losing_years": 1
+  }
+ },
+ "worst_days": [
+  {
+   "date": "2020-03-13",
+   "I7": -6706.0,
+   "I8": -17968.0,
+   "I9": -24453.0,
+   "total": -49128.0
+  },
+  {
+   "date": "2020-05-13",
+   "I7": -5943.0,
+   "I8": -17048.0,
+   "I9": -21890.0,
+   "total": -44881.0
+  },
+  {
+   "date": "2024-06-03",
+   "I7": -7514.0,
+   "I8": -16042.0,
+   "I9": -19107.0,
+   "total": -42663.0
+  },
+  {
+   "date": "2022-09-20",
+   "I7": -4815.0,
+   "I8": -11896.0,
+   "I9": -20254.0,
+   "total": -36965.0
+  },
+  {
+   "date": "2026-03-05",
+   "I7": -6288.0,
+   "I8": -14708.0,
+   "I9": -15496.0,
+   "total": -36492.0
+  }
+ ],
+ "same_result_when_both_fire": {
+  "I8+I9": {
+   "days": 201,
+   "both_win": 151,
+   "both_lose": 26,
+   "one_win_one_loss": 24
+  },
+  "I7+I8": {
+   "days": 136,
+   "both_win": 66,
+   "both_lose": 22,
+   "one_win_one_loss": 48
+  },
+  "I7+I9": {
+   "days": 120,
+   "both_win": 50,
+   "both_lose": 22,
+   "one_win_one_loss": 48
+  }
+ }
+}

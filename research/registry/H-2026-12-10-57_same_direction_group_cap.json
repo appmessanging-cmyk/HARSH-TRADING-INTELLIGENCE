@@ -1,0 +1,17 @@
+{
+ "id": "H-2026-12-10-57",
+ "registered_at": "2026-12-10, user: 'Ek din me sb gire: 30-Nov ko 4 trades (I7, I8, I9, I10) ka total -38,007 ... ek market move sab rules ko ek saath maarta hai - solve this issue'",
+ "hypothesis": "Treating all trades entered on one day that win from the same market direction as ONE bet, with their combined risk at the stop capped at Rs 25,000 (the 1% budget of one trade; a no-stop trade counts Rs 25,000; every trade in an over-cap group scaled by the same factor), gives a smaller worst day and drawdown for a small cost in total profit, versus 1 lot per rule.",
+ "rules": {
+  "group": "same entry date + same market direction (bought call / sold put / bought shares = market up; bought put / sold call = market down)",
+  "cap_rs": 25000,
+  "no_stop_counts_rs": 25000,
+  "sizing": "proportional scale-down of every trade in the group"
+ },
+ "parameters_basis": "Rs 25,000 = the existing 1% per-trade risk budget (config risk_per_trade_pct), not fitted.",
+ "history_descriptive": "research/code/h57_group_cap.py -> research/results/results_h57_group_cap.json. +0.80 family 2016-2026 at 1 lot: I8/I9 correlation 0.71, I7 vs them 0.38-0.39; 221 of 325 signal days have 2-3 rules firing. Cap Rs 25,000: total 6.32L -> 6.09L (-3.6%), worst day -49,128 -> -25,000, max drawdown -1.14L -> -0.89L. Includes the consumed holdout: descriptive only, no selection.",
+ "implementation": "system/shadow_exec.py group_cap() (shadow rule 4 next to H-56); app Net P&L breakdown. No ledger, paper or real order change.",
+ "forward_test": "Shadow from 2026-12-11, forward ledger only. Compare total Rs, worst day and drawdown vs the paper execution; decision after >= 30 counted trades.",
+ "status": "registered - forward only (shadow)",
+ "known_limits": "Shadow uses fractional size; real orders must round to whole lots (a scale below 1 lot means skip or a spread). Stock options and index options of the same direction are one group (one market move hits both). Nothing is approved for live money."
+}

@@ -36,6 +36,28 @@ def _order(t):
     fixed in advance so the result never depends on the open/closed list order (auditor, 10-Dec-2026)."""
     r = risk_rs(t); return (str(t.get("entry_time")), PER_TRADE if r is None else r, t.get("hash", ""))
 
+GROUP_CAP = PER_TRADE; H57_START = "2026-12-11"
+
+def direction(t):
+    """+1 = gains if the market rises (bought call, sold put, bought shares), -1 = gains if it falls."""
+    sym = str(t.get("symbol", "")).split(); typ = sym[-1] if sym else ""; buy = t.get("side") == "BUY"
+    if typ == "CE": return 1 if buy else -1
+    if typ == "PE": return -1 if buy else 1
+    return 1 if buy else -1
+
+def group_cap(T):
+    """H-57 (user 10-Dec-2026, "ek market move sab rules ko ek saath maarta hai"): all trades entered on one day that win from the SAME market
+    direction are one bet. Their combined risk at the stop (no stop = Rs 25,000) is capped at Rs 25,000 (the 1% budget of one trade); if the
+    group is over the cap every trade in it is scaled down by the same factor (fractional size in the shadow; real orders would round lots)."""
+    G = {}
+    for t in T:
+        r = risk_rs(t); G.setdefault((t["entry_date"], direction(t)), []).append((t, PER_TRADE if r is None else r))
+    out = {}
+    for (d, s), L in G.items():
+        tot = sum(r for _, r in L); f = min(1.0, GROUP_CAP / tot) if tot else 1.0
+        for t, r in L: out[t["hash"]] = dict(group="%s %s" % (d, "market up" if s > 0 else "market down"), group_trades=len(L), group_risk_rs=round(tot), scale=round(f, 3), rs=round(_pnl(t) * f))
+    return out
+
 def daily_limit(T):
     out = {}; used = {}
     for t in sorted(T, key=_order):
@@ -85,12 +107,12 @@ def compute(T, P=None):
     T = [t for t in T if not t.get("manual") and not (t.get("exit") or {}).get("void") and t.get("hash")]
     try: cache = json.load(open(FILE))
     except Exception: cache = {}
-    n0 = len(cache); D = daily_limit(T); rows = []
+    n0 = len(cache); D = daily_limit(T); GC = group_cap(T); rows = []
     for t in sorted(T, key=_order):
         try: L = limit_order(t, P, cache)
         except Exception as e_: L = dict(status="error: " + str(e_)[:80], filled=None, rs=None)
         rows.append(dict(id=t["id"], hash=t["hash"], date=t["entry_date"], open=not t.get("exit"), counted=t["entry_date"] >= H56_START,
-                         paper_rs=round(_pnl(t)), daily=D[t["hash"]], equal_risk=equal_risk(t), limit=L))
+                         paper_rs=round(_pnl(t)), daily=D[t["hash"]], group=GC[t["hash"]], equal_risk=equal_risk(t), limit=L))
     if len(cache) != n0 and P is not None:
         try: json.dump(cache, open(FILE, "w"), indent=1)
         except Exception: pass
@@ -102,9 +124,10 @@ def summary(rows):
         s["daily_limit"] = dict(rs=sum(r["daily"]["rs"] for r in R), skipped=sum(1 for r in R if not r["daily"]["taken"]))
         s["equal_risk"] = dict(rs=sum(r["equal_risk"]["rs"] for r in R), not_taken=sum(1 for r in R if r["equal_risk"]["lots"] == 0))
         L = [r for r in R if r["limit"] and r["limit"].get("rs") is not None]
+        s["group_cap"] = dict(rs=sum(r["group"]["rs"] for r in R if r.get("group")), scaled=sum(1 for r in R if r.get("group") and r["group"]["scale"] < 1))
         s["limit"] = dict(rs=sum(r["limit"]["rs"] for r in L), paper_rs=sum(r["paper_rs"] for r in L), decided=len(L),
                           not_filled=sum(1 for r in L if r["limit"]["filled"] is False), undecidable=sum(1 for r in L if r["limit"]["filled"] is None),
                           pending=len(R) - len(L))
         return s
     return dict(all=one(rows), counted=one([r for r in rows if r["counted"]]), counted_from=H56_START,
-                rules=dict(daily_cap_rs=round(DAY_CAP), no_stop_counts_rs=round(PER_TRADE), equal_risk_rs=round(EQ_RISK), limit_pct=LIM_PCT, limit_minutes=LIM_MIN))
+                rules=dict(daily_cap_rs=round(DAY_CAP), group_cap_rs=round(GROUP_CAP), no_stop_counts_rs=round(PER_TRADE), equal_risk_rs=round(EQ_RISK), limit_pct=LIM_PCT, limit_minutes=LIM_MIN))

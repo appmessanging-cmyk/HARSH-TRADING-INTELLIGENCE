@@ -1,10 +1,10 @@
-# Harsh_Trading_Intelligence - System Audit (2026-12-10 16:40 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-12-10 16:58 IST)
 
 **PASS 115 · WARN 4 · FAIL 0** (last completed session: 2026-12-10)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
-| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-10 11:04 |
+| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-10 11:28 |
 | Data | NIFTY daily data up to last session | ✅ PASS | last 2026-12-10 vs session 2026-12-10 |
 | Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-12-10 vs session 2026-12-10 |
 | Data | India VIX up to last session | ✅ PASS | 2026-12-09 |
@@ -43,7 +43,7 @@
 | Strategies | BUY-80 #6 evaluated | ✅ PASS | WAITING - India VIX 14.5 (needs above 25) |
 | Strategies | SELL-80 count = 11, BUY-80 count = 6 | ✅ PASS | 11 / 6 |
 | Strategies | 95% predictions: indices (24) + 30 stocks (60) | ✅ PASS | 84 predictions |
-| Strategies | Forex scanner ran | ✅ PASS | 2 signals; refreshed 11 |
+| Strategies | Forex scanner ran | ✅ PASS | 1 signals; refreshed 11 |
 | Strategies | Stock pattern scanner ran | ✅ PASS | 3 hits |
 | Numbers | +0.80 Strategy card = research (47% / +8.0%) | ✅ PASS | 46.7 / 8.0 |
 | Numbers | +0.80 Sell-Put card = research | ✅ PASS | 84.1 |
@@ -100,8 +100,8 @@
 | Round 4 | Every strategy on the phone has target/stop/risk-reward/max-loss shown up front | ✅ PASS | 31 strategies |
 | Round 4 | Phone: Buy/Sell button only when the strategy FIRES (client) | ✅ PASS |  |
 | Round 4 | Phone: server blocks orders for non-firing / mismatched strategies | ✅ PASS |  |
-| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 121, 'missing': [], 'complete': True} |
-| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-12-10 11:04:22.769814+00:00 |
+| Governance | Strategy ledger complete (every manifest id has a line) | ✅ PASS | {'manifests': 122, 'missing': [], 'complete': True} |
+| Governance | Ledger anchor written (head hashes) | ✅ PASS | 2026-12-10 11:28:19.078639+00:00 |
 | Stars | Star rating covers every strategy | ✅ PASS | {'5': 3, '4': 2, '3': 11, '2': 7, '1': 8} |
 | Stars | Audited 2-star swing strategy present with its audit (SWING #1, H-46) | ✅ PASS |  |
 | Stars | I13 shown as NOT TRADABLE (BANKNIFTY options listed ~10 months) | ✅ PASS |  |
@@ -122,4 +122,4 @@
 | Reconciliation | Index-rule decisions re-performed from official closes match the system | ✅ PASS | 94 of 96 compared rule-days match; known before the fix: 2 mismatches, 12 rule-days without a run on that day's data |
 | Reconciliation | Booked P&L in the app = sum of ledger exits | ✅ PASS | ledger -19317 vs app -19317 |
 | Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 11, 'chain_intact': True}, 'decisions.jsonl': {'records': 28, 'chain_intact': True}, |
-| Tests | Automated test suite | ✅ PASS | 66 passed in 40.68s |
+| Tests | Automated test suite | ✅ PASS | 67 passed in 40.05s |

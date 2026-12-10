@@ -2990,6 +2990,13 @@
      "day_risk_before_rs": 0,
      "rs": -7149
     },
+    "group": {
+     "group": "2026-11-30 market up",
+     "group_trades": 3,
+     "group_risk_rs": 38416,
+     "scale": 0.651,
+     "rs": -4652
+    },
     "equal_risk": {
      "lots": 1,
      "qty": 65,
@@ -3016,6 +3023,13 @@
      "risk_rs": 12332,
      "day_risk_before_rs": 6949,
      "rs": -12532
+    },
+    "group": {
+     "group": "2026-11-30 market up",
+     "group_trades": 3,
+     "group_risk_rs": 38416,
+     "scale": 0.651,
+     "rs": -8155
     },
     "equal_risk": {
      "lots": 1,
@@ -3044,6 +3058,13 @@
      "day_risk_before_rs": 19281,
      "rs": -19335
     },
+    "group": {
+     "group": "2026-11-30 market up",
+     "group_trades": 3,
+     "group_risk_rs": 38416,
+     "scale": 0.651,
+     "rs": -12583
+    },
     "equal_risk": {
      "lots": 1,
      "qty": 30,
@@ -3069,6 +3090,13 @@
      "taken": true,
      "risk_rs": 8880,
      "day_risk_before_rs": 0,
+     "rs": 17440
+    },
+    "group": {
+     "group": "2026-12-04 market up",
+     "group_trades": 1,
+     "group_risk_rs": 8880,
+     "scale": 1.0,
      "rs": 17440
     },
     "equal_risk": {
@@ -3098,6 +3126,13 @@
      "day_risk_before_rs": 0,
      "rs": -6417
     },
+    "group": {
+     "group": "2026-12-07 market up",
+     "group_trades": 6,
+     "group_risk_rs": 62246,
+     "scale": 0.402,
+     "rs": -2577
+    },
     "equal_risk": {
      "lots": 2,
      "qty": 130,
@@ -3124,6 +3159,13 @@
      "risk_rs": 7632,
      "day_risk_before_rs": 6209,
      "rs": -240
+    },
+    "group": {
+     "group": "2026-12-07 market up",
+     "group_trades": 6,
+     "group_risk_rs": 62246,
+     "scale": 0.402,
+     "rs": -96
     },
     "equal_risk": {
      "lots": 1,
@@ -3152,6 +3194,13 @@
      "day_risk_before_rs": 13841,
      "rs": 16600
     },
+    "group": {
+     "group": "2026-12-07 market up",
+     "group_trades": 6,
+     "group_risk_rs": 62246,
+     "scale": 0.402,
+     "rs": 6667
+    },
     "equal_risk": {
      "lots": 1,
      "qty": 400,
@@ -3178,6 +3227,13 @@
      "risk_rs": 9061,
      "day_risk_before_rs": 22241,
      "rs": -886
+    },
+    "group": {
+     "group": "2026-12-07 market up",
+     "group_trades": 6,
+     "group_risk_rs": 62246,
+     "scale": 0.402,
+     "rs": -356
     },
     "equal_risk": {
      "lots": 1,
@@ -3206,6 +3262,13 @@
      "day_risk_before_rs": 31302,
      "rs": 4143
     },
+    "group": {
+     "group": "2026-12-07 market up",
+     "group_trades": 6,
+     "group_risk_rs": 62246,
+     "scale": 0.402,
+     "rs": 1664
+    },
     "equal_risk": {
      "lots": 1,
      "qty": 65,
@@ -3233,6 +3296,13 @@
      "day_risk_before_rs": 44330,
      "rs": 0
     },
+    "group": {
+     "group": "2026-12-07 market up",
+     "group_trades": 6,
+     "group_risk_rs": 62246,
+     "scale": 0.402,
+     "rs": -7276
+    },
     "equal_risk": {
      "lots": 1,
      "qty": 1200,
@@ -3258,6 +3328,13 @@
      "taken": true,
      "risk_rs": 8435,
      "day_risk_before_rs": 0,
+     "rs": -2335
+    },
+    "group": {
+     "group": "2026-12-09 market up",
+     "group_trades": 1,
+     "group_risk_rs": 8435,
+     "scale": 1.0,
      "rs": -2335
     },
     "equal_risk": {
@@ -3287,6 +3364,10 @@
      "rs": -35044,
      "not_taken": 0
     },
+    "group_cap": {
+     "rs": -12259,
+     "scaled": 9
+    },
     "limit": {
      "rs": 10315,
      "paper_rs": -28827,
@@ -3307,6 +3388,10 @@
      "rs": 0,
      "not_taken": 0
     },
+    "group_cap": {
+     "rs": 0,
+     "scaled": 0
+    },
     "limit": {
      "rs": 0,
      "paper_rs": 0,
@@ -3319,12 +3404,13 @@
    "counted_from": "2026-12-11",
    "rules": {
     "daily_cap_rs": 50000,
+    "group_cap_rs": 25000,
     "no_stop_counts_rs": 25000,
     "equal_risk_rs": 10000,
     "limit_pct": 0.5,
     "limit_minutes": 15
    }
   },
-  "note": "Shadow only: the same paper trades executed three other ways (H-56). Never a real or paper order. Counted from 11-Dec-2026."
+  "note": "Shadow only: the same paper trades executed four other ways (H-56, H-57). Never a real or paper order. Counted from 11-Dec-2026."
  }
 }
