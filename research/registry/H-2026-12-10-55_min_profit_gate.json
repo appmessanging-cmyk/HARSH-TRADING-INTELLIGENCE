@@ -1,7 +1,7 @@
 {
  "id": "H-2026-12-10-55",
  "registered_at": "2026-12-10, user rule: 'min profit should be 3000 probable then trade should be execute'",
- "hypothesis": "Executing only trades whose probable profit at entry (strategy's historical average result per trade x this trade's size, minus Rs 200 where the history excludes cost; research/results/results_h55_expected_profit.json) is at least Rs 3,000 gives a better forward result per trade and per rupee of capital than executing every rule trade.",
+ "hypothesis": "Executing only trades whose probable profit at entry (strategy's historical average result per trade x this trade's size, minus Rs 200 where the history excludes cost; research/results/results_h55_expected_profit.json) is at least Rs 3,000 (Rs 1,400 from the amendment below) gives a better forward result per trade and per rupee of capital than executing every rule trade.",
  "threshold": "Rs 1,400 per trade (per lot), set by the user (was Rs 3,000 at registration); not tuned",
  "implementation": "system/min_profit.py. The app's Buy/Sell buttons and the order server (/api/order) block trades below the minimum. The paper engine still enters EVERY rule trade (forward evidence for each rule stays complete) and labels each with its probable profit; paper_state totals.min_profit_book splits the P&L into 'would execute' and 'below the minimum'.",
  "forward_test": "From 2026-12-10, forward ledger only (guard.assert_forward_only). Compare average Rs per closed trade and return on capital of the two groups. Decision after >= 30 closed trades in each group. Trades before 2026-12-10 are labelled for display but not counted.",
