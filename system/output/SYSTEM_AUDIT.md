@@ -1,4 +1,4 @@
-# Harsh_Trading_Intelligence - System Audit (2026-12-10 16:58 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-12-10 17:01 IST)
 
 **PASS 115 · WARN 4 · FAIL 0** (last completed session: 2026-12-10)
 
@@ -122,4 +122,4 @@
 | Reconciliation | Index-rule decisions re-performed from official closes match the system | ✅ PASS | 94 of 96 compared rule-days match; known before the fix: 2 mismatches, 12 rule-days without a run on that day's data |
 | Reconciliation | Booked P&L in the app = sum of ledger exits | ✅ PASS | ledger -19317 vs app -19317 |
 | Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 11, 'chain_intact': True}, 'decisions.jsonl': {'records': 28, 'chain_intact': True}, |
-| Tests | Automated test suite | ✅ PASS | 67 passed in 40.05s |
+| Tests | Automated test suite | ✅ PASS | 67 passed in 38.55s |
