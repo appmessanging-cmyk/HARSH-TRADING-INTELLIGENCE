@@ -4,7 +4,8 @@ trade should be executed").
 For each strategy, take the HISTORICAL AVERAGE RESULT PER TRADE from the same files the star rating (H-42) uses, in the unit the test used:
   pct_premium : average % of the option premium (or share price for SWING) per trade -> Rs = % x entry price x quantity - Rs 200 cost
   rs_lot      : average Rs per lot, already after the Rs 200 cost (H-50 / H-53)          -> Rs = value x lots
-  pct_spot    : average % of the share value per trade (stock option selling, H-37)    -> Rs = % x spot x quantity - Rs 200 cost
+  pct_spot    : average % of the share value per trade (stock option selling, H-37), already after costs -> Rs = % x spot x quantity
+  (entries marked net=True are already after costs; no Rs 200 is taken again)
 Where two test periods exist, the WEAKER period average is used (conservative). A strategy whose trade file is not in this repo gets no
 number; the gate then treats it as "not confirmed" (never as a pass).
 This is descriptive history only: nothing is tuned, no threshold is fitted. Whether the Rs 3,000 gate helps is a FORWARD question
@@ -23,6 +24,7 @@ def tryrun(f):
     try: f()
     except FileNotFoundError as e: print("missing source:", str(e)[-80:])
 
+# note: H-50 averages are all years (H-50 does not store per-period averages)
 # SELL-80 #1-#4, I10 (no stop) and #5-#8 (BANKNIFTY monthly, +200% stop): H-50 average Rs per lot, after the Rs 200 cost
 H50 = {(r["rule"], r["stop"]): r for r in json.load(open(R + "results_h50.json"))["rows"]}
 for k in ("SELL-80 #1", "SELL-80 #2", "SELL-80 #3", "SELL-80 #4", "I10"):
@@ -59,7 +61,7 @@ def _b():
     B = pd.read_csv(R + "h37_stock_pf3.csv")
     for k, (ty, s, o, f) in {"SELL-80 #9": ("PE", 10, 12, "stock < 50DMA & stock > 200DMA"), "SELL-80 #10": ("CE", 7, 12, "stock down day & Nifty up day"), "SELL-80 #11": ("PE", 7, 10, "stock < 50DMA & stock > 200DMA")}.items():
         x = B[(B.type == ty) & (B.sessions == s) & (B.otm == o) & (B.filt == f)].iloc[0]
-        put(k, "pct_spot", x.avg_pct_spot, x.n, "average % of share value per trade, all years, real NSE closes", otm=o, type=ty)
+        put(k, "pct_spot", x.avg_pct_spot, x.n, "average % of share value per trade after costs, all years, real NSE closes", otm=o, type=ty, net=True)
 tryrun(_b)
 
 # crash rules (few episodes, model prices)
@@ -72,7 +74,7 @@ def _i4():
     put("I4", "pct_premium", h.avg, h.episodes, "average % of premium, 8 episodes 2000-2022, model prices")
 tryrun(_i4)
 put("I5", "pct_premium", 0.766 * 20 - 0.234 * 70, 431, "rule statistics: 76.6% reach +20%, the rest -70% (431 trades 2016-24)")
-put("SWING #1", "pct_premium", 8.8, 35, "average +8.8% of the share price per trade (H-43/H-46), 0.15% cost")
+put("SWING #1", "pct_premium", 8.8, 35, "average +8.8% of the share price per trade after the 0.15% cost (H-43/H-46)", net=True)
 # I2 (h17 parquet), I6 (p6 units not per lot), I11 (h31 file) - not in this repo / unit not per trade: no number (gate = not confirmed)
 
 out = dict(id="H-2026-12-10-55", created=str(pd.Timestamp.now(tz="UTC")), min_expected_profit_rs=3000,

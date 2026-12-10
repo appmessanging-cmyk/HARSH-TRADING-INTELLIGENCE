@@ -1,6 +1,6 @@
 {
  "id": "H-2026-12-10-55",
- "created": "2026-12-10 07:07:13.467866+00:00",
+ "created": "2026-12-10 07:24:55.860110+00:00",
  "min_expected_profit_rs": 3000,
  "rule": "expected profit of a trade = historical average result per trade x this trade's size (entry price x quantity, or lots), minus the Rs 200 cost where the history excludes it",
  "strategies": {
@@ -140,25 +140,28 @@
    "kind": "pct_spot",
    "value": 0.14,
    "trades": 353,
-   "basis": "average % of share value per trade, all years, real NSE closes",
+   "basis": "average % of share value per trade after costs, all years, real NSE closes",
    "otm": 12,
-   "type": "PE"
+   "type": "PE",
+   "net": true
   },
   "SELL-80 #10": {
    "kind": "pct_spot",
    "value": 0.15,
    "trades": 391,
-   "basis": "average % of share value per trade, all years, real NSE closes",
+   "basis": "average % of share value per trade after costs, all years, real NSE closes",
    "otm": 12,
-   "type": "CE"
+   "type": "CE",
+   "net": true
   },
   "SELL-80 #11": {
    "kind": "pct_spot",
    "value": 0.112,
    "trades": 339,
-   "basis": "average % of share value per trade, all years, real NSE closes",
+   "basis": "average % of share value per trade after costs, all years, real NSE closes",
    "otm": 10,
-   "type": "PE"
+   "type": "PE",
+   "net": true
   },
   "I1": {
    "kind": "pct_premium",
@@ -182,7 +185,8 @@
    "kind": "pct_premium",
    "value": 8.8,
    "trades": 35,
-   "basis": "average +8.8% of the share price per trade (H-43/H-46), 0.15% cost"
+   "basis": "average +8.8% of the share price per trade after the 0.15% cost (H-43/H-46)",
+   "net": true
   }
  },
  "missing": [

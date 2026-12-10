@@ -1,7 +1,7 @@
 {
  "min_profit_rs": 3000,
- "generated_at": "2026-12-10 12:47 IST",
- "version": "SYS-4.41",
+ "generated_at": "2026-12-10 12:56 IST",
+ "version": "SYS-4.42",
  "freshness": {
   "data_date": "2026-12-09",
   "expected_date": "2026-12-09",
@@ -13,36 +13,36 @@
  "market_meter": {
   "NIFTY": {
    "name": "NIFTY",
-   "official": 25847.65,
+   "official": 25845.7,
    "official_chg_pct": -0.45,
-   "future": 25970.0,
-   "future_chg_pct": -0.38,
+   "future": 25971.7,
+   "future_chg_pct": -0.37,
    "prev_day": "2026-12-09",
    "prev_free_314": 25908.2,
    "prev_official_close": 25963.35,
    "prev_auction_jump_pts": 55.15,
    "prev_auction_jump_pct": 0.21,
    "frozen_now": false,
-   "explain": "Real market (futures) -0.38% vs index -0.45%. Yesterday's auction moved the official close +55 points from the 3:14 PM price, so today's index % is distorted. Index and futures agree today."
+   "explain": "Real market (futures) -0.37% vs index -0.45%. Yesterday's auction moved the official close +55 points from the 3:14 PM price, so today's index % is distorted. Index and futures agree today."
   },
   "BANKNIFTY": {
    "name": "BANKNIFTY",
-   "official": 64225.5,
-   "official_chg_pct": -0.11,
-   "future": 64562.8,
-   "future_chg_pct": 0.04,
+   "official": 64283.65,
+   "official_chg_pct": -0.02,
+   "future": 64628.4,
+   "future_chg_pct": 0.14,
    "prev_day": "2026-12-09",
    "prev_free_314": 64191.45,
    "prev_official_close": 64295.95,
    "prev_auction_jump_pts": 104.5,
    "prev_auction_jump_pct": 0.16,
    "frozen_now": false,
-   "explain": "Real market (futures) +0.04% vs index -0.11%. Index and futures agree today."
+   "explain": "Real market (futures) +0.14% vs index -0.02%. Index and futures agree today."
   }
  },
  "nifty": 25963.35,
  "banknifty": 64295.95,
- "vix": 14.16,
+ "vix": 14.12,
  "firing": 0,
  "signals": [
   {
@@ -54,22 +54,23 @@
    "symbol": "NIFTY 2027-01-12 25850 CE",
    "instrument_key": "NSE_FO|48072",
    "lot": 65,
-   "price": 534.95,
-   "target": 748.93,
-   "stop": 427.96,
+   "price": 531.15,
+   "target": 743.61,
+   "stop": 424.92,
    "hold_till": "2026-12-24",
    "product": "D",
    "prob": "46.7% \u00b7 avg +8.0%/trade",
-   "today": "Nifty -0.45% (LIVE 12:46 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
+   "today": "Nifty -0.45% (LIVE 12:55 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
    "evidence": "CONDITIONAL",
    "truth": "avg +4.0% per trade if fills are 2% worse",
    "exp_profit": {
-    "rs": 2346,
-    "per_lot_rs": 2346,
+    "rs": 2328,
+    "per_lot_rs": 2328,
     "lots": 1,
     "basis": "average % of premium per trade, weaker of 2016-22 (7.3%) / 2023-26 (9.4%), real NSE prices",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 165
    }
   },
   {
@@ -81,22 +82,23 @@
    "symbol": "NIFTY 2027-01-12 25850 PE",
    "instrument_key": "NSE_FO|48075",
    "lot": 65,
-   "price": 324.6,
-   "target": 259.68,
-   "stop": 519.36,
+   "price": 321.65,
+   "target": 257.32,
+   "stop": 514.64,
    "hold_till": "2026-12-17",
    "product": "D",
    "prob": "84.1% \u00b7 avg +8.1%/trade",
-   "today": "Nifty -0.45% (LIVE 12:46 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
+   "today": "Nifty -0.45% (LIVE 12:55 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
    "evidence": "CONDITIONAL",
    "truth": "avg +4.1% per trade if fills are 2% worse",
    "exp_profit": {
-    "rs": 1476,
-    "per_lot_rs": 1476,
+    "rs": 1461,
+    "per_lot_rs": 1461,
     "lots": 1,
     "basis": "average % of premium per trade, weaker of 2016-22 (8.1%) / 2023-26 (7.9%), real NSE prices",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 233
    }
   },
   {
@@ -105,25 +107,26 @@
    "family": "+0.80",
    "status": "WAITING",
    "side": "SELL",
-   "symbol": "BANKNIFTY 2026-12-29 64200 PE",
-   "instrument_key": "NSE_FO|59968",
+   "symbol": "BANKNIFTY 2026-12-29 64300 PE",
+   "instrument_key": "NSE_FO|59970",
    "lot": 30,
-   "price": 784.55,
-   "target": 627.64,
-   "stop": 1255.28,
+   "price": 796.0,
+   "target": 636.8,
+   "stop": 1273.6,
    "hold_till": "2026-12-17",
    "product": "D",
    "prob": "80.1% \u00b7 avg +5.2%/trade",
-   "today": "Nifty -0.45%, BankNifty -0.11% (LIVE 12:46 (candle not closed - confirm near 3:15-3:25 PM)) - not triggered",
+   "today": "Nifty -0.45%, BankNifty -0.02% (LIVE 12:55 (candle not closed - confirm near 3:15-3:25 PM)) - not triggered",
    "evidence": "CONDITIONAL",
    "truth": "avg +1.2% per trade if fills are 2% worse",
    "exp_profit": {
-    "rs": 810,
-    "per_lot_rs": 810,
+    "rs": 825,
+    "per_lot_rs": 825,
     "lots": 1,
     "basis": "average % of premium per trade, weaker of 2016-22 (5.7%) / 2023-26 (4.3%), real NSE prices",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 266
    }
   },
   {
@@ -135,13 +138,13 @@
    "symbol": "NIFTY 2026-12-15 25050 PUT",
    "instrument_key": "NSE_FO|52761",
    "lot": 65,
-   "price": 5.15,
+   "price": 4.9,
    "target": 0.0,
    "stop": null,
    "hold_till": "expiry",
    "product": "D",
    "prob": "92%+ won \u00b7 avg win : avg loss 18 : 1",
-   "today": "NIFTY -0.45% \u00b7 VIX 14.2 (LIVE 12:46 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-15 is 3 sessions away",
+   "today": "NIFTY -0.45% \u00b7 VIX 14.1 (LIVE 12:55 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-15 is 3 sessions away",
    "evidence": "REJECTED",
    "truth": "win 93.3% at the close price, 79.6% if you sell Rs 1 lower; crash stress about Rs 198,588/lot",
    "exp_profit": {
@@ -150,7 +153,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 225
    }
   },
   {
@@ -162,13 +166,13 @@
    "symbol": "NIFTY 2026-12-15 25050 PUT",
    "instrument_key": "NSE_FO|52761",
    "lot": 65,
-   "price": 5.15,
+   "price": 4.95,
    "target": 0.0,
    "stop": null,
    "hold_till": "expiry",
    "product": "D",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss",
-   "today": "NIFTY -0.45% \u00b7 VIX 14.2 (LIVE 12:46 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-15 is 3 sessions away",
+   "today": "NIFTY -0.45% \u00b7 VIX 14.1 (LIVE 12:55 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-15 is 3 sessions away",
    "evidence": "REJECTED",
    "truth": "win 100.0% at the close price, 92.1% if you sell Rs 1 lower; crash stress about Rs 198,588/lot",
    "exp_profit": {
@@ -177,7 +181,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 76
    }
   },
   {
@@ -189,13 +194,13 @@
    "symbol": "NIFTY 2026-12-15 24800 PUT",
    "instrument_key": "NSE_FO|52748",
    "lot": 65,
-   "price": 2.9,
+   "price": 2.8,
    "target": 0.0,
    "stop": null,
    "hold_till": "expiry",
    "product": "D",
    "prob": "83%+ won \u00b7 avg win : avg loss 25 : 1",
-   "today": "NIFTY -0.45% \u00b7 VIX 14.2 (LIVE 12:46 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-15 is 3 sessions away",
+   "today": "NIFTY -0.45% \u00b7 VIX 14.1 (LIVE 12:55 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-15 is 3 sessions away",
    "evidence": "REJECTED",
    "truth": "win 90.8% at the close price, 78.9% if you sell Rs 1 lower; crash stress about Rs 181,943/lot",
    "exp_profit": {
@@ -204,7 +209,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 76
    }
   },
   {
@@ -216,13 +222,13 @@
    "symbol": "NIFTY 2026-12-22 24550 PUT",
    "instrument_key": "NSE_FO|58485",
    "lot": 65,
-   "price": 8.15,
+   "price": 8.05,
    "target": 0.0,
    "stop": null,
    "hold_till": "expiry",
    "product": "D",
    "prob": "92%+ won \u00b7 avg win : avg loss 4 : 1 to 28 : 1",
-   "today": "NIFTY -0.45% \u00b7 VIX 14.2 (LIVE 12:46 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-11",
+   "today": "NIFTY -0.45% \u00b7 VIX 14.1 (LIVE 12:55 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-11",
    "evidence": "REJECTED",
    "truth": "win 96.1% at the close price, 86.0% if you sell Rs 1 lower; crash stress about Rs 298,557/lot",
    "exp_profit": {
@@ -231,7 +237,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 130
    }
   },
   {
@@ -243,13 +250,13 @@
    "symbol": "BANKNIFTY 2026-12-29 61700 PUT",
    "instrument_key": "NSE_FO|59911",
    "lot": 30,
-   "price": 182.2,
+   "price": 174.15,
    "target": 0.0,
-   "stop": 546.6,
+   "stop": 522.5,
    "hold_till": "expiry",
    "product": "D",
    "prob": "88%+ won \u00b7 avg win : avg loss 32 : 1",
-   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.2 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.1 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24 (monthly 2026-12-29)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -258,7 +265,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 33
    }
   },
   {
@@ -267,16 +275,16 @@
    "family": "SELL-80",
    "status": "WAITING",
    "side": "SELL",
-   "symbol": "BANKNIFTY 2026-12-29 61000 PUT",
-   "instrument_key": "NSE_FO|59896",
+   "symbol": "BANKNIFTY 2026-12-29 61100 PUT",
+   "instrument_key": "NSE_FO|59898",
    "lot": 30,
-   "price": 121.55,
+   "price": 122.95,
    "target": 0.0,
-   "stop": 364.6,
+   "stop": 368.9,
    "hold_till": "expiry",
    "product": "D",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss",
-   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.2 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.1 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -285,7 +293,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 26
    }
   },
   {
@@ -297,13 +306,13 @@
    "symbol": "BANKNIFTY 2026-12-29 60400 PUT",
    "instrument_key": "NSE_FO|59874",
    "lot": 30,
-   "price": 82.5,
+   "price": 81.65,
    "target": 0.0,
-   "stop": 247.5,
+   "stop": 245.0,
    "hold_till": "expiry",
    "product": "D",
    "prob": "88%+ won \u00b7 avg win : avg loss 6.6 : 1",
-   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.2 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-18 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.1 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-18 (monthly 2026-12-29)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -312,7 +321,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 23
    }
   },
   {
@@ -324,13 +334,13 @@
    "symbol": "BANKNIFTY 2026-12-29 60400 PUT",
    "instrument_key": "NSE_FO|59874",
    "lot": 30,
-   "price": 82.5,
+   "price": 81.65,
    "target": 0.0,
-   "stop": 247.5,
+   "stop": 245.0,
    "hold_till": "expiry",
    "product": "D",
    "prob": "89%+ won \u00b7 avg win : avg loss 0.8 : 1",
-   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.2 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.1 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -339,7 +349,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 43
    }
   },
   {
@@ -351,22 +362,23 @@
    "symbol": "NIFTY 2027-06-29 21000 CE",
    "instrument_key": "NSE_FO|71553",
    "lot": 65,
-   "price": 5643.65,
+   "price": 5625.0,
    "target": null,
    "stop": null,
    "hold_till": "expiry",
    "product": "D",
    "prob": "8/8 crash episodes profitable 2009-2022 (model-priced); paying 1.25x fair -> 6/8",
-   "today": "VIX 14.2 (needs 30)",
+   "today": "VIX 14.1 (needs 30)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
-    "rs": 318079,
-    "per_lot_rs": 318079,
+    "rs": 317027,
+    "per_lot_rs": 317027,
     "lots": 1,
     "basis": "average % of premium, 8 crash episodes 2009-2022, model prices",
     "gate": "EXECUTE",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 8
    }
   },
   {
@@ -378,7 +390,7 @@
    "symbol": "NIFTY 2026-12-15 24800 PE",
    "instrument_key": "NSE_FO|52748",
    "lot": 65,
-   "price": 2.9,
+   "price": 2.8,
    "target": null,
    "stop": null,
    "hold_till": "expiry",
@@ -393,7 +405,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 408
    }
   },
   {
@@ -405,7 +418,7 @@
    "symbol": "DIVISLAB EQ",
    "instrument_key": "NSE_EQ|INE361B01024",
    "lot": 100,
-   "price": 12732.0,
+   "price": 12736.0,
    "target": null,
    "stop": null,
    "hold_till": "2027-03-03",
@@ -415,12 +428,13 @@
    "evidence": "CONDITIONAL",
    "truth": "",
    "exp_profit": {
-    "rs": 111842,
-    "per_lot_rs": 111842,
+    "rs": 112077,
+    "per_lot_rs": 112077,
     "lots": 1,
-    "basis": "average +8.8% of the share price per trade (H-43/H-46), 0.15% cost",
+    "basis": "average +8.8% of the share price per trade after the 0.15% cost (H-43/H-46)",
     "gate": "EXECUTE",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 35
    }
   }
  ],
@@ -431,7 +445,7 @@
    "family": "+0.80",
    "status": "WAITING",
    "prob": "46.7% hit +40% before -20%; average +8.0% per trade; 10/11 years profitable (165 trades 2016-2026, real NSE prices)",
-   "today": "Nifty -0.45% (LIVE 12:46 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
+   "today": "Nifty -0.45% (LIVE 12:55 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
    "win": 46.7,
    "evidence": "CONDITIONAL",
    "testing": false,
@@ -464,12 +478,13 @@
     "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
    },
    "exp_profit": {
-    "rs": 2346,
-    "per_lot_rs": 2346,
+    "rs": 2328,
+    "per_lot_rs": 2328,
     "lots": 1,
     "basis": "average % of premium per trade, weaker of 2016-22 (7.3%) / 2023-26 (9.4%), real NSE prices",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 165
    }
   },
   {
@@ -478,7 +493,7 @@
    "family": "+0.80",
    "status": "WAITING",
    "prob": "84.1% of trades profitable; average +8.1% of premium; 9/11 years profitable (233 trades 2016-2026)",
-   "today": "Nifty -0.45% (LIVE 12:46 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
+   "today": "Nifty -0.45% (LIVE 12:55 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
    "win": 84.1,
    "evidence": "CONDITIONAL",
    "testing": false,
@@ -511,12 +526,13 @@
     "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
    },
    "exp_profit": {
-    "rs": 1476,
-    "per_lot_rs": 1476,
+    "rs": 1461,
+    "per_lot_rs": 1461,
     "lots": 1,
     "basis": "average % of premium per trade, weaker of 2016-22 (8.1%) / 2023-26 (7.9%), real NSE prices",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 233
    }
   },
   {
@@ -525,7 +541,7 @@
    "family": "+0.80",
    "status": "WAITING",
    "prob": "80.1% of trades profitable; average +5.2% of premium (266 trades 2016-2026, either trigger)",
-   "today": "Nifty -0.45%, BankNifty -0.11% (LIVE 12:46 (candle not closed - confirm near 3:15-3:25 PM)) - not triggered",
+   "today": "Nifty -0.45%, BankNifty -0.02% (LIVE 12:55 (candle not closed - confirm near 3:15-3:25 PM)) - not triggered",
    "win": 80.1,
    "evidence": "CONDITIONAL",
    "testing": false,
@@ -558,12 +574,13 @@
     "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
    },
    "exp_profit": {
-    "rs": 810,
-    "per_lot_rs": 810,
+    "rs": 825,
+    "per_lot_rs": 825,
     "lots": 1,
     "basis": "average % of premium per trade, weaker of 2016-22 (5.7%) / 2023-26 (4.3%), real NSE prices",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 266
    }
   },
   {
@@ -572,7 +589,7 @@
    "family": "RARE",
    "status": "WAITING",
    "prob": "8/8 crash episodes profitable 2009-2022 (model-priced); paying 1.25x fair -> 6/8",
-   "today": "VIX 14.2 (needs 30)",
+   "today": "VIX 14.1 (needs 30)",
    "win": 100.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -605,12 +622,13 @@
     "basis": "8 crash episodes 2009-2022, model prices"
    },
    "exp_profit": {
-    "rs": 318079,
-    "per_lot_rs": 318079,
+    "rs": 317027,
+    "per_lot_rs": 317027,
     "lots": 1,
     "basis": "average % of premium, 8 crash episodes 2009-2022, model prices",
     "gate": "EXECUTE",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 8
    }
   },
   {
@@ -699,7 +717,7 @@
    "family": "RARE",
    "status": "WAITING",
    "prob": "7/8 episodes profitable (87.5%, model-priced)",
-   "today": "Nifty -1.4% from 52w high, VIX 14.2",
+   "today": "Nifty -1.4% from 52w high, VIX 14.1",
    "win": 87.5,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -739,7 +757,7 @@
    "family": "RARE",
    "status": "WAITING",
    "prob": "95.5% profitable (94.1% before 2016, 100% after); average win +100.5% vs average loss -7.6% = 13 : 1 (110 entry days, ~13 episodes)",
-   "today": "VIX 14.2 (needs above 25)",
+   "today": "VIX 14.1 (needs above 25)",
    "win": 95.5,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -853,7 +871,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 408
    }
   },
   {
@@ -981,7 +1000,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "92%+ won \u00b7 avg win : avg loss 18 : 1 \u00b7 225 trades",
-   "today": "NIFTY -0.45% \u00b7 VIX 14.2 (LIVE 12:46 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-15 is 3 sessions away",
+   "today": "NIFTY -0.45% \u00b7 VIX 14.1 (LIVE 12:55 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-15 is 3 sessions away",
    "win": 92.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1027,7 +1046,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 225
    }
   },
   {
@@ -1036,7 +1056,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss \u00b7 76 trades",
-   "today": "NIFTY -0.45% \u00b7 VIX 14.2 (LIVE 12:46 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-15 is 3 sessions away",
+   "today": "NIFTY -0.45% \u00b7 VIX 14.1 (LIVE 12:55 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-15 is 3 sessions away",
    "win": 100.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1081,7 +1101,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 76
    }
   },
   {
@@ -1090,7 +1111,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "83%+ won \u00b7 avg win : avg loss 25 : 1 \u00b7 76 trades",
-   "today": "NIFTY -0.45% \u00b7 VIX 14.2 (LIVE 12:46 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-15 is 3 sessions away",
+   "today": "NIFTY -0.45% \u00b7 VIX 14.1 (LIVE 12:55 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-15 is 3 sessions away",
    "win": 83.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1136,7 +1157,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 76
    }
   },
   {
@@ -1145,7 +1167,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "92%+ won \u00b7 avg win : avg loss 4 : 1 to 28 : 1 \u00b7 130 trades",
-   "today": "NIFTY -0.45% \u00b7 VIX 14.2 (LIVE 12:46 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-11",
+   "today": "NIFTY -0.45% \u00b7 VIX 14.1 (LIVE 12:55 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-11",
    "win": 92.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1188,7 +1210,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 130
    }
   },
   {
@@ -1197,7 +1220,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "88%+ won \u00b7 avg win : avg loss 32 : 1 \u00b7 33 trades",
-   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.2 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.1 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24 (monthly 2026-12-29)",
    "win": 88.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1233,7 +1256,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 33
    }
   },
   {
@@ -1242,7 +1266,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss \u00b7 26 trades",
-   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.2 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.1 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
    "win": 100.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1278,7 +1302,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 26
    }
   },
   {
@@ -1287,7 +1312,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "88%+ won \u00b7 avg win : avg loss 6.6 : 1 \u00b7 23 trades",
-   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.2 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-18 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.1 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-18 (monthly 2026-12-29)",
    "win": 88.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1323,7 +1348,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 23
    }
   },
   {
@@ -1332,7 +1358,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "89%+ won \u00b7 avg win : avg loss 0.8 : 1 \u00b7 43 trades",
-   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.2 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.22% \u00b7 VIX 14.1 \u00b7 20-day high gap -0.8% \u00b7 20-day vol 22.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
    "win": 89.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1368,7 +1394,8 @@
     "lots": 1,
     "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
     "gate": "BELOW",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 43
    }
   },
   {
@@ -1512,7 +1539,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "86%+ won \u00b7 avg win : avg loss 5 : 1 \u00b7 110 trades",
-   "today": "India VIX 14.2 (needs above 25)",
+   "today": "India VIX 14.1 (needs above 25)",
    "win": 86.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1553,7 +1580,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "84%+ won \u00b7 avg win : avg loss 5 : 1 \u00b7 110 trades",
-   "today": "India VIX 14.2 (needs above 25)",
+   "today": "India VIX 14.1 (needs above 25)",
    "win": 84.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1594,7 +1621,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "84%+ won \u00b7 avg win : avg loss 3.4 : 1 \u00b7 110 trades",
-   "today": "India VIX 14.2 (needs above 25)",
+   "today": "India VIX 14.1 (needs above 25)",
    "win": 84.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1635,7 +1662,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "86%+ won \u00b7 avg win : avg loss 3.7 : 1 \u00b7 111 trades",
-   "today": "India VIX 14.2 (needs above 25)",
+   "today": "India VIX 14.1 (needs above 25)",
    "win": 86.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1676,7 +1703,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "84%+ won \u00b7 avg win : avg loss 4.5 : 1 \u00b7 114 trades",
-   "today": "India VIX 14.2 (needs above 25)",
+   "today": "India VIX 14.1 (needs above 25)",
    "win": 84.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1717,7 +1744,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "88%+ won \u00b7 avg win : avg loss 4 : 1 \u00b7 110 trades",
-   "today": "India VIX 14.2 (needs above 25)",
+   "today": "India VIX 14.1 (needs above 25)",
    "win": 88.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1795,12 +1822,13 @@
     "basis": "weaker of 2006-15 / 2016-26, NSE daily prices, 0.15% cost; passed the H-46 audit"
    },
    "exp_profit": {
-    "rs": 111842,
-    "per_lot_rs": 111842,
+    "rs": 112077,
+    "per_lot_rs": 112077,
     "lots": 1,
-    "basis": "average +8.8% of the share price per trade (H-43/H-46), 0.15% cost",
+    "basis": "average +8.8% of the share price per trade after the 0.15% cost (H-43/H-46)",
     "gate": "EXECUTE",
-    "min_rs": 3000
+    "min_rs": 3000,
+    "trades": 35
    }
   }
  ]

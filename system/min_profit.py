@@ -31,7 +31,7 @@ def expected(sid, side, price, qty, lot, name=None, symbol=None, spot=None):
         except Exception: pl = None
         if pl:
             pct = min(pl["ev_dev"], pl["ev_rec"])
-            m = dict(kind="pct_premium", value=pct, basis="history average %+.1f%% of premium per trade (weaker of 2016-24 / Jul-2024+), 1:2 plan '%s'" % (pct, _pattern(name)))
+            m = dict(kind="pct_premium", value=pct, trades=min(pl["n_dev"], pl["n_rec"]), basis="history average %+.1f%% of premium per trade (weaker of 2016-24 / Jul-2024+), 1:2 plan '%s'" % (pct, _pattern(name)))
     else:
         t = _table().get(sid)
         if t: m = dict(t)
@@ -42,10 +42,10 @@ def expected(sid, side, price, qty, lot, name=None, symbol=None, spot=None):
             k = re.search(r" (\d+(?:\.\d+)?) (CE|PE)$", str(symbol or ""))      # spot from the strike and the rule's OTM distance
             if k: o = m.get("otm", 10) / 100; spot = float(k.group(1)) / (1 - o) if k.group(2) == "PE" else float(k.group(1)) / (1 + o)
         if not spot: return dict(rs=None, per_lot_rs=None, basis="share price unknown", gate="NOT CONFIRMED", min_rs=MIN_RS())
-        rs = m["value"] / 100 * float(spot) * qty - COST
-    else: rs = m["value"] / 100 * price * qty - COST
+        rs = m["value"] / 100 * float(spot) * qty - (0 if m.get("net") else COST)
+    else: rs = m["value"] / 100 * price * qty - (0 if m.get("net") else COST)     # "net": the history average is already after costs
     rs = int(round(rs)); g = "EXECUTE" if rs >= MIN_RS() else "BELOW"
-    return dict(rs=rs, per_lot_rs=int(round(rs / lots)), lots=lots, basis=m.get("basis", ""), gate=g, min_rs=MIN_RS())
+    return dict(rs=rs, per_lot_rs=int(round(rs / lots)), lots=lots, basis=m.get("basis", ""), gate=g, min_rs=MIN_RS(), trades=m.get("trades") or m.get("n"))
 
 def label(e):
     if not e or e.get("rs") is None: return "probable profit not known - not executed under the Rs %s rule" % format(MIN_RS(), ",")
