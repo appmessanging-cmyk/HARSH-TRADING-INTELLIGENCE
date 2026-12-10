@@ -19,6 +19,15 @@ def build(rep):
             price=_num(c.get("entry")), target=_num(c.get("target_price")), stop=_num(c.get("stop_price")), hold_till=c.get("hold_till"), product="D",
             prob=f"{r.get('prob_pct')}% · avg {r.get('avg_pct'):+.1f}%/trade", today=r.get("today"))
     # SELL-80 (index and stock contracts) and BUY-80
+    def _monthly_rr(x):
+        stop_txt = "per trade with the stop: risk about 2x the premium to keep 1x"
+        if x["rr"] == "no loss":
+            return f'history: no losing trade in {x["trades"]} trades (few trades); {stop_txt}'
+        try: v = float(x["rr"].split(":")[0])
+        except ValueError: v = None
+        if v is not None and v < 1:
+            return f'history: the average loss was BIGGER than the average win (avg win : avg loss {x["rr"]}; worst {x["worst"]}); {stop_txt}'
+        return f'history: the average win was {x["rr"].split(":")[0].strip()} times the average loss (avg win : avg loss {x["rr"]}); {stop_txt}'
     for x in s8.get("sell80", []):
         cs = [x["contract"]] if isinstance(x.get("contract"), dict) else []
         cs += [k for k in x.get("contracts", []) or [] if isinstance(k, dict)]
@@ -127,7 +136,7 @@ def build(rep):
         if x.get("monthly"):
             PLAN[x["id"]] = dict(do=f'{x["side"]} {x["otm"]}% below price, {x["sessions"]} sessions before the MONTHLY BANKNIFTY expiry, at the close',
                                  target="keep the full premium (hold to expiry)", stop="buy back if the put trades at 3x the premium you received (+200%)", hold="until expiry",
-                                 rr=f'history: average win {x["rr"]} the average loss (losses were rare and small); per trade with the stop: risk about 2x the premium to keep 1x', max_loss="about 2x the premium at the stop; a gap at the open can fill worse",
+                                 rr=_monthly_rr(x), max_loss="about 2x the premium at the stop; a gap at the open can fill worse",
                                  worst_final=x["worst"], audit=x.get("audit", ""))
             continue
         h1 = H50.get((x["id"], "+100%")); h2 = H50.get((x["id"], "+200%"))

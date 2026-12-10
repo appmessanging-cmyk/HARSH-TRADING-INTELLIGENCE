@@ -12,7 +12,7 @@ SELL = [
  dict(id="SELL-80 #2", und="NIFTY", side="SELL PUT", otm=3, sessions=3, when="NIFTY closes +0.80% or more", cond="up08",
       trades=76, win_a=100.0, win_b=100.0, per_a="2019-22", per_b="2023-26", rr="no loss", avg_win="+₹1,271/lot", avg_loss="none", worst="+₹5/lot", total="+₹96.6k/lot (8 yrs)", tradable=True),
  dict(id="SELL-80 #3", und="NIFTY", side="SELL PUT", otm=4, sessions=3, when="NIFTY closes +0.80% or more", cond="up08",
-      trades=76, win_a=95.7, win_b=83.3, per_a="2019-22", per_b="2023-26", rr="29 : 1", avg_win="+₹868/lot", avg_loss="-₹35/lot", worst="-₹57/lot", total="+₹59.7k/lot (8 yrs)", tradable=True),
+      trades=76, win_a=95.7, win_b=83.3, per_a="2019-22", per_b="2023-26", rr="25 : 1", avg_win="+₹868/lot", avg_loss="-₹35/lot", worst="-₹57/lot", total="+₹59.7k/lot (8 yrs)", tradable=True),
  dict(id="SELL-80 #4", und="NIFTY", side="SELL PUT", otm=5, sessions=7, when="India VIX below 16 AND NIFTY closes green", cond="vix16green",
       trades=130, win_a=91.7, win_b=97.9, per_a="2019-22", per_b="2023-26", rr="4 : 1 to 28 : 1", avg_win="+₹360/lot", avg_loss="-₹54/lot", worst="-₹148/lot", total="+₹44.7k/lot (8 yrs)", tradable=True),
  dict(id="SELL-80 #5", und="BANKNIFTY", side="SELL PUT", otm=4, sessions=3, when="BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)", cond="bn5",
