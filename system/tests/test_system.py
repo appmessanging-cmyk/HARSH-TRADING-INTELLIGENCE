@@ -628,11 +628,12 @@ def test_i7s_spread_paper_trade(monkeypatch):
     assert 'common.guard.check("i7_bull_call_spread")' in src
 
 def test_min_profit_gate():
-    """10-Dec-2026 user rule (H-55): execute only if probable profit (history average x size) >= Rs 3,000; unknown never passes."""
+    """10-Dec-2026 user rule (H-55): execute only if probable profit (history average x size) >= the minimum (Rs 1,400); unknown never passes."""
     import min_profit as MP
-    assert MP.MIN_RS() == 3000
-    i7 = MP.expected("I7", "BUY", 500, 65, 65)          # ~7.3% x 500 x 65 - 200 = ~2,180 -> below
-    assert i7["gate"] == "BELOW" and 1500 < i7["rs"] < 3000
+    assert MP.MIN_RS() == 1400        # user changed Rs 3,000 -> Rs 1,400 (10-Dec-2026)
+    i7 = MP.expected("I7", "BUY", 500, 65, 65)          # ~7.3% x 500 x 65 - 200 = ~2,180 -> meets Rs 1,400
+    assert i7["gate"] == "EXECUTE" and 1500 < i7["rs"] < 3000
+    assert MP.expected("I9", "SELL", 800, 30, 30)["gate"] == "BELOW"     # ~4.3% x 800 x 30 - 200 = ~830
     s1 = MP.expected("SELL-80 #1", "SELL", 6, 65, 65)   # Rs 743 per lot (H-50)
     assert s1["rs"] == 743 and s1["gate"] == "BELOW"
     assert MP.expected("SELL-80 #1", "SELL", 6, 130, 65)["rs"] == 1486      # per lot x lots

@@ -8,7 +8,7 @@ For each strategy, take the HISTORICAL AVERAGE RESULT PER TRADE from the same fi
   (entries marked net=True are already after costs; no Rs 200 is taken again)
 Where two test periods exist, the WEAKER period average is used (conservative). A strategy whose trade file is not in this repo gets no
 number; the gate then treats it as "not confirmed" (never as a pass).
-This is descriptive history only: nothing is tuned, no threshold is fitted. Whether the Rs 3,000 gate helps is a FORWARD question
+This is descriptive history only: nothing is tuned, no threshold is fitted. Whether the minimum-profit gate (Rs 3,000, changed by the user to Rs 1,400 on 10-Dec-2026) helps is a FORWARD question
 (registry H-2026-12-10-55, guard.assert_forward_only). Writes research/results/results_h55_expected_profit.json."""
 import os as _os
 _SLR = (_os.environ.get("STRATEGY_LAB_ROOT") or _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../.."))).replace("\\", "/").rstrip("/") + "/"
@@ -77,7 +77,7 @@ put("I5", "pct_premium", 0.766 * 20 - 0.234 * 70, 431, "rule statistics: 76.6% r
 put("SWING #1", "pct_premium", 8.8, 35, "average +8.8% of the share price per trade after the 0.15% cost (H-43/H-46)", net=True)
 # I2 (h17 parquet), I6 (p6 units not per lot), I11 (h31 file) - not in this repo / unit not per trade: no number (gate = not confirmed)
 
-out = dict(id="H-2026-12-10-55", created=str(pd.Timestamp.now(tz="UTC")), min_expected_profit_rs=3000,
+out = dict(id="H-2026-12-10-55", created=str(pd.Timestamp.now(tz="UTC")), min_expected_profit_rs=json.load(open(_SLR + "system/config.json")).get("min_expected_profit_rs"),
            rule="expected profit of a trade = historical average result per trade x this trade's size (entry price x quantity, or lots), minus the Rs 200 cost where the history excludes it",
            strategies=E, missing=sorted({"I2", "I6", "I11"} - set(E)))
 json.dump(out, open(R + "results_h55_expected_profit.json", "w"), indent=1)

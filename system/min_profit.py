@@ -1,4 +1,4 @@
-"""User rule (10-Dec-2026): a trade is executed only if its PROBABLE (expected) profit is at least Rs 3,000.
+"""User rule (10-Dec-2026): a trade is executed only if its PROBABLE (expected) profit is at least the minimum in config.json (min_expected_profit_rs: Rs 3,000 from 10-Dec-2026, Rs 1,400 from the user's change the same day).
 Expected profit = the strategy's historical average result per trade (research/results/results_h55_expected_profit.json, H-55)
 x this trade's size, minus the Rs 200 cost where the history excludes it. Stock 1:2 plans use the weaker period's average from the
 pattern scanner (m9 RRPLAN). No number -> "not confirmed" (never a pass). History only: not a promise; nothing is approved for live money."""
@@ -6,7 +6,7 @@ import json, re
 import common
 
 COST = 200
-def MIN_RS(): return int((common.CFG or {}).get("min_expected_profit_rs", 3000))
+def MIN_RS(): return int((common.CFG or {}).get("min_expected_profit_rs", 1400))
 _T = None
 def _table():
     global _T

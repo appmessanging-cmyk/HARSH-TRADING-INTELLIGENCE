@@ -503,7 +503,7 @@ def build_state(sig, marks, now):
     cl_all = [dict(t, exit=ex[t["hash"]]) for t in trades if t["hash"] in ex]
     cl = [c for c in cl_all if not c["exit"].get("void")]
     for x in op + cl_all: x.update(_method_meta(x, sig))
-    import min_profit       # 10-Dec-2026 user rule (H-55): execute only if the probable profit is >= Rs 3,000; every rule trade stays in the ledger (forward test)
+    import min_profit       # 10-Dec-2026 user rule (H-55): execute only if the probable profit is >= the config minimum (Rs 1,400); every rule trade stays in the ledger (forward test)
     for x in op + cl_all:
         x["exp_profit"] = x.get("exp_profit_at_entry") or min_profit.expected(x["id"], x.get("side"), x.get("entry"), x.get("qty"), x.get("lot"), x.get("name"), x.get("symbol"), x.get("underlying_at_entry"))
     cf = OUT + "paper_capital.json"   # capital at entry: measured the first time a trade is seen, then kept (return % uses it)

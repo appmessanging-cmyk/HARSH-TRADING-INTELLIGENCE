@@ -159,7 +159,7 @@ def build(rep):
         info(x["id"], f'{x["id"]} · {x["when"]}', "SELL-80" if x["id"].startswith("SELL") else "BUY-80", x.get("status"), f'{min(x["win_a"], x["win_b"]):.0f}%+ won · avg win : avg loss {x["rr"]} · {x.get("trades", "")} trades', x.get("today"))
     for x in ((rep.get("swing") or {}).get("value") or {}).get("swing", []):
         info(x["id"], f'{x["id"]} · {x["sym"]}: {x["pattern"]}', "SWING", x["status"], f'{min(x["win_a"], x["win_b"]):.0f}% won · R:R {x["rr"]} · {x["trades"]} trades', x.get("today"))
-    import min_profit      # 10-Dec-2026 user rule: execute only when the probable (history-average) profit is >= Rs 3,000 (H-55)
+    import min_profit      # 10-Dec-2026 user rule: execute only when the probable (history-average) profit is >= the config minimum, Rs 1,400 (H-55)
     _ep = {}
     for o in uniq:
         o["exp_profit"] = min_profit.expected(o["id"], o.get("side"), o.get("price"), o.get("lot"), o.get("lot"), o.get("name"), o.get("symbol")); _ep.setdefault(o["id"], o["exp_profit"])

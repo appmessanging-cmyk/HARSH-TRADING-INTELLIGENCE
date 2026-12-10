@@ -1,5 +1,5 @@
 {
- "version": "SYS-4.42",
+ "version": "SYS-4.43",
  "underlyings": {
   "NIFTY": {
    "spot_csv": "NIFTY",
@@ -50,5 +50,5 @@
   "vol_target": 0.18,
   "source": "H-2026-11-26-10 pre-declared frontier rule on development data; forward candidate only"
  },
- "min_expected_profit_rs": 3000
+ "min_expected_profit_rs": 1400
 }

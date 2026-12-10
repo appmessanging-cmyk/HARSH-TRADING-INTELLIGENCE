@@ -1,7 +1,7 @@
 {
  "id": "H-2026-12-10-55",
- "created": "2026-12-10 07:24:55.860110+00:00",
- "min_expected_profit_rs": 3000,
+ "created": "2026-12-10 07:54:19.858945+00:00",
+ "min_expected_profit_rs": 1400,
  "rule": "expected profit of a trade = historical average result per trade x this trade's size (entry price x quantity, or lots), minus the Rs 200 cost where the history excludes it",
  "strategies": {
   "SELL-80 #1": {
