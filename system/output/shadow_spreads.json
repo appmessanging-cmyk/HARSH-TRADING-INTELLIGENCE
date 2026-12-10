@@ -64,5 +64,28 @@
   "exit_value": 555.0,
   "reason": "time limit (5 sessions)",
   "pnl_rs": 881
+ },
+ "a85327128eed646c61f602dfe6aeca89c5ca6d9981753c042f19acc5425b4e92": {
+  "hash": "a85327128eed646c61f602dfe6aeca89c5ca6d9981753c042f19acc5425b4e92",
+  "id": "I7",
+  "paper_symbol": "NIFTY 2027-01-05 25900 CE",
+  "entry_date": "2026-12-07",
+  "entry_time": "2026-12-07 15:42:52.643391+05:30",
+  "counted_h54": false,
+  "manual": false,
+  "qty": 65,
+  "main_entry": 477.65,
+  "status": "closed",
+  "hedge": "NIFTY 2027-01-05 26700 CE",
+  "hedge_side": "SELL",
+  "hedge_entry": 144.35,
+  "net": 333.3,
+  "net_kind": "debit",
+  "max_loss_rs": 22064,
+  "max_profit_rs": 29936,
+  "exit_date": "2026-12-10",
+  "exit_value": 265.65,
+  "reason": "stop (spread at the close)",
+  "pnl_rs": -4797
  }
 }

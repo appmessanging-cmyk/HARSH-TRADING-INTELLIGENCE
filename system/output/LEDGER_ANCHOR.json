@@ -1,16 +1,16 @@
 {
- "anchored_at_utc": "2026-12-10 07:57:21.461585+00:00",
+ "anchored_at_utc": "2026-12-10 10:24:42.732955+00:00",
  "heads": {
   "audit_reports.jsonl": "98f5a863fdef7c2273da834166bef62bbe330a013a79f1dc204e91c1431c5efd",
-  "decisions.jsonl": "7ce856d89802886eba0494b7effd3ad5c5fdfd4ddfd12d52571209ec2b610746",
-  "forecasts.jsonl": "513c3c90f0f0c5f7baf54cd1da6b787e18620a94796c9fe4849005568011e2ae",
+  "decisions.jsonl": "767ccf9716e46172462374ceeb27f7e304111bea8ade4781ace5d11307f8d7ec",
+  "forecasts.jsonl": "b5b7d52b8478512083d6b40cb8169434abd7b9a4f53f38d7b65b1c41cf9d349e",
   "outcomes.jsonl": "2970be384b4e2deab1e6d078e39fe9ed8f1947006fbb5a7315dcd0b009725deb",
   "paper_exits.jsonl": "eaa50acd16a4bbc07da2152e77467b7f0ec65e2ef0cdf2b9522a86bd4a0b5802",
   "paper_skips.jsonl": "60d493b1d16105f5aa44a633a5fb8fbbe2dc82001d2795d510cb0eb27b944bae",
   "paper_trades.jsonl": "ba484243afbe372e82db6281d5424a784810280081257903426e3589c0dbec7a",
   "strategy_outcomes.jsonl": "3d6d6ca80932ab622a10ad5e10dc6cf3ef74ede3a6b12800c37aa60510b076d3",
-  "strategy_runs.jsonl": "2f95159fed6e43d4e5de2559b6546008ec02fa963113169dec4207e643ed0256",
-  "strategy_signals.jsonl": "8abe81aa5c385b1f058ac651a543626d2db7426f4d289b1528ecffc63b517487"
+  "strategy_runs.jsonl": "74071c053de5a773b39126e10c6c73d04d778799a44cf0d3167aa04570f379be",
+  "strategy_signals.jsonl": "114b1f114611242dad2660dba6f4b620e1e8d05107484de6bd8c59874ce88894"
  },
  "verify": {
   "audit_reports.jsonl": {
@@ -18,11 +18,11 @@
    "chain_intact": true
   },
   "decisions.jsonl": {
-   "records": 28,
+   "records": 30,
    "chain_intact": true
   },
   "forecasts.jsonl": {
-   "records": 28,
+   "records": 30,
    "chain_intact": true
   },
   "outcomes.jsonl": {
@@ -46,11 +46,11 @@
    "chain_intact": true
   },
   "strategy_runs.jsonl": {
-   "records": 118,
+   "records": 119,
    "chain_intact": true
   },
   "strategy_signals.jsonl": {
-   "records": 346,
+   "records": 377,
    "chain_intact": true
   }
  }

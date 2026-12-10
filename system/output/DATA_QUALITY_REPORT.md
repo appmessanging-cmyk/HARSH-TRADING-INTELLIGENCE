@@ -1,17 +1,17 @@
-# Data-Quality Report — 2026-12-10 13:26 IST
+# Data-Quality Report — 2026-12-10 15:54 IST
 
-Overall: **WARN** (expected last trading day 2026-12-09)
+Overall: **WARN** (expected last trading day 2026-12-10)
 
 | Component | Status | Detail | What is needed |
 |---|---|---|---|
-| NIFTY daily candles | PASS | last 2026-12-09; expected 2026-12-09; 0 trading day(s) behind (NSE holidays count as lag) |  |
+| NIFTY daily candles | PASS | last 2026-12-10 (provisional from intraday); expected 2026-12-10; 0 trading day(s) behind (NSE holidays count as lag) |  |
 | NIFTY candle integrity | PASS | OHLC violations 0, duplicates 0, gaps > 6 days in last year 0 |  |
-| BANKNIFTY daily candles | PASS | last 2026-12-09; expected 2026-12-09; 0 trading day(s) behind (NSE holidays count as lag) |  |
+| BANKNIFTY daily candles | PASS | last 2026-12-10 (provisional from intraday); expected 2026-12-10; 0 trading day(s) behind (NSE holidays count as lag) |  |
 | BANKNIFTY candle integrity | PASS | OHLC violations 0, duplicates 0, gaps > 6 days in last year 0 |  |
 | NIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-09 |  |
-| NIFTY live option chain | PASS | 4 expiries, 1154 quotes; IV solved 77%; two-sided bid/ask 99%; market open |  |
+| NIFTY live option chain | WARN | 4 expiries, 1154 quotes; IV solved 81%; two-sided bid/ask 99%; market CLOSED - post-close snapshot | re-run during market hours (9:15-15:30 IST) |
 | BANKNIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-09 |  |
-| BANKNIFTY live option chain | PASS | 2 expiries, 906 quotes; IV solved 72%; two-sided bid/ask 88%; market open |  |
+| BANKNIFTY live option chain | WARN | 2 expiries, 906 quotes; IV solved 74%; two-sided bid/ask 87%; market CLOSED - post-close snapshot | re-run during market hours (9:15-15:30 IST) |
 | Index futures (bhavcopy) | PASS | last 2026-12-09; live futures quote not pulled - forward implied from option chain | optional: Upstox market-quote for live futures |
 | NIFTY intraday history (seasonality) | PASS | 1-min history 2022+ present |  |
 | BANKNIFTY intraday history (seasonality) | PASS | 1-min history 2022+ present |  |

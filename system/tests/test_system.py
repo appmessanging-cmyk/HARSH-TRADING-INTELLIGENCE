@@ -655,3 +655,28 @@ def test_oi_walls_on_the_right_side(rep_eod):
     rows = [dict(strike=float(k), ce_oi=1, pe_oi=1) for k in range(50000, 70000, 100)]
     svg = tabs_simple._oi_chart(rows, 64300)
     assert ">64300<" in svg or ">64200<" in svg or ">64400<" in svg      # labels around the price are on the chart
+
+def test_paper_analysis():
+    """10-Dec-2026 user: detailed paper result analysis. Lessons are computed from the numbers; readiness needs 30 forward trades."""
+    import paper_analysis as PA
+    def cl(i, d, pnl, reason, worst=None):
+        return dict(id=i, entry_date=d, side="BUY", entry=100, stop=90, qty=65, signal_price=98,
+                    exit=dict(reason=reason, pnl_rs=pnl, worst_open_rs=worst))
+    st = dict(closed=[cl("I7", "2026-11-30", -5000, "stop-loss"), cl("I8", "2026-11-30", -4000, "stop-loss"),
+                      cl("I9", "2026-12-01", 3000, "target hit", -2000)],
+              open=[], skips=[dict(reason="signal confirmed after 3:30 PM")],
+              scorecard={"I7": dict(history_win=46, open=0), "I8": dict(history_win=84, open=0), "I9": dict(history_win=80, open=0)})
+    a = PA.analyse(st)
+    assert a["exit_reasons"]["stop-loss"] == dict(n=2, pnl_rs=-9000) and a["exit_reasons"]["target"]["n"] == 1
+    assert a["worst_day"]["date"] == "2026-11-30" and a["worst_day"]["pnl_rs"] == -9000
+    assert all(s["rs"] == 130 for s in a["slippage"])          # paid 2 above the signal x 65
+    assert a["missed"] == {"signal confirmed after options stopped trading": 1}
+    r = {x["id"]: x for x in a["readiness"]}
+    assert r["I7"]["status"].startswith("collecting data (1 of 30") and r["I7"]["checks"]["trades"] is False
+    assert any(l.startswith("Correlation:") for l in a["lessons"]) and any("Paper only" in l for l in a["lessons"])
+    src = open(os.path.join(_SLR, "phone_app/worker.js")).read()
+    assert "What the paper trades teach" in src and "Ready for real money? (paper check only)" in src and "Paper only: nothing is approved" in src
+    assert PA._paper_only(dict(evidence="REJECTED", exp_profit=dict(gate="BELOW"))) == "high crash risk, below the minimum probable profit"
+    assert PA._paper_only(dict(evidence="CONDITIONAL", exp_profit=dict(gate="EXECUTE"))) is None
+    old = dict(st, closed=[dict(c, entry_date="2026-11-20") for c in st["closed"]])        # before the forward start: not counted
+    assert PA.analyse(old)["exit_reasons"] == {}

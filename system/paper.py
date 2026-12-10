@@ -585,6 +585,9 @@ def build_state(sig, marks, now):
             rows = SS.compute(op + cl_all, sys.modules[__name__], now); st["shadow_spreads"] = dict(rows=rows, summary=SS.summary(rows, op + cl_all),
                 note="Shadow only: the spread version of each +0.80 trade (H-53/H-54), never a real or paper order. Counted for H-54 from 9-Dec-2026.")
         except Exception as e_: st["shadow_spreads"] = dict(rows=[], error=str(e_)[:200])
+    try:          # 10-Dec-2026 (user): detailed result analysis for the app (read-only view of the same numbers)
+        import paper_analysis; st["analysis"] = paper_analysis.analyse(st)
+    except Exception as e_: st["analysis"] = dict(error=str(e_)[:200])
     json.dump(st, open(OUT + "paper_state.json", "w"), indent=1, default=str); return st
 
 def daily_report(sig, st, now, final):
