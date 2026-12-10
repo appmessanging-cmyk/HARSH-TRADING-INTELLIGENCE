@@ -89,14 +89,14 @@
   "basis": "premium paid (entry x qty)",
   "measured": "2026-12-07 15:42"
  },
- "da8cd4effd05645f9ac1a89b18be310cbdbc3838f76029f95d805fe66aa84c4f": {
-  "rs": 1269600,
-  "basis": "premium paid (entry x qty)",
-  "measured": "2026-12-08 16:02"
- },
- "48db2624ac50e1a4765cd662877d94a6e4bccb220e4b34e45a6b76f8fdb54636": {
+ "bb41a43b257eaf75853175c63d6ea9a17da99b671c65e206df7200c39fe5cee4": {
   "rs": 1270500,
   "basis": "premium paid (entry x qty)",
-  "measured": "2026-12-08 16:15"
+  "measured": "2026-12-09 09:22"
+ },
+ "ba484243afbe372e82db6281d5424a784810280081257903426e3589c0dbec7a": {
+  "rs": 16870,
+  "basis": "premium paid (entry x qty)",
+  "measured": "2026-12-09 15:43"
  }
 }
