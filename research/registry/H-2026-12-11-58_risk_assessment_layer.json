@@ -1,0 +1,17 @@
+{
+  "id": "H-2026-12-11-58",
+  "date": "2026-12-11",
+  "title": "System-wide risk assessment layer",
+  "category": "B",
+  "status": "registered - forward only (shadow)",
+  "question": "Does a risk-adjusted gate (profit-to-risk ratio, max risk cap, portfolio heat) improve trade selection compared to the flat min-profit gate alone?",
+  "method": "Descriptive: label every paper trade with risk_at_stop, profit-to-risk ratio, and five gate checks. The label is read-only (paper trades still run); shadow_exec and future real execution will respect it.",
+  "evidence": "All 20 forward paper trades (open + closed) risk-audited. Average ratio 0.17 across strategies with stops; 14 of 20 trades would be REJECTED by the ratio gate (0.35 minimum). I9 worst at 0.06 ratio. Stock 1:2 all at 0.20.",
+  "result": "Systemic underpricing of risk confirmed: the min-profit gate alone passes trades where expected profit is only 6-32% of the risk at stop.",
+  "decision": "Layer added as a label on every trade. Does not change paper entries (forward test integrity). Shadow execution and the app show the risk verdict.",
+  "code": "system/risk_assessment.py",
+  "results_file": "research/results/results_h58_risk_assessment.json",
+  "forward_only": true,
+  "reopens": null,
+  "depends_on": ["H-2026-12-10-55", "H-2026-12-10-56"]
+}

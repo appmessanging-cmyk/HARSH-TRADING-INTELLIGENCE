@@ -720,3 +720,40 @@ def test_group_cap():
     assert SE.direction(T[1]) == 1 and SE.direction(T[2]) == -1
     assert G["c"]["group_risk_rs"] == 31000 and abs(G["c"]["scale"] - 25000 / 31000) < 1e-3 and G["b"]["scale"] == 1
     assert G["c"]["rs"] + G["p"]["rs"] == round(-13000 * 25000 / 31000) + round(-18000 * 25000 / 31000)
+
+def test_risk_assessment():
+    """H-58 (user 11-Dec-2026): system-wide risk assessment layer — 5 gates on every trade."""
+    import risk_assessment as RA
+    buy_with_stop = dict(id="T1", hash="h1", entry=100, stop=80, target=140, qty=50, lot=50, side="BUY",
+                         exp_profit=dict(rs=800, gate="BELOW"), instrument_key="NSE_FO|123")
+    a = RA.assess(buy_with_stop)
+    assert a["risk_rs"] == (100 - 80) * 50 + 200   # 1200
+    assert a["reward_rs"] == (140 - 100) * 50 - 200  # 1800
+    assert abs(a["ratio"] - 800 / 1200) < 0.01
+    assert a["verdict"] == "ACCEPT"   # ratio 0.667 >= 0.35, risk 1200 < 15000
+
+    high_risk = dict(id="T2", hash="h2", entry=500, stop=850, qty=30, lot=30, side="SELL",
+                     exp_profit=dict(rs=900, gate="BELOW"), instrument_key="NSE_FO|456")
+    a2 = RA.assess(high_risk)
+    assert a2["risk_rs"] == (850 - 500) * 30 + 200   # 10700
+    assert a2["ratio"] is not None and a2["ratio"] < 0.35
+    assert a2["verdict"] == "REJECT"
+
+    no_stop_sold = dict(id="T3", hash="h3", entry=10, stop=None, qty=65, lot=65, side="SELL",
+                        exp_profit=dict(rs=300, gate="BELOW"), instrument_key="NSE_FO|789")
+    a3 = RA.assess(no_stop_sold)
+    assert a3["risk_rs"] == 25000  # PER_TRADE default
+    assert a3["risk_basis"].startswith("sold option")
+
+    equity = dict(id="T4", hash="h4", entry=1000, stop=None, qty=100, lot=100, side="BUY",
+                  exp_profit=dict(rs=5000, gate="EXECUTE"), instrument_key="NSE_EQ|ABC")
+    a4 = RA.assess(equity)
+    assert a4["risk_rs"] == 1000 * 100 * 0.10 + 200  # 10200
+    assert "equity" in a4["risk_basis"]
+
+    batch = RA.assess_all([buy_with_stop, high_risk], open_trades=[buy_with_stop])
+    assert len(batch) == 2
+    s = RA.summary(batch)
+    assert s["trades"] == 2 and s["accept"] == 1 and s["reject"] == 1
+    assert RA.label(a) == "risk OK (Rs 1,200, ratio 0.67)"
+    assert "HIGH RISK" in RA.label(a2)

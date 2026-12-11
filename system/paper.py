@@ -590,6 +590,11 @@ def build_state(sig, marks, now):
         rows = SE.compute(op + cl_all, None if os.environ.get("SL_TEST_MODE") else sys.modules[__name__]); st["shadow_exec"] = dict(rows=rows, summary=SE.summary(rows),
             note="Shadow only: the same paper trades executed four other ways (H-56, H-57). Never a real or paper order. Counted from 11-Dec-2026.")
     except Exception as e_: st["shadow_exec"] = dict(rows=[], error=str(e_)[:200])
+    try:          # H-58 (user 11-Dec-2026): system-wide risk assessment on every trade
+        import risk_assessment as RA
+        ra = RA.assess_all(op + cl_all, open_trades=op); st["risk_assessment"] = dict(trades=ra, summary=RA.summary(ra),
+            note="Risk assessment on every trade: risk at stop, profit-to-risk ratio, max risk cap, portfolio heat. Read-only label; does not block paper trades (the forward test needs all of them).")
+    except Exception as e_: st["risk_assessment"] = dict(trades={}, error=str(e_)[:200])
     try:          # 10-Dec-2026 (user): detailed result analysis for the app (read-only view of the same numbers)
         import paper_analysis; st["analysis"] = paper_analysis.analyse(st)
     except Exception as e_: st["analysis"] = dict(error=str(e_)[:200])

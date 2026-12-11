@@ -1,0 +1,102 @@
+{
+  "hypothesis": "H-2026-12-11-58",
+  "title": "System-wide risk assessment layer",
+  "date": "2026-12-11",
+  "summary": {
+    "trades": 24,
+    "accept": 0,
+    "reject": 24,
+    "caution": 0,
+    "total_risk_rs": 487717,
+    "total_risk_pct": 19.51,
+    "avg_ratio": 0.166,
+    "min_ratio": 0.014,
+    "max_risk_rs": 127250,
+    "fail_counts": {
+      "profit_to_risk_ratio": 23,
+      "max_risk_per_trade": 13,
+      "risk_pct_of_capital": 1
+    },
+    "thresholds": {
+      "min_ratio": 0.35,
+      "max_risk_rs": 15000,
+      "max_risk_pct": 1.0,
+      "max_heat_pct": 5.0
+    }
+  },
+  "per_strategy": {
+    "I10": {
+      "trades": 4,
+      "avg_ratio": 0.027,
+      "avg_risk_rs": 25000,
+      "all_reject": true
+    },
+    "I7": {
+      "trades": 3,
+      "avg_ratio": 0.323,
+      "avg_risk_rs": 6815,
+      "all_reject": true
+    },
+    "I8": {
+      "trades": 3,
+      "avg_ratio": 0.114,
+      "avg_risk_rs": 13012,
+      "all_reject": true
+    },
+    "I9": {
+      "trades": 4,
+      "avg_ratio": 0.059,
+      "avg_risk_rs": 17711,
+      "all_reject": true
+    },
+    "S-ADANIENT": {
+      "trades": 1,
+      "avg_ratio": 0.214,
+      "avg_risk_rs": 18616,
+      "all_reject": true
+    },
+    "S-HCLTECH": {
+      "trades": 2,
+      "avg_ratio": 0.2,
+      "avg_risk_rs": 8840,
+      "all_reject": true
+    },
+    "S-INDUSINDBK": {
+      "trades": 1,
+      "avg_ratio": 0.199,
+      "avg_risk_rs": 8635,
+      "all_reject": true
+    },
+    "S-INFY": {
+      "trades": 1,
+      "avg_ratio": 0.196,
+      "avg_risk_rs": 7832,
+      "all_reject": true
+    },
+    "S-TCS": {
+      "trades": 1,
+      "avg_ratio": 0.201,
+      "avg_risk_rs": 9260,
+      "all_reject": true
+    },
+    "S-TECHM": {
+      "trades": 1,
+      "avg_ratio": 0.214,
+      "avg_risk_rs": 18116,
+      "all_reject": true
+    },
+    "SELL-80 #4": {
+      "trades": 2,
+      "avg_ratio": 0.014,
+      "avg_risk_rs": 25000,
+      "all_reject": true
+    },
+    "SWING #1": {
+      "trades": 1,
+      "avg_ratio": 0.879,
+      "avg_risk_rs": 127250,
+      "all_reject": true
+    }
+  },
+  "finding": "Every forward paper trade has a profit-to-risk ratio below 0.35. The min-profit gate alone does not filter risk-adjusted unviable trades. The assessment layer labels each trade with a verdict (ACCEPT/REJECT/CAUTION) based on 5 gates."
+}

@@ -1,14 +1,14 @@
-# Harsh_Trading_Intelligence - System Audit (2026-12-10 17:01 IST)
+# Harsh_Trading_Intelligence - System Audit (2026-12-11 21:02 IST)
 
-**PASS 115 · WARN 4 · FAIL 0** (last completed session: 2026-12-10)
+**PASS 108 · WARN 4 · FAIL 7** (last completed session: 2026-12-11)
 
 | Area | Check | Result | Detail |
 |---|---|---|---|
-| Data | Pipeline output written today (UTC) | ✅ PASS | 2026-12-10 11:28 |
-| Data | NIFTY daily data up to last session | ✅ PASS | last 2026-12-10 vs session 2026-12-10 |
-| Data | BANKNIFTY daily data up to last session | ✅ PASS | last 2026-12-10 vs session 2026-12-10 |
+| Data | Pipeline output written today (UTC) | ❌ FAIL | 2026-12-10 11:28 |
+| Data | NIFTY daily data up to last session | ❌ FAIL | last 2026-12-10 vs session 2026-12-11 |
+| Data | BANKNIFTY daily data up to last session | ❌ FAIL | last 2026-12-10 vs session 2026-12-11 |
 | Data | India VIX up to last session | ✅ PASS | 2026-12-09 |
-| Data | 30 scanner stocks up to last session | ✅ PASS | all 30 current |
+| Data | 30 scanner stocks up to last session | ❌ FAIL | stale: ['LT', 'ADANIENT', 'M&M', 'AXISBANK', 'ITC', 'INFY', 'TATASTEEL', 'POWERGRID'] |
 | Data | Forex pairs refreshed | ✅ PASS | 11 pairs, oldest 2026-12-10 |
 | Strategies | Rule I1 present with trigger/today/probability | ✅ PASS | Crash buy: VIX first close >= 30 |
 | Strategies | Rule I2 present with trigger/today/probability | ✅ PASS | Long-term deep ITM Nifty call (any day) |
@@ -108,13 +108,13 @@
 | Stars | Every phone strategy carries its rating | ✅ PASS |  |
 | Stars | Dashboard shows stars and sorts best first | ✅ PASS | 31 |
 | Links | Link to Harsh Gangrade Finance site in app and dashboard | ✅ PASS |  |
-| Paper | Paper trading state written this run | ✅ PASS | 2026-12-10 15:49 |
+| Paper | Paper trading state written this run | ❌ FAIL | 2026-12-10 15:49 |
 | Paper | Every strategy has a forward scorecard line | ✅ PASS | 32 lines (+ paper-only spread versions such as I7S) |
-| Paper | Daily audit report exists for the last trading day | ✅ PASS | ['cas_probe_2026-12-10'] |
+| Paper | Daily audit report exists for the last trading day | ❌ FAIL | ['cas_probe_2026-12-10'] |
 | Paper | Phone app has the Paper tab and report viewer | ✅ PASS |  |
-| Reconciliation | Closing entry run used TODAY's data (every session) | ✅ PASS | 10 trading sessions checked |
+| Reconciliation | Closing entry run used TODAY's data (every session) | ✅ PASS | 11 trading sessions checked |
 | Reconciliation | Every strategy firing on the close has an entry / open trade of that expiry / valid skip | ✅ PASS | complete |
-| Reconciliation | A closing entry run happened every trading session | ✅ PASS | complete |
+| Reconciliation | A closing entry run happened every trading session | ❌ FAIL | 2026-12-11: no run inside the entry window |
 | Calendar | Next year's NSE holiday list is loaded (common.NSE_HOLIDAYS) | ⚠️ WARN | add the 2027 NSE trading holidays from the NSE circular before 1 Jan |
 | Reconciliation | Known exceptions before the 5-Dec fix (corrected in the ledger) | ⚠️ WARN | 2026-11-27: no run inside the entry window; 2026-11-30: no run inside the entry window; 2026-12-01: no run inside the entry window; 2026-12-03: every entry-window run used data of 2026-12-02; 2026-12-03: I10 fired on the |
 | Reconciliation | Index entries were made on the official close (within 0.15%) | ✅ PASS | 2 entries tested, all match |
@@ -122,4 +122,4 @@
 | Reconciliation | Index-rule decisions re-performed from official closes match the system | ✅ PASS | 94 of 96 compared rule-days match; known before the fix: 2 mismatches, 12 rule-days without a run on that day's data |
 | Reconciliation | Booked P&L in the app = sum of ledger exits | ✅ PASS | ledger -19317 vs app -19317 |
 | Governance | Forward ledger hash chain intact | ✅ PASS | {'audit_reports.jsonl': {'records': 11, 'chain_intact': True}, 'decisions.jsonl': {'records': 28, 'chain_intact': True}, |
-| Tests | Automated test suite | ✅ PASS | 67 passed in 38.55s |
+| Tests | Automated test suite | ✅ PASS | 68 passed in 199.48s (0:03:19) |
