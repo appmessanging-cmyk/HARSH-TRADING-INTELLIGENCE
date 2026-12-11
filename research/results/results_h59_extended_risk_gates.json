@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-11",
+  "hypothesis": "H-59",
+  "trades_assessed": 14,
+  "summary": {
+    "trades": 14,
+    "accept": 0,
+    "reject": 14,
+    "caution": 0,
+    "total_risk_rs": 185682,
+    "total_risk_pct": 7.43,
+    "avg_ratio": 0.161,
+    "min_ratio": 0.014,
+    "max_risk_rs": 25000,
+    "total_slippage_rs": 1434,
+    "fail_counts": {
+      "profit_to_risk_ratio": 14,
+      "max_risk_per_trade": 5
+    },
+    "thresholds": {
+      "min_ratio": 0.35,
+      "max_risk_rs": 15000,
+      "max_risk_pct": 1.0,
+      "max_heat_pct": 5.0,
+      "max_concentration": 3,
+      "dd_halt_pct": 3.0,
+      "consec_loss_kill": 3,
+      "max_open": 8,
+      "theta_warn_days": 5,
+      "slippage_pct": 0.5
+    }
+  },
+  "gate_results": {
+    "risk_known": {
+      "PASS": 14,
+      "FAIL": 0,
+      "WARN": 0,
+      "SKIP": 0
+    },
+    "profit_to_risk_ratio": {
+      "PASS": 0,
+      "FAIL": 14,
+      "WARN": 0,
+      "SKIP": 0
+    },
+    "max_risk_per_trade": {
+      "PASS": 9,
+      "FAIL": 5,
+      "WARN": 0,
+      "SKIP": 0
+    },
+    "risk_pct_of_capital": {
+      "PASS": 14,
+      "FAIL": 0,
+      "WARN": 0,
+      "SKIP": 0
+    },
+    "portfolio_heat": {
+      "PASS": 14,
+      "FAIL": 0,
+      "WARN": 0,
+      "SKIP": 0
+    },
+    "position_sizing": {
+      "PASS": 14,
+      "FAIL": 0,
+      "WARN": 0,
+      "SKIP": 0
+    },
+    "concentration": {
+      "PASS": 14,
+      "FAIL": 0,
+      "WARN": 0,
+      "SKIP": 0
+    },
+    "drawdown_breaker": {
+      "PASS": 14,
+      "FAIL": 0,
+      "WARN": 0,
+      "SKIP": 0
+    },
+    "strategy_kill_switch": {
+      "PASS": 14,
+      "FAIL": 0,
+      "WARN": 0,
+      "SKIP": 0
+    },
+    "max_open_trades": {
+      "PASS": 14,
+      "FAIL": 0,
+      "WARN": 0,
+      "SKIP": 0
+    },
+    "theta_decay": {
+      "PASS": 0,
+      "FAIL": 0,
+      "WARN": 0,
+      "SKIP": 14
+    },
+    "slippage_estimate": {
+      "PASS": 14,
+      "FAIL": 0,
+      "WARN": 0,
+      "SKIP": 0
+    },
+    "probability_check": {
+      "PASS": 0,
+      "FAIL": 0,
+      "WARN": 0,
+      "SKIP": 14
+    }
+  },
+  "verdicts": {
+    "accept": 0,
+    "reject": 14,
+    "caution": 0
+  },
+  "note": "13-gate risk assessment on all paper trades. Read-only labels."
+}

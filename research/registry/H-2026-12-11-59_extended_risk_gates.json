@@ -1,0 +1,30 @@
+{
+  "id": "H-2026-12-11-59",
+  "title": "Extended risk assessment: 8 new gates (position sizing, concentration, drawdown breaker, kill switch, max open, theta, slippage, probability check)",
+  "date": "2026-12-11",
+  "category": "B",
+  "status": "registered - forward only (shadow)",
+  "forward_only": true,
+  "extends": "H-2026-12-11-58",
+  "description": "User identified 9 system lapses (11-Dec-2026). H-58 fixed lapse 1 (risk:reward ratio). This hypothesis adds 8 more gates to the risk assessment layer: (6) position sizing from risk budget, (7) concentration limit per underlying, (8) drawdown circuit breaker at 3% capital, (9) strategy kill switch after 3 consecutive losses, (10) max 8 open trades, (11) theta decay warning for bought options held >5 days, (12) 0.5% slippage estimate, (13) probability reality check (actual vs claimed win rate). All gates are read-only labels on paper trades — they do not block the forward test.",
+  "lapses_addressed": [
+    "No position sizing (fixed qty regardless of risk)",
+    "No correlation/concentration check",
+    "No drawdown circuit breaker",
+    "No strategy kill switch",
+    "No max open trades limit",
+    "No theta/time decay management",
+    "No slippage model",
+    "Probability claims vs actual results diverge (80% claimed, 0% actual)"
+  ],
+  "thresholds": {
+    "max_concentration": 3,
+    "dd_halt_pct": 3.0,
+    "consec_loss_kill": 3,
+    "max_open": 8,
+    "theta_warn_days": 5,
+    "slippage_pct": 0.5,
+    "prob_drift_pp": 20
+  },
+  "tests": "system/tests/test_system.py::test_risk_assessment (13 gates, drawdown, kill switch, max open, probability check)"
+}

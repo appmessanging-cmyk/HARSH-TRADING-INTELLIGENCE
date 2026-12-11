@@ -722,15 +722,19 @@ def test_group_cap():
     assert G["c"]["rs"] + G["p"]["rs"] == round(-13000 * 25000 / 31000) + round(-18000 * 25000 / 31000)
 
 def test_risk_assessment():
-    """H-58 (user 11-Dec-2026): system-wide risk assessment layer — 5 gates on every trade."""
+    """H-58/H-59: 13-gate risk assessment layer on every trade."""
     import risk_assessment as RA
     buy_with_stop = dict(id="T1", hash="h1", entry=100, stop=80, target=140, qty=50, lot=50, side="BUY",
+                         entry_date="2026-12-01", prob_pct=60,
                          exp_profit=dict(rs=800, gate="BELOW"), instrument_key="NSE_FO|123")
     a = RA.assess(buy_with_stop)
     assert a["risk_rs"] == (100 - 80) * 50 + 200   # 1200
     assert a["reward_rs"] == (140 - 100) * 50 - 200  # 1800
     assert abs(a["ratio"] - 800 / 1200) < 0.01
-    assert a["verdict"] == "ACCEPT"   # ratio 0.667 >= 0.35, risk 1200 < 15000
+    assert a["verdict"] == "ACCEPT"
+    assert a["recommended_qty"] > 0
+    assert a["slippage_rs"] >= 0
+    assert len(a["gates"]) == 13
 
     high_risk = dict(id="T2", hash="h2", entry=500, stop=850, qty=30, lot=30, side="SELL",
                      exp_profit=dict(rs=900, gate="BELOW"), instrument_key="NSE_FO|456")
@@ -742,7 +746,7 @@ def test_risk_assessment():
     no_stop_sold = dict(id="T3", hash="h3", entry=10, stop=None, qty=65, lot=65, side="SELL",
                         exp_profit=dict(rs=300, gate="BELOW"), instrument_key="NSE_FO|789")
     a3 = RA.assess(no_stop_sold)
-    assert a3["risk_rs"] == 25000  # PER_TRADE default
+    assert a3["risk_rs"] == 25000
     assert a3["risk_basis"].startswith("sold option")
 
     equity = dict(id="T4", hash="h4", entry=1000, stop=None, qty=100, lot=100, side="BUY",
@@ -751,9 +755,39 @@ def test_risk_assessment():
     assert a4["risk_rs"] == 1000 * 100 * 0.10 + 200  # 10200
     assert "equity" in a4["risk_basis"]
 
-    batch = RA.assess_all([buy_with_stop, high_risk], open_trades=[buy_with_stop])
+    # Gate 8: drawdown breaker — 3 losses = cumulative loss triggers halt
+    loser1 = dict(id="T1", hash="l1", entry=100, stop=80, qty=50, lot=50, side="BUY", exp_profit=dict(rs=100), instrument_key="NSE_FO|1",
+                  exit=dict(pnl_rs=-50000))  # -2% of 25L capital
+    loser2 = dict(id="T1", hash="l2", entry=100, stop=80, qty=50, lot=50, side="BUY", exp_profit=dict(rs=100), instrument_key="NSE_FO|2",
+                  exit=dict(pnl_rs=-30000))  # cumulative -80000 = 3.2% DD -> FAIL
+    a_dd = RA.assess(buy_with_stop, closed_trades=[loser1, loser2])
+    dd_gate = next(g for g in a_dd["gates"] if g["gate"] == "drawdown_breaker")
+    assert dd_gate["status"] == "FAIL"
+    assert dd_gate["dd_pct"] >= 3.0
+
+    # Gate 9: strategy kill switch — 3 consecutive losses
+    losers = [dict(id="T1", hash="k%d" % i, exit=dict(pnl_rs=-1000, exit_time="2026-12-%02d" % (i+1))) for i in range(3)]
+    a_kill = RA.assess(buy_with_stop, closed_trades=losers)
+    kill_gate = next(g for g in a_kill["gates"] if g["gate"] == "strategy_kill_switch")
+    assert kill_gate["status"] == "FAIL" and kill_gate["consecutive_losses"] == 3
+
+    # Gate 10: max open trades
+    many_open = [dict(hash="o%d" % i, entry=10, qty=50, side="BUY", instrument_key="NSE_FO|%d" % i) for i in range(10)]
+    a_mo = RA.assess(buy_with_stop, open_trades=many_open)
+    mo_gate = next(g for g in a_mo["gates"] if g["gate"] == "max_open_trades")
+    assert mo_gate["status"] == "FAIL" and mo_gate["value"] == 10
+
+    # Gate 13: probability check — big drift
+    strat_cl = [dict(id="T1", hash="p%d" % i, exit=dict(pnl_rs=-100, exit_time="2026-12-%02d" % (i+1))) for i in range(5)]
+    a_prob = RA.assess(buy_with_stop, closed_trades=strat_cl)  # claimed 60% but 0% actual
+    prob_gate = next(g for g in a_prob["gates"] if g["gate"] == "probability_check")
+    assert prob_gate["status"] == "FAIL" and prob_gate["drift_pp"] < -20
+
+    batch = RA.assess_all([buy_with_stop, high_risk], open_trades=[buy_with_stop], closed_trades=[])
     assert len(batch) == 2
     s = RA.summary(batch)
     assert s["trades"] == 2 and s["accept"] == 1 and s["reject"] == 1
+    assert s["thresholds"]["max_concentration"] == 3
+    assert s["thresholds"]["dd_halt_pct"] == 3.0
     assert RA.label(a) == "risk OK (Rs 1,200, ratio 0.67)"
     assert "HIGH RISK" in RA.label(a2)
