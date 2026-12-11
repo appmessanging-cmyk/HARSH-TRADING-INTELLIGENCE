@@ -601,6 +601,9 @@ def build_state(sig, marks, now):
     try:          # H-60 (user 11-Dec-2026): strategy health monitor — probability calibration, demotion flags, gate effectiveness
         import strategy_health as SH; st["strategy_health"] = SH.full_health(st)
     except Exception as e_: st["strategy_health"] = dict(error=str(e_)[:200])
+    try:          # H-61 (user 11-Dec-2026): smart alerts on the home page
+        import alerts as AL; st["alerts"] = AL.generate(st)
+    except Exception as e_: st["alerts"] = []
     json.dump(st, open(OUT + "paper_state.json", "w"), indent=1, default=str); return st
 
 def daily_report(sig, st, now, final):

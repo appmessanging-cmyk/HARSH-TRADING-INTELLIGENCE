@@ -1,0 +1,25 @@
+{
+  "experiment": "H-61 smart alerts",
+  "date": "2026-12-11",
+  "alert_categories": 11,
+  "categories": [
+    "strategy_demotion",
+    "probability_model",
+    "drawdown_proximity",
+    "portfolio_heat",
+    "consecutive_losses",
+    "milestones",
+    "strategy_fired",
+    "pending_entries",
+    "no_trades",
+    "small_sample",
+    "gate_effectiveness"
+  ],
+  "severities": [
+    "critical",
+    "warning",
+    "info"
+  ],
+  "forward_only": true,
+  "note": "Read-only alerts from paper data. Strategy-fired and pending-entry alerts added per user request."
+}

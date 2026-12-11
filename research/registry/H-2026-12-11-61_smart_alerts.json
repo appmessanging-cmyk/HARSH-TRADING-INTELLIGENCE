@@ -1,0 +1,10 @@
+{
+  "id": "H-61",
+  "title": "Smart alerts — actionable notifications on the app home page",
+  "registered": "2026-12-11",
+  "category": "B",
+  "status": "registered - forward only",
+  "description": "Generates alerts from paper trading data: strategy demotion flags, probability model inversion, drawdown proximity, portfolio heat, consecutive losses approaching kill switch, milestones, gate effectiveness highlights. Shown as a compact banner on the app home page. Read-only, never edits ledger.",
+  "depends_on": ["H-60"],
+  "forward_start": "2026-12-11"
+}

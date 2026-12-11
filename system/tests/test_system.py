@@ -831,3 +831,32 @@ def test_strategy_health():
     assert "calibration" in h
     assert "ratio_tuning" in h
     assert "gate_effectiveness" in h
+
+
+def test_alerts():
+    import alerts as AL
+    paper_state = dict(
+        closed=[
+            dict(id="I7", entry=500, stop=450, target=600, qty=10, side="BUY", entry_date="2026-12-01",
+                 exit=dict(pnl_rs=-500, reason="stop-loss", void=False)),
+            dict(id="I7", entry=500, stop=450, target=600, qty=10, side="BUY", entry_date="2026-12-02",
+                 exit=dict(pnl_rs=-400, reason="stop-loss", void=False)),
+            dict(id="I7", entry=500, stop=450, target=600, qty=10, side="BUY", entry_date="2026-12-03",
+                 exit=dict(pnl_rs=-300, reason="stop-loss", void=False)),
+        ],
+        open=[], scorecard=dict(I7=dict(name="Strategy I7", history_win=80, open=0)),
+        strategy_health=dict(
+            strategies=[dict(id="I7", name="I7", trades=3, wins=0, losses=3, win_pct=0, history_win_pct=80,
+                             drift_pp=-80, total_pnl=-1200, consec_losses=3, open_count=0, status="DEMOTE",
+                             flags=["KILL_SWITCH: 3 consecutive losses", "ZERO_WIN: 0 wins in 3 trades"])],
+            calibration=dict(model_suspect=True, strategies=[dict(id="I7", inverted=True)], inverted_count=1),
+            gate_effectiveness=[dict(gate="max_risk_per_trade", would_reject=2, saved_rs=30000, missed_profit_rs=5000, net_value_rs=25000)]
+        ),
+        risk_assessment=dict(summary=dict(total_risk_pct=1.0)),
+        totals=dict(), alerts=[]
+    )
+    alts = AL.generate(paper_state)
+    assert len(alts) >= 2
+    assert any(a["severity"] == "critical" and "I7" in a["title"] for a in alts)
+    assert any(a["category"] == "model" for a in alts)
+    assert alts[0]["severity"] == "critical"
