@@ -791,3 +791,43 @@ def test_risk_assessment():
     assert s["thresholds"]["dd_halt_pct"] == 3.0
     assert RA.label(a) == "risk OK (Rs 1,200, ratio 0.67)"
     assert "HIGH RISK" in RA.label(a2)
+
+
+def test_strategy_health():
+    import strategy_health as SH
+    paper_state = dict(
+        closed=[
+            dict(id="I7", entry=500, stop=450, target=600, qty=10, side="BUY", entry_date="2026-12-01",
+                 exit=dict(pnl_rs=-500, reason="stop-loss", void=False)),
+            dict(id="I7", entry=500, stop=450, target=600, qty=10, side="BUY", entry_date="2026-12-02",
+                 exit=dict(pnl_rs=-400, reason="stop-loss", void=False)),
+            dict(id="I7", entry=500, stop=450, target=600, qty=10, side="BUY", entry_date="2026-12-03",
+                 exit=dict(pnl_rs=-300, reason="stop-loss", void=False)),
+            dict(id="I8", entry=300, stop=350, target=250, qty=10, side="SELL", entry_date="2026-12-01",
+                 exit=dict(pnl_rs=500, reason="target", void=False)),
+            dict(id="I8", entry=300, stop=350, target=250, qty=10, side="SELL", entry_date="2026-12-02",
+                 exit=dict(pnl_rs=-200, reason="stop-loss", void=False)),
+        ],
+        open=[],
+        scorecard=dict(I7=dict(name="Strategy I7", history_win=80, open=0),
+                       I8=dict(name="Strategy I8", history_win=84, open=0))
+    )
+    rpts = SH.strategy_report(paper_state)
+    assert len(rpts) >= 2
+    i7 = next(r for r in rpts if r["id"] == "I7")
+    assert i7["status"] == "DEMOTE"
+    assert i7["consec_losses"] == 3
+    assert any("KILL_SWITCH" in f for f in i7["flags"])
+    assert any("ZERO_WIN" in f for f in i7["flags"])
+
+    cal = SH.probability_calibration(paper_state)
+    assert cal["inverted_count"] >= 1
+    i7c = next(c for c in cal["strategies"] if c["id"] == "I7")
+    assert i7c["inverted"] is True
+    assert i7c["drift_pp"] < -20
+
+    h = SH.full_health(paper_state)
+    assert "strategies" in h
+    assert "calibration" in h
+    assert "ratio_tuning" in h
+    assert "gate_effectiveness" in h

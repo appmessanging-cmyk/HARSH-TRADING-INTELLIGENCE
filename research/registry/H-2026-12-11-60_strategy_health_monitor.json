@@ -1,0 +1,11 @@
+{
+  "id": "H-60",
+  "title": "Strategy health monitor — probability calibration, demotion flags, gate effectiveness",
+  "registered": "2026-12-11",
+  "category": "B",
+  "status": "registered - forward only (shadow)",
+  "description": "Per-strategy health tracking: (1) probability calibration — flag strategies whose actual win rate drifts >20pp from claimed (inverted model detection), (2) auto-demotion flags — 3 consecutive losses, 0% win rate, heavy losses trigger DEMOTE status, (3) ratio-vs-outcome logging for future MIN_RATIO tuning, (4) gate effectiveness — which gates save most money retrospectively. Read-only view of paper data, never edits ledger.",
+  "depends_on": ["H-58", "H-59"],
+  "forward_start": "2026-12-11",
+  "decision_after": "30 trades per strategy"
+}

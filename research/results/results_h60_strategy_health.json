@@ -1,0 +1,213 @@
+{
+  "strategies": [
+    {
+      "id": "I7",
+      "name": "+0.80 Strategy (BUY CALL, 1:2)",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "win_pct": 0.0,
+      "history_win_pct": 45.5,
+      "drift_pp": -45.5,
+      "total_pnl": -13566,
+      "consec_losses": 2,
+      "open_count": 0,
+      "status": "OK",
+      "flags": []
+    },
+    {
+      "id": "I8",
+      "name": "+0.80 Sell-Put (SELL PUT, high win rate)",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "win_pct": 50.0,
+      "history_win_pct": 83.8,
+      "drift_pp": -33.8,
+      "total_pnl": -8389,
+      "consec_losses": 1,
+      "open_count": 0,
+      "status": "OK",
+      "flags": []
+    },
+    {
+      "id": "I9",
+      "name": "+0.80 BankNifty Sell-Put",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "win_pct": 0.0,
+      "history_win_pct": 80.0,
+      "drift_pp": -80.0,
+      "total_pnl": -19335,
+      "consec_losses": 1,
+      "open_count": 0,
+      "status": "OK",
+      "flags": []
+    },
+    {
+      "id": "S-HCLTECH",
+      "name": "S-HCLTECH",
+      "trades": 2,
+      "wins": 2,
+      "losses": 0,
+      "win_pct": 100.0,
+      "history_win_pct": 0,
+      "drift_pp": 100.0,
+      "total_pnl": 34040,
+      "consec_losses": 0,
+      "open_count": 0,
+      "status": "OK",
+      "flags": []
+    },
+    {
+      "id": "S-TECHM",
+      "name": "S-TECHM",
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "win_pct": 0.0,
+      "history_win_pct": 0,
+      "drift_pp": 0.0,
+      "total_pnl": -18116,
+      "consec_losses": 1,
+      "open_count": 0,
+      "status": "OK",
+      "flags": []
+    }
+  ],
+  "calibration": {
+    "strategies": [
+      {
+        "id": "I7",
+        "claimed_pct": 45.5,
+        "actual_pct": 0.0,
+        "drift_pp": -45.5,
+        "trades": 2,
+        "inverted": true
+      },
+      {
+        "id": "I8",
+        "claimed_pct": 83.8,
+        "actual_pct": 50.0,
+        "drift_pp": -33.8,
+        "trades": 2,
+        "inverted": true
+      }
+    ],
+    "inverted_count": 2,
+    "total_checked": 2,
+    "model_suspect": true,
+    "note": "Probability model appears inverted on early data"
+  },
+  "ratio_tuning": {
+    "rows": [],
+    "note": "No trades with risk assessment yet"
+  },
+  "gate_effectiveness": [
+    {
+      "gate": "profit_to_risk_ratio",
+      "would_reject": 8,
+      "saved_rs": 63549,
+      "missed_profit_rs": 38183,
+      "total": 8,
+      "net_value_rs": 25366
+    },
+    {
+      "gate": "max_risk_per_trade",
+      "would_reject": 2,
+      "saved_rs": 37451,
+      "missed_profit_rs": 0,
+      "total": 8,
+      "net_value_rs": 37451
+    },
+    {
+      "gate": "risk_known",
+      "would_reject": 0,
+      "saved_rs": 0,
+      "missed_profit_rs": 0,
+      "total": 8,
+      "net_value_rs": 0
+    },
+    {
+      "gate": "risk_pct_of_capital",
+      "would_reject": 0,
+      "saved_rs": 0,
+      "missed_profit_rs": 0,
+      "total": 8,
+      "net_value_rs": 0
+    },
+    {
+      "gate": "portfolio_heat",
+      "would_reject": 0,
+      "saved_rs": 0,
+      "missed_profit_rs": 0,
+      "total": 8,
+      "net_value_rs": 0
+    },
+    {
+      "gate": "position_sizing",
+      "would_reject": 0,
+      "saved_rs": 0,
+      "missed_profit_rs": 0,
+      "total": 8,
+      "net_value_rs": 0
+    },
+    {
+      "gate": "concentration",
+      "would_reject": 0,
+      "saved_rs": 0,
+      "missed_profit_rs": 0,
+      "total": 8,
+      "net_value_rs": 0
+    },
+    {
+      "gate": "drawdown_breaker",
+      "would_reject": 0,
+      "saved_rs": 0,
+      "missed_profit_rs": 0,
+      "total": 8,
+      "net_value_rs": 0
+    },
+    {
+      "gate": "strategy_kill_switch",
+      "would_reject": 0,
+      "saved_rs": 0,
+      "missed_profit_rs": 0,
+      "total": 8,
+      "net_value_rs": 0
+    },
+    {
+      "gate": "max_open_trades",
+      "would_reject": 0,
+      "saved_rs": 0,
+      "missed_profit_rs": 0,
+      "total": 8,
+      "net_value_rs": 0
+    },
+    {
+      "gate": "theta_decay",
+      "would_reject": 0,
+      "saved_rs": 0,
+      "missed_profit_rs": 0,
+      "total": 8,
+      "net_value_rs": 0
+    },
+    {
+      "gate": "slippage_estimate",
+      "would_reject": 0,
+      "saved_rs": 0,
+      "missed_profit_rs": 0,
+      "total": 8,
+      "net_value_rs": 0
+    },
+    {
+      "gate": "probability_check",
+      "would_reject": 0,
+      "saved_rs": 0,
+      "missed_profit_rs": 0,
+      "total": 8,
+      "net_value_rs": 0
+    }
+  ]
+}
