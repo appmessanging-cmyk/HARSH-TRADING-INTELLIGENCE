@@ -1,0 +1,269 @@
+{
+  "1_round_number_hunting": {
+    "hypothesis": "Reversals cluster at round 100-pt levels (stop hunting)",
+    "dev": {
+      "rate_at_round": 0.6815,
+      "rate_at_other": 0.7789,
+      "n_round": 2509,
+      "n_other": 3582,
+      "p_value": 0.0
+    },
+    "holdout": {
+      "rate_at_round": 0.5484,
+      "rate_at_other": 0.0,
+      "n_round": 609,
+      "n_other": 0,
+      "p_value": 1.0
+    },
+    "bonferroni_pass": false,
+    "verdict": "FAILED"
+  },
+  "2_false_breakouts": {
+    "hypothesis": "False breakout/breakdown rate is significantly > 50% (trap)",
+    "dev": {
+      "false_breakout_rate": 0.6943,
+      "n_breakouts": 1220,
+      "false_breakdown_rate": 0.8594,
+      "n_breakdowns": 576,
+      "p_breakout_gt_50pct": 0.0,
+      "p_breakdown_gt_50pct": 0.0
+    },
+    "holdout": {
+      "false_breakout_rate": 0.7875,
+      "n_breakouts": 80,
+      "false_breakdown_rate": 0.6957,
+      "n_breakdowns": 69,
+      "p_breakout_gt_50pct": 0.0,
+      "p_breakdown_gt_50pct": 0.000775
+    },
+    "bonferroni_pass": "True",
+    "verdict": "PASSED"
+  },
+  "3_stoploss_asymmetry": {
+    "hypothesis": "Stop-losses hit more often than symmetric take-profits (market hunts stops)",
+    "dev": {
+      "sl_1pct": {
+        "stop_rate": 0.4808,
+        "tp_rate": 0.5192,
+        "neither_rate": -0.0,
+        "n": 6071,
+        "p_stop_gt_tp": 0.998666
+      },
+      "sl_2pct": {
+        "stop_rate": 0.4424,
+        "tp_rate": 0.5403,
+        "neither_rate": 0.0173,
+        "n": 6071,
+        "p_stop_gt_tp": 1.0
+      },
+      "sl_3pct": {
+        "stop_rate": 0.398,
+        "tp_rate": 0.4993,
+        "neither_rate": 0.1028,
+        "n": 6071,
+        "p_stop_gt_tp": 1.0
+      },
+      "sl_5pct": {
+        "stop_rate": 0.2734,
+        "tp_rate": 0.3533,
+        "neither_rate": 0.3732,
+        "n": 6071,
+        "p_stop_gt_tp": 1.0
+      }
+    },
+    "holdout": {
+      "sl_1pct": {
+        "stop_rate": 0.5671,
+        "tp_rate": 0.4329,
+        "neither_rate": 0.0,
+        "n": 589,
+        "p_stop_gt_tp": 0.000645
+      },
+      "sl_2pct": {
+        "stop_rate": 0.4992,
+        "tp_rate": 0.4278,
+        "neither_rate": 0.073,
+        "n": 589,
+        "p_stop_gt_tp": 0.039613
+      },
+      "sl_3pct": {
+        "stop_rate": 0.3973,
+        "tp_rate": 0.3192,
+        "neither_rate": 0.2835,
+        "n": 589,
+        "p_stop_gt_tp": 0.014182
+      },
+      "sl_5pct": {
+        "stop_rate": 0.1511,
+        "tp_rate": 0.1341,
+        "neither_rate": 0.7148,
+        "n": 589,
+        "p_stop_gt_tp": 0.243783
+      }
+    },
+    "bonferroni_pass": false,
+    "verdict": "FAILED"
+  },
+  "4_payoff_asymmetry": {
+    "hypothesis": "Retail strategies produce negatively skewed returns (small wins, big losses)",
+    "ma_crossover": {
+      "dev": {
+        "n_trades": 56,
+        "win_rate": 0.5,
+        "avg_win": 15.414,
+        "avg_loss": -6.355,
+        "max_win": 78.38,
+        "max_loss": -16.255,
+        "win_loss_ratio": 2.426,
+        "expectancy_pct": 4.529,
+        "skew": 2.356
+      },
+      "holdout": {
+        "n_trades": 5,
+        "win_rate": 0.2,
+        "avg_win": 7.939,
+        "avg_loss": -2.101,
+        "max_win": 7.939,
+        "max_loss": -3.963,
+        "win_loss_ratio": 3.779,
+        "expectancy_pct": -0.093,
+        "skew": 1.196
+      }
+    },
+    "rsi_mean_reversion": {
+      "dev": {
+        "n_trades": 63,
+        "win_rate": 0.619,
+        "avg_win": 4.96,
+        "avg_loss": -5.844,
+        "max_win": 11.825,
+        "max_loss": -30.675,
+        "win_loss_ratio": 0.849,
+        "expectancy_pct": 0.844,
+        "skew": -1.821
+      },
+      "holdout": {
+        "n_trades": 6,
+        "win_rate": 0.3333,
+        "avg_win": 1.957,
+        "avg_loss": -2.17,
+        "max_win": 3.405,
+        "max_loss": -3.345,
+        "win_loss_ratio": 0.902,
+        "expectancy_pct": -0.794,
+        "skew": 0.793
+      }
+    },
+    "verdict": "INFORMATIVE"
+  },
+  "5_vol_at_key_levels": {
+    "hypothesis": "Volatility (intraday range) is higher near round 500-pt levels (whipsaw/stop hunting)",
+    "dev": {
+      "near_round_avg_range_pct": 1.3547,
+      "away_avg_range_pct": 1.7001,
+      "n_near": 850,
+      "n_away": 5241,
+      "t_stat": -7.2441,
+      "p_value": 1.0
+    },
+    "holdout": {
+      "near_round_avg_range_pct": 0.959,
+      "away_avg_range_pct": 0.9714,
+      "n_near": 292,
+      "n_away": 317,
+      "t_stat": -0.3215,
+      "p_value": 0.626026
+    },
+    "bonferroni_pass": false,
+    "verdict": "FAILED"
+  },
+  "6_counter_strategies": {
+    "hypothesis": "Wide ATR stops and failed-breakout contrarian can avoid retail traps",
+    "stop_comparison": {
+      "dev": {
+        "fixed_2pct_stop": {
+          "n": 3818,
+          "mean_pct": -0.1344,
+          "win_rate": 0.3586,
+          "total_pct": -513.23,
+          "max_loss_pct": -2.8,
+          "sharpe": -0.0335
+        },
+        "atr_wide_stop": {
+          "n": 3818,
+          "mean_pct": -0.0255,
+          "win_rate": 0.4117,
+          "total_pct": -97.25,
+          "max_loss_pct": -11.939,
+          "sharpe": -0.0053
+        },
+        "time_exit_only": {
+          "n": 3818,
+          "mean_pct": 0.211,
+          "win_rate": 0.5479,
+          "total_pct": 805.46,
+          "max_loss_pct": -28.373,
+          "sharpe": 0.0359
+        }
+      },
+      "holdout": {
+        "fixed_2pct_stop": {
+          "n": 275,
+          "mean_pct": -1.129,
+          "win_rate": 0.2836,
+          "total_pct": -310.48,
+          "max_loss_pct": -2.8,
+          "sharpe": -0.4811
+        },
+        "atr_wide_stop": {
+          "n": 275,
+          "mean_pct": -1.0379,
+          "win_rate": 0.2618,
+          "total_pct": -285.41,
+          "max_loss_pct": -3.192,
+          "sharpe": -0.4711
+        },
+        "time_exit_only": {
+          "n": 275,
+          "mean_pct": -1.1557,
+          "win_rate": 0.3745,
+          "total_pct": -317.83,
+          "max_loss_pct": -8.563,
+          "sharpe": -0.3895
+        }
+      },
+      "atr_better_both": true
+    },
+    "failed_breakout_contrarian": {
+      "dev": {
+        "n": 149,
+        "mean_ret_pct": -0.5219,
+        "win_rate": 0.4899,
+        "total_pct": -77.76,
+        "t_stat": -1.1356,
+        "p_value": 0.257968
+      },
+      "holdout": {
+        "n": 15,
+        "mean_ret_pct": -0.2611,
+        "win_rate": 0.4667,
+        "total_pct": -3.92,
+        "t_stat": -0.3256,
+        "p_value": 0.749507
+      },
+      "bonferroni_pass": false
+    },
+    "verdict": "PARTIAL"
+  },
+  "_meta": {
+    "experiment": "H-65 Stop Hunting and Retail Psychology Traps",
+    "data": "NIFTY daily 2000-2026",
+    "dev_period": "<=2024-06-30",
+    "holdout_period": ">2024-06-30",
+    "bonferroni_tests": 6,
+    "p_threshold": 0.008333333333333333,
+    "cost_model": "Rs200 flat per trade",
+    "category": "B",
+    "forward_only": true
+  }
+}

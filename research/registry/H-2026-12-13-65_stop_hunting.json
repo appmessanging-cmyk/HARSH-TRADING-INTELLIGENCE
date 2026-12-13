@@ -1,0 +1,14 @@
+{
+  "id": "H-2026-12-13-65",
+  "title": "Stop Hunting and Retail Psychology Traps",
+  "date": "2026-12-13",
+  "category": "B",
+  "category_reason": "Statistical analysis of price manipulation patterns on historical data",
+  "status": "completed",
+  "forward_only": true,
+  "experiments": 6,
+  "passed_bonferroni": 1,
+  "key_finding": "False breakouts/breakdowns occur at 69-86% rate (Bonferroni p<0.0083), confirming institutional trap. ATR-based wide stops outperform fixed stops. Stop-loss hunting thesis NOT confirmed statistically. Mean-reversion strategies show negative skew (small wins, big losses).",
+  "counter_strategies": "1. Use ATR-based stops (2x ATR) instead of fixed %. 2. Time-based exits avoid whipsaw. 3. Failed breakout contrarian has no edge as standalone.",
+  "data": "NIFTY daily 2000-2026, dev<=2024-06, holdout>2024-06"
+}
