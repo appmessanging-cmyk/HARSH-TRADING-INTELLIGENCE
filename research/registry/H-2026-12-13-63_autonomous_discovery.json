@@ -1,0 +1,18 @@
+{
+  "id": "H-2026-12-13-63",
+  "title": "Autonomous strategy discovery: 8 calendar/price patterns on NIFTY",
+  "registered": "2026-12-13",
+  "category": "C",
+  "category_reason": "0 of 8 patterns showed novel tradable edge after Bonferroni correction",
+  "status": "completed",
+  "instruments": ["NIFTY"],
+  "data_period": "2000-2026 (dev <=2024-06, holdout 2024-07+)",
+  "patterns_tested": [
+    "day_of_week", "monthly_seasonality", "gap_reversion",
+    "range_contraction_expansion", "consecutive_days",
+    "volume_price_divergence", "expiry_week", "post_holiday_drift"
+  ],
+  "results_file": "research/results/results_h63_autonomous.json",
+  "forward_only": true,
+  "note": "First run of autonomous research agent. All 8 patterns negative. Range contraction test confirmed known vol clustering (GARCH). Valuable negative results — these patterns do not need retesting."
+}

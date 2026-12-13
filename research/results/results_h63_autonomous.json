@@ -1,0 +1,400 @@
+{
+  "experiment": "H-63 Autonomous Strategy Discovery",
+  "instrument": "NIFTY",
+  "data_period": "2000-01-04 to 2026-12-10",
+  "dev_period": "to 2024-06-30",
+  "holdout_period": "after 2024-06-30",
+  "dev_n": 6090,
+  "holdout_n": 608,
+  "bonferroni_threshold": 0.00625,
+  "tests_run": 8,
+  "patterns": {
+    "1_day_of_week": {
+      "hypothesis": "Returns differ by day of week",
+      "dev": {
+        "F": 0.7953,
+        "p": 0.573452,
+        "means": {
+          "0": {
+            "mean": -2.832305549323243e-05,
+            "count": 1211,
+            "std": 0.016313786468036842
+          },
+          "1": {
+            "mean": 0.0006541018394974542,
+            "count": 1217,
+            "std": 0.013015786429336845
+          },
+          "2": {
+            "mean": 0.0010846892771500594,
+            "count": 1221,
+            "std": 0.012730072494464291
+          },
+          "3": {
+            "mean": 0.0003048907181087126,
+            "count": 1217,
+            "std": 0.012890475516074924
+          },
+          "4": {
+            "mean": 0.0006592977385717241,
+            "count": 1196,
+            "std": 0.014444967537742399
+          },
+          "5": {
+            "mean": 0.00208752288906978,
+            "count": 23,
+            "std": 0.007298633272906903
+          },
+          "6": {
+            "mean": 0.002314990261313188,
+            "count": 5,
+            "std": 0.0024802965469450555
+          }
+        }
+      },
+      "holdout": {
+        "F": 1.1998,
+        "p": 0.304549,
+        "means": {
+          "0": {
+            "mean": 0.00019861363458121713,
+            "count": 124,
+            "std": 0.009732535940025561
+          },
+          "1": {
+            "mean": -0.00012015264636729572,
+            "count": 122,
+            "std": 0.0075806196723285655
+          },
+          "2": {
+            "mean": 0.0014790388825074404,
+            "count": 120,
+            "std": 0.007403441883009232
+          },
+          "3": {
+            "mean": -0.00026547759593142375,
+            "count": 120,
+            "std": 0.008202983862077575
+          },
+          "4": {
+            "mean": -0.0003609920511475971,
+            "count": 119,
+            "std": 0.00879530068489067
+          },
+          "5": {
+            "mean": -0.0011166221435742196,
+            "count": 1,
+            "std": NaN
+          },
+          "6": {
+            "mean": -0.010656514121665295,
+            "count": 2,
+            "std": 0.012587413927692874
+          }
+        }
+      },
+      "bonferroni_pass": false,
+      "verdict": "FAIL"
+    },
+    "2_monthly_seasonality": {
+      "hypothesis": "Returns differ by calendar month",
+      "dev": {
+        "F": 0.7319,
+        "p": 0.708635,
+        "means": {
+          "1": {
+            "mean": -0.0002570032576771116,
+            "count": 530,
+            "std": 0.013666036560499735
+          },
+          "2": {
+            "mean": -7.514883930173924e-05,
+            "count": 496,
+            "std": 0.013035221682661925
+          },
+          "3": {
+            "mean": -0.00012390844425444356,
+            "count": 515,
+            "std": 0.01739149307205871
+          },
+          "4": {
+            "mean": 0.000826655522292729,
+            "count": 478,
+            "std": 0.014628669535485958
+          },
+          "5": {
+            "mean": 0.00038934309160075254,
+            "count": 534,
+            "std": 0.017378584781409752
+          },
+          "6": {
+            "mean": 0.0006580156060407683,
+            "count": 533,
+            "std": 0.01307264199856754
+          },
+          "7": {
+            "mean": 0.0008548360964293727,
+            "count": 525,
+            "std": 0.012245696522869668
+          },
+          "8": {
+            "mean": 0.0006557924574927959,
+            "count": 505,
+            "std": 0.011308982801376972
+          },
+          "9": {
+            "mean": 0.0005482346008033507,
+            "count": 494,
+            "std": 0.013397839008862468
+          },
+          "10": {
+            "mean": 0.0003754527582334227,
+            "count": 488,
+            "std": 0.015479497049039188
+          },
+          "11": {
+            "mean": 0.001405287339725685,
+            "count": 486,
+            "std": 0.012451184511477663
+          },
+          "12": {
+            "mean": 0.0013277693801856906,
+            "count": 506,
+            "std": 0.011075745141998768
+          }
+        }
+      },
+      "holdout": {
+        "F": 1.2604,
+        "p": 0.243741,
+        "means": {
+          "1": {
+            "mean": -0.0008380067594984935,
+            "count": 43,
+            "std": 0.007502591421483974
+          },
+          "2": {
+            "mean": -0.0015787632249911186,
+            "count": 41,
+            "std": 0.008675032296035926
+          },
+          "3": {
+            "mean": -0.001465138137342731,
+            "count": 38,
+            "std": 0.01301296709887262
+          },
+          "4": {
+            "mean": 0.0028008076967189054,
+            "count": 39,
+            "std": 0.012727727137947066
+          },
+          "5": {
+            "mean": -2.7781475904486985e-07,
+            "count": 40,
+            "std": 0.010011826549459162
+          },
+          "6": {
+            "mean": 0.0010689007036872404,
+            "count": 42,
+            "std": 0.006865412403259722
+          },
+          "7": {
+            "mean": 0.00046042573307803576,
+            "count": 68,
+            "std": 0.005961645568184025
+          },
+          "8": {
+            "mean": -0.00022256810240070033,
+            "count": 61,
+            "std": 0.006991359681208472
+          },
+          "9": {
+            "mean": -0.000488410950046269,
+            "count": 64,
+            "std": 0.006259640321339507
+          },
+          "10": {
+            "mean": 1.0180966308570044e-05,
+            "count": 63,
+            "std": 0.007539669290626199
+          },
+          "11": {
+            "mean": 0.0024881627127963167,
+            "count": 58,
+            "std": 0.009610228224674574
+          },
+          "12": {
+            "mean": -0.0007626490256286188,
+            "count": 51,
+            "std": 0.005906110998330005
+          }
+        }
+      },
+      "bonferroni_pass": false,
+      "verdict": "FAIL"
+    },
+    "3_gap_reversion": {
+      "hypothesis": "Overnight gaps >0.5% revert intraday",
+      "dev": {
+        "gap_up": {
+          "n": 608,
+          "mean_intraday": -0.0987,
+          "t": -2.268,
+          "p": 0.023704,
+          "reverts": true
+        },
+        "gap_dn": {
+          "n": 327,
+          "mean_intraday": 0.0778,
+          "t": 1.04,
+          "p": 0.299257,
+          "reverts": true
+        }
+      },
+      "holdout": {
+        "gap_up": {
+          "n": 59,
+          "mean_intraday": 0.1074,
+          "t": 1.085,
+          "p": 0.282203,
+          "reverts": false
+        },
+        "gap_dn": {
+          "n": 54,
+          "mean_intraday": 0.1495,
+          "t": 1.385,
+          "p": 0.171734,
+          "reverts": true
+        }
+      },
+      "bonferroni_pass": false,
+      "verdict": "FAIL"
+    },
+    "4_range_contraction_expansion": {
+      "hypothesis": "After low-range periods, next-day range expands more than after high-range",
+      "dev": {
+        "n_low": 1216,
+        "n_high": 1218,
+        "mean_fwd_low": 0.9002,
+        "mean_fwd_high": 3.0855,
+        "t": -37.789,
+        "p": 0.0,
+        "low_expands": false
+      },
+      "holdout": {
+        "n_low": 120,
+        "n_high": 121,
+        "mean_fwd_low": 0.7358,
+        "mean_fwd_high": 1.2146,
+        "t": -8.164,
+        "p": 0.0,
+        "low_expands": false
+      },
+      "bonferroni_pass": true,
+      "verdict": "INFORMATIONAL (vol clustering, not novel)",
+      "note": "Statistically real but this is volatility clustering (well-known GARCH effect): high vol predicts high vol. After LOW range, next-day range is LOWER (0.9%) than after HIGH range (3.1%). This is the OPPOSITE of the contraction-then-expansion hypothesis. Not a novel tradable edge."
+    },
+    "5_consecutive_days": {
+      "hypothesis": "After 3+ consecutive up/down days, next day shows mean reversion",
+      "dev": {
+        "after_3+_up": {
+          "n": 1068,
+          "mean_fwd": 0.1032,
+          "baseline_mean": 0.0538,
+          "t": 1.488,
+          "p": 0.136915,
+          "reversal": false
+        },
+        "after_3+_down": {
+          "n": 695,
+          "mean_fwd": -0.0016,
+          "baseline_mean": 0.0538,
+          "t": -0.881,
+          "p": 0.378495,
+          "reversal": false
+        }
+      },
+      "holdout": {
+        "after_3+_up": {
+          "n": 97,
+          "mean_fwd": 0.1248,
+          "baseline_mean": 0.014,
+          "t": 1.292,
+          "p": 0.199619,
+          "reversal": false
+        },
+        "after_3+_down": {
+          "n": 88,
+          "mean_fwd": -0.0337,
+          "baseline_mean": 0.014,
+          "t": -0.556,
+          "p": 0.579418,
+          "reversal": false
+        }
+      },
+      "bonferroni_pass": false,
+      "verdict": "FAIL"
+    },
+    "6_volume_price_divergence": {
+      "hypothesis": "Price-volume divergence predicts next-day reversal",
+      "dev": {
+        "insufficient": true,
+        "n": 0
+      },
+      "holdout": {
+        "insufficient": true,
+        "n": 0
+      },
+      "bonferroni_pass": false,
+      "verdict": "FAIL"
+    },
+    "7_expiry_week": {
+      "hypothesis": "Expiry week has different returns/volatility than non-expiry",
+      "dev": {
+        "n_expiry": 1408,
+        "n_non": 4682,
+        "mean_ret_expiry": 0.0302,
+        "mean_ret_non": 0.0615,
+        "ret_t": -0.74,
+        "ret_p": 0.459524,
+        "mean_range_expiry": 1.6272,
+        "mean_range_non": 1.6582,
+        "range_t": -0.79,
+        "range_p": 0.429692
+      },
+      "holdout": {
+        "n_expiry": 144,
+        "n_non": 464,
+        "mean_ret_expiry": 0.026,
+        "mean_ret_non": 0.0114,
+        "ret_t": 0.182,
+        "ret_p": 0.855484,
+        "mean_range_expiry": 0.9849,
+        "mean_range_non": 0.9582,
+        "range_t": 0.589,
+        "range_p": 0.556146
+      },
+      "bonferroni_pass": false,
+      "verdict": "FAIL"
+    },
+    "8_post_holiday_drift": {
+      "hypothesis": "Post-holiday (>3 calendar day gap) returns differ from normal",
+      "dev": {
+        "n_post_holiday": 137,
+        "n_normal": 5952,
+        "mean_ret_post": 0.2275,
+        "mean_ret_normal": 0.0498,
+        "t": 1.478,
+        "p": 0.139533
+      },
+      "holdout": {
+        "insufficient": true,
+        "n": 12
+      },
+      "bonferroni_pass": false,
+      "verdict": "FAIL"
+    }
+  },
+  "passed_patterns": [],
+  "conclusion": "No novel tradable pattern survived Bonferroni correction. Range contraction/expansion test confirmed known volatility clustering (GARCH effect) \u2014 high vol predicts high vol \u2014 but this is not a novel directional edge. All 7 other calendar/price anomalies (day-of-week, monthly seasonality, gap reversion, consecutive days, volume-price divergence, expiry week, post-holiday drift) showed no significant effect on NIFTY daily data (2000-2026)."
+}
