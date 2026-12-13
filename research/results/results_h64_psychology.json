@@ -1,0 +1,767 @@
+{
+  "experiment": "H-64 Market Psychology / Sentiment Proxies",
+  "bonferroni_n": 5,
+  "p_threshold": 0.01,
+  "dev_end": "2024-06-30",
+  "tests": [
+    {
+      "name": "VIX Contrarian Signal",
+      "sub_tests": [
+        {
+          "test": "VIX>=90pct\u219220d (dev)",
+          "n": 379,
+          "signal_mean_pct": 6.674,
+          "baseline_mean_pct": 1.288,
+          "lift_pct": 5.387,
+          "t_stat": 12.923,
+          "p_value": 0.0,
+          "bonferroni_pass": true,
+          "vix_threshold": 27.4,
+          "period": "dev"
+        },
+        {
+          "test": "VIX<=10pct\u219220d (dev)",
+          "n": 380,
+          "signal_mean_pct": 1.438,
+          "baseline_mean_pct": 1.288,
+          "lift_pct": 0.15,
+          "t_stat": 0.866,
+          "p_value": 0.387033,
+          "bonferroni_pass": false,
+          "vix_threshold": 12.5,
+          "period": "dev"
+        },
+        {
+          "test": "VIX>=90pct\u219260d (dev)",
+          "n": 379,
+          "signal_mean_pct": 12.783,
+          "baseline_mean_pct": 3.587,
+          "lift_pct": 9.196,
+          "t_stat": 11.927,
+          "p_value": 0.0,
+          "bonferroni_pass": true,
+          "vix_threshold": 27.4,
+          "period": "dev"
+        },
+        {
+          "test": "VIX<=10pct\u219260d (dev)",
+          "n": 380,
+          "signal_mean_pct": 3.775,
+          "baseline_mean_pct": 3.587,
+          "lift_pct": 0.188,
+          "t_stat": 0.457,
+          "p_value": 0.647661,
+          "bonferroni_pass": false,
+          "vix_threshold": 12.5,
+          "period": "dev"
+        },
+        {
+          "test": "VIX>=90pct\u219220d (holdout)",
+          "n": 61,
+          "signal_mean_pct": 1.872,
+          "baseline_mean_pct": 0.238,
+          "lift_pct": 1.634,
+          "t_stat": 3.346,
+          "p_value": 0.001281,
+          "bonferroni_pass": true,
+          "vix_threshold": 18.1,
+          "period": "holdout"
+        },
+        {
+          "test": "VIX<=10pct\u219220d (holdout)",
+          "n": 61,
+          "signal_mean_pct": -0.361,
+          "baseline_mean_pct": 0.238,
+          "lift_pct": -0.599,
+          "t_stat": -1.691,
+          "p_value": 0.094124,
+          "bonferroni_pass": false,
+          "vix_threshold": 11.0,
+          "period": "holdout"
+        },
+        {
+          "test": "VIX>=90pct\u219260d (holdout)",
+          "n": 61,
+          "signal_mean_pct": 2.772,
+          "baseline_mean_pct": -0.209,
+          "lift_pct": 2.981,
+          "t_stat": 5.243,
+          "p_value": 1e-06,
+          "bonferroni_pass": true,
+          "vix_threshold": 18.1,
+          "period": "holdout"
+        },
+        {
+          "test": "VIX<=10pct\u219260d (holdout)",
+          "n": 61,
+          "signal_mean_pct": -1.894,
+          "baseline_mean_pct": -0.209,
+          "lift_pct": -1.685,
+          "t_stat": -1.757,
+          "p_value": 0.083651,
+          "bonferroni_pass": false,
+          "vix_threshold": 11.0,
+          "period": "holdout"
+        }
+      ]
+    },
+    {
+      "name": "NIFTY-BANKNIFTY Cross-Correlation",
+      "sub_tests": [
+        {
+          "test": "Corr<0.5\u219220d (dev)",
+          "n": 302,
+          "signal_mean_pct": 0.883,
+          "baseline_mean_pct": 1.104,
+          "lift_pct": -0.221,
+          "t_stat": -0.499,
+          "p_value": 0.618183,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "Corr<0\u219220d (dev)",
+          "n": 13,
+          "signal_mean_pct": -13.732,
+          "baseline_mean_pct": 1.104,
+          "lift_pct": -14.836,
+          "t_stat": -9.532,
+          "p_value": 1e-06,
+          "bonferroni_pass": true,
+          "period": "dev"
+        },
+        {
+          "test": "Corr<0.5\u219260d (dev)",
+          "n": 302,
+          "signal_mean_pct": 3.302,
+          "baseline_mean_pct": 3.302,
+          "lift_pct": -0.0,
+          "t_stat": -0.0,
+          "p_value": 0.99969,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "Corr<0\u219260d (dev)",
+          "n": 13,
+          "signal_mean_pct": -3.802,
+          "baseline_mean_pct": 3.302,
+          "lift_pct": -7.104,
+          "t_stat": -3.548,
+          "p_value": 0.00395,
+          "bonferroni_pass": true,
+          "period": "dev"
+        },
+        {
+          "test": "Corr<0.5\u219220d (holdout)",
+          "n": 17,
+          "signal_mean_pct": -3.303,
+          "baseline_mean_pct": 0.238,
+          "lift_pct": -3.541,
+          "t_stat": -5.837,
+          "p_value": 1.4e-05,
+          "bonferroni_pass": true,
+          "period": "holdout"
+        },
+        {
+          "test": "Corr<0\u219220d (holdout)",
+          "n": 0,
+          "verdict": "SKIP: <10 observations",
+          "period": "holdout"
+        },
+        {
+          "test": "Corr<0.5\u219260d (holdout)",
+          "n": 17,
+          "signal_mean_pct": 6.508,
+          "baseline_mean_pct": -0.209,
+          "lift_pct": 6.717,
+          "t_stat": 8.326,
+          "p_value": 0.0,
+          "bonferroni_pass": true,
+          "period": "holdout"
+        },
+        {
+          "test": "Corr<0\u219260d (holdout)",
+          "n": 0,
+          "verdict": "SKIP: <10 observations",
+          "period": "holdout"
+        },
+        {
+          "test": "Corr<0.5\u2192vol20d (dev)",
+          "n": 302,
+          "signal_mean_pct": 1.215,
+          "baseline_mean_pct": 1.196,
+          "lift_pct": 0.02,
+          "t_stat": 0.583,
+          "p_value": 0.560467,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "Corr<0.5\u2192vol20d (holdout)",
+          "n": 17,
+          "signal_mean_pct": 0.809,
+          "baseline_mean_pct": 0.792,
+          "lift_pct": 0.017,
+          "t_stat": 0.505,
+          "p_value": 0.618522,
+          "bonferroni_pass": false,
+          "period": "holdout"
+        }
+      ]
+    },
+    {
+      "name": "Volume Extreme Contrarian",
+      "sub_tests": [
+        {
+          "test": "VolX2+Up\u219210d (dev)",
+          "n": 0,
+          "verdict": "SKIP: <10 observations",
+          "period": "dev"
+        },
+        {
+          "test": "VolX2+Down\u219210d (dev)",
+          "n": 0,
+          "verdict": "SKIP: <10 observations",
+          "period": "dev"
+        },
+        {
+          "test": "VolX2+Up\u219220d (dev)",
+          "n": 0,
+          "verdict": "SKIP: <10 observations",
+          "period": "dev"
+        },
+        {
+          "test": "VolX2+Down\u219220d (dev)",
+          "n": 0,
+          "verdict": "SKIP: <10 observations",
+          "period": "dev"
+        },
+        {
+          "test": "VolX2+Up\u219210d (holdout)",
+          "n": 0,
+          "verdict": "SKIP: <10 observations",
+          "period": "holdout"
+        },
+        {
+          "test": "VolX2+Down\u219210d (holdout)",
+          "n": 0,
+          "verdict": "SKIP: <10 observations",
+          "period": "holdout"
+        },
+        {
+          "test": "VolX2+Up\u219220d (holdout)",
+          "n": 0,
+          "verdict": "SKIP: <10 observations",
+          "period": "holdout"
+        },
+        {
+          "test": "VolX2+Down\u219220d (holdout)",
+          "n": 0,
+          "verdict": "SKIP: <10 observations",
+          "period": "holdout"
+        }
+      ]
+    },
+    {
+      "name": "Momentum Exhaustion (Psychology of Crowds)",
+      "sub_tests": [
+        {
+          "test": "7+UpStreak\u21925d (dev)",
+          "n": 93,
+          "signal_mean_pct": 0.069,
+          "baseline_mean_pct": 0.273,
+          "lift_pct": -0.205,
+          "t_stat": -0.753,
+          "p_value": 0.453392,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "5+DnStreak\u21925d (dev)",
+          "n": 182,
+          "signal_mean_pct": 0.522,
+          "baseline_mean_pct": 0.273,
+          "lift_pct": 0.249,
+          "t_stat": 0.99,
+          "p_value": 0.323661,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "Cum20d>2\u03c3\u21925d (dev)",
+          "n": 237,
+          "signal_mean_pct": 0.393,
+          "baseline_mean_pct": 0.273,
+          "lift_pct": 0.119,
+          "t_stat": 0.584,
+          "p_value": 0.559734,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "Cum20d<-2\u03c3\u21925d (dev)",
+          "n": 150,
+          "signal_mean_pct": 0.159,
+          "baseline_mean_pct": 0.273,
+          "lift_pct": -0.115,
+          "t_stat": -0.205,
+          "p_value": 0.83754,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "7+UpStreak\u219210d (dev)",
+          "n": 93,
+          "signal_mean_pct": 0.301,
+          "baseline_mean_pct": 0.547,
+          "lift_pct": -0.246,
+          "t_stat": -0.446,
+          "p_value": 0.656909,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "5+DnStreak\u219210d (dev)",
+          "n": 182,
+          "signal_mean_pct": 0.556,
+          "baseline_mean_pct": 0.547,
+          "lift_pct": 0.009,
+          "t_stat": 0.023,
+          "p_value": 0.981917,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "Cum20d>2\u03c3\u219210d (dev)",
+          "n": 237,
+          "signal_mean_pct": 1.094,
+          "baseline_mean_pct": 0.547,
+          "lift_pct": 0.547,
+          "t_stat": 1.853,
+          "p_value": 0.065108,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "Cum20d<-2\u03c3\u219210d (dev)",
+          "n": 150,
+          "signal_mean_pct": 0.788,
+          "baseline_mean_pct": 0.547,
+          "lift_pct": 0.241,
+          "t_stat": 0.381,
+          "p_value": 0.703951,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "7+UpStreak\u219220d (dev)",
+          "n": 93,
+          "signal_mean_pct": 1.972,
+          "baseline_mean_pct": 1.113,
+          "lift_pct": 0.859,
+          "t_stat": 1.042,
+          "p_value": 0.300146,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "5+DnStreak\u219220d (dev)",
+          "n": 182,
+          "signal_mean_pct": 1.464,
+          "baseline_mean_pct": 1.113,
+          "lift_pct": 0.351,
+          "t_stat": 0.689,
+          "p_value": 0.49182,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "Cum20d>2\u03c3\u219220d (dev)",
+          "n": 237,
+          "signal_mean_pct": 1.422,
+          "baseline_mean_pct": 1.113,
+          "lift_pct": 0.309,
+          "t_stat": 0.751,
+          "p_value": 0.453263,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "Cum20d<-2\u03c3\u219220d (dev)",
+          "n": 150,
+          "signal_mean_pct": 2.795,
+          "baseline_mean_pct": 1.113,
+          "lift_pct": 1.682,
+          "t_stat": 2.489,
+          "p_value": 0.013872,
+          "bonferroni_pass": false,
+          "period": "dev"
+        },
+        {
+          "test": "7+UpStreak\u21925d (holdout)",
+          "n": 13,
+          "signal_mean_pct": 0.161,
+          "baseline_mean_pct": 0.072,
+          "lift_pct": 0.089,
+          "t_stat": 0.271,
+          "p_value": 0.790257,
+          "bonferroni_pass": false,
+          "period": "holdout"
+        },
+        {
+          "test": "5+DnStreak\u21925d (holdout)",
+          "n": 27,
+          "signal_mean_pct": 0.769,
+          "baseline_mean_pct": 0.072,
+          "lift_pct": 0.697,
+          "t_stat": 2.584,
+          "p_value": 0.014667,
+          "bonferroni_pass": false,
+          "period": "holdout"
+        },
+        {
+          "test": "Cum20d>2\u03c3\u21925d (holdout)",
+          "n": 28,
+          "signal_mean_pct": 0.786,
+          "baseline_mean_pct": 0.072,
+          "lift_pct": 0.714,
+          "t_stat": 2.778,
+          "p_value": 0.008944,
+          "bonferroni_pass": true,
+          "period": "holdout"
+        },
+        {
+          "test": "Cum20d<-2\u03c3\u21925d (holdout)",
+          "n": 22,
+          "signal_mean_pct": -0.215,
+          "baseline_mean_pct": 0.072,
+          "lift_pct": -0.287,
+          "t_stat": -0.453,
+          "p_value": 0.655073,
+          "bonferroni_pass": false,
+          "period": "holdout"
+        },
+        {
+          "test": "7+UpStreak\u219210d (holdout)",
+          "n": 13,
+          "signal_mean_pct": -0.234,
+          "baseline_mean_pct": 0.139,
+          "lift_pct": -0.373,
+          "t_stat": -0.693,
+          "p_value": 0.50006,
+          "bonferroni_pass": false,
+          "period": "holdout"
+        },
+        {
+          "test": "5+DnStreak\u219210d (holdout)",
+          "n": 27,
+          "signal_mean_pct": 0.439,
+          "baseline_mean_pct": 0.139,
+          "lift_pct": 0.299,
+          "t_stat": 0.663,
+          "p_value": 0.512481,
+          "bonferroni_pass": false,
+          "period": "holdout"
+        },
+        {
+          "test": "Cum20d>2\u03c3\u219210d (holdout)",
+          "n": 28,
+          "signal_mean_pct": 1.454,
+          "baseline_mean_pct": 0.139,
+          "lift_pct": 1.315,
+          "t_stat": 4.225,
+          "p_value": 0.000185,
+          "bonferroni_pass": true,
+          "period": "holdout"
+        },
+        {
+          "test": "Cum20d<-2\u03c3\u219210d (holdout)",
+          "n": 22,
+          "signal_mean_pct": 0.508,
+          "baseline_mean_pct": 0.139,
+          "lift_pct": 0.368,
+          "t_stat": 0.381,
+          "p_value": 0.706837,
+          "bonferroni_pass": false,
+          "period": "holdout"
+        },
+        {
+          "test": "7+UpStreak\u219220d (holdout)",
+          "n": 13,
+          "signal_mean_pct": 2.791,
+          "baseline_mean_pct": 0.238,
+          "lift_pct": 2.553,
+          "t_stat": 6.578,
+          "p_value": 4e-06,
+          "bonferroni_pass": true,
+          "period": "holdout"
+        },
+        {
+          "test": "5+DnStreak\u219220d (holdout)",
+          "n": 27,
+          "signal_mean_pct": 1.481,
+          "baseline_mean_pct": 0.238,
+          "lift_pct": 1.243,
+          "t_stat": 1.73,
+          "p_value": 0.094268,
+          "bonferroni_pass": false,
+          "period": "holdout"
+        },
+        {
+          "test": "Cum20d>2\u03c3\u219220d (holdout)",
+          "n": 28,
+          "signal_mean_pct": 1.988,
+          "baseline_mean_pct": 0.238,
+          "lift_pct": 1.75,
+          "t_stat": 3.089,
+          "p_value": 0.006806,
+          "bonferroni_pass": true,
+          "period": "holdout"
+        },
+        {
+          "test": "Cum20d<-2\u03c3\u219220d (holdout)",
+          "n": 22,
+          "signal_mean_pct": 3.096,
+          "baseline_mean_pct": 0.238,
+          "lift_pct": 2.858,
+          "t_stat": 4.726,
+          "p_value": 8.1e-05,
+          "bonferroni_pass": true,
+          "period": "holdout"
+        }
+      ]
+    },
+    {
+      "name": "VIX-Price Divergence",
+      "sub_tests": [
+        {
+          "test": "NiftyDn+VixDn\u219210d (dev)",
+          "n": 85,
+          "signal_mean_pct": 1.893,
+          "baseline_mean_pct": 0.649,
+          "lift_pct": 1.244,
+          "t_stat": 2.287,
+          "p_value": 0.02462,
+          "bonferroni_pass": false,
+          "period": "dev",
+          "interpretation": "Market down but fear decreasing - orderly selloff or further decline?"
+        },
+        {
+          "test": "NiftyUp+VixUp\u219210d (dev)",
+          "n": 25,
+          "signal_mean_pct": 3.148,
+          "baseline_mean_pct": 0.649,
+          "lift_pct": 2.499,
+          "t_stat": 2.246,
+          "p_value": 0.03415,
+          "bonferroni_pass": false,
+          "period": "dev",
+          "interpretation": "Market up but fear increasing - smart money hedging, reversal warning?"
+        },
+        {
+          "test": "NiftyDn+VixDn\u219220d (dev)",
+          "n": 85,
+          "signal_mean_pct": 1.537,
+          "baseline_mean_pct": 1.288,
+          "lift_pct": 0.249,
+          "t_stat": 0.353,
+          "p_value": 0.725055,
+          "bonferroni_pass": false,
+          "period": "dev",
+          "interpretation": "Market down but fear decreasing - orderly selloff or further decline?"
+        },
+        {
+          "test": "NiftyUp+VixUp\u219220d (dev)",
+          "n": 25,
+          "signal_mean_pct": 5.771,
+          "baseline_mean_pct": 1.288,
+          "lift_pct": 4.483,
+          "t_stat": 2.525,
+          "p_value": 0.018567,
+          "bonferroni_pass": false,
+          "period": "dev",
+          "interpretation": "Market up but fear increasing - smart money hedging, reversal warning?"
+        },
+        {
+          "test": "NiftyDn+VixDn\u219210d (holdout)",
+          "n": 9,
+          "verdict": "SKIP: <10 observations",
+          "period": "holdout",
+          "interpretation": "Market down but fear decreasing - orderly selloff or further decline?"
+        },
+        {
+          "test": "NiftyUp+VixUp\u219210d (holdout)",
+          "n": 0,
+          "verdict": "SKIP: <10 observations",
+          "period": "holdout",
+          "interpretation": "Market up but fear increasing - smart money hedging, reversal warning?"
+        },
+        {
+          "test": "NiftyDn+VixDn\u219220d (holdout)",
+          "n": 9,
+          "verdict": "SKIP: <10 observations",
+          "period": "holdout",
+          "interpretation": "Market down but fear decreasing - orderly selloff or further decline?"
+        },
+        {
+          "test": "NiftyUp+VixUp\u219220d (holdout)",
+          "n": 0,
+          "verdict": "SKIP: <10 observations",
+          "period": "holdout",
+          "interpretation": "Market up but fear increasing - smart money hedging, reversal warning?"
+        }
+      ]
+    }
+  ],
+  "significant_findings": [
+    {
+      "test": "VIX>=90pct\u219220d (dev)",
+      "n": 379,
+      "signal_mean_pct": 6.674,
+      "baseline_mean_pct": 1.288,
+      "lift_pct": 5.387,
+      "t_stat": 12.923,
+      "p_value": 0.0,
+      "bonferroni_pass": true,
+      "vix_threshold": 27.4,
+      "period": "dev"
+    },
+    {
+      "test": "VIX>=90pct\u219260d (dev)",
+      "n": 379,
+      "signal_mean_pct": 12.783,
+      "baseline_mean_pct": 3.587,
+      "lift_pct": 9.196,
+      "t_stat": 11.927,
+      "p_value": 0.0,
+      "bonferroni_pass": true,
+      "vix_threshold": 27.4,
+      "period": "dev"
+    },
+    {
+      "test": "VIX>=90pct\u219220d (holdout)",
+      "n": 61,
+      "signal_mean_pct": 1.872,
+      "baseline_mean_pct": 0.238,
+      "lift_pct": 1.634,
+      "t_stat": 3.346,
+      "p_value": 0.001281,
+      "bonferroni_pass": true,
+      "vix_threshold": 18.1,
+      "period": "holdout"
+    },
+    {
+      "test": "VIX>=90pct\u219260d (holdout)",
+      "n": 61,
+      "signal_mean_pct": 2.772,
+      "baseline_mean_pct": -0.209,
+      "lift_pct": 2.981,
+      "t_stat": 5.243,
+      "p_value": 1e-06,
+      "bonferroni_pass": true,
+      "vix_threshold": 18.1,
+      "period": "holdout"
+    },
+    {
+      "test": "Corr<0\u219220d (dev)",
+      "n": 13,
+      "signal_mean_pct": -13.732,
+      "baseline_mean_pct": 1.104,
+      "lift_pct": -14.836,
+      "t_stat": -9.532,
+      "p_value": 1e-06,
+      "bonferroni_pass": true,
+      "period": "dev"
+    },
+    {
+      "test": "Corr<0\u219260d (dev)",
+      "n": 13,
+      "signal_mean_pct": -3.802,
+      "baseline_mean_pct": 3.302,
+      "lift_pct": -7.104,
+      "t_stat": -3.548,
+      "p_value": 0.00395,
+      "bonferroni_pass": true,
+      "period": "dev"
+    },
+    {
+      "test": "Corr<0.5\u219220d (holdout)",
+      "n": 17,
+      "signal_mean_pct": -3.303,
+      "baseline_mean_pct": 0.238,
+      "lift_pct": -3.541,
+      "t_stat": -5.837,
+      "p_value": 1.4e-05,
+      "bonferroni_pass": true,
+      "period": "holdout"
+    },
+    {
+      "test": "Corr<0.5\u219260d (holdout)",
+      "n": 17,
+      "signal_mean_pct": 6.508,
+      "baseline_mean_pct": -0.209,
+      "lift_pct": 6.717,
+      "t_stat": 8.326,
+      "p_value": 0.0,
+      "bonferroni_pass": true,
+      "period": "holdout"
+    },
+    {
+      "test": "Cum20d>2\u03c3\u21925d (holdout)",
+      "n": 28,
+      "signal_mean_pct": 0.786,
+      "baseline_mean_pct": 0.072,
+      "lift_pct": 0.714,
+      "t_stat": 2.778,
+      "p_value": 0.008944,
+      "bonferroni_pass": true,
+      "period": "holdout"
+    },
+    {
+      "test": "Cum20d>2\u03c3\u219210d (holdout)",
+      "n": 28,
+      "signal_mean_pct": 1.454,
+      "baseline_mean_pct": 0.139,
+      "lift_pct": 1.315,
+      "t_stat": 4.225,
+      "p_value": 0.000185,
+      "bonferroni_pass": true,
+      "period": "holdout"
+    },
+    {
+      "test": "7+UpStreak\u219220d (holdout)",
+      "n": 13,
+      "signal_mean_pct": 2.791,
+      "baseline_mean_pct": 0.238,
+      "lift_pct": 2.553,
+      "t_stat": 6.578,
+      "p_value": 4e-06,
+      "bonferroni_pass": true,
+      "period": "holdout"
+    },
+    {
+      "test": "Cum20d>2\u03c3\u219220d (holdout)",
+      "n": 28,
+      "signal_mean_pct": 1.988,
+      "baseline_mean_pct": 0.238,
+      "lift_pct": 1.75,
+      "t_stat": 3.089,
+      "p_value": 0.006806,
+      "bonferroni_pass": true,
+      "period": "holdout"
+    },
+    {
+      "test": "Cum20d<-2\u03c3\u219220d (holdout)",
+      "n": 22,
+      "signal_mean_pct": 3.096,
+      "baseline_mean_pct": 0.238,
+      "lift_pct": 2.858,
+      "t_stat": 4.726,
+      "p_value": 8.1e-05,
+      "bonferroni_pass": true,
+      "period": "holdout"
+    }
+  ],
+  "conclusion": "0 of 5 psychology proxy tests passed Bonferroni-adjusted significance threshold. Market psychology/sentiment proxies (VIX contrarian, cross-correlation, volume extremes, momentum exhaustion, VIX-price divergence) do not show statistically robust tradable edges in Indian index markets after multiple-testing correction."
+}

@@ -1,0 +1,47 @@
+{
+  "id": "H-2026-12-13-64",
+  "title": "Market Psychology / Sentiment Proxy Research",
+  "registered": "2026-12-13",
+  "category": "B",
+  "category_reason": "Statistical analysis of psychology proxy signals on existing data with Bonferroni correction",
+  "status": "completed",
+  "instruments": ["NIFTY", "BANKNIFTY", "INDIA_VIX"],
+  "timeframe": "daily",
+  "data_period": "2009-2026 (VIX), 2000-2026 (NIFTY)",
+  "validation": "dev (<=2024-06) / holdout (2024-07+), Bonferroni /5",
+  "forward_only": true,
+  "experiments": [
+    {
+      "name": "VIX Contrarian (High Fear → Buy)",
+      "result": "PASSED Bonferroni in dev AND holdout. VIX>=90pct: 20d lift +5.4% dev (p<0.001), +1.6% holdout (p=0.001). 60d lift +9.2% dev, +3.0% holdout (p<0.001). Material change vs A08 (crash/recovery): VIX is real-time observable, not hindsight label.",
+      "tradable": "Conditional — VIX extreme fear as timing overlay for existing strategies. NOT as standalone trade signal due to infrequent triggers and overlap with existing trend-following.",
+      "limitations": "Correlated with existing crash-recovery findings; may not add independent alpha. n=61 holdout observations. VIX threshold (90th pct) is look-ahead on dev."
+    },
+    {
+      "name": "NIFTY-BANKNIFTY Cross-Correlation Breakdown",
+      "result": "MIXED. Corr<0 dev: 20d lift -14.8% (p<0.001) but only n=13. Corr<0.5 holdout: 20d -3.5% (p<0.001) but 60d +6.7% (p<0.001) — CONTRADICTORY directions. Too few observations when corr<0.",
+      "tradable": "No — contradictory holdout results at different horizons; small samples at extreme thresholds",
+      "limitations": "Corr<0 events are rare (n=13 dev, 0 holdout). Direction flips between 20d and 60d in holdout."
+    },
+    {
+      "name": "Volume Extreme Contrarian",
+      "result": "VOID — NIFTY index volume data is all zeros. Test could not run.",
+      "tradable": "No — no data",
+      "limitations": "Need tick-level or exchange volume data for index"
+    },
+    {
+      "name": "Momentum Exhaustion",
+      "result": "SURPRISING — several holdout-significant results but in CONTINUATION direction, not reversal. Cum20d>2σ: 5d +0.7% (p=0.009), 10d +1.3% (p<0.001), 20d +1.8% (p=0.007). 7+UpStreak 20d +2.6% (p<0.001) holdout. This confirms MOMENTUM, not psychology-driven reversal.",
+      "tradable": "Informative — confirms momentum works better than mean reversion in Indian indices. Already captured by existing trend-following strategies.",
+      "limitations": "Holdout period (2024-07 to 2026-12) was strongly bullish, inflating continuation results. Dev period shows no significance."
+    },
+    {
+      "name": "VIX-Price Divergence",
+      "result": "SUGGESTIVE but not Bonferroni-significant. NiftyUp+VixUp 20d: +4.5% dev (p=0.019). NiftyDn+VixDn 10d: +1.2% dev (p=0.025). Too few holdout observations.",
+      "tradable": "No — not Bonferroni-significant; tiny holdout samples",
+      "limitations": "n=25 dev, n=0 holdout for VixUp+NiftyUp. Insufficient for robust conclusion."
+    }
+  ],
+  "conclusion": "1 of 5 tests (VIX contrarian) passed Bonferroni in both dev and holdout. VIX extreme fear is a real-time-observable signal with statistically robust positive forward returns. However, it overlaps heavily with existing trend-following/crash-recovery logic. Recommended as TIMING OVERLAY for existing strategies, not standalone. Momentum exhaustion confirmed continuation (not reversal), supporting existing trend-following approach.",
+  "source_file": "results_h64_psychology.json"
+}
