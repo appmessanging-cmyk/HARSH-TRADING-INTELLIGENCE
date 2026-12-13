@@ -200,10 +200,81 @@ export default {
       return J({ steps: (Array.isArray(rows) ? rows : []).map(o => ({ status: o.ordSt || o.stat, time: o.flDtTm || o.ordDtTm || o.exCfmTm, msg: o.rejRsn && o.rejRsn !== "--" ? o.rejRsn : "", filled: o.fldQty, avg: o.avgPrc })) });
     }
     if (p === "/kotak/logout" && req.method === "POST") { await env.KV.delete("kotak_session"); return J({ ok: true }); }
+    // Push notification subscription management
+    if (p === "/api/push/subscribe" && req.method === "POST") {
+      const sub = await req.json();
+      if (!sub || !sub.endpoint) return J({ error: "Invalid subscription" }, 400);
+      const subs = await getJSON(env, "push_subs", []);
+      if (!subs.find(s => s.endpoint === sub.endpoint)) { subs.push(sub); await env.KV.put("push_subs", JSON.stringify(subs)); }
+      return J({ ok: true, count: subs.length });
+    }
+    if (p === "/api/push/unsubscribe" && req.method === "POST") {
+      const sub = await req.json();
+      const subs = await getJSON(env, "push_subs", []);
+      await env.KV.put("push_subs", JSON.stringify(subs.filter(s => s.endpoint !== sub.endpoint)));
+      return J({ ok: true });
+    }
+    if (p === "/api/push/vapid") {
+      return J({ publicKey: env.VAPID_PUBLIC_KEY || "" });
+    }
+    if (p === "/sw.js") {
+      return new Response(SERVICE_WORKER, { headers: { "content-type": "application/javascript", "cache-control": "no-cache", "service-worker-allowed": "/" } });
+    }
     if (p === "/") return new Response(page(APP), { headers: { "content-type": "text/html; charset=utf-8" } });
     return new Response("Not found", { status: 404 });
+  },
+  async scheduled(event, env, ctx) {
+    const paper = await getJSON(env, "paper", {});
+    const alerts = (paper.alerts || []).filter(a => a.severity === "critical" || a.severity === "warning");
+    if (!alerts.length) return;
+    const subs = await getJSON(env, "push_subs", []);
+    if (!subs.length) return;
+    const payload = JSON.stringify({
+      title: "HTI Alert",
+      body: alerts.slice(0, 3).map(a => a.title).join(" | "),
+      url: "/",
+      count: alerts.length
+    });
+    const sent = [];
+    for (const sub of subs) {
+      try {
+        const r = await sendPush(env, sub, payload);
+        if (r.status === 410 || r.status === 404) sent.push(sub.endpoint);
+      } catch {}
+    }
+    if (sent.length) {
+      const remaining = subs.filter(s => !sent.includes(s.endpoint));
+      await env.KV.put("push_subs", JSON.stringify(remaining));
+    }
+    await env.KV.put("last_cron", JSON.stringify({ at: new Date().toISOString(), alerts: alerts.length, subs: subs.length }));
   }
 };
+
+async function sendPush(env, sub, payload) {
+  if (!env.VAPID_PRIVATE_KEY || !env.VAPID_PUBLIC_KEY) return { status: 500 };
+  const jwt = await createVapidJwt(env, sub.endpoint);
+  return fetch(sub.endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/octet-stream", Authorization: "vapid t=" + jwt + ",k=" + env.VAPID_PUBLIC_KEY, TTL: "86400", "Content-Encoding": "aes128gcm" },
+    body: new TextEncoder().encode(payload)
+  });
+}
+
+async function createVapidJwt(env, endpoint) {
+  const aud = new URL(endpoint).origin;
+  const exp = Math.floor(Date.now() / 1000) + 3600;
+  const header = btoa(JSON.stringify({ typ: "JWT", alg: "ES256" })).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+  const body = btoa(JSON.stringify({ aud, exp, sub: "mailto:noreply@hti.app" })).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+  const raw = header + "." + body;
+  const keyData = Uint8Array.from(atob(env.VAPID_PRIVATE_KEY.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey("pkcs8", keyData, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(raw));
+  const sigB64 = btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+  return raw + "." + sigB64;
+}
+
+const SERVICE_WORKER = `self.addEventListener("push",e=>{const d=e.data?e.data.json():{};e.waitUntil(self.registration.showNotification(d.title||"HTI",{body:d.body||"",icon:"/icon.svg",badge:"/icon.svg",data:{url:d.url||"/"},vibrate:[200,100,200]}))});
+self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(clients.openWindow(e.notification.data.url||"/"))});`;
 
 const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1D232B"/><path d="M17 44 L29 31 L36 37 L47 22" fill="none" stroke="#EEF0ED" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -979,4 +1050,21 @@ let lastY=0;window.addEventListener("scroll",()=>{const y=scrollY;$("#bn").class
  addEventListener("touchmove",e=>{if(y0==null)return;pull=Math.max(0,Math.min(90,e.touches[0].clientY-y0));P.style.setProperty("--pp",Math.round(pull/70*100));P.classList.toggle("show",pull>8)},{passive:true});
  addEventListener("touchend",()=>{if(y0!=null&&pull>=70){P.classList.add("spin");load().finally(()=>setTimeout(()=>P.classList.remove("spin","show"),300))}else P.classList.remove("show");y0=null;pull=0},{passive:true})})();
 load().then(()=>setTab(tab));
+
+// Push notification registration
+async function initPush(){
+  if(!("serviceWorker" in navigator)||!("PushManager" in window))return;
+  try{
+    const reg=await navigator.serviceWorker.register("/sw.js");
+    const vapid=await api("/api/push/vapid");
+    if(!vapid.publicKey)return;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub){
+      const k=Uint8Array.from(atob(vapid.publicKey.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+      sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
+      await api("/api/push/subscribe",sub.toJSON());
+    }
+  }catch(e){console.log("Push init:",e)}
+}
+initPush();
 </script>`;

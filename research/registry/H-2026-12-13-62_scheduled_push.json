@@ -1,0 +1,10 @@
+{
+  "id": "H-62",
+  "title": "Scheduled pipeline + push notifications + auto-decision loop",
+  "registered": "2026-12-13",
+  "category": "B",
+  "status": "deployed",
+  "description": "Cloudflare Cron runs at 9:00 AM and 4:00 PM IST weekdays. Reads paper_state alerts. Pushes critical/warning alerts to subscribed mobile devices via Web Push (VAPID). Service worker handles notification display and click-to-open. Auto-registers on app load. No ledger change, no live orders.",
+  "depends_on": ["H-61"],
+  "setup_required": "Add VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY secrets in Cloudflare Workers dashboard. Generate with: npx web-push generate-vapid-keys"
+}
