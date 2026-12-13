@@ -1,0 +1,213 @@
+{
+  "1_herd_dev": {
+    "n_herd": 0,
+    "verdict": "insufficient_data"
+  },
+  "1_herd_holdout": {
+    "n_herd": 0,
+    "verdict": "insufficient_data"
+  },
+  "2_fear_greed_dev": {
+    "n_fear": 213,
+    "n_greed": 639,
+    "fear_mean20": 0.0283,
+    "fear_p": 0.0019,
+    "fear_mean60": 0.0665,
+    "fear_p60": 0.0,
+    "greed_mean20": 0.014,
+    "greed_p": 0.45637,
+    "bonferroni_pass": true,
+    "base_mean20": 0.013
+  },
+  "2_fear_greed_holdout": {
+    "n_fear": 27,
+    "n_greed": 63,
+    "fear_mean20": 0.0507,
+    "fear_p": 0.0,
+    "fear_mean60": 0.0482,
+    "fear_p60": 3e-05,
+    "greed_mean20": -0.0052,
+    "greed_p": 0.02524,
+    "bonferroni_pass": true,
+    "base_mean20": 0.0024
+  },
+  "3_disposition": {
+    "stocks_tested": 10,
+    "dev": {
+      "n_dropped": 10597,
+      "n_risen": 16729,
+      "dropped_mean20": 0.019,
+      "risen_mean20": 0.0141,
+      "t": 4.07,
+      "p": 5e-05,
+      "bonferroni_pass": true
+    },
+    "holdout": {
+      "n_dropped": 1325,
+      "n_risen": 1265,
+      "dropped_mean20": 0.0118,
+      "risen_mean20": -0.0062,
+      "t": 6.714,
+      "p": 0.0,
+      "bonferroni_pass": true
+    }
+  },
+  "4_post_shock_dev": {
+    "n_shocks": 138,
+    "fwd1_mean": 0.0004,
+    "fwd1_base": 0.0005,
+    "fwd1_p": 0.95756,
+    "fwd3_mean": 0.0044,
+    "fwd3_base": 0.0016,
+    "fwd3_p": 0.49622,
+    "fwd5_mean": 0.0048,
+    "fwd5_base": 0.0027,
+    "fwd5_p": 0.70353,
+    "fwd10_mean": 0.0012,
+    "fwd10_base": 0.0055,
+    "fwd10_p": 0.53401,
+    "fwd20_mean": 0.0156,
+    "fwd20_base": 0.0111,
+    "fwd20_p": 0.62111,
+    "bonferroni_pass": false
+  },
+  "4_post_shock_holdout": {
+    "n_shocks": 2,
+    "bonferroni_pass": false
+  },
+  "5_vol_transition_dev": {
+    "low_to_mid": {
+      "n": 125,
+      "mean": 0.0107,
+      "base_mean": 0.0111,
+      "p": 0.94189
+    },
+    "mid_to_high": {
+      "n": 90,
+      "mean": 0.0207,
+      "base_mean": 0.0111,
+      "p": 0.0743
+    },
+    "bonferroni_pass": false
+  },
+  "5_vol_transition_holdout": {
+    "low_to_mid": {
+      "n": 15,
+      "mean": -0.0018,
+      "base_mean": 0.0024,
+      "p": 0.55555
+    },
+    "mid_to_high": {
+      "n": 11,
+      "mean": 0.0197,
+      "base_mean": 0.0024,
+      "p": 0.45513
+    },
+    "bonferroni_pass": false
+  },
+  "6_anchoring_dev": {
+    "new_ath": {
+      "n": 467,
+      "mean20": 0.0091,
+      "base_mean": 0.0111,
+      "p": 0.42953
+    },
+    "round1000_cross": {
+      "n": 393,
+      "mean20": 0.0103,
+      "base_mean": 0.0111,
+      "p": 0.81532
+    },
+    "bonferroni_pass": false
+  },
+  "6_anchoring_holdout": {
+    "new_ath": {
+      "n": 28,
+      "mean20": -0.0048,
+      "base_mean": 0.0024,
+      "p": 0.28074
+    },
+    "round1000_cross": {
+      "n": 103,
+      "mean20": 0.0044,
+      "base_mean": 0.0024,
+      "p": 0.59081
+    },
+    "bonferroni_pass": false
+  },
+  "7_loss_aversion_dev": {
+    "n_up": 3298,
+    "n_down": 2785,
+    "mean_up": 0.00928,
+    "mean_down": -0.0098,
+    "abs_mean_up": 0.00928,
+    "abs_mean_down": 0.0098,
+    "asymmetry_t": 1.972,
+    "asymmetry_p": 0.04867,
+    "next_day_after_big_loss": 0.00059,
+    "n_big_loss": 336,
+    "next_day_after_big_gain": 0.00206,
+    "n_big_gain": 326,
+    "bonferroni_pass": false
+  },
+  "7_loss_aversion_holdout": {
+    "n_up": 308,
+    "n_down": 301,
+    "mean_up": 0.00629,
+    "mean_down": -0.00612,
+    "abs_mean_up": 0.00629,
+    "abs_mean_down": 0.00612,
+    "asymmetry_t": -0.39,
+    "asymmetry_p": 0.69643,
+    "next_day_after_big_loss": 0.00403,
+    "n_big_loss": 9,
+    "next_day_after_big_gain": 0.00063,
+    "n_big_gain": 8,
+    "bonferroni_pass": false
+  },
+  "8_recency_dev": {
+    "strong_up": {
+      "n": 752,
+      "mean60": 0.0667,
+      "base_mean": 0.0337,
+      "p": 0.0
+    },
+    "strong_down": {
+      "n": 279,
+      "mean60": 0.0484,
+      "base_mean": 0.0337,
+      "p": 0.08644
+    },
+    "flat": {
+      "n": 1265,
+      "mean60": 0.0268,
+      "base_mean": 0.0337,
+      "p": 0.05031
+    },
+    "bonferroni_pass": true
+  },
+  "8_recency_holdout": {
+    "flat": {
+      "n": 198,
+      "mean60": -0.0047,
+      "base_mean": -0.0019,
+      "p": 0.56117
+    },
+    "bonferroni_pass": false
+  },
+  "_meta": {
+    "experiment": "H-66 Deep Market Psychology",
+    "data": "NIFTY 2000-2026, BANKNIFTY, VIX, 10 stocks",
+    "dev_period": "<=2024-06-30",
+    "holdout_period": ">=2024-07-01",
+    "bonferroni_n": 8,
+    "alpha_adjusted": 0.00625,
+    "tests_passed": 4,
+    "passed_tests": [
+      "2_fear_greed_dev",
+      "2_fear_greed_holdout",
+      "3_disposition",
+      "8_recency_dev"
+    ]
+  }
+}

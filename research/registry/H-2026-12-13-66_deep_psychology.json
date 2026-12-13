@@ -1,0 +1,21 @@
+{
+  "id": "H-2026-12-13-66",
+  "title": "Deep Market Psychology Analysis",
+  "date": "2026-12-13",
+  "category": "B",
+  "category_reason": "Forward-only analysis of psychology proxy signals; 2 passed dev+holdout Bonferroni",
+  "status": "passed",
+  "instruments": ["NIFTY", "BANKNIFTY", "VIX", "10 major stocks"],
+  "experiments": 8,
+  "passed": ["fear_greed_composite", "disposition_effect"],
+  "failed": ["herd_behavior", "post_shock", "vol_transition", "anchoring", "loss_aversion", "recency_bias"],
+  "key_findings": {
+    "fear_greed": "Composite Fear-Greed <20: 20d +5.1% (p<0.001) in holdout; confirms H-64 VIX contrarian",
+    "disposition": "Stocks dropped 10-20% from high outperform risen stocks by 1.8% over 20d (holdout t=6.7, p<0.001)",
+    "post_shock": "No dead-cat-bounce pattern — returns normal after >3% drops",
+    "loss_aversion": "Marginal asymmetry (p=0.049) — not Bonferroni significant",
+    "recency": "Trend continuation in dev but insufficient holdout data"
+  },
+  "results_file": "research/results/results_h66_deep_psychology.json",
+  "forward_only": true
+}
