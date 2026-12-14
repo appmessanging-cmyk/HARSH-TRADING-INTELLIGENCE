@@ -11,6 +11,62 @@
   "vol_score": 22
  },
  "warnings": [],
- "generated_at": "2026-12-14 07:00 UTC",
+ "trade_risk": [
+  {
+   "id": "SELL-80 #4",
+   "family": "SELL-80",
+   "stop": null,
+   "stop_reason": "H-50: stops turn winners into losers for this family. Hold to expiry.",
+   "max_loss_rs": 62500,
+   "current_pnl_rs": 216,
+   "type": "option_sell_hold_to_expiry"
+  },
+  {
+   "id": "I10",
+   "family": "LOST",
+   "stop": null,
+   "stop_reason": "Opposite-of-worst strategy (H-29): naked put sell, hold to expiry.",
+   "max_loss_rs": 62500,
+   "current_pnl_rs": 570,
+   "type": "option_sell_hold_to_expiry"
+  },
+  {
+   "id": "S-INFY",
+   "family": "STOCK 1:2",
+   "stop": "defined_per_trade",
+   "stop_reason": "Each trade has 1:2 R:R with explicit stop and target.",
+   "max_loss_rs": 25000,
+   "current_pnl_rs": -240,
+   "type": "stock_with_stop"
+  },
+  {
+   "id": "S-TCS",
+   "family": "STOCK 1:2",
+   "stop": "defined_per_trade",
+   "stop_reason": "Each trade has 1:2 R:R with explicit stop and target.",
+   "max_loss_rs": 25000,
+   "current_pnl_rs": -886,
+   "type": "stock_with_stop"
+  },
+  {
+   "id": "SWING #1",
+   "family": "SWING",
+   "stop": null,
+   "stop_reason": "H-50: stops at 100%/200% hurt swing results.",
+   "max_loss_rs": 62500,
+   "current_pnl_rs": 2600,
+   "type": "stock_swing_no_stop"
+  },
+  {
+   "id": "S-INDUSINDBK",
+   "family": "STOCK 1:2",
+   "stop": "defined_per_trade",
+   "stop_reason": "Each trade has 1:2 R:R with explicit stop and target.",
+   "max_loss_rs": 25000,
+   "current_pnl_rs": -2335,
+   "type": "stock_with_stop"
+  }
+ ],
+ "generated_at": "2026-12-14 07:39 UTC",
  "note": "DISPLAY ONLY: this does not affect paper trading, signals, or strategies."
 }
