@@ -71,6 +71,76 @@ def _zone(score):
     return "extreme_greed"
 
 
+def _load_config():
+    cfg_path = os.path.join(HERE, "config.json")
+    try:
+        return json.load(open(cfg_path))
+    except Exception:
+        return {}
+
+
+def _trade_risk_warnings(opens, cfg):
+    """Per-trade risk warnings based on strategy_risk_rules. DISPLAY-ONLY."""
+    warns = []
+    rules = cfg.get("strategy_risk_rules", {})
+    capital = cfg.get("capital_rs", 2500000)
+    for o in opens:
+        family = o.get("family", "")
+        rule = rules.get(family)
+        if not rule:
+            continue
+        trade_id = o.get("id", "?")
+        entry = o.get("entry") or 0
+        pnl = o.get("open_pnl_rs") or 0
+        cap = o.get("capital_rs") or 1
+        max_loss_rs = rule.get("max_loss_rs", capital * rule.get("max_loss_pct_of_capital", 2.5) / 100)
+
+        if rule.get("type") in ("option_sell_hold_to_expiry", "option_sell_with_stop") and entry > 0:
+            ltp = o.get("ltp")
+            if ltp is not None and o.get("side") == "SELL" and ltp > 0:
+                multiple = ltp / entry
+                alert_mult = rule.get("alert_at_premium_multiple", 3.0)
+                warn_mult = rule.get("warn_at_premium_multiple", 2.0)
+                if multiple >= alert_mult:
+                    warns.append({"id": "trade_risk_alert", "severity": "critical",
+                        "title": f"{trade_id}: premium {multiple:.1f}x against you",
+                        "detail": f"Sold at {entry}, now at {ltp} ({multiple:.1f}x). Max loss budget: Rs {max_loss_rs:,.0f}.",
+                        "action": f"Risk rule ({family}): {rule.get('stop_reason', 'review')}"})
+                elif multiple >= warn_mult:
+                    warns.append({"id": "trade_risk_warn", "severity": "warning",
+                        "title": f"{trade_id}: premium {multiple:.1f}x against you",
+                        "detail": f"Sold at {entry}, now at {ltp}. Approaching risk limit.",
+                        "action": f"Risk rule ({family}): {rule.get('stop_reason', 'monitor')}"})
+
+        if pnl < 0 and abs(pnl) > max_loss_rs:
+            warns.append({"id": "trade_max_loss_breach", "severity": "critical",
+                "title": f"{trade_id}: loss Rs {abs(pnl):,.0f} exceeds budget Rs {max_loss_rs:,.0f}",
+                "detail": f"Individual trade loss ({rule.get('max_loss_pct_of_capital', 2.5)}% of capital) exceeded.",
+                "action": f"Risk rule ({family}): {rule.get('stop_reason', 'review')}"})
+
+        if rule.get("type") == "stock_swing_no_stop" and cap > 0:
+            pnl_pct = pnl / cap * 100
+            if pnl_pct <= rule.get("alert_at_pnl_pct", -30.0):
+                warns.append({"id": "trade_risk_alert", "severity": "critical",
+                    "title": f"{trade_id}: down {abs(pnl_pct):.0f}%",
+                    "detail": f"Swing drawdown exceeds alert threshold.",
+                    "action": f"Risk rule ({family}): {rule.get('stop_reason', 'review')}"})
+            elif pnl_pct <= rule.get("warn_at_pnl_pct", -15.0):
+                warns.append({"id": "trade_risk_warn", "severity": "warning",
+                    "title": f"{trade_id}: down {abs(pnl_pct):.0f}%",
+                    "detail": f"Approaching swing risk threshold.",
+                    "action": f"Risk rule ({family}): {rule.get('stop_reason', 'monitor')}"})
+
+        if rule.get("type") == "stock_with_stop" and o.get("stop") is not None:
+            ltp = o.get("ltp")
+            if ltp is not None and o.get("side", "BUY") == "BUY" and ltp < o["stop"]:
+                warns.append({"id": "stop_breached", "severity": "critical",
+                    "title": f"{trade_id}: LTP {ltp} below stop {o['stop']}",
+                    "detail": "Price below the defined stop-loss.",
+                    "action": "Exit per the 1:2 R:R rule. Holding past stop = disposition effect (H-66)."})
+    return warns
+
+
 def warnings_from_paper(paper_path):
     """Generate behavioural warnings from paper trading state."""
     warns = []
@@ -146,8 +216,15 @@ def run():
     score, details = fear_greed_score(nifty, vix)
     zone = _zone(score)
 
+    cfg = _load_config()
     paper_path = os.path.join(OUT, "paper_state.json")
     warns = warnings_from_paper(paper_path)
+
+    try:
+        P = json.load(open(paper_path))
+        warns.extend(_trade_risk_warnings(P.get("open", []), cfg))
+    except Exception:
+        pass
 
     # VIX contrarian signal (H-64: VIX ≥90th pct → bullish 20d)
     if details.get("vix_score") is not None and details["vix_score"] >= 90:
@@ -167,9 +244,27 @@ def run():
             "action": "If chasing a breakout, use a tight stop-loss."
         })
 
+    rules = cfg.get("strategy_risk_rules", {})
+    trade_risk = []
+    try:
+        P2 = json.load(open(paper_path))
+        for o in P2.get("open", []):
+            fam = o.get("family", "")
+            rule = rules.get(fam, {})
+            trade_risk.append({
+                "id": o.get("id", "?"), "family": fam,
+                "stop": o.get("stop") if o.get("stop") is not None else rule.get("stop"),
+                "stop_reason": rule.get("stop_reason", ""),
+                "max_loss_rs": rule.get("max_loss_rs"),
+                "current_pnl_rs": o.get("open_pnl_rs", 0),
+                "type": rule.get("type", "unknown"),
+            })
+    except Exception:
+        pass
+
     result = {
         "fear_greed": score, "zone": zone, "details": details,
-        "warnings": warns,
+        "warnings": warns, "trade_risk": trade_risk,
         "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "note": "DISPLAY ONLY: this does not affect paper trading, signals, or strategies."
     }

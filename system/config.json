@@ -1,5 +1,5 @@
 {
-  "version": "SYS-4.56",
+  "version": "SYS-4.57",
   "underlyings": {
     "NIFTY": {
       "spot_csv": "NIFTY",
@@ -50,5 +50,63 @@
     "vol_target": 0.18,
     "source": "H-2026-11-26-10 pre-declared frontier rule on development data; forward candidate only"
   },
-  "min_expected_profit_rs": 1400
+  "min_expected_profit_rs": 1400,
+  "strategy_risk_rules": {
+    "_note": "DISPLAY-ONLY per-trade risk limits. Warnings only; never stops paper trading.",
+    "_research": "H-50 stop-loss study, H-65 ATR stops, H-66 disposition effect",
+    "SELL-80": {
+      "type": "option_sell_hold_to_expiry",
+      "stop": null,
+      "stop_reason": "H-50: stops turn winners into losers for this family. Hold to expiry.",
+      "max_loss_pct_of_capital": 2.5,
+      "warn_at_premium_multiple": 2.0,
+      "alert_at_premium_multiple": 3.0,
+      "max_loss_rs": 62500,
+      "action": "advisory"
+    },
+    "LOST": {
+      "type": "option_sell_hold_to_expiry",
+      "stop": null,
+      "stop_reason": "Opposite-of-worst strategy (H-29): naked put sell, hold to expiry.",
+      "max_loss_pct_of_capital": 2.5,
+      "warn_at_premium_multiple": 2.0,
+      "alert_at_premium_multiple": 3.0,
+      "max_loss_rs": 62500,
+      "action": "advisory"
+    },
+    "STOCK 1:2": {
+      "type": "stock_with_stop",
+      "stop": "defined_per_trade",
+      "stop_reason": "Each trade has 1:2 R:R with explicit stop and target.",
+      "max_loss_pct_of_capital": 1.0,
+      "max_loss_rs": 25000,
+      "action": "advisory"
+    },
+    "SWING": {
+      "type": "stock_swing_no_stop",
+      "stop": null,
+      "stop_reason": "H-50: stops at 100%/200% hurt swing results.",
+      "max_loss_pct_of_capital": 2.5,
+      "warn_at_pnl_pct": -15.0,
+      "alert_at_pnl_pct": -30.0,
+      "max_loss_rs": 62500,
+      "action": "advisory"
+    },
+    "+0.80 CALL": {
+      "type": "option_buy_with_stop",
+      "stop": "-20% on option price",
+      "stop_reason": "I7 rule: -20% stop, +40% target (1:2 R:R).",
+      "max_loss_pct_of_capital": 2.5,
+      "max_loss_rs": 62500,
+      "action": "advisory"
+    },
+    "+0.80 SELL-PUT": {
+      "type": "option_sell_with_stop",
+      "stop": "+60% rise in option price (buy back)",
+      "stop_reason": "I8/I9 rule: buy back if put rises 60%.",
+      "max_loss_pct_of_capital": 2.5,
+      "max_loss_rs": 62500,
+      "action": "advisory"
+    }
+  }
 }
