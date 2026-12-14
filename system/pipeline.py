@@ -85,6 +85,7 @@ if __name__ == "__main__":
         stage(s, "ledger_integrity_before", verify_ledger, True)
         stage(s, "analysis", lambda: analysis(eod), True)
         stage(s, "ledger_integrity_after", verify_ledger, True)
+        stage(s, "psych_guard", lambda: __import__("psych_guard").run(), True)
         if "--no-tests" not in sys.argv: stage(s, "automated_tests", tests, fresh)
         stage(s, "deliverables_check", lambda: dict(result=subprocess.run([sys.executable, os.path.join(HERE, "check_deliverables.py")], capture_output=True, text=True).stdout.strip()), True)
     except Exception as e:

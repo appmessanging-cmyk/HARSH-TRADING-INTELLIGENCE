@@ -1,0 +1,16 @@
+{
+  "hypothesis_id": "H-67",
+  "registered": "2026-12-14",
+  "title": "Psychology Guard — display-only behavioral warning system",
+  "description": "Implement a display-only Psychology Guard on the phone app: Fear-Greed composite gauge (0-100), 7 behavioral warning types. Zero impact on paper trading, signals, or strategies.",
+  "based_on": ["H-64 (VIX contrarian PASSED)", "H-65 (false breakouts PASSED)", "H-66 (Fear-Greed composite PASSED, Disposition effect PASSED)"],
+  "type": "implementation",
+  "parameters": {
+    "fear_greed_weights": {"vix_percentile_inverted": 0.35, "momentum_20d_percentile": 0.25, "proximity_52w": 0.25, "realised_vol_20d_inverted": 0.15},
+    "warning_types": ["consecutive_loss", "overtrading", "hold_too_long", "disposition_loser", "vix_contrarian", "false_breakout_risk"]
+  },
+  "effect_on_trading": "NONE — display only",
+  "files": ["system/psych_guard.py", "phone_app/worker.js", "system/pipeline.py", "cloud_run.sh"],
+  "status": "implemented",
+  "version": "SYS-4.56"
+}

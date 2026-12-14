@@ -101,6 +101,7 @@ export default {
       return Response.redirect(url.origin + "/#orders", 302);
     }
     if (p === "/upstox/logout" && req.method === "POST") { await env.KV.delete("upstox_token"); return J({ ok: true }); }
+    if (p === "/api/psych") return J(await getJSON(env, "psych_guard", {}));
     if (p === "/api/paper") return J(await getJSON(env, "paper", {}));
     if (p === "/api/report") {
       const d = url.searchParams.get("d") || "";
@@ -879,6 +880,25 @@ function tpBreak(P,A){const T=P.totals||{},byId={};(A||[]).forEach(a=>byId[a.id]
  const ow=O.filter(o=>o.why);if(ow.length)h+='<section class="tp-c"><h2 class="tp-h">Why each open option moved</h2><table class="tp-tbl2"><tr><th>Trade</th><th>Market</th><th>Time</th><th>Volatility</th></tr>'+ow.map(o=>'<tr><td>'+esc(o.id)+'</td><td class="'+pc(o.why.move_rs)+'">'+pnl(o.why.move_rs)+'</td><td class="'+pc(o.why.time_rs)+'">'+pnl(o.why.time_rs)+'</td><td class="'+pc(o.why.iv_rs)+'">'+pnl(o.why.iv_rs)+'</td></tr>').join("")+'</table><div class="tp-bk"><span>Approximate Black-Scholes split, before the Rs 200 cost. Spreads and shares are not split.</span></div></section>';
  return h+'<div class="mut" style="font-size:12px">Paper money only; no order reaches a broker.</div></div>'}
 function openBreak(){const sh=openSheet();sh.innerHTML=tpBreak(window._TPP||{},((S.signals||{}).all_strategies)||[]);$("#cx").onclick=closeSheet}
+async function psychGuard(){
+ const pg=await api("/api/psych");if(!pg||pg.fear_greed==null)return "";
+ const s=pg.fear_greed,z=pg.zone||"",w=pg.warnings||[],d=pg.details||{};
+ const col=s<=20?"var(--loss)":s<=40?"#FF9800":s<=60?"var(--muted)":s<=80?"#4CAF50":"var(--gain)";
+ const lbl=z.replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+ const gaugeW=240,gh=24,gr=gh/2,cx=gaugeW/2,cy=gh+10,r=gaugeW/2-10;
+ const ang=Math.PI+s/100*Math.PI,ax=cx+r*Math.cos(ang),ay=cy+r*Math.sin(ang);
+ const svg='<svg viewBox="0 0 '+gaugeW+' '+(gh+22)+'" style="max-width:280px;margin:0 auto;display:block" aria-label="Fear-Greed gauge: '+s+'">'+
+  '<defs><linearGradient id="fgg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="var(--loss)"/><stop offset="25%" stop-color="#FF9800"/><stop offset="50%" stop-color="var(--muted)"/><stop offset="75%" stop-color="#4CAF50"/><stop offset="100%" stop-color="var(--gain)"/></linearGradient></defs>'+
+  '<path d="M10 '+cy+' A'+r+' '+r+' 0 0 1 '+(gaugeW-10)+' '+cy+'" fill="none" stroke="url(#fgg)" stroke-width="'+gh+'" stroke-linecap="round"/>'+
+  '<circle cx="'+ax.toFixed(1)+'" cy="'+ay.toFixed(1)+'" r="8" fill="'+col+'" stroke="var(--surface)" stroke-width="3"/>'+
+  '<text x="10" y="'+(cy+gh+4)+'" fill="var(--muted)" font-size="11" font-family="var(--font)">Fear</text>'+
+  '<text x="'+(gaugeW-10)+'" y="'+(cy+gh+4)+'" fill="var(--muted)" font-size="11" font-family="var(--font)" text-anchor="end">Greed</text></svg>';
+ let h='<details class="card" style="border-left:4px solid '+col+'"><summary style="cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px"><b style="flex:1">Psychology Guard</b><span style="font-weight:700;font-size:20px;color:'+col+'">'+s+'</span><span class="mut" style="font-size:13px">'+lbl+'</span></summary>';
+ h+='<div style="padding:8px 0">'+svg+'</div>';
+ h+='<div class="sm3" style="margin:8px 0"><div class="strip"><div class="num stripN">'+esc(d.vix||"—")+'</div><div class="mut">VIX</div></div><div class="strip"><div class="num stripN">'+(d.momentum_20d_pct!=null?d.momentum_20d_pct+"%":"—")+'</div><div class="mut">20d momentum</div></div><div class="strip"><div class="num stripN">'+(d.realised_vol_20d||"—")+'</div><div class="mut">vol 20d</div></div></div>';
+ if(w.length){h+='<div style="display:grid;gap:6px;margin-top:8px">';w.forEach(x=>{const ic=x.severity==="warning"?ICW:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';h+='<div style="display:flex;gap:8px;align-items:flex-start;background:'+(x.severity==="warning"?"#2E1714":"var(--bg)")+';border-radius:12px;padding:10px 12px;font-size:13px"><span style="flex:none;margin-top:1px;color:'+(x.severity==="warning"?"var(--loss)":"var(--muted)")+'">'+ic+'</span><div><b>'+esc(x.title)+'</b><div class="mut">'+esc(x.detail)+'</div>'+(x.action?'<div style="margin-top:4px;font-weight:600;color:var(--amber)">'+esc(x.action)+'</div>':'')+'</div></div>'});h+='</div>'}
+ h+='<div class="mut" style="margin-top:8px;font-size:12px">Display only: does not affect paper trading or signals. Research basis: H-64, H-65, H-66.</div></details>';
+ return h}
 async function homeTab(){const g=S.signals||{},A=g.all_strategies||[],P=(await api("/api/paper"))||{},T=P.totals||{};
  const rd=(P.reports||[]).filter(x=>/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(x)&&new Date(x+"T12:00:00").getDay()%6!==0&&!HOL.includes(x)).slice(-1)[0];let RP=null;if(rd){try{RP=await api("/api/report?d="+encodeURIComponent(rd))}catch(e){RP=null}}
  const fires=A.filter(a=>a.status==="FIRES"),fT=fires.filter(a=>relyOf(a)[0]),M=(g.market_meter||{}).NIFTY||{};
@@ -887,6 +907,7 @@ async function homeTab(){const g=S.signals||{},A=g.all_strategies||[],P=(await a
  let h=tpDash(P,T,A,fires,tot,g);
  const alts=(P.alerts||[]).filter(a=>a.severity!=='info');if(alts.length){h+='<section class="card" style="border-left:3px solid '+(alts[0].severity==='critical'?'var(--red)':'var(--yel)')+';padding:10px 12px"><div style="font-weight:600;font-size:14px;margin-bottom:4px">'+(alts.filter(a=>a.severity==='critical').length?'<span style="color:var(--red)">'+alts.filter(a=>a.severity==='critical').length+' critical</span>':'')+(alts.filter(a=>a.severity==='warning').length?' <span style="color:var(--yel)">'+alts.filter(a=>a.severity==='warning').length+' warning</span>':'')+'</div>'+alts.slice(0,4).map(a=>'<div style="font-size:13px;margin:3px 0;color:'+(a.severity==='critical'?'var(--red)':'var(--fg)')+'"><b>'+esc(a.title)+'</b> <span class="mut">'+esc(a.action)+'</span></div>').join('')+(alts.length>4?'<div class="mut" style="font-size:12px">+' +(alts.length-4)+' more in the breakdown</div>':'')+'</section>';}
  h+='<section class="todo go" data-go="signals?f=now" tabindex="0" role="link">'+todo+'</section>'+sumCard(RP,T);
+ h+=await psychGuard();
  h+='<h2 class="sec">Index and stock trades</h2>'+segTables(P);
  h+='<h2 class="sec">Booked P&amp;L over time</h2><section class="card">'+pnlLine(P)+'<div class="mut" style="font-size:13px">Capital in use now: '+inr(T.capital_in_use_rs)+'. Tap a point to see that trade.</div></section>';
  const sb=stratBars(P);if(sb)h+='<h2 class="sec">P&amp;L by strategy</h2><section class="card">'+sb+'</section>';

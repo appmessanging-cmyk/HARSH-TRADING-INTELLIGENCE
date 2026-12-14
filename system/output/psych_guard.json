@@ -1,0 +1,16 @@
+{
+ "fear_greed": 60,
+ "zone": "neutral",
+ "details": {
+  "vix": 14.8,
+  "vix_score": 41,
+  "momentum_20d_pct": 2.46,
+  "momentum_score": 78,
+  "proximity_52w_score": 90,
+  "realised_vol_20d": 15.7,
+  "vol_score": 22
+ },
+ "warnings": [],
+ "generated_at": "2026-12-14 07:00 UTC",
+ "note": "DISPLAY ONLY: this does not affect paper trading, signals, or strategies."
+}

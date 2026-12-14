@@ -47,6 +47,8 @@ curl -s -X PUT -H "Content-Type: text/html" --data-binary @system/output/DASHBOA
   | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('phone app dashboard uploaded:',d.get('success'))" || true
 curl -s -X PUT -H "Content-Type: application/json" --data-binary @system/output/paper_state.json "$CF/paper" \
   | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('paper trades uploaded:',d.get('success'))" || true
+[ -f system/output/psych_guard.json ] && curl -s -X PUT -H "Content-Type: application/json" --data-binary @system/output/psych_guard.json "$CF/psych_guard" \
+  | "$PY" -c "import sys,json;d=json.load(sys.stdin);print('psych guard uploaded:',d.get('success'))" || true
 for f in $(ls -t system/output/reports/*.json 2>/dev/null | head -3); do d=$(basename "$f" .json)
   curl -s -X PUT -H "Content-Type: application/json" --data-binary @"$f" "$CF/report_$d" > /dev/null || true; done
 curl -s -X PUT -H "Content-Type: application/json" --data-binary @system/output/LEDGER_ANCHOR.json "$CF/ledger_anchor" \
