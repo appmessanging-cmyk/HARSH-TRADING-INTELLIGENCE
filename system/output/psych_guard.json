@@ -2,15 +2,30 @@
  "fear_greed": 60,
  "zone": "neutral",
  "details": {
-  "vix": 14.8,
-  "vix_score": 41,
-  "momentum_20d_pct": 2.46,
-  "momentum_score": 78,
-  "proximity_52w_score": 90,
-  "realised_vol_20d": 15.7,
-  "vol_score": 22
+  "vix": 14.2,
+  "vix_score": 49,
+  "momentum_20d_pct": 1.71,
+  "momentum_score": 73,
+  "proximity_52w_score": 84,
+  "realised_vol_20d": 15.6,
+  "vol_score": 23
  },
- "warnings": [],
+ "warnings": [
+  {
+   "id": "hold_too_long",
+   "severity": "info",
+   "title": "SELL-80 #4 open 13 days",
+   "detail": "Options lose value over time (theta decay). This option has been open more than 10 days.",
+   "action": "Review whether the thesis still holds."
+  },
+  {
+   "id": "hold_too_long",
+   "severity": "info",
+   "title": "I10 open 13 days",
+   "detail": "Options lose value over time (theta decay). This option has been open more than 10 days.",
+   "action": "Review whether the thesis still holds."
+  }
+ ],
  "trade_risk": [
   {
    "id": "SELL-80 #4",
@@ -33,7 +48,7 @@
   {
    "id": "S-INFY",
    "family": "STOCK 1:2",
-   "stop": "defined_per_trade",
+   "stop": 19.07,
    "stop_reason": "Each trade has 1:2 R:R with explicit stop and target.",
    "max_loss_rs": 25000,
    "current_pnl_rs": -240,
@@ -42,7 +57,7 @@
   {
    "id": "S-TCS",
    "family": "STOCK 1:2",
-   "stop": "defined_per_trade",
+   "stop": 40.28,
    "stop_reason": "Each trade has 1:2 R:R with explicit stop and target.",
    "max_loss_rs": 25000,
    "current_pnl_rs": -886,
@@ -60,13 +75,13 @@
   {
    "id": "S-INDUSINDBK",
    "family": "STOCK 1:2",
-   "stop": "defined_per_trade",
+   "stop": 12.05,
    "stop_reason": "Each trade has 1:2 R:R with explicit stop and target.",
    "max_loss_rs": 25000,
    "current_pnl_rs": -2335,
    "type": "stock_with_stop"
   }
  ],
- "generated_at": "2026-12-14 07:39 UTC",
+ "generated_at": "2026-12-18 12:36 UTC",
  "note": "DISPLAY ONLY: this does not affect paper trading, signals, or strategies."
 }
