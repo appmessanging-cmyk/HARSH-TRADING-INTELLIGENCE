@@ -262,9 +262,15 @@ def run():
     except Exception:
         pass
 
+    # Daily Risk Assessment + Open-Trade Psychology (SYS-4.58)
+    import risk_meter
+    risk_assessments, risk_psych = risk_meter.assess_all(paper_path, cfg)
+    warns.extend(risk_psych)
+
     result = {
         "fear_greed": score, "zone": zone, "details": details,
         "warnings": warns, "trade_risk": trade_risk,
+        "open_trade_risk": risk_assessments,
         "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "note": "DISPLAY ONLY: this does not affect paper trading, signals, or strategies."
     }

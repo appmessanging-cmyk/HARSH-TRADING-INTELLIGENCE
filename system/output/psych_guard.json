@@ -12,64 +12,38 @@
  },
  "warnings": [
   {
-   "id": "hold_too_long",
-   "severity": "info",
-   "title": "SELL-80 #4 open 13 days",
-   "detail": "Options lose value over time (theta decay). This option has been open more than 10 days.",
-   "action": "Review whether the thesis still holds."
+   "id": "anchoring_to_peak",
+   "trade": "SWING #1",
+   "severity": "warning",
+   "title": "SWING #1: was ~Rs 26,800 profit, now Rs -5,200",
+   "detail": "Anchoring to past profit clouds judgment. Would you enter this trade at today's price?",
+   "action": "Judge from current price and remaining time, not from what it once was."
   },
   {
-   "id": "hold_too_long",
-   "severity": "info",
-   "title": "I10 open 13 days",
-   "detail": "Options lose value over time (theta decay). This option has been open more than 10 days.",
-   "action": "Review whether the thesis still holds."
+   "id": "anti_averaging",
+   "trade": "SWING #1",
+   "severity": "warning",
+   "title": "SWING #1: DO NOT average down",
+   "detail": "Your biggest loss pattern is averaging down on losing options (November 2026). Adding to losers increases exposure to the same wrong thesis.",
+   "action": "NEVER add to this position while in loss. Take the small loss, don't make it a big one."
+  },
+  {
+   "id": "anchoring_to_peak",
+   "trade": "S-INDUSINDBK",
+   "severity": "warning",
+   "title": "S-INDUSINDBK: was ~Rs 13,075 profit, now Rs +2,705",
+   "detail": "Anchoring to past profit clouds judgment. Would you enter this trade at today's price?",
+   "action": "Judge from current price and remaining time, not from what it once was."
   }
  ],
  "trade_risk": [
-  {
-   "id": "SELL-80 #4",
-   "family": "SELL-80",
-   "stop": null,
-   "stop_reason": "H-50: stops turn winners into losers for this family. Hold to expiry.",
-   "max_loss_rs": 62500,
-   "current_pnl_rs": 216,
-   "type": "option_sell_hold_to_expiry"
-  },
-  {
-   "id": "I10",
-   "family": "LOST",
-   "stop": null,
-   "stop_reason": "Opposite-of-worst strategy (H-29): naked put sell, hold to expiry.",
-   "max_loss_rs": 62500,
-   "current_pnl_rs": 570,
-   "type": "option_sell_hold_to_expiry"
-  },
-  {
-   "id": "S-INFY",
-   "family": "STOCK 1:2",
-   "stop": 19.07,
-   "stop_reason": "Each trade has 1:2 R:R with explicit stop and target.",
-   "max_loss_rs": 25000,
-   "current_pnl_rs": -240,
-   "type": "stock_with_stop"
-  },
-  {
-   "id": "S-TCS",
-   "family": "STOCK 1:2",
-   "stop": 40.28,
-   "stop_reason": "Each trade has 1:2 R:R with explicit stop and target.",
-   "max_loss_rs": 25000,
-   "current_pnl_rs": -886,
-   "type": "stock_with_stop"
-  },
   {
    "id": "SWING #1",
    "family": "SWING",
    "stop": null,
    "stop_reason": "H-50: stops at 100%/200% hurt swing results.",
    "max_loss_rs": 62500,
-   "current_pnl_rs": 2600,
+   "current_pnl_rs": -5200,
    "type": "stock_swing_no_stop"
   },
   {
@@ -78,10 +52,55 @@
    "stop": 12.05,
    "stop_reason": "Each trade has 1:2 R:R with explicit stop and target.",
    "max_loss_rs": 25000,
-   "current_pnl_rs": -2335,
+   "current_pnl_rs": 2705,
    "type": "stock_with_stop"
   }
  ],
- "generated_at": "2026-12-18 12:36 UTC",
+ "open_trade_risk": [
+  {
+   "id": "SWING #1",
+   "symbol": "DIVISLAB EQ",
+   "family": "SWING",
+   "risk_score": 39,
+   "risk_level": "MODERATE",
+   "breakdown": {
+    "time_risk": 12,
+    "time_detail": "10d held, 73d remaining",
+    "pnl_risk": 8,
+    "pnl_detail": "Rs -5,200 (loss budget Rs 62,500)",
+    "peak_drawdown": 100,
+    "peak_est_rs": 26800,
+    "peak_detail": "Est peak ~Rs 26,800, now Rs -5,200 (gave back Rs 32,000)",
+    "target_risk": 0,
+    "target_detail": "No target set",
+    "stop_status": "No stop"
+   },
+   "days_held": 10,
+   "days_remaining": 73
+  },
+  {
+   "id": "S-INDUSINDBK",
+   "symbol": "INDUSINDBK 2026-12-29 980 CE",
+   "family": "STOCK 1:2",
+   "risk_score": 43,
+   "risk_level": "MODERATE",
+   "breakdown": {
+    "time_risk": 26,
+    "time_detail": "11d left of 20d",
+    "est_daily_theta_rs": 582,
+    "pnl_risk": 0,
+    "pnl_detail": "Rs +2,705 (loss budget Rs 25,000)",
+    "peak_drawdown": 79,
+    "peak_est_rs": 13075,
+    "peak_detail": "Est peak ~Rs 13,075, now Rs +2,705 (gave back Rs 10,370)",
+    "target_risk": 75,
+    "target_detail": "Need +70.6% in 11d",
+    "stop_status": "57.3% away"
+   },
+   "days_held": 9,
+   "days_remaining": 11
+  }
+ ],
+ "generated_at": "2026-12-18 19:14 UTC",
  "note": "DISPLAY ONLY: this does not affect paper trading, signals, or strategies."
 }
