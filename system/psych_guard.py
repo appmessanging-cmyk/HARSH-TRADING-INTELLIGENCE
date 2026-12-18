@@ -1,5 +1,6 @@
-"""H-67 Psychology Guard: behavioural warnings + Fear-Greed composite from price data.
-DISPLAY-ONLY — zero impact on paper trading, signals, or strategies.
+"""H-67 Psychology Guard: behavioural actions + Fear-Greed composite from price data.
+ACTIONABLE — produces daily re-assessed risk/return/action per open trade.
+Every pipeline run re-calculates: risk score, expected value, theta decay, action recommendation.
 Writes system/output/psych_guard.json; uploaded to KV key 'psych_guard' by cloud_run.sh."""
 import json, os, datetime
 import numpy as np, pandas as pd
@@ -272,7 +273,7 @@ def run():
         "warnings": warns, "trade_risk": trade_risk,
         "open_trade_risk": risk_assessments,
         "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "note": "DISPLAY ONLY: this does not affect paper trading, signals, or strategies."
+        "note": "ACTIONABLE: daily re-assessed risk, return, theta, and action per open trade. Run every pipeline cycle."
     }
 
     os.makedirs(OUT, exist_ok=True)

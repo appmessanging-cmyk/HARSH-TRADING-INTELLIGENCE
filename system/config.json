@@ -52,7 +52,7 @@
   },
   "min_expected_profit_rs": 1400,
   "strategy_risk_rules": {
-    "_note": "DISPLAY-ONLY per-trade risk limits. Warnings only; never stops paper trading.",
+    "_note": "Per-trade risk limits with actionable recommendations (HOLD/EXIT/PARTIAL_EXIT/TRAIL_STOP).",
     "_research": "H-50 stop-loss study, H-65 ATR stops, H-66 disposition effect",
     "SELL-80": {
       "type": "option_sell_hold_to_expiry",

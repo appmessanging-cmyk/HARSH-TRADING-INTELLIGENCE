@@ -80,11 +80,17 @@ def _render_risk_section(out):
     risks = pg.get("open_trade_risk", [])
     warns = pg.get("warnings", [])
     if not risks: return
-    out.append('<section class="ticket"><div class="strip"><h2>OPEN TRADE RISK METER</h2><span class="verdict v-no">daily assessment (SYS-4.58)</span></div><div class="risk-card">')
+    out.append('<section class="ticket"><div class="strip"><h2>OPEN TRADE ACTION METER</h2><span class="verdict v-trade">daily re-assessment</span></div><div class="risk-card">')
     for r in risks:
         sc = r["risk_score"]; cls = _risk_level_cls(sc); bd = r["breakdown"]
         tw = [w for w in warns if w.get("trade") == r["id"]]
+        act = r.get("action", "HOLD"); act_reason = r.get("action_reason", ""); act_detail = r.get("action_detail", "")
+        ev = r.get("expected_value", {})
+        act_cls = "c-ok" if act == "HOLD" else "c-block" if act == "EXIT" else "c-test"
         out.append(f'<div class="risk-trade"><h4>{esc(r["id"])} — {esc(r["symbol"])}</h4>')
+        out.append(f'<div style="margin-bottom:10px"><span class="verdict" style="color:var({"--go" if act=="HOLD" else "--block" if act=="EXIT" else "--accent"});font-size:1.1rem">{esc(act)}</span> <span style="color:var(--muted);font-size:.88rem;margin-left:8px">{esc(act_reason)}</span></div>')
+        if act_detail:
+            out.append(f'<div class="psych-warn" style="margin-bottom:10px;border-left-color:var({"--go" if act=="HOLD" else "--block" if act=="EXIT" else "--accent"})"><b>{esc(act_detail)}</b></div>')
         out.append(f'<div class="gauge"><div class="gauge-bar"><div class="gauge-fill {cls}" style="width:{sc}%"></div></div><div class="gauge-score" style="color:var({"--go" if sc < 25 else "--accent" if sc < 50 else "--block" if sc < 75 else "--block"})">{sc}</div><span class="chip">{esc(r["risk_level"])}</span></div>')
         out.append('<div class="risk-break">')
         out.append(f'<div class="rb-item"><span class="rb-label">Time risk</span><span class="rb-val">{bd["time_risk"]}/100</span><span class="note">{esc(bd["time_detail"])}</span></div>')
@@ -94,12 +100,21 @@ def _render_risk_section(out):
         out.append(f'<div class="rb-item"><span class="rb-label">Stop</span><span class="rb-val">{esc(bd.get("stop_status", "—"))}</span></div>')
         if bd.get("est_daily_theta_rs"):
             out.append(f'<div class="rb-item"><span class="rb-label">Daily theta</span><span class="rb-val">Rs {bd["est_daily_theta_rs"]:,.0f}/day</span></div>')
+        if ev.get("ev_hold_rs") is not None:
+            ev_color = "--go" if ev["ev_hold_rs"] > 0 else "--block"
+            out.append(f'<div class="rb-item"><span class="rb-label">EV of holding</span><span class="rb-val" style="color:var({ev_color})">Rs {ev["ev_hold_rs"]:+,.0f}</span></div>')
+        if ev.get("theta_cost_remaining_rs") and ev["theta_cost_remaining_rs"] > 0:
+            out.append(f'<div class="rb-item"><span class="rb-label">Theta cost left</span><span class="rb-val" style="color:var(--block)">Rs {ev["theta_cost_remaining_rs"]:,.0f}</span></div>')
+        if ev.get("days_before_theta_eats_profit") is not None:
+            out.append(f'<div class="rb-item"><span class="rb-label">Profit eaten in</span><span class="rb-val" style="color:var(--accent)">{ev["days_before_theta_eats_profit"]}d</span></div>')
         out.append(f'<div class="rb-item"><span class="rb-label">Held / remaining</span><span class="rb-val">{r["days_held"]}d / {r["days_remaining"]}d</span></div>')
+        if bd.get("daily_pct_needed") is not None:
+            out.append(f'<div class="rb-item"><span class="rb-label">Daily % needed</span><span class="rb-val">{bd["daily_pct_needed"]}%/day</span></div>')
         out.append('</div>')
         for w in tw:
             out.append(f'<div class="psych-warn"><b>{esc(w["title"])}</b>{esc(w["detail"])}<br><em>{esc(w["action"])}</em></div>')
         out.append('</div>')
-    out.append(f'</div><div class="sec full"><p class="note">Risk score 0–100: LOW (&lt;25) · MODERATE (25–49) · HIGH (50–74) · CRITICAL (75+). Peak drawdown estimates profit given back from estimated peak. Time risk uses theta acceleration for options. Generated {esc(pg.get("generated_at", ""))}. DISPLAY ONLY — does not affect paper trading.</p></div></section>')
+    out.append(f'</div><div class="sec full"><p class="note">Actions: HOLD (on track) · MONITOR (watch closely) · PARTIAL_EXIT (book some) · TRAIL_STOP (protect profit) · EXIT (close now). Re-assessed every pipeline run. EV = expected value of continuing. Generated {esc(pg.get("generated_at", ""))}.</p></div></section>')
 
 def render(rep):
     C = rep["decision_cards"]; out = [CSS, '<div class="wrap"><header><h1>Market Decision Cards</h1>',
