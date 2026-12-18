@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 18:12",
+ "updated": "2026-12-19 00:33",
  "open": [
   {
    "entry": 12705.0,
@@ -2385,7 +2385,7 @@
    "side": "SELL",
    "symbol": "NIFTY 2026-12-29 24450 PUT",
    "price": 4.4,
-   "reason": "signal still firing after options stopped trading - not traded"
+   "reason": "market closed"
   },
   {
    "id": "SELL-80 #10",
@@ -2394,7 +2394,7 @@
    "side": "SELL",
    "symbol": "HDFCBANK 2026-12-29 980 CALL",
    "price": 0.25,
-   "reason": "signal still firing after options stopped trading - not traded"
+   "reason": "market closed"
   },
   {
    "id": "SELL-80 #10",
@@ -2403,7 +2403,7 @@
    "side": "SELL",
    "symbol": "ICICIBANK 2026-12-29 1830 CALL",
    "price": 0.3,
-   "reason": "signal still firing after options stopped trading - not traded"
+   "reason": "market closed"
   },
   {
    "id": "SELL-80 #10",
@@ -2412,7 +2412,7 @@
    "side": "SELL",
    "symbol": "AXISBANK 2026-12-29 1570 CALL",
    "price": 0.4,
-   "reason": "signal still firing after options stopped trading - not traded"
+   "reason": "market closed"
   },
   {
    "id": "SELL-80 #10",
@@ -2421,7 +2421,7 @@
    "side": "SELL",
    "symbol": "ADANIENT 2026-12-29 2650 CALL",
    "price": 5.15,
-   "reason": "signal still firing after options stopped trading - not traded"
+   "reason": "market closed"
   },
   {
    "id": "SELL-80 #10",
@@ -2430,7 +2430,7 @@
    "side": "SELL",
    "symbol": "BHARTIARTL 2026-12-29 2240 CALL",
    "price": 0.6,
-   "reason": "signal still firing after options stopped trading - not traded"
+   "reason": "market closed"
   },
   {
    "id": "SELL-80 #10",
@@ -2439,7 +2439,7 @@
    "side": "SELL",
    "symbol": "ADANIPORTS 2026-12-29 2040 CALL",
    "price": 0.95,
-   "reason": "signal still firing after options stopped trading - not traded"
+   "reason": "market closed"
   },
   {
    "id": "SELL-80 #11",
@@ -2448,7 +2448,7 @@
    "side": "SELL",
    "symbol": "BHARTIARTL 2026-12-29 1800 PUT",
    "price": 0.4,
-   "reason": "signal still firing after options stopped trading - not traded"
+   "reason": "market closed"
   },
   {
    "id": "SELL-80 #11",
@@ -2457,7 +2457,7 @@
    "side": "SELL",
    "symbol": "ADANIPORTS 2026-12-29 1640 PUT",
    "price": 0.4,
-   "reason": "signal still firing after options stopped trading - not traded"
+   "reason": "market closed"
   },
   {
    "id": "SELL-80 #11",
@@ -2466,7 +2466,7 @@
    "side": "SELL",
    "symbol": "WIPRO 2026-12-29 170 PUT",
    "price": 0.12,
-   "reason": "signal still firing after options stopped trading - not traded"
+   "reason": "market closed"
   },
   {
    "id": "I10",
@@ -2475,7 +2475,7 @@
    "side": "SELL",
    "symbol": "NIFTY 2026-12-29 24700 PE",
    "price": 8.0,
-   "reason": "signal still firing after options stopped trading - not traded"
+   "reason": "market closed"
   }
  ],
  "disclosures": [

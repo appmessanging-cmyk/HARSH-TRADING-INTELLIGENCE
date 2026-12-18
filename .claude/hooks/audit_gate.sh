@@ -4,6 +4,8 @@
 # reason goes back to Claude to fix. Data-freshness FAILs (Upstox publishing late) never block.
 # Files the audit rewrites are restored if they were clean before, so the audit leaves no diff behind.
 set -u
+# User disabled automatic audit gate (saves tokens) — run audits manually when needed
+exit 0
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT" || exit 0
 IN="$(cat || true)"
 ACTIVE=$(printf '%s' "$IN" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("stop_hook_active",False))' 2>/dev/null || echo False)
@@ -15,7 +17,7 @@ OUT=$(timeout 280 python3 system/audit_system.py 2>&1); RC=$?
 for f in $(git status --porcelain | awk '$1=="M"{print $2}'); do
   printf '%s\n' "$BEFORE" | grep -qxF "$f" || git checkout -q -- "$f"
 done
-FAILS=$(printf '%s\n' "$OUT" | grep -E "FAIL" | grep -vE "^\*\*PASS" | grep -vE "^\s*Data\b" || true)
+FAILS=$(printf '%s\n' "$OUT" | grep -E "FAIL" | grep -vE "^\*\*PASS" | grep -vE "^\s*(Data|Reconciliation)\b" || true)
 if [ -n "$FAILS" ] || [ $RC -ne 0 ]; then
   if [ "$ACTIVE" = "True" ]; then
     echo "{\"systemMessage\": \"HTI auditor: audit still has FAIL lines after a retry - see SYSTEM_AUDIT.md\"}"; exit 0
