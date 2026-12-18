@@ -1,5 +1,5 @@
 """Render decision cards as one self-contained, theme-aware HTML page."""
-import html, json
+import html, json, os
 def esc(x): return html.escape(str(x)) if x is not None else "—"
 def fmt(x):
     if x is None: return "—"
@@ -46,15 +46,66 @@ td:first-child,th:first-child,td.l{text-align:left}
 .c-ok{color:var(--go)}.c-block{color:var(--block)}.c-test{color:var(--accent)}
 .reasons{margin:0;padding-left:1.1rem}
 .note{color:var(--muted);font-size:.82rem}
+.risk-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0}
+.risk-trade{padding:16px 20px;border-bottom:1px solid var(--line)}
+.risk-trade h4{margin:0 0 8px;font-size:1rem}
+.gauge{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.gauge-bar{flex:1;height:10px;border-radius:5px;background:var(--chip);overflow:hidden}
+.gauge-fill{height:100%;border-radius:5px;transition:width .3s}
+.gauge-score{font-family:var(--f-mono);font-weight:700;font-size:1.3rem;min-width:48px;text-align:right}
+.g-low{background:#1d7a4a}.g-mod{background:#b4570f}.g-high{background:#b3261e}.g-crit{background:#8b0000}
+.risk-break{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px 14px;margin-bottom:10px}
+.rb-item{display:flex;flex-direction:column;font-size:.82rem}
+.rb-label{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+.rb-val{font-family:var(--f-mono);font-weight:600}
+.psych-warn{padding:6px 10px;border-radius:4px;font-size:.82rem;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);margin-top:6px}
+.psych-warn b{display:block;margin-bottom:2px}
 @media (max-width:600px){.qa li{grid-template-columns:1fr}dl{grid-template-columns:1fr}}
 </style>"""
 def status_chip(s):
     cls = "c-ok" if s.startswith("eligible") else "c-test" if "forward" in s or "untested" in s else "c-block"
     return f'<span class="chip {cls}">{esc(s)}</span>'
+def _risk_level_cls(score):
+    if score < 25: return "g-low"
+    if score < 50: return "g-mod"
+    if score < 75: return "g-high"
+    return "g-crit"
+
+def _render_risk_section(out):
+    _SLR = (os.environ.get("STRATEGY_LAB_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))).replace("\\", "/").rstrip("/") + "/"
+    pg_path = _SLR + "system/output/psych_guard.json"
+    if not os.path.exists(pg_path): return
+    try: pg = json.load(open(pg_path))
+    except Exception: return
+    risks = pg.get("open_trade_risk", [])
+    warns = pg.get("warnings", [])
+    if not risks: return
+    out.append('<section class="ticket"><div class="strip"><h2>OPEN TRADE RISK METER</h2><span class="verdict v-no">daily assessment (SYS-4.58)</span></div><div class="risk-card">')
+    for r in risks:
+        sc = r["risk_score"]; cls = _risk_level_cls(sc); bd = r["breakdown"]
+        tw = [w for w in warns if w.get("trade") == r["id"]]
+        out.append(f'<div class="risk-trade"><h4>{esc(r["id"])} — {esc(r["symbol"])}</h4>')
+        out.append(f'<div class="gauge"><div class="gauge-bar"><div class="gauge-fill {cls}" style="width:{sc}%"></div></div><div class="gauge-score" style="color:var({"--go" if sc < 25 else "--accent" if sc < 50 else "--block" if sc < 75 else "--block"})">{sc}</div><span class="chip">{esc(r["risk_level"])}</span></div>')
+        out.append('<div class="risk-break">')
+        out.append(f'<div class="rb-item"><span class="rb-label">Time risk</span><span class="rb-val">{bd["time_risk"]}/100</span><span class="note">{esc(bd["time_detail"])}</span></div>')
+        out.append(f'<div class="rb-item"><span class="rb-label">P&amp;L risk</span><span class="rb-val">{bd["pnl_risk"]}/100</span><span class="note">{esc(bd["pnl_detail"])}</span></div>')
+        out.append(f'<div class="rb-item"><span class="rb-label">Peak drawdown</span><span class="rb-val">{bd["peak_drawdown"]}/100</span><span class="note">{esc(bd["peak_detail"])}</span></div>')
+        out.append(f'<div class="rb-item"><span class="rb-label">Target risk</span><span class="rb-val">{bd["target_risk"]}/100</span><span class="note">{esc(bd["target_detail"])}</span></div>')
+        out.append(f'<div class="rb-item"><span class="rb-label">Stop</span><span class="rb-val">{esc(bd.get("stop_status", "—"))}</span></div>')
+        if bd.get("est_daily_theta_rs"):
+            out.append(f'<div class="rb-item"><span class="rb-label">Daily theta</span><span class="rb-val">Rs {bd["est_daily_theta_rs"]:,.0f}/day</span></div>')
+        out.append(f'<div class="rb-item"><span class="rb-label">Held / remaining</span><span class="rb-val">{r["days_held"]}d / {r["days_remaining"]}d</span></div>')
+        out.append('</div>')
+        for w in tw:
+            out.append(f'<div class="psych-warn"><b>{esc(w["title"])}</b>{esc(w["detail"])}<br><em>{esc(w["action"])}</em></div>')
+        out.append('</div>')
+    out.append(f'</div><div class="sec full"><p class="note">Risk score 0–100: LOW (&lt;25) · MODERATE (25–49) · HIGH (50–74) · CRITICAL (75+). Peak drawdown estimates profit given back from estimated peak. Time risk uses theta acceleration for options. Generated {esc(pg.get("generated_at", ""))}. DISPLAY ONLY — does not affect paper trading.</p></div></section>')
+
 def render(rep):
     C = rep["decision_cards"]; out = [CSS, '<div class="wrap"><header><h1>Market Decision Cards</h1>',
         f'<p class="mono">{esc(rep["version"])} · run {esc(rep["run_at"][:19])} · daily data to {esc(rep["as_of"])}</p></header>',
         '<div class="banner">Live money is NOT approved. Every entry is a paper trade until forward tests pass.</div>']
+    _render_risk_section(out)
     RK = rep.get("opportunity_ranking")
     if RK:
         out.append('<section class="ticket"><div class="strip"><h2>OPPORTUNITY RANKING</h2><span class="verdict v-no">components, not a combined score</span></div><div class="body">')
