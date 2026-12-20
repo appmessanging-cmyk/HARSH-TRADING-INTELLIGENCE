@@ -51,9 +51,33 @@
     "source": "H-2026-11-26-10 pre-declared frontier rule on development data; forward candidate only"
   },
   "min_expected_profit_rs": 1400,
+  "magic_filters": {
+    "_note": "H-67 loss-reduction filters. Pre-entry gate: skip trade if filter fails.",
+    "_research": "h67_magic_loss_reduction.md — 10yr backtest on 377+165+233+5044 trades",
+    "SELL-80": {
+      "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+      "effect": "removes 68% of losses, keeps 94% of profit",
+      "params": {"vix_floor": 14, "seasonal_vix_floor": 12, "seasonal_months": [1,2,3,4,5,6]}
+    },
+    "+0.80 SELL-PUT": {
+      "rule": "BankNifty_move - Nifty_move <= 0.5%",
+      "effect": "win 88.6% vs 74.7%, avg +11.8% vs +0.2%",
+      "params": {"max_bn_divergence_pct": 0.5}
+    },
+    "+0.80 CALL": {
+      "rule": "prefer BN lagging (BN_div < 0) entries",
+      "effect": "59% win +18.5% avg when BN lags vs 40-50% otherwise",
+      "params": {"prefer_bn_lagging": true, "max_bn_divergence_pct": 0.5}
+    },
+    "LOST": {
+      "rule": "VIX < 16 (NIFTY) or VIX < 18 + above 50DMA (BANKNIFTY)",
+      "effect": "test avg improves from Rs -1 to Rs +9-12",
+      "params": {"nifty_vix_cap": 16, "banknifty_vix_cap": 18, "require_above_50dma": true}
+    }
+  },
   "strategy_risk_rules": {
     "_note": "Per-trade risk limits with actionable recommendations (HOLD/EXIT/PARTIAL_EXIT/TRAIL_STOP).",
-    "_research": "H-50 stop-loss study, H-65 ATR stops, H-66 disposition effect",
+    "_research": "H-50 stop-loss study, H-65 ATR stops, H-66 disposition effect, H-67 magic filters",
     "SELL-80": {
       "type": "option_sell_hold_to_expiry",
       "stop": null,

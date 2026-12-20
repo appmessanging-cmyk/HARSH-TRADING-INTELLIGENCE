@@ -166,6 +166,35 @@ def build(rep):
     for a in allr:
         if a["id"] in _ep: a["exp_profit"] = _ep[a["id"]]
     m1 = rep.get("module1_market", {})
+    # H-67 magic filters: attach per-strategy advisory based on current VIX and BankNifty divergence
+    _vix = _num(s8.get("vix")); _month = pd.Timestamp.now().month
+    _nifty_chg = _num((m1.get("NIFTY") or {}).get("change_pct")); _bn_chg = _num((m1.get("BANKNIFTY") or {}).get("change_pct"))
+    _bn_div = round(_bn_chg - _nifty_chg, 2) if _bn_chg is not None and _nifty_chg is not None else None
+    _mcfg = __import__("common").CFG.get("magic_filters", {})
+    for a in allr:
+        fam = a.get("family", "")
+        mf = None
+        _aid = a.get("id", ""); _aname = a.get("name", "")
+        if fam == "SELL-80" and _vix is not None and "SELL-80" in _mcfg:
+            p = _mcfg["SELL-80"]["params"]
+            ok = _vix >= p["vix_floor"] or (_month in p["seasonal_months"] and _vix >= p["seasonal_vix_floor"])
+            mf = {"pass": ok, "rule": _mcfg["SELL-80"]["rule"], "vix": _vix, "effect": _mcfg["SELL-80"]["effect"]}
+        elif fam == "+0.80" and "Sell-Put" in _aname and _bn_div is not None and "+0.80 SELL-PUT" in _mcfg:
+            p = _mcfg["+0.80 SELL-PUT"]["params"]
+            ok = _bn_div <= p["max_bn_divergence_pct"]
+            mf = {"pass": ok, "rule": _mcfg["+0.80 SELL-PUT"]["rule"], "bn_div": _bn_div, "effect": _mcfg["+0.80 SELL-PUT"]["effect"]}
+        elif fam == "+0.80" and "CALL" in _aname and _bn_div is not None and "+0.80 CALL" in _mcfg:
+            p = _mcfg["+0.80 CALL"]["params"]
+            ok = _bn_div <= p["max_bn_divergence_pct"]
+            mf = {"pass": ok, "rule": _mcfg["+0.80 CALL"]["rule"], "bn_div": _bn_div, "effect": _mcfg["+0.80 CALL"]["effect"]}
+        elif fam == "LOST" and _vix is not None and "LOST" in _mcfg:
+            p = _mcfg["LOST"]["params"]
+            ok = _vix < p["nifty_vix_cap"]
+            mf = {"pass": ok, "rule": _mcfg["LOST"]["rule"], "vix": _vix, "effect": _mcfg["LOST"]["effect"]}
+        if mf: a["magic"] = mf
+    for o in uniq:
+        a_match = next((a for a in allr if a["id"] == o["id"]), None)
+        if a_match and a_match.get("magic"): o["magic"] = a_match["magic"]
     return dict(min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
                 nifty=_num((m1.get("NIFTY") or {}).get("price")), banknifty=_num((m1.get("BANKNIFTY") or {}).get("price")), vix=_num(s8.get("vix")),
                 firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq, all_strategies=allr)

@@ -185,12 +185,35 @@ def _render_trade_results(out):
     out.append(f'<div class="sec full"><p style="font-size:.95rem;font-weight:700">Grand Total (closed): <span style="color:var({gc})">Rs {grand:+,}</span></p></div>')
     out.append('</div></section>')
 
+def _render_magic_filters(out):
+    sig_path = os.path.join(os.path.dirname(__file__), "output", "signals.json")
+    try: sig = json.load(open(sig_path))
+    except Exception: return
+    strats = sig.get("all_strategies", [])
+    has_magic = [s for s in strats if s.get("magic")]
+    if not has_magic: return
+    out.append('<section class="ticket"><div class="strip"><h2>MAGIC LOSS-REDUCTION FILTERS (H-67)</h2><span class="verdict v-trade">pre-entry gates</span></div><div class="body"><div class="sec full">')
+    out.append('<p class="note">10yr backtest: these filters removed 68% of SELL-80 losses while keeping 94% of profits. Apply before entry.</p>')
+    out.append('<div class="tbl"><table><thead><tr><th>Strategy</th><th>Filter</th><th>Status</th><th>Detail</th><th>Effect</th></tr></thead><tbody>')
+    for s in has_magic:
+        m = s["magic"]; ok = m["pass"]
+        cls = "c-ok" if ok else "c-block"
+        badge = "PASS" if ok else "SKIP"
+        detail_parts = []
+        if "vix" in m: detail_parts.append(f"VIX={m['vix']:.1f}")
+        if "bn_div" in m: detail_parts.append(f"BN div={m['bn_div']:+.2f}%")
+        detail = ", ".join(detail_parts)
+        out.append(f'<tr><td class="l">{esc(s["id"])}</td><td class="l" style="font-size:.82rem">{esc(m["rule"])}</td>'
+                   f'<td><span class="chip {cls}"><b>{badge}</b></span></td><td class="mono">{esc(detail)}</td><td style="font-size:.82rem">{esc(m["effect"])}</td></tr>')
+    out.append('</tbody></table></div></div></div></section>')
+
 def render(rep):
     C = rep["decision_cards"]; out = [CSS, '<div class="wrap"><header><h1>Market Decision Cards</h1>',
         f'<p class="mono">{esc(rep["version"])} · run {esc(rep["run_at"][:19])} · daily data to {esc(rep["as_of"])}</p></header>',
         '<div class="banner">Live money is NOT approved. Every entry is a paper trade until forward tests pass.</div>']
     _render_risk_section(out)
     _render_trade_results(out)
+    _render_magic_filters(out)
     RK = rep.get("opportunity_ranking")
     if RK:
         out.append('<section class="ticket"><div class="strip"><h2>OPPORTUNITY RANKING</h2><span class="verdict v-no">components, not a combined score</span></div><div class="body">')

@@ -1,6 +1,6 @@
 {
  "min_profit_rs": 1400,
- "generated_at": "2026-12-20 12:11 IST",
+ "generated_at": "2026-12-20 13:15 IST",
  "version": "SYS-4.58",
  "freshness": {
   "data_date": "2026-12-18",
@@ -42,7 +42,7 @@
  },
  "nifty": 25728.55,
  "banknifty": 63909.6,
- "vix": 14.16,
+ "vix": 13.39,
  "firing": 1,
  "signals": [
   {
@@ -144,7 +144,7 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "92%+ won \u00b7 avg win : avg loss 18 : 1",
-   "today": "NIFTY +0.27% \u00b7 VIX 14.2 (last close) \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24",
+   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24",
    "evidence": "REJECTED",
    "truth": "win 93.3% at the close price, 79.6% if you sell Rs 1 lower; crash stress about Rs 198,588/lot",
    "exp_profit": {
@@ -155,6 +155,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 225
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -172,7 +178,7 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss",
-   "today": "NIFTY +0.27% \u00b7 VIX 14.2 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
+   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
    "evidence": "REJECTED",
    "truth": "win 100.0% at the close price, 92.1% if you sell Rs 1 lower; crash stress about Rs 198,588/lot",
    "exp_profit": {
@@ -183,6 +189,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 76
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -200,7 +212,7 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "83%+ won \u00b7 avg win : avg loss 25 : 1",
-   "today": "NIFTY +0.27% \u00b7 VIX 14.2 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
+   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
    "evidence": "REJECTED",
    "truth": "win 90.8% at the close price, 78.9% if you sell Rs 1 lower; crash stress about Rs 181,943/lot",
    "exp_profit": {
@@ -211,6 +223,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 76
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -228,7 +246,7 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "92%+ won \u00b7 avg win : avg loss 4 : 1 to 28 : 1",
-   "today": "NIFTY +0.27% \u00b7 VIX 14.2 (last close) \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-25",
+   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-25",
    "evidence": "REJECTED",
    "truth": "win 96.1% at the close price, 86.0% if you sell Rs 1 lower; crash stress about Rs 298,557/lot",
    "exp_profit": {
@@ -239,6 +257,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 130
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -256,7 +280,7 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "88%+ won \u00b7 avg win : avg loss 32 : 1",
-   "today": "BANKNIFTY +0.52% \u00b7 VIX 14.2 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24 (monthly 2026-12-29)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -267,6 +291,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 33
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -284,7 +314,7 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss",
-   "today": "BANKNIFTY +0.52% \u00b7 VIX 14.2 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -295,6 +325,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 26
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -312,7 +348,7 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "88%+ won \u00b7 avg win : avg loss 6.6 : 1",
-   "today": "BANKNIFTY +0.52% \u00b7 VIX 14.2 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-14 (monthly 2027-01-25)",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-14 (monthly 2027-01-25)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -323,6 +359,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 23
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -340,7 +382,7 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "89%+ won \u00b7 avg win : avg loss 0.8 : 1",
-   "today": "BANKNIFTY +0.52% \u00b7 VIX 14.2 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -351,6 +393,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 43
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -368,7 +416,7 @@
    "hold_till": "expiry",
    "product": "D",
    "prob": "8/8 crash episodes profitable 2009-2022 (model-priced); paying 1.25x fair -> 6/8",
-   "today": "VIX 14.2 (needs 30)",
+   "today": "VIX 13.4 (needs 30)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -407,6 +455,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 408
+   },
+   "magic": {
+    "pass": true,
+    "rule": "VIX < 16 (NIFTY) or VIX < 18 + above 50DMA (BANKNIFTY)",
+    "vix": 13.39,
+    "effect": "test avg improves from Rs -1 to Rs +9-12"
    }
   },
   {
@@ -589,7 +643,7 @@
    "family": "RARE",
    "status": "WAITING",
    "prob": "8/8 crash episodes profitable 2009-2022 (model-priced); paying 1.25x fair -> 6/8",
-   "today": "VIX 14.2 (needs 30)",
+   "today": "VIX 13.4 (needs 30)",
    "win": 100.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -717,7 +771,7 @@
    "family": "RARE",
    "status": "WAITING",
    "prob": "7/8 episodes profitable (87.5%, model-priced)",
-   "today": "Nifty -2.3% from 52w high, VIX 14.2",
+   "today": "Nifty -2.3% from 52w high, VIX 13.4",
    "win": 87.5,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -757,7 +811,7 @@
    "family": "RARE",
    "status": "WAITING",
    "prob": "95.5% profitable (94.1% before 2016, 100% after); average win +100.5% vs average loss -7.6% = 13 : 1 (110 entry days, ~13 episodes)",
-   "today": "VIX 14.2 (needs above 25)",
+   "today": "VIX 13.4 (needs above 25)",
    "win": 95.5,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -873,6 +927,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 408
+   },
+   "magic": {
+    "pass": true,
+    "rule": "VIX < 16 (NIFTY) or VIX < 18 + above 50DMA (BANKNIFTY)",
+    "vix": 13.39,
+    "effect": "test avg improves from Rs -1 to Rs +9-12"
    }
   },
   {
@@ -915,6 +975,12 @@
     "rr": 0.11,
     "pf": 2.41,
     "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
+   },
+   "magic": {
+    "pass": true,
+    "rule": "VIX < 16 (NIFTY) or VIX < 18 + above 50DMA (BANKNIFTY)",
+    "vix": 13.39,
+    "effect": "test avg improves from Rs -1 to Rs +9-12"
    }
   },
   {
@@ -1000,7 +1066,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "92%+ won \u00b7 avg win : avg loss 18 : 1 \u00b7 225 trades",
-   "today": "NIFTY +0.27% \u00b7 VIX 14.2 (last close) \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24",
+   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24",
    "win": 92.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1048,6 +1114,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 225
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -1056,7 +1128,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss \u00b7 76 trades",
-   "today": "NIFTY +0.27% \u00b7 VIX 14.2 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
+   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
    "win": 100.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1103,6 +1175,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 76
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -1111,7 +1189,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "83%+ won \u00b7 avg win : avg loss 25 : 1 \u00b7 76 trades",
-   "today": "NIFTY +0.27% \u00b7 VIX 14.2 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
+   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
    "win": 83.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1159,6 +1237,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 76
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -1167,7 +1251,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "92%+ won \u00b7 avg win : avg loss 4 : 1 to 28 : 1 \u00b7 130 trades",
-   "today": "NIFTY +0.27% \u00b7 VIX 14.2 (last close) \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-25",
+   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-25",
    "win": 92.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1212,6 +1296,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 130
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -1220,7 +1310,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "88%+ won \u00b7 avg win : avg loss 32 : 1 \u00b7 33 trades",
-   "today": "BANKNIFTY +0.52% \u00b7 VIX 14.2 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24 (monthly 2026-12-29)",
    "win": 88.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1258,6 +1348,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 33
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -1266,7 +1362,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss \u00b7 26 trades",
-   "today": "BANKNIFTY +0.52% \u00b7 VIX 14.2 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
    "win": 100.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1304,6 +1400,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 26
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -1312,7 +1414,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "88%+ won \u00b7 avg win : avg loss 6.6 : 1 \u00b7 23 trades",
-   "today": "BANKNIFTY +0.52% \u00b7 VIX 14.2 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-14 (monthly 2027-01-25)",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-14 (monthly 2027-01-25)",
    "win": 88.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1350,6 +1452,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 23
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -1358,7 +1466,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "89%+ won \u00b7 avg win : avg loss 0.8 : 1 \u00b7 43 trades",
-   "today": "BANKNIFTY +0.52% \u00b7 VIX 14.2 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
    "win": 89.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1396,6 +1504,12 @@
     "gate": "BELOW",
     "min_rs": 1400,
     "trades": 43
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -1441,6 +1555,12 @@
     "rr": 15.84,
     "pf": 284.18,
     "basis": "weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes"
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -1486,6 +1606,12 @@
     "rr": 3.99,
     "pf": 159.1,
     "basis": "weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes"
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -1531,6 +1657,12 @@
     "rr": 3.16,
     "pf": 42.8,
     "basis": "weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes"
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
    }
   },
   {
@@ -1539,7 +1671,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "86%+ won \u00b7 avg win : avg loss 5 : 1 \u00b7 110 trades",
-   "today": "India VIX 14.2 (needs above 25)",
+   "today": "India VIX 13.4 (needs above 25)",
    "win": 86.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1580,7 +1712,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "84%+ won \u00b7 avg win : avg loss 5 : 1 \u00b7 110 trades",
-   "today": "India VIX 14.2 (needs above 25)",
+   "today": "India VIX 13.4 (needs above 25)",
    "win": 84.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1621,7 +1753,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "84%+ won \u00b7 avg win : avg loss 3.4 : 1 \u00b7 110 trades",
-   "today": "India VIX 14.2 (needs above 25)",
+   "today": "India VIX 13.4 (needs above 25)",
    "win": 84.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1662,7 +1794,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "86%+ won \u00b7 avg win : avg loss 3.7 : 1 \u00b7 111 trades",
-   "today": "India VIX 14.2 (needs above 25)",
+   "today": "India VIX 13.4 (needs above 25)",
    "win": 86.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1703,7 +1835,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "84%+ won \u00b7 avg win : avg loss 4.5 : 1 \u00b7 114 trades",
-   "today": "India VIX 14.2 (needs above 25)",
+   "today": "India VIX 13.4 (needs above 25)",
    "win": 84.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1744,7 +1876,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "88%+ won \u00b7 avg win : avg loss 4 : 1 \u00b7 110 trades",
-   "today": "India VIX 14.2 (needs above 25)",
+   "today": "India VIX 13.4 (needs above 25)",
    "win": 88.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
