@@ -1,6 +1,12 @@
 {
+ "portfolio_heat": {
+  "max_per_direction": 2,
+  "today": "2026-12-20",
+  "open_today_by_direction": {},
+  "directions_at_limit": []
+ },
  "min_profit_rs": 1400,
- "generated_at": "2026-12-20 13:15 IST",
+ "generated_at": "2026-12-20 13:47 IST",
  "version": "SYS-4.58",
  "freshness": {
   "data_date": "2026-12-18",

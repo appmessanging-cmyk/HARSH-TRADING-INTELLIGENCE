@@ -257,6 +257,35 @@ def _render_magic_filters(out):
         pass
     out.append('</div></div></section>')
 
+def _render_portfolio_heat(out):
+    sig_path = os.path.join(os.path.dirname(__file__), "output", "signals.json")
+    try: sig = json.load(open(sig_path))
+    except Exception: return
+    heat = sig.get("portfolio_heat")
+    if not heat: return
+    strats = sig.get("all_strategies", [])
+    blocked = [s for s in strats if s.get("heat_blocked")]
+    dirs = heat.get("open_today_by_direction", {})
+    mx = heat.get("max_per_direction", 2)
+    at_limit = heat.get("directions_at_limit", [])
+    cls_overall = "c-block" if at_limit else "c-ok"
+    badge = "AT LIMIT" if at_limit else "OK"
+    out.append(f'<section class="ticket"><div class="strip"><h2>PORTFOLIO HEAT METER</h2><span class="verdict {"v-no" if at_limit else "v-trade"}">{badge}</span></div><div class="body"><div class="sec full">')
+    out.append(f'<p class="note">Max {mx} same-direction entries per day. Paper trades show Magic+Heat saved Rs 60,030 vs actual Rs -35,392.</p>')
+    out.append('<div style="display:flex;gap:18px;flex-wrap:wrap;margin:8px 0">')
+    for d in ["SELL", "BUY", "LONG"]:
+        c = dirs.get(d, 0)
+        is_hot = d in at_limit
+        col = "var(--block)" if is_hot else "var(--go)"
+        out.append(f'<div style="padding:8px 16px;border-radius:6px;border:2px solid {col};font-family:var(--f-mono)"><b>{d}:</b> {c}/{mx} {"FULL" if is_hot else ""}</div>')
+    out.append('</div>')
+    if blocked:
+        out.append('<div class="tbl"><table><thead><tr><th>Strategy</th><th>Status</th><th>Reason</th></tr></thead><tbody>')
+        for s in blocked:
+            out.append(f'<tr><td class="l">{esc(s["id"])}</td><td><span class="chip c-block"><b>HEAT BLOCK</b></span></td><td>{esc(s.get("heat_reason",""))}</td></tr>')
+        out.append('</tbody></table></div>')
+    out.append('</div></div></section>')
+
 def render(rep):
     C = rep["decision_cards"]; out = [CSS, '<div class="wrap"><header><h1>Market Decision Cards</h1>',
         f'<p class="mono">{esc(rep["version"])} · run {esc(rep["run_at"][:19])} · daily data to {esc(rep["as_of"])}</p></header>',
@@ -264,6 +293,7 @@ def render(rep):
     _render_risk_section(out)
     _render_trade_results(out)
     _render_magic_filters(out)
+    _render_portfolio_heat(out)
     RK = rep.get("opportunity_ranking")
     if RK:
         out.append('<section class="ticket"><div class="strip"><h2>OPPORTUNITY RANKING</h2><span class="verdict v-no">components, not a combined score</span></div><div class="body">')

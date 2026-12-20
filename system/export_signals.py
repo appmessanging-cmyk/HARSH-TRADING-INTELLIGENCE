@@ -192,10 +192,38 @@ def build(rep):
             ok = _vix < p["nifty_vix_cap"]
             mf = {"pass": ok, "rule": _mcfg["LOST"]["rule"], "vix": _vix, "effect": _mcfg["LOST"]["effect"]}
         if mf: a["magic"] = mf
+    # Portfolio Heat: count open trades by direction, flag if at limit
+    _hcfg = __import__("common").CFG.get("portfolio_heat", {})
+    _max_dir = _hcfg.get("max_same_direction_per_day", 2)
+    _dir_map = _hcfg.get("directions", {})
+    _fam_to_dir = {}
+    for d, fams in _dir_map.items():
+        for f in fams: _fam_to_dir[f] = d
+    try:
+        _ps = json.load(open(os.path.join(os.path.dirname(__file__), "output", "paper_state.json")))
+        _open = _ps.get("open", [])
+    except Exception: _open = []
+    from collections import Counter
+    _today = str(pd.Timestamp.now(tz="Asia/Kolkata").date())
+    _today_dirs = Counter()
+    for ot in _open:
+        if str(ot.get("entry_date",""))[:10] == _today:
+            ofam = ot.get("strategy_id","")
+            for f, d in _fam_to_dir.items():
+                if f in ofam: _today_dirs[d] += 1; break
+    _heat = {"max_per_direction": _max_dir, "today": _today, "open_today_by_direction": dict(_today_dirs)}
+    _heat["directions_at_limit"] = [d for d, c in _today_dirs.items() if c >= _max_dir]
+    for a in allr:
+        afam = a.get("family", "")
+        adir = _fam_to_dir.get(afam)
+        if adir and adir in _heat["directions_at_limit"]:
+            a["heat_blocked"] = True
+            a["heat_reason"] = f"{adir} direction: {_today_dirs[adir]}/{_max_dir} today"
     for o in uniq:
         a_match = next((a for a in allr if a["id"] == o["id"]), None)
         if a_match and a_match.get("magic"): o["magic"] = a_match["magic"]
-    return dict(min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
+        if a_match and a_match.get("heat_blocked"): o["heat_blocked"] = True; o["heat_reason"] = a_match["heat_reason"]
+    return dict(portfolio_heat=_heat,min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
                 nifty=_num((m1.get("NIFTY") or {}).get("price")), banknifty=_num((m1.get("BANKNIFTY") or {}).get("price")), vix=_num(s8.get("vix")),
                 firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq, all_strategies=allr)
 

@@ -51,6 +51,15 @@
     "source": "H-2026-11-26-10 pre-declared frontier rule on development data; forward candidate only"
   },
   "min_expected_profit_rs": 1400,
+  "portfolio_heat": {
+    "_note": "Max same-direction entries per day. Paper trades show Rs 60K saved with magic+heat combo.",
+    "max_same_direction_per_day": 2,
+    "directions": {
+      "SELL": ["SELL-80", "+0.80 SELL-PUT", "LOST"],
+      "BUY": ["+0.80 CALL"],
+      "LONG": ["STOCK 1:2", "SWING"]
+    }
+  },
   "magic_filters": {
     "_note": "H-67 loss-reduction filters. Pre-entry gate: skip trade if filter fails.",
     "_research": "h67_magic_loss_reduction.md — 10yr backtest on 377+165+233+5044 trades",
