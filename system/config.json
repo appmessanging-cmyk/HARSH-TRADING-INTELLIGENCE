@@ -84,6 +84,133 @@
       "params": {"nifty_vix_cap": 16, "banknifty_vix_cap": 18, "require_above_50dma": true}
     }
   },
+  "historical_rule_book": {
+    "_note": "ADVISORY ONLY — these rules NEVER block or restrict trade execution. Shown as context on decision cards.",
+    "_source": "15yr NIFTY/BANK/VIX data (2009-2026), 4400+ trading days",
+    "rules": [
+      {
+        "id": "HRB-01", "name": "200 DMA Regime",
+        "rule": "NIFTY above 200-day moving average",
+        "edge": "Above 200 DMA: +18.6% ann, below: +6.3% ann — 3x return difference",
+        "applies_to": ["ALL"],
+        "signal_when_failing": "CAUTION: Market below 200 DMA — historically 3x weaker returns",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-02", "name": "VIX Overpricing Edge",
+        "rule": "VIX overprices realized vol 84% of the time by +3pp avg",
+        "edge": "Structural edge for option sellers — VIX > realized 84% of days",
+        "applies_to": ["SELL-80", "+0.80 SELL-PUT", "LOST"],
+        "signal_when_failing": "VIX below realized vol — selling premium edge is absent today",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-03", "name": "Post-Crash Bounce",
+        "rule": "NIFTY fell >3% in a single day",
+        "edge": "Next day: +0.84% avg, 72% win; next 3 days: +1.38%, 67% win",
+        "applies_to": ["+0.80 CALL", "STOCK 1:2"],
+        "signal_when_failing": null,
+        "signal_when_passing": "POST-CRASH BOUNCE: 72% chance of recovery — favor CALL buying",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-04", "name": "VIX Panic Zone",
+        "rule": "VIX > 30",
+        "edge": "VIX >35: next-day +0.39% avg; VIX >25: 5-day fwd +1.05%, 64% win",
+        "applies_to": ["+0.80 CALL"],
+        "signal_when_passing": "VIX PANIC: historically best time for buying — 64% win rate over 5 days",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-05", "name": "Seasonal Weakness Jan-Feb",
+        "rule": "Current month is January or February",
+        "edge": "Jan: 41% months positive (-0.64% avg), Feb: 48% (+0.38% avg) — worst months",
+        "applies_to": ["ALL"],
+        "signal_when_passing": "SEASONAL CAUTION: Jan-Feb historically weakest months (41-48% positive)",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-06", "name": "Best Months Jul-Nov",
+        "rule": "Current month is Jul, Aug, Nov, or Dec",
+        "edge": "Jul: 70% positive months (+1.78%), Nov: 63% (+3.06%), Dec: 63% (+2.35%)",
+        "applies_to": ["ALL"],
+        "signal_when_passing": "SEASONAL TAILWIND: historically strong month",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-07", "name": "Day-1 Institutional Flow",
+        "rule": "1st trading day of the month",
+        "edge": "+63.8% annualized returns on day 1 — SIP/institutional flows",
+        "applies_to": ["ALL"],
+        "signal_when_passing": "DAY-1 FLOW: mutual fund SIP day — historically strongest day of month (+64% ann)",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-08", "name": "Wednesday Safety",
+        "rule": "Current day is Wednesday",
+        "edge": "Wed: +0.098% avg, only 1.2% chance of >2% drop (safest day)",
+        "applies_to": ["SELL-80", "+0.80 SELL-PUT", "LOST"],
+        "signal_when_passing": "WEDNESDAY: safest day for option selling — lowest crash probability (1.2%)",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-09", "name": "Monday Crash Risk",
+        "rule": "Current day is Monday",
+        "edge": "Monday: 4.7% chance of >2% drop — highest of any day",
+        "applies_to": ["ALL"],
+        "signal_when_passing": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-10", "name": "Expiry-1 Theta Accelerator",
+        "rule": "Day before monthly expiry",
+        "edge": "+0.18% avg, 57.5% win — theta decay accelerates into expiry",
+        "applies_to": ["SELL-80", "+0.80 SELL-PUT", "LOST"],
+        "signal_when_passing": "EXPIRY-1: theta acceleration day — historically best for premium selling",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-11", "name": "Extreme Range Reversal",
+        "rule": "Previous day intraday range > 2.5%",
+        "edge": "Next-day avg +0.42%, 60% win — exhaustion leads to bounce",
+        "applies_to": ["+0.80 CALL", "STOCK 1:2"],
+        "signal_when_passing": "EXTREME RANGE: yesterday's big range → 60% bullish bias today",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-12", "name": "VIX Spike Contrarian",
+        "rule": "VIX spiked >10% in one day",
+        "edge": "Next-day +0.31%, 58% win — massive fear spike = contrarian buy",
+        "applies_to": ["+0.80 CALL", "STOCK 1:2"],
+        "signal_when_passing": "VIX SPIKE >10%: contrarian buy signal — 58% win rate next day",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-13", "name": "Consecutive Down Momentum",
+        "rule": "4+ consecutive down days on NIFTY",
+        "edge": "After 4 down: 45.5% win (momentum continues); after 5: recovery starts",
+        "applies_to": ["ALL"],
+        "signal_when_passing": "DOWN STREAK: 4+ down days — momentum may continue, caution on longs",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-14", "name": "Budget Day Volatility",
+        "rule": "1st trading day of February (Budget day)",
+        "edge": "Win rate only 44% but avg absolute move 1.24% — high vol, random direction",
+        "applies_to": ["ALL"],
+        "signal_when_passing": "BUDGET DAY: 1.24% avg move but only 44% win — direction is a coin flip",
+        "action": "advisory"
+      },
+      {
+        "id": "HRB-15", "name": "VIX Mean Reversion (5-day)",
+        "rule": "VIX far above median (>23)",
+        "edge": "5-day forward +1.05%, 64% win — VIX reverts, market recovers",
+        "applies_to": ["ALL"],
+        "signal_when_passing": "VIX FAR ABOVE MEDIAN: 64% chance of 5-day recovery",
+        "action": "advisory"
+      }
+    ]
+  },
   "strategy_risk_rules": {
     "_note": "Per-trade risk limits with actionable recommendations (HOLD/EXIT/PARTIAL_EXIT/TRAIL_STOP).",
     "_research": "H-50 stop-loss study, H-65 ATR stops, H-66 disposition effect, H-67 magic filters",

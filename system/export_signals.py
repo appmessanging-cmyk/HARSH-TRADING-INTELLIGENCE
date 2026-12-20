@@ -166,6 +166,93 @@ def build(rep):
     for a in allr:
         if a["id"] in _ep: a["exp_profit"] = _ep[a["id"]]
     m1 = rep.get("module1_market", {})
+    # Historical Rule Book: advisory signals from 15yr data (NEVER blocks trades)
+    _hrb_cfg = __import__("common").CFG.get("historical_rule_book", {})
+    _hrb_rules = _hrb_cfg.get("rules", [])
+    _hrb_active = []
+    if _hrb_rules:
+        import pandas as _pd2, numpy as _np2
+        _now = _pd2.Timestamp.now(tz="Asia/Kolkata")
+        _today_dow = _now.dayofweek  # 0=Mon
+        _today_month = _now.month
+        _today_dom = _now.day
+        _vix_val = _num(s8.get("vix"))
+        # Load NIFTY for 200 DMA & range checks
+        try:
+            _nf = _pd2.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "NIFTY.csv"), parse_dates=["t"])
+            _nf_last = float(_nf.iloc[-1]["c"])
+            _nf_sma200 = float(_nf["c"].rolling(200).mean().iloc[-1]) if len(_nf) >= 200 else None
+            _nf_prev_range = float((_nf.iloc[-1]["h"] - _nf.iloc[-1]["l"]) / _nf.iloc[-1]["c"] * 100) if len(_nf) > 1 else 0
+            _nf_ret = float(_nf["c"].pct_change().iloc[-1]) if len(_nf) > 1 else 0
+            _nf_consec_down = 0
+            for _i in range(1, min(10, len(_nf))):
+                if float(_nf["c"].pct_change().iloc[-_i]) < 0: _nf_consec_down += 1
+                else: break
+            _vix_chg = None
+            try:
+                _vf = _pd2.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "VIX.csv"), parse_dates=["t"])
+                if len(_vf) >= 2: _vix_chg = float((_vf.iloc[-1]["c"] - _vf.iloc[-2]["c"]) / _vf.iloc[-2]["c"] * 100)
+                # realized vol for overpricing check
+                _nf_ret_series = _nf["c"].pct_change().dropna()
+                _real_vol = float(_nf_ret_series.tail(20).std() * _np2.sqrt(252) * 100) if len(_nf_ret_series) >= 20 else None
+            except Exception: _vix_chg = None; _real_vol = None
+            # Expiry check: last Thursday of month
+            _this_month_thu = _nf[(_nf["t"].dt.month == _today_month) & (_nf["t"].dt.year == _now.year) & (_nf["t"].dt.dayofweek == 3)]
+            _is_expiry_minus1 = False
+            if len(_this_month_thu) > 0:
+                _last_thu = _this_month_thu.iloc[-1]["t"]
+                _is_expiry_minus1 = (_last_thu.date() - _now.date()).days == 1
+        except Exception:
+            _nf_last = None; _nf_sma200 = None; _nf_prev_range = 0; _nf_ret = 0; _nf_consec_down = 0; _vix_chg = None; _real_vol = None; _is_expiry_minus1 = False
+        for _rule in _hrb_rules:
+            _rid = _rule["id"]; _firing = False; _signal = None
+            if _rid == "HRB-01" and _nf_sma200 is not None:
+                _firing = _nf_last is not None and _nf_last < _nf_sma200
+                _signal = _rule["signal_when_failing"] if _firing else None
+            elif _rid == "HRB-02" and _vix_val is not None and _real_vol is not None:
+                _firing = _vix_val < _real_vol
+                _signal = _rule["signal_when_failing"] if _firing else f"VIX overpricing active: VIX {_vix_val:.1f} vs realized {_real_vol:.1f} (+{_vix_val - _real_vol:.1f}pp edge)"
+            elif _rid == "HRB-03" and _nf_ret != 0:
+                _firing = _nf_ret < -0.03
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            elif _rid == "HRB-04" and _vix_val is not None:
+                _firing = _vix_val > 30
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            elif _rid == "HRB-05":
+                _firing = _today_month in (1, 2)
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            elif _rid == "HRB-06":
+                _firing = _today_month in (7, 8, 11, 12)
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            elif _rid == "HRB-07":
+                _firing = _today_dom <= 3 and _today_dow < 5  # first 3 calendar days (covers 1st trading day)
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            elif _rid == "HRB-08":
+                _firing = _today_dow == 2
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            elif _rid == "HRB-09":
+                _firing = _today_dow == 0
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            elif _rid == "HRB-10":
+                _firing = _is_expiry_minus1
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            elif _rid == "HRB-11":
+                _firing = _nf_prev_range > 2.5
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            elif _rid == "HRB-12" and _vix_chg is not None:
+                _firing = _vix_chg > 10
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            elif _rid == "HRB-13":
+                _firing = _nf_consec_down >= 4
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            elif _rid == "HRB-14":
+                _firing = _today_month == 2 and _today_dom <= 3 and _today_dow < 5
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            elif _rid == "HRB-15" and _vix_val is not None:
+                _firing = _vix_val > 23
+                _signal = _rule.get("signal_when_passing") if _firing else None
+            if _signal:
+                _hrb_active.append({"id": _rid, "name": _rule["name"], "signal": _signal, "edge": _rule["edge"], "applies_to": _rule["applies_to"], "action": "advisory"})
     # H-67 magic filters: attach per-strategy advisory based on current VIX and BankNifty divergence
     _vix = _num(s8.get("vix")); _month = pd.Timestamp.now().month
     _nifty_chg = _num((m1.get("NIFTY") or {}).get("change_pct")); _bn_chg = _num((m1.get("BANKNIFTY") or {}).get("change_pct"))
@@ -223,7 +310,18 @@ def build(rep):
         a_match = next((a for a in allr if a["id"] == o["id"]), None)
         if a_match and a_match.get("magic"): o["magic"] = a_match["magic"]
         if a_match and a_match.get("heat_blocked"): o["heat_blocked"] = True; o["heat_reason"] = a_match["heat_reason"]
-    return dict(portfolio_heat=_heat,min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
+    # Attach active rule book signals to each strategy (advisory only)
+    for a in allr:
+        afam = a.get("family", "")
+        a_rules = []
+        for _hrb in _hrb_active:
+            if "ALL" in _hrb["applies_to"] or afam in _hrb["applies_to"]:
+                a_rules.append({"id": _hrb["id"], "name": _hrb["name"], "signal": _hrb["signal"]})
+        if a_rules: a["rule_book"] = a_rules
+    for o in uniq:
+        a_match = next((a for a in allr if a["id"] == o["id"]), None)
+        if a_match and a_match.get("rule_book"): o["rule_book"] = a_match["rule_book"]
+    return dict(rule_book_active=_hrb_active, portfolio_heat=_heat,min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
                 nifty=_num((m1.get("NIFTY") or {}).get("price")), banknifty=_num((m1.get("BANKNIFTY") or {}).get("price")), vix=_num(s8.get("vix")),
                 firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq, all_strategies=allr)
 

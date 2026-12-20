@@ -286,6 +286,43 @@ def _render_portfolio_heat(out):
         out.append('</tbody></table></div>')
     out.append('</div></div></section>')
 
+def _render_rule_book(out):
+    sig_path = os.path.join(os.path.dirname(__file__), "output", "signals.json")
+    try: sig = json.load(open(sig_path))
+    except Exception: return
+    active = sig.get("rule_book_active", [])
+    cfg_path = os.path.join(os.path.dirname(__file__), "config.json")
+    try: cfg = json.load(open(cfg_path))
+    except Exception: cfg = {}
+    all_rules = cfg.get("historical_rule_book", {}).get("rules", [])
+    if not all_rules: return
+    out.append('<section class="ticket"><div class="strip"><h2>HISTORICAL RULE BOOK (15yr Data)</h2><span class="verdict v-no">ADVISORY ONLY — never blocks trades</span></div><div class="body"><div class="sec full">')
+    out.append('<p class="note">15 rules derived from 4,400+ trading days (2009-2026). These provide context, NOT trade restrictions. Active signals are highlighted.</p>')
+    # Active signals first
+    if active:
+        out.append('<h3 style="color:var(--accent);margin-top:12px">ACTIVE TODAY</h3>')
+        out.append('<div style="display:grid;gap:8px;margin-bottom:16px">')
+        for a in active:
+            out.append(f'<div class="psych-warn" style="border-left-color:var(--accent)"><b>{esc(a["name"])}</b> {esc(a["signal"])}<br><span class="note">Edge: {esc(a["edge"])}</span><br><span class="note">Applies to: {esc(", ".join(a["applies_to"]))}</span></div>')
+        out.append('</div>')
+    else:
+        out.append('<div style="padding:10px 16px;border-radius:6px;border:2px solid var(--go);font-family:var(--f-mono);margin-bottom:12px"><b>No active advisory signals today</b> — all clear</div>')
+    # Full rule book table
+    out.append('<h3>ALL 15 RULES</h3>')
+    out.append('<div class="tbl"><table><thead><tr><th>ID</th><th>Rule</th><th>Edge</th><th>Applies To</th><th>Status</th></tr></thead><tbody>')
+    active_ids = {a["id"] for a in active}
+    for r in all_rules:
+        is_active = r["id"] in active_ids
+        cls = "c-test" if is_active else ""
+        badge = "ACTIVE" if is_active else "quiet"
+        badge_cls = "c-block" if is_active else "c-ok"
+        out.append(f'<tr><td class="mono">{esc(r["id"])}</td><td class="l">{esc(r["name"])}</td>'
+                   f'<td class="l" style="font-size:.82rem">{esc(r["edge"])}</td>'
+                   f'<td class="l" style="font-size:.78rem">{esc(", ".join(r["applies_to"]))}</td>'
+                   f'<td><span class="chip {badge_cls}"><b>{badge}</b></span></td></tr>')
+    out.append('</tbody></table></div>')
+    out.append('</div></div></section>')
+
 def render(rep):
     C = rep["decision_cards"]; out = [CSS, '<div class="wrap"><header><h1>Market Decision Cards</h1>',
         f'<p class="mono">{esc(rep["version"])} · run {esc(rep["run_at"][:19])} · daily data to {esc(rep["as_of"])}</p></header>',
@@ -294,6 +331,7 @@ def render(rep):
     _render_trade_results(out)
     _render_magic_filters(out)
     _render_portfolio_heat(out)
+    _render_rule_book(out)
     RK = rep.get("opportunity_ranking")
     if RK:
         out.append('<section class="ticket"><div class="strip"><h2>OPPORTUNITY RANKING</h2><span class="verdict v-no">components, not a combined score</span></div><div class="body">')
