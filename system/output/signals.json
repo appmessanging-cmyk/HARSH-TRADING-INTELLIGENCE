@@ -1,6 +1,6 @@
 {
  "min_profit_rs": 1400,
- "generated_at": "2026-12-19 03:05 IST",
+ "generated_at": "2026-12-20 12:11 IST",
  "version": "SYS-4.58",
  "freshness": {
   "data_date": "2026-12-18",
@@ -17,13 +17,13 @@
    "official_chg_pct": 0.27,
    "future": 25802.0,
    "future_chg_pct": 0.37,
-   "prev_day": "2026-12-17",
-   "prev_free_314": 25641.4,
+   "prev_day": "2026-12-18",
+   "prev_free_314": 25798.35,
    "prev_official_close": 25660.25,
-   "prev_auction_jump_pts": 18.85,
-   "prev_auction_jump_pct": 0.07,
+   "prev_auction_jump_pts": -138.1,
+   "prev_auction_jump_pct": -0.54,
    "frozen_now": false,
-   "explain": "Real market (futures) +0.37% vs index +0.27%. Index and futures agree today."
+   "explain": "Real market (futures) +0.37% vs index +0.27%. Yesterday's auction moved the official close -138 points from the 3:14 PM price, so today's index % is distorted. Index and futures agree today."
   },
   "BANKNIFTY": {
    "name": "BANKNIFTY",
@@ -31,13 +31,13 @@
    "official_chg_pct": 0.52,
    "future": 64018.2,
    "future_chg_pct": 0.34,
-   "prev_day": "2026-12-17",
-   "prev_free_314": 63577.15,
+   "prev_day": "2026-12-18",
+   "prev_free_314": 63980.0,
    "prev_official_close": 63579.75,
-   "prev_auction_jump_pts": 2.6,
-   "prev_auction_jump_pct": 0.0,
+   "prev_auction_jump_pts": -400.25,
+   "prev_auction_jump_pct": -0.63,
    "frozen_now": false,
-   "explain": "Real market (futures) +0.34% vs index +0.52%. Index and futures agree today."
+   "explain": "Real market (futures) +0.34% vs index +0.52%. Yesterday's auction moved the official close -400 points from the 3:14 PM price, so today's index % is distorted. Index and futures agree today."
   }
  },
  "nifty": 25728.55,
@@ -961,7 +961,7 @@
    "family": "OTHER",
    "status": "WAITING",
    "prob": "46.5% win, average +\u20b94,704/lot, 127 monthly trades 2016-2026; holdout PF 4.3 (15 trades)",
-   "today": "REJECTED: tested entry rule: enter only on the first trading day after the monthly expiry (last expiry 2026-11-23; next entry day is the day after 2027-01-25); bid-ask too wide; one lot max loss Rs78,301 exceeds per-trade max-loss budget Rs62,500; capital-at-risk budget exhausted",
+   "today": "REJECTED: tested entry rule: enter only on the first trading day after the monthly expiry (last expiry 2026-11-23; next entry day is the day after 2027-01-25); bid-ask too wide; one lot max loss Rs78,298 exceeds per-trade max-loss budget Rs62,500; capital-at-risk budget exhausted",
    "win": 46.5,
    "evidence": "CONDITIONAL",
    "testing": false,

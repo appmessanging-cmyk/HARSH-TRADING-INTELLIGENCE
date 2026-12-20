@@ -116,11 +116,81 @@ def _render_risk_section(out):
         out.append('</div>')
     out.append(f'</div><div class="sec full"><p class="note">Actions: HOLD (on track) · MONITOR (watch closely) · PARTIAL_EXIT (book some) · TRAIL_STOP (protect profit) · EXIT (close now). Re-assessed every pipeline run. EV = expected value of continuing. Generated {esc(pg.get("generated_at", ""))}.</p></div></section>')
 
+def _render_trade_results(out):
+    import os, json as _json
+    ps_path = os.path.join(os.path.dirname(__file__), "output", "paper_state.json")
+    try:
+        ps = _json.load(open(ps_path))
+    except Exception:
+        return
+    open_t = ps.get("open", [])
+    closed_t = ps.get("closed", [])
+    if not open_t and not closed_t:
+        return
+    def _is_void(t):
+        ex = t.get("exit", {})
+        return (ex.get("void", False) if isinstance(ex, dict) else t.get("void", False))
+    def _pnl(t):
+        ex = t.get("exit", {})
+        return (ex.get("pnl_rs", 0) if isinstance(ex, dict) else t.get("pnl_rs", 0))
+    def _win(t):
+        ex = t.get("exit", {})
+        return (ex.get("win", False) if isinstance(ex, dict) else False)
+    def _reason(t):
+        ex = t.get("exit", {})
+        return (ex.get("reason", "")[:40] if isinstance(ex, dict) else "")
+    sell_closed, sell_open, buy_closed, buy_open, other = [], [], [], [], []
+    for t in closed_t + open_t:
+        if _is_void(t): continue
+        sym = t.get("symbol", "")
+        is_opt = any(x in sym for x in ["CE","PE","CALL","PUT"])
+        fam = t.get("family", ""); side = t.get("side", "")
+        is_sell = "SELL" in fam or side == "SELL"
+        is_open = t in open_t
+        if is_opt and is_sell:
+            (sell_open if is_open else sell_closed).append(t)
+        elif is_opt:
+            (buy_open if is_open else buy_closed).append(t)
+        else:
+            other.append(t)
+    def _section(title, closed, opn, accent):
+        wins = sum(1 for t in closed if _win(t))
+        total = sum(_pnl(t) for t in closed)
+        pnl_cls = "--go" if total >= 0 else "--block"
+        wp = f"{wins}/{len(closed)} ({wins*100//len(closed)}%)" if closed else "—"
+        out.append(f'<div style="margin-bottom:16px"><h4 style="color:var({accent});margin-bottom:6px">{esc(title)}</h4>')
+        out.append(f'<div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px">')
+        out.append(f'<span class="chip" style="font-size:.85rem">Trades: {len(closed)}</span>')
+        out.append(f'<span class="chip" style="font-size:.85rem">Win%: {wp}</span>')
+        out.append(f'<span class="chip" style="font-size:.85rem;color:var({pnl_cls})">PnL: Rs {total:+,}</span>')
+        if opn: out.append(f'<span class="chip" style="font-size:.85rem">Open: {len(opn)}</span>')
+        out.append('</div>')
+        out.append('<div class="tbl"><table style="font-size:.82rem"><thead><tr><th>ID</th><th>Symbol</th><th>Entry</th><th>PnL</th><th>W/L</th><th>Reason</th></tr></thead><tbody>')
+        for t in closed:
+            p = _pnl(t); w = "W" if _win(t) else "L"
+            pc = "--go" if p > 0 else "--block"
+            out.append(f'<tr><td>{esc(t.get("id",""))}</td><td class="l">{esc(t.get("symbol",""))}</td><td>{esc(t.get("entry_date",""))}</td><td style="color:var({pc})">Rs {p:+,}</td><td>{w}</td><td>{esc(_reason(t))}</td></tr>')
+        for t in opn:
+            out.append(f'<tr style="opacity:.7"><td>{esc(t.get("id",""))}</td><td class="l">{esc(t.get("symbol",""))}</td><td>{esc(t.get("entry_date",""))}</td><td>open</td><td>—</td><td>—</td></tr>')
+        out.append('</tbody></table></div></div>')
+    out.append('<section class="ticket"><div class="strip"><h2>PAPER TRADE RESULTS</h2><span class="verdict v-no">option buying vs selling</span></div><div class="body">')
+    _section("OPTION SELLING (Short Premium)", sell_closed, sell_open, "--accent")
+    _section("OPTION BUYING (Long Premium)", buy_closed, buy_open, "--go")
+    if other:
+        other_c = [t for t in other if t not in open_t]
+        other_o = [t for t in other if t in open_t]
+        _section("STOCKS / FUTURES", other_c, other_o, "--muted")
+    grand = sum(_pnl(t) for t in sell_closed + buy_closed + [t for t in other if t not in open_t])
+    gc = "--go" if grand >= 0 else "--block"
+    out.append(f'<div class="sec full"><p style="font-size:.95rem;font-weight:700">Grand Total (closed): <span style="color:var({gc})">Rs {grand:+,}</span></p></div>')
+    out.append('</div></section>')
+
 def render(rep):
     C = rep["decision_cards"]; out = [CSS, '<div class="wrap"><header><h1>Market Decision Cards</h1>',
         f'<p class="mono">{esc(rep["version"])} · run {esc(rep["run_at"][:19])} · daily data to {esc(rep["as_of"])}</p></header>',
         '<div class="banner">Live money is NOT approved. Every entry is a paper trade until forward tests pass.</div>']
     _render_risk_section(out)
+    _render_trade_results(out)
     RK = rep.get("opportunity_ranking")
     if RK:
         out.append('<section class="ticket"><div class="strip"><h2>OPPORTUNITY RANKING</h2><span class="verdict v-no">components, not a combined score</span></div><div class="body">')

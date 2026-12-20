@@ -1,12 +1,12 @@
-# Data-Quality Report — 2026-12-19 03:04 IST
+# Data-Quality Report — 2026-12-20 12:11 IST
 
 Overall: **WARN** (expected last trading day 2026-12-18)
 
 | Component | Status | Detail | What is needed |
 |---|---|---|---|
-| NIFTY daily candles | PASS | last 2026-12-18 (provisional from intraday); expected 2026-12-18; 0 trading day(s) behind (NSE holidays count as lag) |  |
+| NIFTY daily candles | PASS | last 2026-12-18; expected 2026-12-18; 0 trading day(s) behind (NSE holidays count as lag) |  |
 | NIFTY candle integrity | PASS | OHLC violations 0, duplicates 0, gaps > 6 days in last year 0 |  |
-| BANKNIFTY daily candles | PASS | last 2026-12-18 (provisional from intraday); expected 2026-12-18; 0 trading day(s) behind (NSE holidays count as lag) |  |
+| BANKNIFTY daily candles | PASS | last 2026-12-18; expected 2026-12-18; 0 trading day(s) behind (NSE holidays count as lag) |  |
 | BANKNIFTY candle integrity | PASS | OHLC violations 0, duplicates 0, gaps > 6 days in last year 0 |  |
 | NIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-18 |  |
 | NIFTY live option chain | WARN | 3 expiries, 918 quotes; IV solved 76%; two-sided bid/ask 99%; market CLOSED - post-close snapshot | re-run during market hours (9:15-15:30 IST) |
