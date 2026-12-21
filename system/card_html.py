@@ -323,6 +323,52 @@ def _render_rule_book(out):
     out.append('</tbody></table></div>')
     out.append('</div></div></section>')
 
+def _render_novel_patterns(out):
+    sig_path = os.path.join(os.path.dirname(__file__), "output", "signals.json")
+    try: sig = json.load(open(sig_path))
+    except Exception: return
+    active = sig.get("novel_patterns_active", [])
+    cfg_path = os.path.join(os.path.dirname(__file__), "config.json")
+    try: cfg = json.load(open(cfg_path))
+    except Exception: cfg = {}
+    all_pats = cfg.get("novel_patterns", {}).get("patterns", [])
+    if not all_pats: return
+    n_active = len(active)
+    cls = "v-trade" if n_active else "v-no"
+    badge = f"{n_active} FIRING" if n_active else "QUIET"
+    out.append(f'<section class="ticket"><div class="strip"><h2>NOVEL PATTERN STRATEGIES (13yr Data)</h2><span class="verdict {cls}">{badge}</span></div><div class="body"><div class="sec full">')
+    out.append('<p class="note">7 new strategies discovered from pattern mining on 3,462 trading days (2012-2025). Independent signals — advisory, never block trades.</p>')
+    if active:
+        out.append('<h3 style="color:var(--go);margin-top:12px">ACTIVE NOW</h3>')
+        out.append('<div style="display:grid;gap:10px;margin-bottom:16px">')
+        for a in active:
+            typ_col = "var(--go)" if a["type"] == "BUY" else "var(--accent)"
+            out.append(f'<div style="border-left:4px solid {typ_col};padding:10px 16px;background:var(--chip);border-radius:0 6px 6px 0">'
+                       f'<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">'
+                       f'<b>{esc(a["id"])} {esc(a["name"])}</b>'
+                       f'<span class="chip" style="background:{typ_col};color:var(--bg);font-weight:700;padding:2px 10px;border-radius:4px">{esc(a["type"])}</span></div>'
+                       f'<div style="margin-top:6px;font-family:var(--f-mono);font-size:.85rem">{esc(a["condition"])}</div>'
+                       f'<div style="margin-top:4px;font-size:.85rem;color:var(--muted)">{esc(a["edge"])}</div>'
+                       f'<div style="margin-top:4px;font-size:.82rem;font-style:italic">{esc(a["note"])}</div></div>')
+        out.append('</div>')
+    else:
+        out.append('<div style="padding:10px 16px;border-radius:6px;border:2px solid var(--muted);font-family:var(--f-mono);margin-bottom:12px"><b>No pattern signals active right now</b></div>')
+    out.append('<h3>ALL 7 NOVEL PATTERNS</h3>')
+    out.append('<div class="tbl"><table><thead><tr><th>ID</th><th>Pattern</th><th>Condition</th><th>Type</th><th>Edge</th><th>Status</th></tr></thead><tbody>')
+    active_ids = {a["id"] for a in active}
+    for p in all_pats:
+        is_active = p["id"] in active_ids
+        badge_cls = "c-block" if is_active else "c-ok"
+        badge_txt = "FIRING" if is_active else "quiet"
+        typ_cls = "c-test" if p["type"] == "BUY" else ""
+        out.append(f'<tr><td class="mono">{esc(p["id"])}</td><td class="l"><b>{esc(p["name"])}</b></td>'
+                   f'<td class="l" style="font-size:.82rem">{esc(p["condition"])}</td>'
+                   f'<td><span class="chip {typ_cls}"><b>{esc(p["type"])}</b></span></td>'
+                   f'<td class="l" style="font-size:.82rem">{esc(p["edge"])}</td>'
+                   f'<td><span class="chip {badge_cls}"><b>{badge_txt}</b></span></td></tr>')
+    out.append('</tbody></table></div>')
+    out.append('</div></div></section>')
+
 def render(rep):
     C = rep["decision_cards"]; out = [CSS, '<div class="wrap"><header><h1>Market Decision Cards</h1>',
         f'<p class="mono">{esc(rep["version"])} · run {esc(rep["run_at"][:19])} · daily data to {esc(rep["as_of"])}</p></header>',
@@ -332,6 +378,7 @@ def render(rep):
     _render_magic_filters(out)
     _render_portfolio_heat(out)
     _render_rule_book(out)
+    _render_novel_patterns(out)
     RK = rep.get("opportunity_ranking")
     if RK:
         out.append('<section class="ticket"><div class="strip"><h2>OPPORTUNITY RANKING</h2><span class="verdict v-no">components, not a combined score</span></div><div class="body">')

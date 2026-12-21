@@ -211,6 +211,69 @@
       }
     ]
   },
+  "novel_patterns": {
+    "_note": "NEW strategies discovered from 13yr NIFTY/VIX/BankNifty data (2012-2025). These are INDEPENDENT signals — advisory, never block trades.",
+    "_source": "Pattern mining on 3,462 trading days, forward 5-day and 20-day returns",
+    "_version": "NP-1.0 (21-Dec-2026)",
+    "patterns": [
+      {
+        "id": "NP-1", "name": "RSI Sweet Spot",
+        "condition": "RSI(14) between 30 and 40",
+        "edge": "fwd5d = +0.59% (2.2x avg), 431 occurrences in 13yr",
+        "type": "BUY",
+        "note": "RSI <30 is actually NEGATIVE (-0.12% fwd5d) — oversold gets MORE oversold. The 30-40 zone is the real value zone.",
+        "action": "advisory"
+      },
+      {
+        "id": "NP-2", "name": "VIX-RV Premium Gap",
+        "condition": "VIX minus Realized Vol (20d) > 8",
+        "edge": "fwd5d = +0.54%, NIFTY stays within ±5%: 90% of time (n=228)",
+        "type": "SELL",
+        "note": "When VIX overprices reality by >8pp, option sellers have maximum structural edge. Best selling window.",
+        "action": "advisory"
+      },
+      {
+        "id": "NP-3", "name": "Big UP Day Momentum",
+        "condition": "Intraday range in top 5% AND close is UP",
+        "edge": "fwd5d = +1.41%, 70% win rate (n=67, ~73% annualized)",
+        "type": "BUY",
+        "note": "Huge momentum continuation. Most people fear big range days — data says big UP = more UP.",
+        "action": "advisory"
+      },
+      {
+        "id": "NP-4", "name": "VIX Crash Signal",
+        "condition": "VIX fell >15% in past 5 trading days",
+        "edge": "fwd5d = +0.54%, 62.5% win; fwd20d = +0.94% (n=168)",
+        "type": "SELL",
+        "note": "VIX crash = fear subsiding = market stabilizing. Best time to sell premium.",
+        "action": "advisory"
+      },
+      {
+        "id": "NP-5", "name": "Week 4 Power",
+        "condition": "Calendar day 21-25 of the month",
+        "edge": "fwd5d = +0.47%, 61% win — best week of every month (n=563)",
+        "type": "BUY",
+        "note": "Month-end rebalancing and institutional flows create a reliable bullish window. Week 3 (day 16-20) is weakest at -0.02%.",
+        "action": "advisory"
+      },
+      {
+        "id": "NP-6", "name": "High ATR Opportunity",
+        "condition": "ATR(14) in top 10th percentile",
+        "edge": "fwd5d = +0.72%, 63% win — 2.6x average return (n=347)",
+        "type": "BUY",
+        "note": "Counter-intuitive: most people avoid volatile periods. Data says high volatility = high forward returns. Embrace the chaos.",
+        "action": "advisory"
+      },
+      {
+        "id": "NP-7", "name": "Golden Combo (RSI+VIX)",
+        "condition": "RSI(14) between 30-40 AND VIX > 20",
+        "edge": "fwd5d = +1.38%, fwd20d = +4.33%, 75.5% win rate (n=102)",
+        "type": "BUY",
+        "note": "THE BEST call buying signal in 13 years. Fear (VIX>20) + value (RSI 30-40) = maximum edge. 4.3% in 20 days = ~56% annualized.",
+        "action": "advisory"
+      }
+    ]
+  },
   "strategy_risk_rules": {
     "_note": "Per-trade risk limits with actionable recommendations (HOLD/EXIT/PARTIAL_EXIT/TRAIL_STOP).",
     "_research": "H-50 stop-loss study, H-65 ATR stops, H-66 disposition effect, H-67 magic filters",

@@ -253,6 +253,47 @@ def build(rep):
                 _signal = _rule.get("signal_when_passing") if _firing else None
             if _signal:
                 _hrb_active.append({"id": _rid, "name": _rule["name"], "signal": _signal, "edge": _rule["edge"], "applies_to": _rule["applies_to"], "action": "advisory"})
+    # Novel Patterns: independent strategy signals from 13yr data (NP-1 to NP-7)
+    _np_cfg = __import__("common").CFG.get("novel_patterns", {})
+    _np_patterns = _np_cfg.get("patterns", [])
+    _np_active = []
+    if _np_patterns and _nf_last is not None:
+        try:
+            _nf_ret_series = _nf["c"].pct_change().dropna()
+            _rsi_gains = _nf_ret_series.clip(lower=0).rolling(14).mean()
+            _rsi_losses = _nf_ret_series.clip(upper=0).abs().rolling(14).mean()
+            _rsi14 = float(100 - 100 / (1 + _rsi_gains.iloc[-1] / _rsi_losses.iloc[-1])) if _rsi_losses.iloc[-1] > 0 else 50
+            _atr_series = ((_nf["h"] - _nf["l"]) / _nf["c"] * 100).rolling(14).mean()
+            _atr_now = float(_atr_series.iloc[-1])
+            _atr_90 = float(_atr_series.quantile(0.9))
+            _range_now = float((_nf.iloc[-1]["h"] - _nf.iloc[-1]["l"]) / _nf.iloc[-1]["c"] * 100)
+            _range_95 = float(((_nf["h"] - _nf["l"]) / _nf["c"] * 100).quantile(0.95))
+            _nf_close_up = float(_nf["c"].pct_change().iloc[-1]) > 0 if len(_nf) > 1 else False
+            _vix5d_chg = None
+            try:
+                if len(_vf) >= 6:
+                    _vix5d_chg = float((_vf.iloc[-1]["c"] - _vf.iloc[-6]["c"]) / _vf.iloc[-6]["c"] * 100)
+            except Exception: pass
+            for _pat in _np_patterns:
+                _pid = _pat["id"]; _firing = False
+                if _pid == "NP-1":
+                    _firing = 30 <= _rsi14 < 40
+                elif _pid == "NP-2" and _vix_val is not None and _real_vol is not None:
+                    _firing = (_vix_val - _real_vol) > 8
+                elif _pid == "NP-3":
+                    _firing = _range_now >= _range_95 and _nf_close_up
+                elif _pid == "NP-4" and _vix5d_chg is not None:
+                    _firing = _vix5d_chg < -15
+                elif _pid == "NP-5":
+                    _firing = 21 <= _today_dom <= 25
+                elif _pid == "NP-6":
+                    _firing = _atr_now >= _atr_90
+                elif _pid == "NP-7":
+                    _firing = (30 <= _rsi14 < 40) and (_vix_val is not None and _vix_val > 20)
+                if _firing:
+                    _np_active.append({"id": _pid, "name": _pat["name"], "type": _pat["type"], "edge": _pat["edge"], "note": _pat["note"], "condition": _pat["condition"], "action": "advisory"})
+        except Exception:
+            pass
     # H-67 magic filters: attach per-strategy advisory based on current VIX and BankNifty divergence
     _vix = _num(s8.get("vix")); _month = pd.Timestamp.now().month
     _nifty_chg = _num((m1.get("NIFTY") or {}).get("change_pct")); _bn_chg = _num((m1.get("BANKNIFTY") or {}).get("change_pct"))
@@ -321,7 +362,7 @@ def build(rep):
     for o in uniq:
         a_match = next((a for a in allr if a["id"] == o["id"]), None)
         if a_match and a_match.get("rule_book"): o["rule_book"] = a_match["rule_book"]
-    return dict(rule_book_active=_hrb_active, portfolio_heat=_heat,min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
+    return dict(rule_book_active=_hrb_active, novel_patterns_active=_np_active, portfolio_heat=_heat,min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
                 nifty=_num((m1.get("NIFTY") or {}).get("price")), banknifty=_num((m1.get("BANKNIFTY") or {}).get("price")), vix=_num(s8.get("vix")),
                 firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq, all_strategies=allr)
 
