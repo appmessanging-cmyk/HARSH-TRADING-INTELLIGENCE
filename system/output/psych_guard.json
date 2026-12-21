@@ -1,39 +1,49 @@
 {
- "fear_greed": 60,
- "zone": "neutral",
+ "fear_greed": 62,
+ "zone": "greed",
  "details": {
-  "vix": 14.2,
-  "vix_score": 49,
-  "momentum_20d_pct": 1.71,
-  "momentum_score": 73,
-  "proximity_52w_score": 84,
-  "realised_vol_20d": 15.6,
-  "vol_score": 23
+  "vix": 13.4,
+  "vix_score": 59,
+  "momentum_20d_pct": 0.84,
+  "momentum_score": 63,
+  "proximity_52w_score": 85,
+  "realised_vol_20d": 15.2,
+  "vol_score": 32
  },
  "warnings": [
   {
+   "id": "hold_too_long",
+   "severity": "info",
+   "title": "S-INDUSINDBK open 12 days",
+   "detail": "Options lose value over time (theta decay). This option has been open more than 10 days.",
+   "action": "Review whether the thesis still holds."
+  },
+  {
    "id": "anchoring_to_peak",
    "trade": "SWING #1",
-   "severity": "warning",
+   "severity": "action_required",
    "title": "SWING #1: was ~Rs 26,800 profit, now Rs -5,200",
-   "detail": "Anchoring to past profit clouds judgment. Would you enter this trade at today's price?",
-   "action": "Judge from current price and remaining time, not from what it once was."
+   "detail": "You're anchored to peak profit. Would you enter this trade fresh at today's price?",
+   "action": "RE-EVALUATE NOW: If you wouldn't enter at today's price, EXIT. The past profit is gone.",
+   "psychology": "anchoring_bias"
   },
   {
    "id": "anti_averaging",
    "trade": "SWING #1",
-   "severity": "warning",
-   "title": "SWING #1: DO NOT average down",
-   "detail": "Your biggest loss pattern is averaging down on losing options (November 2026). Adding to losers increases exposure to the same wrong thesis.",
-   "action": "NEVER add to this position while in loss. Take the small loss, don't make it a big one."
+   "severity": "action_required",
+   "title": "SWING #1: DO NOT average down (Rs -5,200)",
+   "detail": "Your biggest loss pattern: averaging down on losing trades (Nov 2026 data).",
+   "action": "RULE: NEVER add to this position. If you feel the urge, that IS the bias talking.",
+   "psychology": "averaging_down_bias"
   },
   {
    "id": "anchoring_to_peak",
    "trade": "S-INDUSINDBK",
-   "severity": "warning",
+   "severity": "action_required",
    "title": "S-INDUSINDBK: was ~Rs 13,075 profit, now Rs +2,705",
-   "detail": "Anchoring to past profit clouds judgment. Would you enter this trade at today's price?",
-   "action": "Judge from current price and remaining time, not from what it once was."
+   "detail": "You're anchored to peak profit. Would you enter this trade fresh at today's price?",
+   "action": "RE-EVALUATE NOW: If you wouldn't enter at today's price, EXIT. The past profit is gone.",
+   "psychology": "anchoring_bias"
   }
  ],
  "trade_risk": [
@@ -61,11 +71,24 @@
    "id": "SWING #1",
    "symbol": "DIVISLAB EQ",
    "family": "SWING",
-   "risk_score": 39,
+   "risk_score": 40,
    "risk_level": "MODERATE",
+   "action": "EXIT",
+   "action_reason": "Gave back all profit, now in loss",
+   "action_detail": "Was +Rs 26,800, now Rs -5,200. Anchoring bias \u2014 this trade is done.",
+   "expected_value": {
+    "exit_now_rs": -5200,
+    "gain_if_target_rs": null,
+    "loss_if_stop_rs": null,
+    "ev_hold_rs": null,
+    "theta_cost_remaining_rs": 0,
+    "theta_per_day_rs": 0,
+    "ev_hold_after_theta_rs": null,
+    "days_before_theta_eats_profit": null
+   },
    "breakdown": {
-    "time_risk": 12,
-    "time_detail": "10d held, 73d remaining",
+    "time_risk": 16,
+    "time_detail": "13d held, 70d remaining",
     "pnl_risk": 8,
     "pnl_detail": "Rs -5,200 (loss budget Rs 62,500)",
     "peak_drawdown": 100,
@@ -73,34 +96,53 @@
     "peak_detail": "Est peak ~Rs 26,800, now Rs -5,200 (gave back Rs 32,000)",
     "target_risk": 0,
     "target_detail": "No target set",
-    "stop_status": "No stop"
+    "pct_to_target": null,
+    "daily_pct_needed": null,
+    "stop_status": "No stop",
+    "stop_breached": false
    },
-   "days_held": 10,
-   "days_remaining": 73
+   "days_held": 13,
+   "days_remaining": 70
   },
   {
    "id": "S-INDUSINDBK",
    "symbol": "INDUSINDBK 2026-12-29 980 CE",
    "family": "STOCK 1:2",
-   "risk_score": 43,
-   "risk_level": "MODERATE",
+   "risk_score": 55,
+   "risk_level": "HIGH",
+   "action": "PARTIAL_EXIT",
+   "action_reason": "Theta eats profit in ~4 days",
+   "action_detail": "Profit Rs +2,705, theta Rs 689/day. Book 50-75% now.",
+   "expected_value": {
+    "exit_now_rs": 2705,
+    "gain_if_target_rs": 13965,
+    "loss_if_stop_rs": 11340,
+    "ev_hold_rs": -3318,
+    "theta_cost_remaining_rs": 5512,
+    "theta_per_day_rs": 689,
+    "ev_hold_after_theta_rs": -6074,
+    "days_before_theta_eats_profit": 3.9
+   },
    "breakdown": {
-    "time_risk": 26,
-    "time_detail": "11d left of 20d",
-    "est_daily_theta_rs": 582,
+    "time_risk": 37,
+    "time_detail": "8d left of 20d",
+    "est_daily_theta_rs": 689,
     "pnl_risk": 0,
     "pnl_detail": "Rs +2,705 (loss budget Rs 25,000)",
     "peak_drawdown": 79,
     "peak_est_rs": 13075,
     "peak_detail": "Est peak ~Rs 13,075, now Rs +2,705 (gave back Rs 10,370)",
-    "target_risk": 75,
-    "target_detail": "Need +70.6% in 11d",
-    "stop_status": "57.3% away"
+    "target_risk": 100,
+    "target_detail": "Need +70.6% in 8d",
+    "pct_to_target": 70.6,
+    "daily_pct_needed": 8.83,
+    "stop_status": "57.3% away",
+    "stop_breached": false
    },
-   "days_held": 9,
-   "days_remaining": 11
+   "days_held": 12,
+   "days_remaining": 8
   }
  ],
- "generated_at": "2026-12-18 19:14 UTC",
- "note": "DISPLAY ONLY: this does not affect paper trading, signals, or strategies."
+ "generated_at": "2026-12-21 19:32 UTC",
+ "note": "ACTIONABLE: daily re-assessed risk, return, theta, and action per open trade. Run every pipeline cycle."
 }

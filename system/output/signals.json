@@ -21,16 +21,6 @@
     "ALL"
    ],
    "action": "advisory"
-  },
-  {
-   "id": "HRB-09",
-   "name": "Monday Crash Risk",
-   "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)",
-   "edge": "Monday: 4.7% chance of >2% drop \u2014 highest of any day",
-   "applies_to": [
-    "ALL"
-   ],
-   "action": "advisory"
   }
  ],
  "novel_patterns_active": [
@@ -55,27 +45,610 @@
  ],
  "portfolio_heat": {
   "max_per_direction": 2,
-  "today": "2026-12-21",
+  "today": "2026-12-22",
   "open_today_by_direction": {},
   "directions_at_limit": []
  },
  "min_profit_rs": 1400,
- "generated_at": "2026-12-21 11:00 IST",
+ "generated_at": "2026-12-22 01:02 IST",
  "version": "SYS-4.58",
  "freshness": {
   "data_date": "2026-12-18",
-  "expected_date": "2026-12-18",
-  "fresh": true
+  "expected_date": "2026-12-21",
+  "fresh": false
  },
  "holidays": [
   "2026-12-25"
  ],
- "market_meter": {},
+ "market_meter": {
+  "NIFTY": {
+   "name": "NIFTY",
+   "official": 25562.55,
+   "official_chg_pct": -0.65,
+   "future": 25605.0,
+   "future_chg_pct": -0.84,
+   "prev_day": "2026-12-18",
+   "prev_free_314": 25798.35,
+   "prev_official_close": 25728.55,
+   "prev_auction_jump_pts": -69.8,
+   "prev_auction_jump_pct": -0.27,
+   "frozen_now": false,
+   "explain": "Real market (futures) -0.84% vs index -0.65%. Yesterday's auction moved the official close -70 points from the 3:14 PM price, so today's index % is distorted. Index and futures agree today."
+  },
+  "BANKNIFTY": {
+   "name": "BANKNIFTY",
+   "official": 62906.95,
+   "official_chg_pct": -1.57,
+   "future": 63005.6,
+   "future_chg_pct": -1.73,
+   "prev_day": "2026-12-18",
+   "prev_free_314": 63980.0,
+   "prev_official_close": 63909.6,
+   "prev_auction_jump_pts": -70.4,
+   "prev_auction_jump_pct": -0.11,
+   "frozen_now": false,
+   "explain": "Real market (futures) -1.73% vs index -1.57%. Index and futures agree today."
+  }
+ },
  "nifty": 25728.55,
  "banknifty": 63909.6,
  "vix": 13.39,
- "firing": 1,
+ "firing": 3,
  "signals": [
+  {
+   "id": "I7",
+   "name": "+0.80 Strategy (BUY CALL, 1:2)",
+   "family": "+0.80",
+   "status": "WAITING",
+   "side": "BUY",
+   "symbol": "NIFTY 2027-01-19 25550 CE",
+   "instrument_key": "NSE_FO|50631",
+   "lot": 65,
+   "price": 489.7,
+   "target": 685.58,
+   "stop": 391.76,
+   "hold_till": "2027-01-05",
+   "product": "D",
+   "prob": "46.7% \u00b7 avg +8.0%/trade",
+   "today": "Nifty +0.27% (last close) - needs +0.80%",
+   "evidence": "CONDITIONAL",
+   "truth": "avg +4.0% per trade if fills are 2% worse",
+   "exp_profit": {
+    "rs": 2130,
+    "per_lot_rs": 2130,
+    "lots": 1,
+    "basis": "average % of premium per trade, weaker of 2016-22 (7.3%) / 2023-26 (9.4%), real NSE prices",
+    "gate": "EXECUTE",
+    "min_rs": 1400,
+    "trades": 165
+   },
+   "rule_book": [
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
+  {
+   "id": "I8",
+   "name": "+0.80 Sell-Put (SELL PUT, high win rate)",
+   "family": "+0.80",
+   "status": "WAITING",
+   "side": "SELL",
+   "symbol": "NIFTY 2027-01-19 25550 PE",
+   "instrument_key": "NSE_FO|50632",
+   "lot": 65,
+   "price": 293.85,
+   "target": 235.08,
+   "stop": 470.16,
+   "hold_till": "2026-12-29",
+   "product": "D",
+   "prob": "84.1% \u00b7 avg +8.1%/trade",
+   "today": "Nifty +0.27% (last close) - needs +0.80%",
+   "evidence": "CONDITIONAL",
+   "truth": "avg +4.1% per trade if fills are 2% worse",
+   "exp_profit": {
+    "rs": 1318,
+    "per_lot_rs": 1318,
+    "lots": 1,
+    "basis": "average % of premium per trade, weaker of 2016-22 (8.1%) / 2023-26 (7.9%), real NSE prices",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 233
+   },
+   "rule_book": [
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
+  {
+   "id": "I9",
+   "name": "+0.80 BankNifty Sell-Put",
+   "family": "+0.80",
+   "status": "WAITING",
+   "side": "SELL",
+   "symbol": "BANKNIFTY 2027-01-25 62900 PE",
+   "instrument_key": "NSE_FO|56562",
+   "lot": 30,
+   "price": 980.85,
+   "target": 784.68,
+   "stop": 1569.36,
+   "hold_till": "2026-12-29",
+   "product": "D",
+   "prob": "80.1% \u00b7 avg +5.2%/trade",
+   "today": "Nifty +0.27%, BankNifty +0.52% (last close) - not triggered",
+   "evidence": "CONDITIONAL",
+   "truth": "avg +1.2% per trade if fills are 2% worse",
+   "exp_profit": {
+    "rs": 1063,
+    "per_lot_rs": 1063,
+    "lots": 1,
+    "basis": "average % of premium per trade, weaker of 2016-22 (5.7%) / 2023-26 (4.3%), real NSE prices",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 266
+   },
+   "rule_book": [
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
+  {
+   "id": "SELL-80 #1",
+   "name": "SELL-80 #1 \u00b7 NIFTY closes green (above yesterday's close)",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "side": "SELL",
+   "symbol": "NIFTY 2026-12-29 24800 PUT",
+   "instrument_key": "NSE_FO|63746",
+   "lot": 65,
+   "price": 13.35,
+   "target": 0.0,
+   "stop": null,
+   "hold_till": "expiry",
+   "product": "D",
+   "prob": "92%+ won \u00b7 avg win : avg loss 18 : 1",
+   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24",
+   "evidence": "REJECTED",
+   "truth": "win 93.3% at the close price, 79.6% if you sell Rs 1 lower; crash stress about Rs 198,588/lot",
+   "exp_profit": {
+    "rs": 743,
+    "per_lot_rs": 743,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 225
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
+   },
+   "rule_book": [
+    {
+     "id": "HRB-02",
+     "name": "VIX Overpricing Edge",
+     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+    },
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
+  {
+   "id": "SELL-80 #2",
+   "name": "SELL-80 #2 \u00b7 NIFTY closes +0.80% or more",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "side": "SELL",
+   "symbol": "NIFTY 2026-12-29 24800 PUT",
+   "instrument_key": "NSE_FO|63746",
+   "lot": 65,
+   "price": 13.35,
+   "target": 0.0,
+   "stop": null,
+   "hold_till": "expiry",
+   "product": "D",
+   "prob": "100%+ won \u00b7 avg win : avg loss no loss",
+   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
+   "evidence": "REJECTED",
+   "truth": "win 100.0% at the close price, 92.1% if you sell Rs 1 lower; crash stress about Rs 198,588/lot",
+   "exp_profit": {
+    "rs": 1270,
+    "per_lot_rs": 1270,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 76
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
+   },
+   "rule_book": [
+    {
+     "id": "HRB-02",
+     "name": "VIX Overpricing Edge",
+     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+    },
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
+  {
+   "id": "SELL-80 #3",
+   "name": "SELL-80 #3 \u00b7 NIFTY closes +0.80% or more",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "side": "SELL",
+   "symbol": "NIFTY 2026-12-29 24550 PUT",
+   "instrument_key": "NSE_FO|63716",
+   "lot": 65,
+   "price": 6.65,
+   "target": 0.0,
+   "stop": null,
+   "hold_till": "expiry",
+   "product": "D",
+   "prob": "83%+ won \u00b7 avg win : avg loss 25 : 1",
+   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
+   "evidence": "REJECTED",
+   "truth": "win 90.8% at the close price, 78.9% if you sell Rs 1 lower; crash stress about Rs 181,943/lot",
+   "exp_profit": {
+    "rs": 785,
+    "per_lot_rs": 785,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 76
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
+   },
+   "rule_book": [
+    {
+     "id": "HRB-02",
+     "name": "VIX Overpricing Edge",
+     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+    },
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
+  {
+   "id": "SELL-80 #4",
+   "name": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "side": "SELL",
+   "symbol": "NIFTY 2027-01-05 24300 PUT",
+   "instrument_key": "NSE_FO|43954",
+   "lot": 65,
+   "price": 10.05,
+   "target": 0.0,
+   "stop": null,
+   "hold_till": "expiry",
+   "product": "D",
+   "prob": "92%+ won \u00b7 avg win : avg loss 4 : 1 to 28 : 1",
+   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-25",
+   "evidence": "REJECTED",
+   "truth": "win 96.1% at the close price, 86.0% if you sell Rs 1 lower; crash stress about Rs 298,557/lot",
+   "exp_profit": {
+    "rs": 343,
+    "per_lot_rs": 343,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 130
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
+   },
+   "rule_book": [
+    {
+     "id": "HRB-02",
+     "name": "VIX Overpricing Edge",
+     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+    },
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
+  {
+   "id": "SELL-80 #5",
+   "name": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "side": "SELL",
+   "symbol": "BANKNIFTY 2026-12-29 60400 PUT",
+   "instrument_key": "NSE_FO|59874",
+   "lot": 30,
+   "price": 46.1,
+   "target": 0.0,
+   "stop": 138.3,
+   "hold_till": "expiry",
+   "product": "D",
+   "prob": "88%+ won \u00b7 avg win : avg loss 32 : 1",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-24 (monthly 2026-12-29)",
+   "evidence": "INSUFFICIENT",
+   "truth": "",
+   "exp_profit": {
+    "rs": 981,
+    "per_lot_rs": 981,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 33
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
+   },
+   "rule_book": [
+    {
+     "id": "HRB-02",
+     "name": "VIX Overpricing Edge",
+     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+    },
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
+  {
+   "id": "SELL-80 #6",
+   "name": "SELL-80 #6 \u00b7 India VIX below 16 AND BANKNIFTY closes green (MONTHLY expiry, 5 sessions before)",
+   "family": "SELL-80",
+   "status": "FIRES",
+   "side": "SELL",
+   "symbol": "BANKNIFTY 2026-12-29 59800 PUT",
+   "instrument_key": "NSE_FO|59853",
+   "lot": 30,
+   "price": 25.2,
+   "target": 0.0,
+   "stop": 75.6,
+   "hold_till": "expiry",
+   "product": "D",
+   "prob": "100%+ won \u00b7 avg win : avg loss no loss",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 monthly expiry 2026-12-29 is 5 sessions away",
+   "evidence": "INSUFFICIENT",
+   "truth": "",
+   "exp_profit": {
+    "rs": 462,
+    "per_lot_rs": 462,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 26
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
+   },
+   "rule_book": [
+    {
+     "id": "HRB-02",
+     "name": "VIX Overpricing Edge",
+     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+    },
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
+  {
+   "id": "SELL-80 #7",
+   "name": "SELL-80 #7 \u00b7 BANKNIFTY 20-day volatility below 15% AND green close (MONTHLY expiry, 7 sessions before)",
+   "family": "SELL-80",
+   "status": "WAITING",
+   "side": "SELL",
+   "symbol": "BANKNIFTY 2027-01-25 59100 PUT",
+   "instrument_key": "NSE_FO|56448",
+   "lot": 30,
+   "price": 165.5,
+   "target": 0.0,
+   "stop": 496.5,
+   "hold_till": "expiry",
+   "product": "D",
+   "prob": "88%+ won \u00b7 avg win : avg loss 6.6 : 1",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-14 (monthly 2027-01-25)",
+   "evidence": "INSUFFICIENT",
+   "truth": "",
+   "exp_profit": {
+    "rs": 513,
+    "per_lot_rs": 513,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 23
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
+   },
+   "rule_book": [
+    {
+     "id": "HRB-02",
+     "name": "VIX Overpricing Edge",
+     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+    },
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
+  {
+   "id": "SELL-80 #8",
+   "name": "SELL-80 #8 \u00b7 India VIX below 18 AND BANKNIFTY above its 50-DMA (MONTHLY expiry, 5 sessions before)",
+   "family": "SELL-80",
+   "status": "FIRES",
+   "side": "SELL",
+   "symbol": "BANKNIFTY 2026-12-29 59100 PUT",
+   "instrument_key": "NSE_FO|59837",
+   "lot": 30,
+   "price": 13.05,
+   "target": 0.0,
+   "stop": 39.2,
+   "hold_till": "expiry",
+   "product": "D",
+   "prob": "89%+ won \u00b7 avg win : avg loss 0.8 : 1",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 monthly expiry 2026-12-29 is 5 sessions away",
+   "evidence": "INSUFFICIENT",
+   "truth": "",
+   "exp_profit": {
+    "rs": 373,
+    "per_lot_rs": 373,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 43
+   },
+   "magic": {
+    "pass": false,
+    "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
+    "vix": 13.39,
+    "effect": "removes 68% of losses, keeps 94% of profit"
+   },
+   "rule_book": [
+    {
+     "id": "HRB-02",
+     "name": "VIX Overpricing Edge",
+     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+    },
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
+  {
+   "id": "I1",
+   "name": "Crash buy: VIX first close >= 30",
+   "family": "RARE",
+   "status": "WAITING",
+   "side": "BUY",
+   "symbol": "NIFTY 2027-06-29 21000 CE",
+   "instrument_key": "NSE_FO|71553",
+   "lot": 65,
+   "price": 5295.7,
+   "target": null,
+   "stop": null,
+   "hold_till": "expiry",
+   "product": "D",
+   "prob": "8/8 crash episodes profitable 2009-2022 (model-priced); paying 1.25x fair -> 6/8",
+   "today": "VIX 13.4 (needs 30)",
+   "evidence": "INSUFFICIENT",
+   "truth": "",
+   "exp_profit": {
+    "rs": 298456,
+    "per_lot_rs": 298456,
+    "lots": 1,
+    "basis": "average % of premium, 8 crash episodes 2009-2022, model prices",
+    "gate": "EXECUTE",
+    "min_rs": 1400,
+    "trades": 8
+   },
+   "rule_book": [
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
+  {
+   "id": "I10",
+   "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "family": "LOST",
+   "status": "WAITING",
+   "side": "SELL",
+   "symbol": "NIFTY 2026-12-29 24550 PE",
+   "instrument_key": "NSE_FO|63716",
+   "lot": 65,
+   "price": 6.65,
+   "target": null,
+   "stop": null,
+   "hold_till": "expiry",
+   "product": "D",
+   "prob": "The worst strategy (BUY this put) lost 96.6% of the time. Its opposite (SELL) won 94.9% after \u20b9200 cost (93.0% in 2019-2",
+   "today": "Next suitable expiry 2026-12-29 is 5 sessions away - not the entry day",
+   "evidence": "REJECTED",
+   "truth": "",
+   "exp_profit": {
+    "rs": 670,
+    "per_lot_rs": 670,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 408
+   },
+   "magic": {
+    "pass": true,
+    "rule": "VIX < 16 (NIFTY) or VIX < 18 + above 50DMA (BANKNIFTY)",
+    "vix": 13.39,
+    "effect": "test avg improves from Rs -1 to Rs +9-12"
+   },
+   "rule_book": [
+    {
+     "id": "HRB-02",
+     "name": "VIX Overpricing Edge",
+     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+    },
+    {
+     "id": "HRB-06",
+     "name": "Best Months Jul-Nov",
+     "signal": "SEASONAL TAILWIND: historically strong month"
+    }
+   ]
+  },
   {
    "id": "SWING #1",
    "name": "SWING #1 \u00b7 DIVISLAB: closes near the day's low (bottom 10% of the day's range) while above its 200-day average",
@@ -85,7 +658,7 @@
    "symbol": "DIVISLAB EQ",
    "instrument_key": "NSE_EQ|INE361B01024",
    "lot": 100,
-   "price": 12655.0,
+   "price": 12600.0,
    "target": null,
    "stop": null,
    "hold_till": "2027-03-12",
@@ -95,8 +668,8 @@
    "evidence": "CONDITIONAL",
    "truth": "",
    "exp_profit": {
-    "rs": 111364,
-    "per_lot_rs": 111364,
+    "rs": 110880,
+    "per_lot_rs": 110880,
     "lots": 1,
     "basis": "average +8.8% of the share price per trade after the 0.15% cost (H-43/H-46)",
     "gate": "EXECUTE",
@@ -108,11 +681,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   }
@@ -137,7 +705,7 @@
     "option price at 3:20 PM vs close",
     "gap risk beyond the stop (stop assumed filled at the stop price)"
    ],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "BUY NIFTY ATM CALL, monthly expiry >= 20 days away",
     "target": "+40% on the option price (sell when touched)",
@@ -156,16 +724,20 @@
     "pf": 1.67,
     "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
    },
+   "exp_profit": {
+    "rs": 2130,
+    "per_lot_rs": 2130,
+    "lots": 1,
+    "basis": "average % of premium per trade, weaker of 2016-22 (7.3%) / 2023-26 (9.4%), real NSE prices",
+    "gate": "EXECUTE",
+    "min_rs": 1400,
+    "trades": 165
+   },
    "rule_book": [
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -188,7 +760,7 @@
     "option price at 3:20 PM vs close",
     "gap risk beyond the stop (stop assumed filled at the stop price)"
    ],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "SELL NIFTY ATM PUT, monthly expiry >= 20 days away (needs F&O margin)",
     "target": "buy back when the put falls 20% (keep 20% of premium)",
@@ -207,16 +779,20 @@
     "pf": 1.88,
     "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
    },
+   "exp_profit": {
+    "rs": 1318,
+    "per_lot_rs": 1318,
+    "lots": 1,
+    "basis": "average % of premium per trade, weaker of 2016-22 (8.1%) / 2023-26 (7.9%), real NSE prices",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 233
+   },
    "rule_book": [
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -239,7 +815,7 @@
     "option price at 3:20 PM vs close",
     "gap risk beyond the stop (stop assumed filled at the stop price)"
    ],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "SELL BANKNIFTY ATM PUT, monthly expiry >= 20 days away (needs F&O margin)",
     "target": "buy back when the put falls 20%",
@@ -258,16 +834,20 @@
     "pf": 1.38,
     "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
    },
+   "exp_profit": {
+    "rs": 1063,
+    "per_lot_rs": 1063,
+    "lots": 1,
+    "basis": "average % of premium per trade, weaker of 2016-22 (5.7%) / 2023-26 (4.3%), real NSE prices",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 266
+   },
    "rule_book": [
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -290,7 +870,7 @@
     "real fills on crash days",
     "bid/ask"
    ],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "NIFTY CALL, strike ~80% of spot, expiry ~215 days (Mar/Jun/Dec quarterly; avoid Sep)",
     "target": "none required; optional early booking at +25% (reached in 8/8 crashes)",
@@ -309,16 +889,20 @@
     "pf": null,
     "basis": "8 crash episodes 2009-2022, model prices"
    },
+   "exp_profit": {
+    "rs": 298456,
+    "per_lot_rs": 298456,
+    "lots": 1,
+    "basis": "average % of premium, 8 crash episodes 2009-2022, model prices",
+    "gate": "EXECUTE",
+    "min_rs": 1400,
+    "trades": 8
+   },
    "rule_book": [
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -326,9 +910,9 @@
    "id": "I2",
    "name": "Long-term deep ITM Nifty call (any day)",
    "family": "RARE",
-   "status": "FIRES",
+   "status": "WAITING",
    "prob": "90.1% of entry days 2006-2023 profitable at expiry (867 entries, but only ~5 independent 3.4-year periods)",
-   "today": "available today",
+   "today": "NOT EXECUTABLE today: 2028-2030 NIFTY options have no live quotes near the 80% strike. The liquid ~1-year version (Dec-2027) has only ~70% history (918 entries) - not the 90% rule.",
    "win": 90.1,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -366,11 +950,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -418,11 +997,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -470,11 +1044,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -522,11 +1091,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -536,7 +1100,7 @@
    "family": "RARE",
    "status": "NOT TRADABLE",
    "prob": "93.8% profitable (92.3% before 2016, 100% after); average win +161.6% vs average loss -8.7% = 18.5 : 1 (129 entry days)",
-   "today": "NOT TRADABLE: NSE lists BANKNIFTY options only up to about 10 months ahead, so a 3.4-year BANKNIFTY call does not exist. (NIFTY -2.3% from its 1-year high)",
+   "today": "NOT TRADABLE: NSE lists BANKNIFTY options only up to 2027-09-28, so a 3.4-year BANKNIFTY call does not exist. (NIFTY -2.3% from its 1-year high)",
    "win": 93.8,
    "evidence": "NOT TRADABLE",
    "testing": false,
@@ -572,11 +1136,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -586,7 +1145,7 @@
    "family": "LOST",
    "status": "WAITING",
    "prob": "The worst strategy (BUY this put) lost 96.6% of the time. Its opposite (SELL) won 94.9% after \u20b9200 cost (93.0% in 2019-23, 98.0% in 2024-26)",
-   "today": "Next suitable expiry 2026-12-22 is 1 sessions away - not the entry day",
+   "today": "Next suitable expiry 2026-12-29 is 5 sessions away - not the entry day",
    "win": 96.6,
    "evidence": "REJECTED",
    "testing": false,
@@ -598,7 +1157,7 @@
    "never": [
     "bid/ask"
    ],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "SELL NIFTY PUT ~4% below spot, weekly expiry 7 sessions away; hold to expiry (needs F&O margin)",
     "target": "hold to expiry - the put expires worthless and you keep the premium",
@@ -616,6 +1175,15 @@
     "pf": 1.34,
     "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    },
+   "exp_profit": {
+    "rs": 670,
+    "per_lot_rs": 670,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 408
+   },
    "magic": {
     "pass": true,
     "rule": "VIX < 16 (NIFTY) or VIX < 18 + above 50DMA (BANKNIFTY)",
@@ -632,11 +1200,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -646,7 +1209,7 @@
    "family": "LOST",
    "status": "WAITING",
    "prob": "The Lost Strategy (BUY this put) lost 97.5%. Its opposite (SELL) won 95.3% after costs (95.4% 2019-23, 95.0% 2024-26); 28/30 stocks positive",
-   "today": "Monthly expiry 2026-12-29 is 6 sessions away - entry around 2026-12-15",
+   "today": "Monthly expiry 2026-12-29 is 5 sessions away - entry around 2026-12-15",
    "win": 97.5,
    "evidence": "REJECTED",
    "testing": false,
@@ -697,11 +1260,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -747,11 +1305,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -761,7 +1314,7 @@
    "family": "OTHER",
    "status": "WAITING",
    "prob": "46.5% win, average +\u20b94,704/lot, 127 monthly trades 2016-2026; holdout PF 4.3 (15 trades)",
-   "today": "REJECTED: tested entry rule: enter only on the first trading day after the monthly expiry (last expiry 2026-11-23; next entry day is the day after 2027-01-25); one lot max loss Rs77,511 exceeds per-trade max-loss budget Rs62,500; capital-at-risk budget exhausted",
+   "today": "REJECTED: tested entry rule: enter only on the first trading day after the monthly expiry (last expiry 2026-11-23; next entry day is the day after 2027-01-25); one lot max loss Rs74,620 exceeds per-trade max-loss budget Rs62,500; capital-at-risk budget exhausted",
    "win": 46.5,
    "evidence": "CONDITIONAL",
    "testing": false,
@@ -798,11 +1351,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -831,7 +1379,7 @@
     "margin calls during a crash",
     "the 2016-2018 period (this trade file starts in 2019)"
    ],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "SELL PUT 3% below price, 3 sessions before weekly expiry, at the close",
     "target": "keep the full premium (hold to expiry)",
@@ -852,6 +1400,15 @@
     "pf": 190.74,
     "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    },
+   "exp_profit": {
+    "rs": 743,
+    "per_lot_rs": 743,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 225
+   },
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
@@ -868,11 +1425,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -900,7 +1452,7 @@
     "margin calls during a crash",
     "the 2016-2018 period (this trade file starts in 2019)"
    ],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "SELL PUT 3% below price, 3 sessions before weekly expiry, at the close",
     "target": "keep the full premium (hold to expiry)",
@@ -921,6 +1473,15 @@
     "pf": null,
     "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    },
+   "exp_profit": {
+    "rs": 1270,
+    "per_lot_rs": 1270,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 76
+   },
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
@@ -937,11 +1498,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -970,7 +1526,7 @@
     "margin calls during a crash",
     "the 2016-2018 period (this trade file starts in 2019)"
    ],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "SELL PUT 4% below price, 3 sessions before weekly expiry, at the close",
     "target": "keep the full premium (hold to expiry)",
@@ -991,6 +1547,15 @@
     "pf": 127.45,
     "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    },
+   "exp_profit": {
+    "rs": 785,
+    "per_lot_rs": 785,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 76
+   },
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
@@ -1007,11 +1572,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1037,7 +1597,7 @@
     "margin calls during a crash",
     "the 2016-2018 period (this trade file starts in 2019)"
    ],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "SELL PUT 5% below price, 7 sessions before weekly expiry, at the close",
     "target": "keep the full premium (hold to expiry)",
@@ -1058,6 +1618,15 @@
     "pf": 44.04,
     "basis": "weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost"
    },
+   "exp_profit": {
+    "rs": 343,
+    "per_lot_rs": 343,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 130
+   },
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
@@ -1074,11 +1643,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1098,7 +1662,7 @@
     "a stop-loss cannot protect against a gap at the open: a crash day can fill far beyond the stop"
    ],
    "never": [],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "SELL PUT 4% below price, 3 sessions before the MONTHLY BANKNIFTY expiry, at the close",
     "target": "keep the full premium (hold to expiry)",
@@ -1118,6 +1682,15 @@
     "pf": 222.13,
     "basis": "MONTHLY BANKNIFTY expiry with a +200% stop-loss (H-50), weaker of 2019-22 / 2023-26, real NSE prices, Rs 200 per leg; few trades"
    },
+   "exp_profit": {
+    "rs": 981,
+    "per_lot_rs": 981,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 33
+   },
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
@@ -1134,11 +1707,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1146,9 +1714,9 @@
    "id": "SELL-80 #6",
    "name": "SELL-80 #6 \u00b7 India VIX below 16 AND BANKNIFTY closes green (MONTHLY expiry, 5 sessions before)",
    "family": "SELL-80",
-   "status": "WAITING",
+   "status": "FIRES",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss \u00b7 26 trades",
-   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 monthly expiry 2026-12-29 is 5 sessions away",
    "win": 100.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1158,7 +1726,7 @@
     "a stop-loss cannot protect against a gap at the open: a crash day can fill far beyond the stop"
    ],
    "never": [],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "SELL PUT 5% below price, 5 sessions before the MONTHLY BANKNIFTY expiry, at the close",
     "target": "keep the full premium (hold to expiry)",
@@ -1178,6 +1746,15 @@
     "pf": null,
     "basis": "MONTHLY BANKNIFTY expiry with a +200% stop-loss (H-50), weaker of 2019-22 / 2023-26, real NSE prices, Rs 200 per leg; few trades"
    },
+   "exp_profit": {
+    "rs": 462,
+    "per_lot_rs": 462,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 26
+   },
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
@@ -1194,11 +1771,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1218,7 +1790,7 @@
     "a stop-loss cannot protect against a gap at the open: a crash day can fill far beyond the stop"
    ],
    "never": [],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "SELL PUT 6% below price, 7 sessions before the MONTHLY BANKNIFTY expiry, at the close",
     "target": "keep the full premium (hold to expiry)",
@@ -1238,6 +1810,15 @@
     "pf": 46.16,
     "basis": "MONTHLY BANKNIFTY expiry with a +200% stop-loss (H-50), weaker of 2019-22 / 2023-26, real NSE prices, Rs 200 per leg; few trades"
    },
+   "exp_profit": {
+    "rs": 513,
+    "per_lot_rs": 513,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 23
+   },
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
@@ -1254,11 +1835,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1266,9 +1842,9 @@
    "id": "SELL-80 #8",
    "name": "SELL-80 #8 \u00b7 India VIX below 18 AND BANKNIFTY above its 50-DMA (MONTHLY expiry, 5 sessions before)",
    "family": "SELL-80",
-   "status": "WAITING",
+   "status": "FIRES",
    "prob": "89%+ won \u00b7 avg win : avg loss 0.8 : 1 \u00b7 43 trades",
-   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 next entry day \u2248 2026-12-22 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.52% \u00b7 VIX 13.4 \u00b7 20-day high gap -1.4% \u00b7 20-day vol 21.7% \u00b7 condition MET \u00b7 monthly expiry 2026-12-29 is 5 sessions away",
    "win": 89.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1278,7 +1854,7 @@
     "a stop-loss cannot protect against a gap at the open: a crash day can fill far beyond the stop"
    ],
    "never": [],
-   "has_order": false,
+   "has_order": true,
    "plan": {
     "do": "SELL PUT 6% below price, 5 sessions before the MONTHLY BANKNIFTY expiry, at the close",
     "target": "keep the full premium (hold to expiry)",
@@ -1298,6 +1874,15 @@
     "pf": 6.2,
     "basis": "MONTHLY BANKNIFTY expiry with a +200% stop-loss (H-50), weaker of 2019-22 / 2023-26, real NSE prices, Rs 200 per leg; few trades"
    },
+   "exp_profit": {
+    "rs": 373,
+    "per_lot_rs": 373,
+    "lots": 1,
+    "basis": "H-50 average Rs per lot, monthly BANKNIFTY, +200% stop, Rs 200 per leg",
+    "gate": "BELOW",
+    "min_rs": 1400,
+    "trades": 43
+   },
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
@@ -1314,11 +1899,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1328,7 +1908,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "87%+ won \u00b7 avg win : avg loss 16 : 1+ \u00b7 353 trades",
-   "today": "3 stock(s) meet the condition: BHARTIARTL, ADANIPORTS, WIPRO \u00b7 monthly expiry 2026-12-29 is 6 sessions away (enter \u2248 2026-12-15)",
+   "today": "3 stock(s) meet the condition: BHARTIARTL, ADANIPORTS, WIPRO \u00b7 monthly expiry 2026-12-29 is 5 sessions away (enter \u2248 2026-12-15)",
    "win": 87.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1382,11 +1962,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1394,9 +1969,9 @@
    "id": "SELL-80 #10",
    "name": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
    "family": "SELL-80",
-   "status": "FIRES",
+   "status": "WAITING",
    "prob": "84%+ won \u00b7 avg win : avg loss 4 : 1+ \u00b7 391 trades",
-   "today": "11 stock(s) meet the condition: HDFCBANK, ICICIBANK, AXISBANK, ADANIENT, BHARTIARTL, ADANIPORTS, M&M, ASIANPAINT, TITAN, WIPRO, POWERGRID \u00b7 monthly expiry 2026-12-29 is 6 sessions away - ENTRY WINDOW",
+   "today": "11 stock(s) meet the condition: HDFCBANK, ICICIBANK, AXISBANK, ADANIENT, BHARTIARTL, ADANIPORTS, M&M, ASIANPAINT, TITAN, WIPRO, POWERGRID \u00b7 monthly expiry 2026-12-29 is 5 sessions away (enter \u2248 2026-12-18)",
    "win": 84.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1450,11 +2025,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1462,9 +2032,9 @@
    "id": "SELL-80 #11",
    "name": "SELL-80 #11 \u00b7 Stock below its 50-DMA but above its 200-DMA",
    "family": "SELL-80",
-   "status": "FIRES",
+   "status": "WAITING",
    "prob": "82%+ won \u00b7 avg win : avg loss 3.2 : 1+ \u00b7 339 trades",
-   "today": "3 stock(s) meet the condition: BHARTIARTL, ADANIPORTS, WIPRO \u00b7 monthly expiry 2026-12-29 is 6 sessions away - ENTRY WINDOW",
+   "today": "3 stock(s) meet the condition: BHARTIARTL, ADANIPORTS, WIPRO \u00b7 monthly expiry 2026-12-29 is 5 sessions away (enter \u2248 2026-12-18)",
    "win": 82.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1518,11 +2088,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1571,11 +2136,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1624,11 +2184,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1677,11 +2232,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1730,11 +2280,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1783,11 +2328,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1837,11 +2377,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   },
@@ -1887,8 +2422,8 @@
     "basis": "weaker of 2006-15 / 2016-26, NSE daily prices, 0.15% cost; passed the H-46 audit"
    },
    "exp_profit": {
-    "rs": 111364,
-    "per_lot_rs": 111364,
+    "rs": 110880,
+    "per_lot_rs": 110880,
     "lots": 1,
     "basis": "average +8.8% of the share price per trade after the 0.15% cost (H-43/H-46)",
     "gate": "EXECUTE",
@@ -1900,11 +2435,6 @@
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-09",
-     "name": "Monday Crash Risk",
-     "signal": "MONDAY RISK: highest crash probability (4.7% chance of >2% drop)"
     }
    ]
   }
