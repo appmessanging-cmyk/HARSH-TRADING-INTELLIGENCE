@@ -464,12 +464,112 @@ def _render_conditional_patterns(out):
         out.append('</div>')
     out.append('</div></div></section>')
 
+def _render_star_overview(out):
+    """Star-wise strategy overview with target, risk, reward."""
+    root = os.path.dirname(os.path.abspath(__file__))
+    stars_path = os.path.join(root, "..", "research", "results", "results_h42_stars.json")
+    signals_path = os.path.join(root, "output", "signals.json")
+    config_path = os.path.join(root, "config.json")
+    try:
+        with open(stars_path) as f: stars_data = json.load(f)["strategies"]
+        with open(signals_path) as f: sig_data = json.load(f)
+        with open(config_path) as f: cfg = json.load(f)
+    except Exception: return
+    all_strats = sig_data.get("all_strategies", [])
+    signals = {s["id"]: s for s in sig_data.get("signals", [])}
+    risk_rules = cfg.get("strategy_risk_rules", {})
+    from collections import defaultdict
+    groups = defaultdict(list)
+    for st in all_strats:
+        sid = st["id"]
+        si = stars_data.get(sid, {})
+        star = si.get("stars")
+        if star is None: continue
+        sig = signals.get(sid, {})
+        family = st.get("family", "")
+        rule = risk_rules.get(family, risk_rules.get(family.split()[0], {}))
+        groups[star].append({"id": sid, "name": st.get("name", sid), "stars": star,
+            "win": si.get("win", st.get("win")), "rr": si.get("rr"),
+            "pf": si.get("pf"), "trades": si.get("trades", 0),
+            "target": sig.get("target"), "stop": sig.get("stop"),
+            "status": st.get("status", "WAITING"), "family": family,
+            "max_loss": rule.get("max_loss_pct_of_capital"), "stop_rule": rule.get("stop_reason", ""),
+            "type": rule.get("type", "")})
+    if not groups: return
+    star_colors = {5: "#ff6b35", 4: "#f59e0b", 3: "#4ecdc4", 2: "#60a5fa", 1: "#94a3b8"}
+    out.append('<section class="ticket"><div class="strip"><h2>STRATEGY OVERVIEW BY STAR RATING</h2>'
+               '<span class="verdict v-no">target · risk · reward for all 31 strategies</span></div>'
+               '<div class="body"><div class="sec full">')
+    for star in sorted(groups.keys(), reverse=True):
+        strats = sorted(groups[star], key=lambda x: x.get("trades", 0), reverse=True)
+        col = star_colors.get(star, "#94a3b8")
+        filled = "★" * star + '<span style="opacity:.3">' + "★" * (5 - star) + '</span>'
+        out.append(f'<div style="margin-bottom:20px"><h3 style="margin-bottom:10px;border-bottom:2px solid {col};padding-bottom:6px">'
+                   f'<span style="color:{col};font-size:1.1rem;margin-right:8px">{filled}</span>'
+                   f' {star}-STAR ({len(strats)} strategies)</h3>')
+        out.append('<div style="display:grid;gap:8px">')
+        for s in strats:
+            status_bg = "var(--go)" if s["status"] not in ("WAITING", "NOT TRADABLE") else "var(--chip)"
+            status_col = "#fff" if s["status"] not in ("WAITING", "NOT TRADABLE") else "var(--muted)"
+            status_txt = s["status"]
+            # Determine side
+            nm = s["name"].upper()
+            if "SELL" in nm or "SELL-PUT" in s["family"].upper(): side = "SELL"
+            elif "BUY" in nm or "CALL" in nm or "LONG" in nm or "STRADDLE" in nm: side = "BUY"
+            elif "SWING" in s["family"].upper(): side = "SWING"
+            else: side = "—"
+            side_col = "#a855f7" if side == "SELL" else "var(--go)" if side == "BUY" else "var(--accent)"
+            # Target/Stop display
+            tgt = s["target"]
+            stp = s["stop"]
+            if tgt is not None and tgt != 0:
+                tgt_str = f"₹{tgt:,.0f}" if isinstance(tgt, (int, float)) else str(tgt)
+            elif s["type"] == "option_sell_hold_to_expiry":
+                tgt_str = "Full premium decay"
+            else:
+                tgt_str = "Per trade"
+            if stp is not None and stp != 0 and isinstance(stp, (int, float)):
+                stp_str = f"₹{stp:,.0f}"
+            elif s["stop_rule"]:
+                stp_str = s["stop_rule"][:60]
+            else:
+                stp_str = "Hold to expiry"
+            win = s["win"]
+            rr = s["rr"]
+            pf = s["pf"]
+            ml = s["max_loss"]
+            out.append(f'<div style="border:1px solid var(--line);border-radius:6px;border-left:4px solid {col};overflow:hidden">')
+            # Header
+            out.append(f'<div style="padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between">'
+                       f'<span style="font-weight:700;font-size:.9rem">{esc(s["id"])} — {esc(s["name"][:55])}</span>'
+                       f'<span style="display:flex;gap:4px">'
+                       f'<span style="background:{side_col};color:#fff;padding:1px 8px;border-radius:4px;font-size:.72rem;font-weight:700">{side}</span>'
+                       f'<span style="background:{status_bg};color:{status_col};padding:1px 8px;border-radius:4px;font-size:.72rem;font-weight:700">{esc(status_txt)}</span>'
+                       f'</span></div>')
+            # Stats grid
+            out.append(f'<div style="padding:4px 12px 8px;display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem">')
+            if win is not None:
+                wc = "var(--go)" if win >= 80 else "var(--accent)" if win >= 60 else "var(--block)"
+                out.append(f'<div><span style="color:var(--muted)">Win:</span> <b style="color:{wc}">{win}%</b></div>')
+            if rr is not None:
+                out.append(f'<div><span style="color:var(--muted)">R:R:</span> <b>{rr:.1f}</b></div>')
+            if pf is not None:
+                out.append(f'<div><span style="color:var(--muted)">PF:</span> <b>{pf:.1f}</b></div>')
+            out.append(f'<div><span style="color:var(--muted)">Trades:</span> <b>{s["trades"]}</b></div>')
+            out.append(f'<div><span style="color:var(--muted)">Target:</span> <b>{esc(tgt_str)}</b></div>')
+            out.append(f'<div><span style="color:var(--muted)">Risk:</span> <b>{esc(stp_str)}</b></div>')
+            if ml: out.append(f'<div><span style="color:var(--muted)">Max Loss:</span> <b>{ml}% of capital</b></div>')
+            out.append('</div></div>')
+        out.append('</div></div>')
+    out.append('</div></div></section>')
+
 def render(rep):
     C = rep["decision_cards"]; out = [CSS, '<div class="wrap"><header><h1>Market Decision Cards</h1>',
         f'<p class="mono">{esc(rep["version"])} · run {esc(rep["run_at"][:19])} · daily data to {esc(rep["as_of"])}</p></header>',
         '<div class="banner">Live money is NOT approved. Every entry is a paper trade until forward tests pass.</div>']
     _render_risk_section(out)
     _render_trade_results(out)
+    _render_star_overview(out)
     _render_magic_filters(out)
     _render_portfolio_heat(out)
     _render_rule_book(out)
