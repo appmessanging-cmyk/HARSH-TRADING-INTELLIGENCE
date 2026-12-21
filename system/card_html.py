@@ -408,24 +408,60 @@ def _render_conditional_patterns(out):
     else:
         out.append('<div style="padding:10px 16px;border-radius:6px;border:2px solid var(--muted);font-family:var(--f-mono);margin-bottom:12px"><b>No conditional patterns active right now</b></div>')
     active_ids = {a["id"] for a in active}
-    for tier_name, tier_data, tier_label in [("S-TIER", all_s, "Highest Conviction (85-100% win, split-half validated)"), ("A-TIER", all_a, "High Conviction (75%+ win, large sample)"), ("OPTION SELLING", all_os, "Premium Decay Patterns (low movement = seller wins)")]:
+    for tier_name, tier_data, tier_label, tier_color in [
+        ("S-TIER", all_s, "Highest Conviction (85-100% win)", "#ff6b35"),
+        ("A-TIER", all_a, "High Conviction (75%+ win)", "#4ecdc4"),
+        ("OPTION SELLING", all_os, "Premium Decay (seller wins)", "#a855f7")
+    ]:
         if not tier_data: continue
-        out.append(f'<h3 style="margin-top:16px">{tier_name}: {tier_label}</h3>')
-        out.append('<div class="tbl"><table><thead><tr><th>ID</th><th>Pattern</th><th>Conditions</th><th>Win%</th><th>Avg</th><th>n</th><th>Horizon</th><th>Type</th><th>Status</th></tr></thead><tbody>')
+        out.append(f'<h3 style="margin-top:20px;border-bottom:2px solid {tier_color};padding-bottom:6px">'
+                   f'<span style="background:{tier_color};color:#fff;padding:2px 10px;border-radius:4px;font-size:.85rem;margin-right:8px">{tier_name}</span> {tier_label}</h3>')
+        out.append('<div style="display:grid;gap:10px;margin-top:10px">')
         for p in tier_data:
             is_active = p["id"] in active_ids
-            badge_cls = "c-block" if is_active else "c-ok"
-            badge_txt = "FIRING" if is_active else "quiet"
             win_val = p.get("win_rate", p.get("prob_within_2pct", 0))
             avg_val = p.get("avg_return_pct", p.get("avg_abs_move_pct", 0))
-            conds = " + ".join(p.get("conditions", []))
-            out.append(f'<tr><td class="mono">{esc(p["id"])}</td><td class="l"><b>{esc(p["name"])}</b></td>'
-                       f'<td class="l" style="font-size:.78rem">{esc(conds)}</td>'
-                       f'<td><b>{win_val}%</b></td><td>{avg_val}%</td><td>{p.get("n",0)}</td>'
-                       f'<td>{esc(p.get("horizon",""))}</td>'
-                       f'<td><span class="chip"><b>{esc(p["type"])}</b></span></td>'
-                       f'<td><span class="chip {badge_cls}"><b>{badge_txt}</b></span></td></tr>')
-        out.append('</tbody></table></div>')
+            sharpe = p.get("sharpe", 0)
+            h1 = p.get("h1_win", "")
+            h2 = p.get("h2_win", "")
+            status_bg = "var(--go)" if is_active else "var(--chip)"
+            status_border = "var(--go)" if is_active else "var(--muted)"
+            status_txt = "FIRING NOW" if is_active else "WAITING"
+            typ = p.get("type", "BUY")
+            typ_col = "var(--go)" if typ == "BUY" else "#a855f7" if typ == "SELL_PREMIUM" else "var(--accent)"
+            # Strategy card style
+            out.append(f'<div style="border:2px solid {status_border};border-radius:8px;overflow:hidden">')
+            # Header bar
+            out.append(f'<div style="background:{tier_color};padding:8px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">'
+                       f'<span style="color:#fff;font-weight:700;font-size:.95rem">{esc(p["id"])} — {esc(p["name"])}</span>'
+                       f'<span style="display:flex;gap:6px;align-items:center">'
+                       f'<span style="background:{typ_col};color:#fff;padding:2px 10px;border-radius:4px;font-weight:700;font-size:.8rem">{esc(typ)}</span>'
+                       f'<span style="background:{"var(--go)" if is_active else "rgba(255,255,255,0.2)"};color:#fff;padding:2px 10px;border-radius:4px;font-weight:700;font-size:.8rem">{status_txt}</span>'
+                       f'</span></div>')
+            # Body
+            out.append(f'<div style="padding:10px 14px">')
+            # Conditions as pills
+            out.append('<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">')
+            for cnd in p.get("conditions", []):
+                out.append(f'<span style="background:var(--chip);border:1px solid var(--muted);padding:3px 10px;border-radius:12px;font-size:.82rem;font-family:var(--f-mono)">{esc(cnd)}</span>')
+            out.append('</div>')
+            # Stats row
+            out.append(f'<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:6px">')
+            out.append(f'<div><div style="font-size:.7rem;color:var(--muted);text-transform:uppercase">Win Rate</div><div style="font-size:1.3rem;font-weight:800;color:var(--go)">{win_val}%</div></div>')
+            out.append(f'<div><div style="font-size:.7rem;color:var(--muted);text-transform:uppercase">Avg Return</div><div style="font-size:1.3rem;font-weight:800">+{avg_val}%</div></div>')
+            out.append(f'<div><div style="font-size:.7rem;color:var(--muted);text-transform:uppercase">Trades</div><div style="font-size:1.3rem;font-weight:800">{p.get("n",0)}</div></div>')
+            out.append(f'<div><div style="font-size:.7rem;color:var(--muted);text-transform:uppercase">Horizon</div><div style="font-size:1.3rem;font-weight:800">{esc(p.get("horizon",""))}</div></div>')
+            if sharpe:
+                out.append(f'<div><div style="font-size:.7rem;color:var(--muted);text-transform:uppercase">Sharpe</div><div style="font-size:1.3rem;font-weight:800">{sharpe}</div></div>')
+            if h1 and h2:
+                out.append(f'<div><div style="font-size:.7rem;color:var(--muted);text-transform:uppercase">Split-Half</div><div style="font-size:1rem;font-weight:700">{h1}% / {h2}%</div></div>')
+            out.append('</div>')
+            # Note
+            note = p.get("note", "")
+            if note:
+                out.append(f'<div style="margin-top:8px;font-size:.82rem;font-style:italic;color:var(--muted);border-top:1px solid var(--chip);padding-top:6px">{esc(note)}</div>')
+            out.append('</div></div>')
+        out.append('</div>')
     out.append('</div></div></section>')
 
 def render(rep):
