@@ -362,7 +362,123 @@ def build(rep):
     for o in uniq:
         a_match = next((a for a in allr if a["id"] == o["id"]), None)
         if a_match and a_match.get("rule_book"): o["rule_book"] = a_match["rule_book"]
-    return dict(rule_book_active=_hrb_active, novel_patterns_active=_np_active, portfolio_heat=_heat,min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
+    # Conditional Patterns: multi-condition patterns from 17yr data (CP-1.0)
+    _cp_cfg = __import__("common").CFG.get("conditional_patterns", {})
+    _cp_active = []
+    if _cp_cfg and _nf_last is not None:
+        try:
+            _sma50_val = float(_nf["c"].rolling(50).mean().iloc[-1]) if len(_nf) >= 50 else None
+            _sma200_val = float(_nf["c"].rolling(200).mean().iloc[-1]) if len(_nf) >= 200 else None
+            _ema9_val = float(_nf["c"].ewm(span=9).mean().iloc[-1])
+            _ema21_val = float(_nf["c"].ewm(span=21).mean().iloc[-1])
+            _nf_close = float(_nf.iloc[-1]["c"])
+            _bb_std = float(_nf["c"].rolling(20).std().iloc[-1])
+            _bb_sma = float(_nf["c"].rolling(20).mean().iloc[-1])
+            _bb_pct = (_nf_close - (_bb_sma - 2*_bb_std)) / (4*_bb_std) if _bb_std > 0 else 0.5
+            _macd_hist = float((_nf["c"].ewm(span=12).mean() - _nf["c"].ewm(span=26).mean()).iloc[-1] - (_nf["c"].ewm(span=12).mean() - _nf["c"].ewm(span=26).mean()).ewm(span=9).mean().iloc[-1])
+            _prev_macd = float((_nf["c"].ewm(span=12).mean() - _nf["c"].ewm(span=26).mean()).iloc[-2] - (_nf["c"].ewm(span=12).mean() - _nf["c"].ewm(span=26).mean()).ewm(span=9).mean().iloc[-2]) if len(_nf) > 2 else 0
+            _dist200 = ((_nf_close / _sma200_val) - 1) * 100 if _sma200_val else 0
+            _atr_pctile = float((_nf["h"] - _nf["l"]).div(_nf["c"]).mul(100).rolling(14).mean().rank(pct=True).iloc[-1]) if len(_nf) >= 14 else 0.5
+            _vol_ratio = float(_nf.iloc[-1].get("v", 0) / _nf["v"].rolling(20).mean().iloc[-1]) if len(_nf) >= 20 and _nf["v"].rolling(20).mean().iloc[-1] > 0 else 1
+            _prev_ret = float(_nf["c"].pct_change().iloc[-1]) if len(_nf) > 1 else 0
+            _last_ret = float(_nf["c"].pct_change().iloc[-1]) if len(_nf) > 1 else 0
+            _bn_ret = None
+            try:
+                _bf = pd.read_csv(os.path.join(os.path.dirname(__file__), "..", "data", "BANK.csv"))
+                _bf["t"] = pd.to_datetime(_bf["t"])
+                _bf = _bf.sort_values("t")
+                _bn_ret = float(_bf["c"].pct_change().iloc[-1])
+            except Exception: pass
+            _nb_div = (_last_ret - _bn_ret) if _bn_ret is not None else None
+
+            # Evaluate conditions
+            _cond_state = {}
+            _cond_state["RSI<30"] = _rsi14 < 30
+            _cond_state["RSI 30-40"] = 30 <= _rsi14 < 40
+            _cond_state["RSI 40-50"] = 40 <= _rsi14 < 50
+            _cond_state["RSI 50-60"] = 50 <= _rsi14 < 60
+            _cond_state["RSI>60"] = _rsi14 >= 60
+            _cond_state["RSI>70"] = _rsi14 >= 70
+            _cond_state["VIX<13"] = _vix_val < 13 if _vix_val else False
+            _cond_state["VIX 13-16"] = 13 <= _vix_val < 16 if _vix_val else False
+            _cond_state["VIX 16-20"] = 16 <= _vix_val < 20 if _vix_val else False
+            _cond_state["VIX>20"] = _vix_val >= 20 if _vix_val else False
+            _cond_state["VIX>25"] = _vix_val >= 25 if _vix_val else False
+            _cond_state["VIX-RV>5"] = (_vix_val - _real_vol) > 5 if _vix_val and _real_vol else False
+            _cond_state["VIX-RV>8"] = (_vix_val - _real_vol) > 8 if _vix_val and _real_vol else False
+            _cond_state["VIX-RV<0"] = (_vix_val - _real_vol) < 0 if _vix_val and _real_vol else False
+            _cond_state["Above SMA200"] = _nf_close > _sma200_val if _sma200_val else False
+            _cond_state["Below SMA200"] = _nf_close < _sma200_val if _sma200_val else False
+            _cond_state["Above SMA50"] = _nf_close > _sma50_val if _sma50_val else False
+            _cond_state["Below SMA50"] = _nf_close < _sma50_val if _sma50_val else False
+            _cond_state["EMA9>EMA21"] = _ema9_val > _ema21_val
+            _cond_state["EMA9<EMA21"] = _ema9_val < _ema21_val
+            _cond_state["SMA50>SMA200"] = _sma50_val > _sma200_val if _sma50_val and _sma200_val else False
+            _cond_state["SMA50<SMA200"] = _sma50_val < _sma200_val if _sma50_val and _sma200_val else False
+            _cond_state["BB<0.2"] = _bb_pct < 0.2
+            _cond_state["BB>0.8"] = _bb_pct > 0.8
+            _cond_state["BB 0.3-0.7"] = 0.3 <= _bb_pct <= 0.7
+            _cond_state["MACD bullish"] = _macd_hist > 0
+            _cond_state["MACD bearish"] = _macd_hist < 0
+            _cond_state["MACD cross up"] = _macd_hist > 0 and _prev_macd < 0
+            _cond_state["High volume"] = _vol_ratio > 1.5
+            _cond_state["Low volume"] = _vol_ratio < 0.7
+            _cond_state["Monday"] = _today_dow == 0 if hasattr(_today_dow, '__class__') else pd.Timestamp.now().dayofweek == 0
+            _cond_state["Tuesday"] = pd.Timestamp.now().dayofweek == 1
+            _cond_state["Wednesday"] = pd.Timestamp.now().dayofweek == 2
+            _cond_state["Thursday"] = pd.Timestamp.now().dayofweek == 3
+            _cond_state["Friday"] = pd.Timestamp.now().dayofweek == 4
+            _cond_state["Jul-Nov"] = pd.Timestamp.now().month in [7,8,9,10,11]
+            _cond_state["Dec-Mar"] = pd.Timestamp.now().month in [12,1,2,3]
+            _cond_state["Week4 (day21-25)"] = 21 <= _today_dom <= 25
+            _cond_state["Week1 (day1-7)"] = _today_dom <= 7
+            _cond_state["3+ up days"] = False
+            _cond_state["3+ down days"] = False
+            _cond_state["Prev day green"] = _prev_ret > 0
+            _cond_state["Prev day red"] = _prev_ret <= 0
+            _cond_state["Big drop >1%"] = _last_ret < -0.01
+            _cond_state["Big rally >1%"] = _last_ret > 0.01
+            _cond_state["High ATR (top 20%)"] = _atr_pctile >= 0.8
+            _cond_state["Low ATR (bottom 20%)"] = _atr_pctile <= 0.2
+            _cond_state[">5% above SMA200"] = _dist200 > 5
+            _cond_state[">5% below SMA200"] = _dist200 < -5
+            _cond_state["VIX falling 5d"] = (_vix5d_chg is not None and _vix5d_chg < -10)
+            _cond_state["VIX rising 5d"] = (_vix5d_chg is not None and _vix5d_chg > 10)
+            _cond_state["BN outperform"] = _nb_div is not None and _nb_div < -0.005
+            _cond_state["BN underperform"] = _nb_div is not None and _nb_div > 0.005
+
+            # Check all configured patterns against current state
+            _cond_map = {
+                "VIX > 25": "VIX>25", "VIX > 20": "VIX>20", "VIX < 13": "VIX<13",
+                "VIX-RV gap < 0 (VIX below realized vol)": "VIX-RV<0", "VIX-RV gap < 0": "VIX-RV<0",
+                "VIX-RV gap > 8": "VIX-RV>8",
+                "MACD histogram bearish": "MACD bearish", "MACD histogram > 0": "MACD bullish",
+                "EMA9 < EMA21 (short-term downtrend)": "EMA9<EMA21",
+                "RSI(14) 30-40": "RSI 30-40", "RSI(14) 40-50": "RSI 40-50",
+                "NIFTY below 200-DMA": "Below SMA200", "NIFTY below SMA200": "Below SMA200",
+                "Day 21-25 of month": "Week4 (day21-25)", "Day 1-7 of month": "Week1 (day1-7)",
+                "NIFTY >5% below SMA200": ">5% below SMA200",
+                "SMA50 > SMA200 (long-term uptrend intact)": "SMA50>SMA200",
+                "Month is Jul-Nov": "Jul-Nov",
+                "ATR(14) in bottom 20%": "Low ATR (bottom 20%)",
+                "Previous day rallied >1%": "Big rally >1%",
+                "BankNifty underperforming NIFTY today": "BN underperform",
+            }
+            for _tier_key in ["s_tier", "a_tier", "option_selling"]:
+                for _cp in _cp_cfg.get(_tier_key, []):
+                    _all_met = True
+                    for _cnd in _cp.get("conditions", []):
+                        _mapped = _cond_map.get(_cnd, _cnd)
+                        if not _cond_state.get(_mapped, False):
+                            _all_met = False; break
+                    if _all_met:
+                        _cp_active.append({"id": _cp["id"], "name": _cp["name"], "tier": _tier_key.replace("_tier","").upper() if "tier" in _tier_key else "OS",
+                            "conditions": _cp["conditions"], "win_rate": _cp.get("win_rate", _cp.get("prob_within_2pct",0)),
+                            "avg_return": _cp.get("avg_return_pct", 0), "n": _cp.get("n",0), "horizon": _cp.get("horizon",""),
+                            "type": _cp["type"], "note": _cp.get("note",""), "action": "advisory"})
+        except Exception:
+            pass
+    return dict(rule_book_active=_hrb_active, novel_patterns_active=_np_active, conditional_patterns_active=_cp_active, portfolio_heat=_heat,min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
                 nifty=_num((m1.get("NIFTY") or {}).get("price")), banknifty=_num((m1.get("BANKNIFTY") or {}).get("price")), vix=_num(s8.get("vix")),
                 firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq, all_strategies=allr)
 

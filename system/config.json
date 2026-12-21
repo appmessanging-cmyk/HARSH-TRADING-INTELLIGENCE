@@ -274,6 +274,113 @@
       }
     ]
   },
+  "conditional_patterns": {
+    "_note": "Multi-condition patterns from 17yr NIFTY/VIX/BankNifty data (2009-2026). Brute-force search of 1,485 two-condition + selective three-condition combos. Split-half validated (2009-2018 vs 2018-2026). Advisory only, never block trades.",
+    "_source": "4,194 trading days, 55 atomic conditions, 3,124 raw patterns found, 12 passed robustness",
+    "_version": "CP-1.0 (21-Dec-2026)",
+    "_methodology": "Win rate = % of times forward return is positive. Sharpe = mean/std of forward returns. Split-half = pattern works in BOTH halves of data independently.",
+    "s_tier": [
+      {
+        "id": "CP-S1", "name": "VIX Panic + Bearish MACD + VIX Overpriced",
+        "conditions": ["VIX > 25", "VIX-RV gap < 0 (VIX below realized vol)", "MACD histogram bearish"],
+        "win_rate": 100.0, "avg_return_pct": 5.21, "n": 22, "horizon": "10 days",
+        "h1_win": 100.0, "h2_win": 100.0, "sharpe": 1.41,
+        "type": "BUY", "action": "advisory",
+        "note": "100% win rate in BOTH halves. When VIX>25 but realized vol is HIGHER than VIX (true fear) and MACD is bearish = maximum contrarian BUY."
+      },
+      {
+        "id": "CP-S2", "name": "VIX Panic + Week 1 + Best Months",
+        "conditions": ["VIX > 25", "Day 1-7 of month", "Month is Jul-Nov"],
+        "win_rate": 100.0, "avg_return_pct": 4.25, "n": 28, "horizon": "10 days",
+        "h1_win": 100.0, "h2_win": 100.0, "sharpe": 1.39,
+        "type": "BUY", "action": "advisory",
+        "note": "100% win rate. VIX panic during strong seasonal months + month-start buying = guaranteed bounce in 17yr data."
+      },
+      {
+        "id": "CP-S3", "name": "VIX Panic + Downtrend + Bearish EMA",
+        "conditions": ["VIX > 25", "VIX-RV gap < 0", "EMA9 < EMA21 (short-term downtrend)"],
+        "win_rate": 93.3, "avg_return_pct": 4.89, "n": 45, "horizon": "10 days",
+        "h1_win": 92.9, "h2_win": 93.5, "sharpe": 1.24,
+        "type": "BUY", "action": "advisory",
+        "note": "93% win with n=45. Strongest contrarian signal: everything looks terrible (VIX panic, real vol > implied, downtrend) = market bounces hard."
+      },
+      {
+        "id": "CP-S4", "name": "RSI Value + VIX Panic + Below SMA200",
+        "conditions": ["RSI(14) 30-40", "VIX > 25", "NIFTY below 200-DMA"],
+        "win_rate": 92.3, "avg_return_pct": 5.28, "n": 52, "horizon": "10 days",
+        "h1_win": 87.1, "h2_win": 100.0, "sharpe": 1.23,
+        "type": "BUY", "action": "advisory",
+        "note": "92% win, avg +5.3%. RSI value zone + fear + broken long-term trend = deepest value. Best return of all patterns."
+      },
+      {
+        "id": "CP-S5", "name": "Week 4 + Deep Correction + VIX Elevated",
+        "conditions": ["Day 21-25 of month", "NIFTY >5% below SMA200", "VIX > 20"],
+        "win_rate": 91.5, "avg_return_pct": 3.88, "n": 59, "horizon": "10 days",
+        "h1_win": 89.2, "h2_win": 95.5, "sharpe": 0.99,
+        "type": "BUY", "action": "advisory",
+        "note": "91% win with n=59. Month-end rebalancing during deep corrections = institutional buying. Very reliable."
+      },
+      {
+        "id": "CP-S6", "name": "Deep Correction + Week 4 + Golden Cross Regime",
+        "conditions": ["NIFTY below SMA200", "Day 21-25 of month", "SMA50 > SMA200 (long-term uptrend intact)"],
+        "win_rate": 90.9, "avg_return_pct": 2.52, "n": 44, "horizon": "10 days",
+        "h1_win": 96.3, "h2_win": 82.4, "sharpe": 1.57,
+        "type": "BUY", "action": "advisory",
+        "note": "91% win, highest Sharpe (1.57). Temporary dip below 200-DMA while 50>200 = healthy pullback, not bear market."
+      },
+      {
+        "id": "CP-S7", "name": "RSI Value + MACD Bullish + VIX Elevated",
+        "conditions": ["RSI(14) 30-40", "MACD histogram > 0", "VIX > 20"],
+        "win_rate": 90.9, "avg_return_pct": 4.45, "n": 22, "horizon": "10 days",
+        "h1_win": 83.3, "h2_win": 100.0, "sharpe": 1.11,
+        "type": "BUY", "action": "advisory",
+        "note": "91% win. RSI value + MACD turning up + fear still present = early recovery. Momentum confirming the value."
+      }
+    ],
+    "a_tier": [
+      {
+        "id": "CP-A1", "name": "RSI Value + MACD Bullish",
+        "conditions": ["RSI(14) 30-40", "MACD histogram > 0"],
+        "win_rate": 77.6, "avg_return_pct": 1.86, "n": 58, "horizon": "5 days",
+        "h1_win": 72.0, "h2_win": 81.8, "sharpe": 0.78,
+        "type": "BUY", "action": "advisory",
+        "note": "78% win for 5-day trades. RSI in value zone + momentum confirming = high-probability short-term BUY."
+      },
+      {
+        "id": "CP-A2", "name": "RSI Neutral + VIX Premium High",
+        "conditions": ["RSI(14) 40-50", "VIX-RV gap > 8"],
+        "win_rate": 77.6, "avg_return_pct": 1.61, "n": 49, "horizon": "5 days",
+        "h1_win": 71.0, "h2_win": 88.9, "sharpe": 0.71,
+        "type": "BUY", "action": "advisory",
+        "note": "78% win. Market is neutral (RSI 40-50) but VIX overprices risk massively — option sellers' paradise AND market drifts up."
+      },
+      {
+        "id": "CP-A3", "name": "RSI Value + VIX Panic",
+        "conditions": ["RSI(14) 30-40", "VIX > 25"],
+        "win_rate": 77.5, "avg_return_pct": 2.46, "n": 71, "horizon": "5 days",
+        "h1_win": 70.7, "h2_win": 86.7, "sharpe": 0.87,
+        "type": "BUY", "action": "advisory",
+        "note": "78% win, highest 5-day avg return. This is the Golden Combo core — fear + value = maximum edge."
+      }
+    ],
+    "option_selling": [
+      {
+        "id": "CP-OS1", "name": "Low ATR + Big Rally (Premium Decay Paradise)",
+        "conditions": ["ATR(14) in bottom 20%", "Previous day rallied >1%"],
+        "prob_within_2pct": 91.2, "prob_within_3pct": 97.1, "avg_abs_move_pct": 1.08, "n": 34,
+        "horizon": "5 days", "type": "SELL_PREMIUM", "action": "advisory",
+        "note": "91% chance NIFTY stays within 2% in 5 days. Perfect for option selling — premium decays while market stays flat."
+      },
+      {
+        "id": "CP-OS2", "name": "VIX Low + BankNifty Underperform",
+        "conditions": ["VIX < 13", "BankNifty underperforming NIFTY today"],
+        "prob_within_2pct": 85.9, "prob_within_3pct": 98.4, "avg_abs_move_pct": 1.19, "n": 64,
+        "h1_win": 85.7, "h2_win": 65.1, "horizon": "5 days",
+        "type": "SELL_PREMIUM", "action": "advisory",
+        "note": "86% chance within 2%, 98% within 3%. Low VIX + BN divergence = dead market. Sell strangles."
+      }
+    ]
+  },
   "strategy_risk_rules": {
     "_note": "Per-trade risk limits with actionable recommendations (HOLD/EXIT/PARTIAL_EXIT/TRAIL_STOP).",
     "_research": "H-50 stop-loss study, H-65 ATR stops, H-66 disposition effect, H-67 magic filters",

@@ -369,6 +369,65 @@ def _render_novel_patterns(out):
     out.append('</tbody></table></div>')
     out.append('</div></div></section>')
 
+def _render_conditional_patterns(out):
+    sig_path = os.path.join(os.path.dirname(__file__), "output", "signals.json")
+    try: sig = json.load(open(sig_path))
+    except Exception: return
+    active = sig.get("conditional_patterns_active", [])
+    cfg_path = os.path.join(os.path.dirname(__file__), "config.json")
+    try: cfg = json.load(open(cfg_path))
+    except Exception: cfg = {}
+    cp_cfg = cfg.get("conditional_patterns", {})
+    all_s = cp_cfg.get("s_tier", [])
+    all_a = cp_cfg.get("a_tier", [])
+    all_os = cp_cfg.get("option_selling", [])
+    total = len(all_s) + len(all_a) + len(all_os)
+    if total == 0: return
+    n_active = len(active)
+    cls = "v-trade" if n_active else "v-no"
+    badge = f"{n_active} FIRING" if n_active else "QUIET"
+    out.append(f'<section class="ticket"><div class="strip"><h2>CONDITIONAL PATTERNS (17yr Multi-Condition)</h2><span class="verdict {cls}">{badge}</span></div><div class="body"><div class="sec full">')
+    out.append('<p class="note">Multi-condition patterns from brute-force search on 4,194 trading days (2009-2026). Split-half validated. Advisory only.</p>')
+    if active:
+        out.append('<h3 style="color:var(--go);margin-top:12px">ACTIVE NOW</h3>')
+        out.append('<div style="display:grid;gap:10px;margin-bottom:16px">')
+        for a in active:
+            typ_col = "var(--go)" if a["type"] == "BUY" else "var(--stop)" if a["type"] == "SELL_PREMIUM" else "var(--accent)"
+            tier_badge = f'<span class="chip" style="background:var(--accent);color:var(--bg);font-weight:700;padding:2px 8px;border-radius:4px;font-size:.75rem">{esc(a.get("tier",""))}-TIER</span>'
+            win_txt = f'Win: {a["win_rate"]}%' if a.get("win_rate") else ""
+            avg_txt = f' | Avg: +{a["avg_return"]}%' if a.get("avg_return") else ""
+            out.append(f'<div style="border-left:4px solid {typ_col};padding:10px 16px;background:var(--chip);border-radius:0 6px 6px 0">'
+                       f'<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">'
+                       f'<b>{esc(a["id"])} {esc(a["name"])}</b>'
+                       f'<span style="display:flex;gap:6px;align-items:center">{tier_badge}'
+                       f'<span class="chip" style="background:{typ_col};color:var(--bg);font-weight:700;padding:2px 10px;border-radius:4px">{esc(a["type"])}</span></span></div>'
+                       f'<div style="margin-top:6px;font-family:var(--f-mono);font-size:.85rem">{" + ".join(esc(c) for c in a.get("conditions",[]))}</div>'
+                       f'<div style="margin-top:4px;font-size:.85rem;color:var(--go);font-weight:700">{win_txt}{avg_txt} | n={a.get("n",0)} | {esc(a.get("horizon",""))}</div>'
+                       f'<div style="margin-top:4px;font-size:.82rem;font-style:italic">{esc(a.get("note",""))}</div></div>')
+        out.append('</div>')
+    else:
+        out.append('<div style="padding:10px 16px;border-radius:6px;border:2px solid var(--muted);font-family:var(--f-mono);margin-bottom:12px"><b>No conditional patterns active right now</b></div>')
+    active_ids = {a["id"] for a in active}
+    for tier_name, tier_data, tier_label in [("S-TIER", all_s, "Highest Conviction (85-100% win, split-half validated)"), ("A-TIER", all_a, "High Conviction (75%+ win, large sample)"), ("OPTION SELLING", all_os, "Premium Decay Patterns (low movement = seller wins)")]:
+        if not tier_data: continue
+        out.append(f'<h3 style="margin-top:16px">{tier_name}: {tier_label}</h3>')
+        out.append('<div class="tbl"><table><thead><tr><th>ID</th><th>Pattern</th><th>Conditions</th><th>Win%</th><th>Avg</th><th>n</th><th>Horizon</th><th>Type</th><th>Status</th></tr></thead><tbody>')
+        for p in tier_data:
+            is_active = p["id"] in active_ids
+            badge_cls = "c-block" if is_active else "c-ok"
+            badge_txt = "FIRING" if is_active else "quiet"
+            win_val = p.get("win_rate", p.get("prob_within_2pct", 0))
+            avg_val = p.get("avg_return_pct", p.get("avg_abs_move_pct", 0))
+            conds = " + ".join(p.get("conditions", []))
+            out.append(f'<tr><td class="mono">{esc(p["id"])}</td><td class="l"><b>{esc(p["name"])}</b></td>'
+                       f'<td class="l" style="font-size:.78rem">{esc(conds)}</td>'
+                       f'<td><b>{win_val}%</b></td><td>{avg_val}%</td><td>{p.get("n",0)}</td>'
+                       f'<td>{esc(p.get("horizon",""))}</td>'
+                       f'<td><span class="chip"><b>{esc(p["type"])}</b></span></td>'
+                       f'<td><span class="chip {badge_cls}"><b>{badge_txt}</b></span></td></tr>')
+        out.append('</tbody></table></div>')
+    out.append('</div></div></section>')
+
 def render(rep):
     C = rep["decision_cards"]; out = [CSS, '<div class="wrap"><header><h1>Market Decision Cards</h1>',
         f'<p class="mono">{esc(rep["version"])} · run {esc(rep["run_at"][:19])} · daily data to {esc(rep["as_of"])}</p></header>',
@@ -379,6 +438,7 @@ def render(rep):
     _render_portfolio_heat(out)
     _render_rule_book(out)
     _render_novel_patterns(out)
+    _render_conditional_patterns(out)
     RK = rep.get("opportunity_ranking")
     if RK:
         out.append('<section class="ticket"><div class="strip"><h2>OPPORTUNITY RANKING</h2><span class="verdict v-no">components, not a combined score</span></div><div class="body">')
