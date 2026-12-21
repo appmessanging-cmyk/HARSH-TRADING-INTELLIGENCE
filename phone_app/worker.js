@@ -758,6 +758,43 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-gloss]")){e.pre
 function trustBox(){return '<section class="trust" id="trust"><b>Only cards marked RELY (3 stars and above) are meant to be acted on.</b><div class="t2" style="font-size:14px">Everything else is in testing or high-risk - watch only. <button class="lnk2" data-gloss>What do the words mean?</button></div><details><summary class="mut">Why?</summary><div class="t2">1 and 2 star strategies are still being tested - watch them, do not rely on them. A 3-5 star card marked HIGH CRASH RISK (passed history, but one crash can wipe out years of profit and no stop-loss protects it) or NOT TRADABLE is not for real money. Nothing is approved for real money yet; every number comes from history and from paper trading.</div></details></section>'}
 function starBars(A){const c=[5,4,3,2,1].map(x=>[x,A.filter(a=>((a.rating||{}).stars||1)===x).length]),mx=Math.max(1,...c.map(x=>x[1]));
  return '<div class="sbars">'+c.map(([x,n])=>'<button class="sbar" data-sf="s'+x+'" style="--sc:var(--s'+x+')" aria-label="'+x+' star: '+n+' strategies - open the list"><span class="lb"><i></i>'+x+'★</span><span class="tr"><span class="fl" style="display:block;width:'+Math.round(n/mx*100)+'%"></span></span><span class="cn">'+n+'</span></button>').join("")+'</div><div class="mut" style="font-size:13px"><b style="color:var(--s3)">'+A.filter(a=>relyOf(a)[0]).length+' marked RELY.</b> Tap a bar to open those strategies.</div><details><summary class="mut">Show as a table</summary><table class="tbl"><tr><th>Rating</th><th class="n">Strategies</th><th class="n">RELY</th></tr>'+[5,4,3,2,1].map(x=>'<tr><td>'+x+'★</td><td class="n">'+A.filter(a=>((a.rating||{}).stars||1)===x).length+'</td><td class="n">'+A.filter(a=>((a.rating||{}).stars||1)===x&&relyOf(a)[0]).length+'</td></tr>').join("")+'</table></details>'}
+function starOverview(A){const SCOL={5:'var(--s5)',4:'var(--s4)',3:'var(--s3)',2:'var(--s2)',1:'var(--s1)'};
+ const SLAB={5:'RELY - Strongest',4:'RELY - Strong',3:'RELY - Solid',2:'TESTING',1:'TESTING'};
+ let h='';
+ [5,4,3,2,1].forEach(s=>{
+  const grp=A.filter(a=>((a.rating||{}).stars||1)===s);if(!grp.length)return;
+  const col=SCOL[s];
+  h+='<div style="margin-top:16px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+col+'"></span><b style="font-size:15px">'+"★".repeat(s)+' <span style="color:'+col+'">'+esc(SLAB[s])+'</span></b><span class="mut" style="font-size:12px">'+grp.length+' strateg'+(grp.length===1?'y':'ies')+'</span></div>';
+  grp.sort((a,b)=>((a.rating||{}).rank||99)-((b.rating||{}).rank||99));
+  grp.forEach(a=>{
+   const p=a.plan||{},r=a.rating||{};
+   const tgt=p.target?String(p.target).split(' (')[0].split(' - ')[0].slice(0,50):'—';
+   const stp=p.stop||'—';
+   const ml=p.max_loss||'—';
+   const rr=r.rr!=null?'1:'+Number(r.rr).toFixed(1):(p.rr||'—');
+   const w=r.win!=null?Math.round(r.win)+'%':'—';
+   const pf=r.pf!=null?(r.pf>=10?Math.round(r.pf):Number(r.pf).toFixed(1))+'×':'—';
+   const side=a.family==='+0.80'?'BUY':(a.family==='SWING'?'SWING':'SELL');
+   const sideCl=side==='BUY'?'background:#0a9b6b;color:#fff':(side==='SELL'?'background:#5a46d8;color:#fff':'background:#e07b00;color:#fff');
+   const st=a.status==='FIRES';
+   h+='<div class="go" data-go="signals?f=s'+s+'#c-'+slug(a.id)+'" tabindex="0" role="link" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;border-left:3px solid '+col+'">';
+   h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px"><b style="font-size:13px">'+esc(a.id)+'</b><div style="display:flex;gap:4px;align-items:center"><span style="'+sideCl+';font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700">'+side+'</span>'+(st?'<span style="background:var(--gain);color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700">FIRING</span>':'')+'</div></div>';
+   h+='<div class="mut" style="font-size:12px;margin-bottom:6px">'+esc(a.name)+'</div>';
+   h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:12px">';
+   h+='<div><span class="mut">Win</span><br><b>'+w+'</b></div>';
+   h+='<div><span class="mut">R:R</span><br><b>'+esc(rr)+'</b></div>';
+   h+='<div><span class="mut">PF</span><br><b>'+pf+'</b></div>';
+   h+='</div>';
+   h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)">';
+   h+='<div><span class="mut">Target</span><br>'+esc(tgt)+'</div>';
+   h+='<div><span class="mut">Risk</span><br><span style="color:var(--red)">'+esc(stp)+'</span></div>';
+   h+='</div>';
+   if(ml!=='—')h+='<div style="font-size:11px;margin-top:4px"><span class="mut">Max loss:</span> <span style="color:var(--red)">'+esc(ml)+'</span></div>';
+   h+='</div>';
+  });
+  h+='</div>';
+ });
+ return h}
 function pnlLine(P){const C=(P.closed||[]).filter(c=>!c.exit.void).slice().sort((a,b)=>new Date(String(a.exit.exit_time).replace(" ","T"))-new Date(String(b.exit.exit_time).replace(" ","T")));if(C.length<1)return '<div class="mut">The profit / loss line appears after the first closed paper trade.</div>';
  let cum=0;const pts=[{d:"start",v:0,lab:"start"}].concat(C.map(c=>{cum+=c.exit.pnl_rs||0;return {d:String(c.exit.exit_time).slice(0,16).replace("T"," "),v:cum,lab:c.id+" "+pnl(c.exit.pnl_rs)}}));
  const W=320,H=160,pl=66,pr=10,pt=14,pb=22,lo=Math.min(0,...pts.map(p=>p.v)),hi=Math.max(0,...pts.map(p=>p.v)),rg=(hi-lo)||1;
@@ -914,6 +951,7 @@ async function homeTab(){const g=S.signals||{},A=g.all_strategies||[],P=(await a
  const sb=stratBars(P);if(sb)h+='<h2 class="sec">P&amp;L by strategy</h2><section class="card">'+sb+'</section>';
  h+=meterBox(g.market_meter);
  h+='<h2 class="sec">Strategies by rating</h2><section class="card">'+starBars(A)+'</section>';
+ h+='<section class="card" style="padding-bottom:4px">'+starOverview(A)+'</section>';
  h+='<div class="notes"><h2 class="sec">Notes</h2>'+freshChip(g)+trustBox()+casBanner()+'<div class="mut" style="font-size:12px">NIFTY '+(g.nifty?Math.round(g.nifty).toLocaleString("en-IN"):"—")+', real-market move '+(M.future_chg_pct==null?"—":(M.future_chg_pct>0?"+":"")+M.future_chg_pct+"%")+'</div></div>';
  return h}
 function sumCard(R,NT){if(!R||R.error||!R.date)return "";const T=R.totals||{},ent=R.entries||[],ex=R.exits||[],f=R.fired_today||[];const pl=ex.filter(e=>!e.void).reduce((a,e)=>a+(e.pnl_rs||0),0);
