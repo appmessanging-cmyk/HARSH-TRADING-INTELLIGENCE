@@ -480,7 +480,11 @@ def build(rep):
             pass
     return dict(rule_book_active=_hrb_active, novel_patterns_active=_np_active, conditional_patterns_active=_cp_active, portfolio_heat=_heat,min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
                 nifty=_num((m1.get("NIFTY") or {}).get("price")), banknifty=_num((m1.get("BANKNIFTY") or {}).get("price")), vix=_num(s8.get("vix")),
-                firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq, all_strategies=allr)
+                firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq, all_strategies=allr,
+                rule_book_all=__import__("common").CFG.get("historical_rule_book", {}).get("rules", []),
+                novel_patterns_all=__import__("common").CFG.get("novel_patterns", {}).get("patterns", []),
+                conditional_patterns_all=(lambda _cp=__import__("common").CFG.get("conditional_patterns", {}): [dict(tier="S", **p) for p in _cp.get("s_tier", [])] + [dict(tier="A", **p) for p in _cp.get("a_tier", [])] + [dict(tier="OPT", **p) for p in _cp.get("option_selling", [])])(),
+                magic_filters_config={k: v for k, v in __import__("common").CFG.get("magic_filters", {}).items() if not k.startswith("_")})
 
 def write(rep, out_dir):
     d = build(rep); json.dump(d, open(os.path.join(out_dir, "signals.json"), "w"), indent=1, default=str); return d

@@ -795,6 +795,80 @@ function starOverview(A){const SCOL={5:'var(--s5)',4:'var(--s4)',3:'var(--s3)',2
   h+='</div>';
  });
  return h}
+function advisorySections(g){
+ const RB=g.rule_book_all||[],NP=g.novel_patterns_all||[],CP=g.conditional_patterns_all||[];
+ const A=g.all_strategies||[];
+ const RBA=g.rule_book_active||[],NPA=g.novel_patterns_active||[],CPA=g.conditional_patterns_active||[];
+ const activeIds=new Set([...RBA.map(r=>r.id),...NPA.map(r=>r.id),...CPA.map(r=>r.id)]);
+ let h='';
+ // Portfolio Heat
+ const PH=g.portfolio_heat||{};
+ h+='<h2 class="sec">Portfolio Heat</h2><section class="card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:20px">🌡️</span><b>Max '+(PH.max_per_direction||2)+' same-direction trades per day</b></div>';
+ const dirs=PH.directions_at_limit||[];
+ h+=dirs.length?'<div style="color:var(--red);font-size:13px;font-weight:600">⚠ At limit: '+esc(dirs.join(', '))+'</div>':'<div style="color:var(--gain);font-size:13px">✓ No direction at limit today</div>';
+ h+='<div class="mut" style="font-size:12px;margin-top:6px">Advisory only — does not block paper trades.</div></section>';
+ // Magic Filters (from strategy data — live pass/fail)
+ const mfMap={};A.forEach(a=>{if(a.magic&&a.magic.rule){const fam=a.family;if(!mfMap[fam])mfMap[fam]=a.magic}});
+ const mfKeys=Object.keys(mfMap);
+ if(mfKeys.length){
+  h+='<h2 class="sec">Magic Filters (H-67)</h2><section class="card"><div class="mut" style="margin-bottom:8px">Loss-reduction filters from 10yr data for 1-2★ strategies</div>';
+  mfKeys.forEach(fam=>{
+   const mf=mfMap[fam];
+   h+='<div style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">'+esc(fam)+'</b><span style="font-size:11px;padding:2px 6px;border-radius:4px;background:'+(mf.pass?'var(--gain)':'var(--red)')+';color:#fff;font-weight:700">'+(mf.pass?'PASS':'BLOCKED')+'</span></div>';
+   h+='<div class="mut" style="font-size:12px;margin-top:4px">'+esc(mf.rule)+'</div>';
+   if(mf.effect)h+='<div style="font-size:11px;margin-top:2px;color:var(--s3)">'+esc(mf.effect)+'</div>';
+   h+='</div>';
+  });
+  h+='</section>';
+ }
+ // Rule Book (15 rules)
+ if(RB.length){
+  h+='<h2 class="sec">Rule Book ('+RB.length+' rules)</h2><section class="card"><div class="mut" style="margin-bottom:8px">Advisory rules from 15yr historical data — NEVER block trades</div>';
+  RB.forEach(r=>{
+   const active=activeIds.has(r.id);
+   h+='<div style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;border-left:3px solid '+(active?'var(--gain)':'var(--line)')+'"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">'+esc(r.id)+' '+esc(r.name)+'</b><span style="font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;background:'+(active?'var(--gain);color:#fff':'color-mix(in srgb,var(--fg) 10%,transparent);color:var(--fg)')+';">'+(active?'ACTIVE':'WAITING')+'</span></div>';
+   h+='<div class="mut" style="font-size:12px;margin-top:4px">'+esc(r.edge||r.rule||'')+'</div>';
+   if(active){const ar=RBA.find(x=>x.id===r.id);if(ar&&ar.signal)h+='<div style="font-size:12px;margin-top:2px;color:var(--s5);font-weight:600">→ '+esc(ar.signal)+'</div>';}
+   if(r.applies_to)h+='<div style="font-size:11px;margin-top:2px;display:flex;gap:4px;flex-wrap:wrap">'+r.applies_to.map(x=>'<span style="background:color-mix(in srgb,var(--fg) 8%,transparent);padding:1px 6px;border-radius:4px;font-size:10px">'+esc(x)+'</span>').join('')+'</div>';
+   h+='</div>';
+  });
+  h+='</section>';
+ }
+ // Novel Patterns (7)
+ if(NP.length){
+  h+='<h2 class="sec">Novel Patterns ('+NP.length+')</h2><section class="card"><div class="mut" style="margin-bottom:8px">Patterns from 13yr data mining — advisory, not strategies</div>';
+  NP.forEach(r=>{
+   const active=activeIds.has(r.id);
+   const isBuy=r.type==='BUY';
+   h+='<div style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;border-left:3px solid '+(active?'var(--gain)':'var(--line)')+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:13px">'+esc(r.id)+' '+esc(r.name)+'</b><div style="display:flex;gap:4px"><span style="font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;'+(isBuy?'background:#0a9b6b;color:#fff':'background:#5a46d8;color:#fff')+'">'+esc(r.type||'')+'</span><span style="font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;background:'+(active?'var(--gain);color:#fff':'color-mix(in srgb,var(--fg) 10%,transparent);color:var(--fg)')+';">'+(active?'FIRING':'WAITING')+'</span></div></div>';
+   h+='<div style="font-size:12px;margin-top:4px"><span class="mut">Condition:</span> '+esc(r.condition||'')+'</div>';
+   h+='<div style="font-size:12px;margin-top:2px;color:var(--s3)">'+esc(r.edge||'')+'</div>';
+   if(r.note)h+='<div class="mut" style="font-size:11px;margin-top:2px">'+esc(r.note)+'</div>';
+   h+='</div>';
+  });
+  h+='</section>';
+ }
+ // Conditional Patterns (12)
+ if(CP.length){
+  const TCOL={S:'#ff6b35',A:'#4ecdc4',OPT:'#8b5cf6'};
+  const TLAB={S:'S-TIER',A:'A-TIER',OPT:'OPTION SELLING'};
+  h+='<h2 class="sec">Conditional Patterns ('+CP.length+')</h2><section class="card"><div class="mut" style="margin-bottom:8px">Multi-condition patterns from 17yr brute-force search — advisory</div>';
+  ['S','A','OPT'].forEach(tier=>{
+   const grp=CP.filter(c=>c.tier===tier);if(!grp.length)return;
+   h+='<div style="display:flex;align-items:center;gap:6px;margin:10px 0 6px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+TCOL[tier]+'"></span><b style="font-size:13px;color:'+TCOL[tier]+'">'+TLAB[tier]+'</b><span class="mut" style="font-size:11px">'+grp.length+'</span></div>';
+   grp.forEach(c=>{
+    const active=activeIds.has(c.id);
+    const isBuy=c.type==='BUY';
+    h+='<div style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;border-left:3px solid '+TCOL[tier]+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:13px">'+esc(c.id)+'</b><div style="display:flex;gap:4px"><span style="font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;'+(isBuy?'background:#0a9b6b;color:#fff':'background:#5a46d8;color:#fff')+'">'+esc(c.type||'')+'</span><span style="font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;background:'+(active?'var(--gain);color:#fff':'color-mix(in srgb,var(--fg) 10%,transparent);color:var(--fg)')+';">'+(active?'FIRING':'WAITING')+'</span></div></div>';
+    h+='<div class="mut" style="font-size:12px;margin-top:4px">'+esc(c.name||'')+'</div>';
+    if(c.conditions)h+='<div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:4px">'+c.conditions.map(x=>'<span style="background:color-mix(in srgb,'+TCOL[tier]+' 15%,transparent);padding:2px 6px;border-radius:4px;font-size:10px">'+esc(x)+'</span>').join('')+'</div>';
+    h+='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:11px;margin-top:6px"><div><span class="mut">Win</span><br><b>'+Math.round(c.win_rate||0)+'%</b></div><div><span class="mut">Avg</span><br><b>'+(c.avg_return_pct||0).toFixed(1)+'%</b></div><div><span class="mut">Trades</span><br><b>'+(c.n||0)+'</b></div></div>';
+    h+='</div>';
+   });
+  });
+  h+='</section>';
+ }
+ return h}
 function pnlLine(P){const C=(P.closed||[]).filter(c=>!c.exit.void).slice().sort((a,b)=>new Date(String(a.exit.exit_time).replace(" ","T"))-new Date(String(b.exit.exit_time).replace(" ","T")));if(C.length<1)return '<div class="mut">The profit / loss line appears after the first closed paper trade.</div>';
  let cum=0;const pts=[{d:"start",v:0,lab:"start"}].concat(C.map(c=>{cum+=c.exit.pnl_rs||0;return {d:String(c.exit.exit_time).slice(0,16).replace("T"," "),v:cum,lab:c.id+" "+pnl(c.exit.pnl_rs)}}));
  const W=320,H=160,pl=66,pr=10,pt=14,pb=22,lo=Math.min(0,...pts.map(p=>p.v)),hi=Math.max(0,...pts.map(p=>p.v)),rg=(hi-lo)||1;
@@ -952,6 +1026,7 @@ async function homeTab(){const g=S.signals||{},A=g.all_strategies||[],P=(await a
  h+=meterBox(g.market_meter);
  h+='<h2 class="sec">Strategies by rating</h2><section class="card">'+starBars(A)+'</section>';
  h+='<section class="card" style="padding-bottom:4px">'+starOverview(A)+'</section>';
+ h+=advisorySections(g);
  h+='<div class="notes"><h2 class="sec">Notes</h2>'+freshChip(g)+trustBox()+casBanner()+'<div class="mut" style="font-size:12px">NIFTY '+(g.nifty?Math.round(g.nifty).toLocaleString("en-IN"):"—")+', real-market move '+(M.future_chg_pct==null?"—":(M.future_chg_pct>0?"+":"")+M.future_chg_pct+"%")+'</div></div>';
  return h}
 function sumCard(R,NT){if(!R||R.error||!R.date)return "";const T=R.totals||{},ent=R.entries||[],ex=R.exits||[],f=R.fired_today||[];const pl=ex.filter(e=>!e.void).reduce((a,e)=>a+(e.pnl_rs||0),0);
