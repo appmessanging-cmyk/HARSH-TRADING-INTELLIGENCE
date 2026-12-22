@@ -1,14 +1,14 @@
 {
- "fear_greed": 62,
- "zone": "greed",
+ "fear_greed": 55,
+ "zone": "neutral",
  "details": {
-  "vix": 13.4,
-  "vix_score": 59,
-  "momentum_20d_pct": 0.84,
-  "momentum_score": 63,
-  "proximity_52w_score": 85,
-  "realised_vol_20d": 15.2,
-  "vol_score": 32
+  "vix": 13.6,
+  "vix_score": 54,
+  "momentum_20d_pct": -0.92,
+  "momentum_score": 39,
+  "proximity_52w_score": 81,
+  "realised_vol_20d": 14.8,
+  "vol_score": 36
  },
  "warnings": [
   {
@@ -44,6 +44,15 @@
    "detail": "You're anchored to peak profit. Would you enter this trade fresh at today's price?",
    "action": "RE-EVALUATE NOW: If you wouldn't enter at today's price, EXIT. The past profit is gone.",
    "psychology": "anchoring_bias"
+  },
+  {
+   "id": "time_urgency",
+   "trade": "S-INDUSINDBK",
+   "severity": "action_required",
+   "title": "S-INDUSINDBK: 7d to expiry \u2014 theta accelerating",
+   "detail": "Time decay picks up exponentially. Each day costs more than the last.",
+   "action": "SET A DEADLINE: If not at target by tomorrow, book what you have.",
+   "psychology": "time_decay_awareness"
   }
  ],
  "trade_risk": [
@@ -87,8 +96,8 @@
     "days_before_theta_eats_profit": null
    },
    "breakdown": {
-    "time_risk": 16,
-    "time_detail": "13d held, 70d remaining",
+    "time_risk": 17,
+    "time_detail": "14d held, 69d remaining",
     "pnl_risk": 8,
     "pnl_detail": "Rs -5,200 (loss budget Rs 62,500)",
     "peak_drawdown": 100,
@@ -101,48 +110,48 @@
     "stop_status": "No stop",
     "stop_breached": false
    },
-   "days_held": 13,
-   "days_remaining": 70
+   "days_held": 14,
+   "days_remaining": 69
   },
   {
    "id": "S-INDUSINDBK",
    "symbol": "INDUSINDBK 2026-12-29 980 CE",
    "family": "STOCK 1:2",
-   "risk_score": 55,
+   "risk_score": 56,
    "risk_level": "HIGH",
    "action": "PARTIAL_EXIT",
    "action_reason": "Theta eats profit in ~4 days",
-   "action_detail": "Profit Rs +2,705, theta Rs 689/day. Book 50-75% now.",
+   "action_detail": "Profit Rs +2,705, theta Rs 740/day. Book 50-75% now.",
    "expected_value": {
     "exit_now_rs": 2705,
     "gain_if_target_rs": 13965,
     "loss_if_stop_rs": 11340,
     "ev_hold_rs": -3318,
-    "theta_cost_remaining_rs": 5512,
-    "theta_per_day_rs": 689,
-    "ev_hold_after_theta_rs": -6074,
-    "days_before_theta_eats_profit": 3.9
+    "theta_cost_remaining_rs": 5180,
+    "theta_per_day_rs": 740,
+    "ev_hold_after_theta_rs": -5908,
+    "days_before_theta_eats_profit": 3.7
    },
    "breakdown": {
-    "time_risk": 37,
-    "time_detail": "8d left of 20d",
-    "est_daily_theta_rs": 689,
+    "time_risk": 41,
+    "time_detail": "7d left of 20d",
+    "est_daily_theta_rs": 740,
     "pnl_risk": 0,
     "pnl_detail": "Rs +2,705 (loss budget Rs 25,000)",
     "peak_drawdown": 79,
     "peak_est_rs": 13075,
     "peak_detail": "Est peak ~Rs 13,075, now Rs +2,705 (gave back Rs 10,370)",
     "target_risk": 100,
-    "target_detail": "Need +70.6% in 8d",
+    "target_detail": "Need +70.6% in 7d",
     "pct_to_target": 70.6,
-    "daily_pct_needed": 8.83,
+    "daily_pct_needed": 10.09,
     "stop_status": "57.3% away",
     "stop_breached": false
    },
-   "days_held": 12,
-   "days_remaining": 8
+   "days_held": 13,
+   "days_remaining": 7
   }
  ],
- "generated_at": "2026-12-21 20:05 UTC",
+ "generated_at": "2026-12-22 05:50 UTC",
  "note": "ACTIONABLE: daily re-assessed risk, return, theta, and action per open trade. Run every pipeline cycle."
 }
