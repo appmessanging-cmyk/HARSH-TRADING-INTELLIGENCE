@@ -149,7 +149,7 @@ def build_cards(m1s, m2s, m3s, m4, dec, t_eval, live, chain_time):
             decision=("BUY STRADDLE" if trade else "NO TRADE"),
             trade=None, grid=grid, best_buy_model_only=best_buy_model, best_sell_model_only=best_sell_model, futures=m3s[u], forward_tests=[f for f in dec["forward_tests"] if u in f["id"]],
             no_trade_reasons=reasons_nt, final=("TRADE (PAPER)" if trade else "NO TRADE"))
-        if trade and live:
+        if trade and live and trade.get("family") != "futures_f7":
             x = trade["detail"]
             gx = next((g for g in grid if g["structure"] == "Buy straddle" and g["expiry"] == trade["expiry"]), {})
             card["trade"] = dict(instrument=f"{u} {trade['expiry']} {x['strike']:.0f} CE + PE", expiry=trade["expiry"], strike=x["strike"], entry=x["premium_pts"], entry_range=gx.get("entry_range_pts"), lots=trade["lots"],

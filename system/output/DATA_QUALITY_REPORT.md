@@ -1,18 +1,18 @@
-# Data-Quality Report — 2026-12-22 11:20 IST
+# Data-Quality Report — 2026-12-23 11:21 IST
 
-Overall: **WARN** (expected last trading day 2026-12-21)
+Overall: **WARN** (expected last trading day 2026-12-22)
 
 | Component | Status | Detail | What is needed |
 |---|---|---|---|
-| NIFTY daily candles | PASS | last 2026-12-21; expected 2026-12-21; 0 trading day(s) behind (NSE holidays count as lag) |  |
+| NIFTY daily candles | PASS | last 2026-12-22; expected 2026-12-22; 0 trading day(s) behind (NSE holidays count as lag) |  |
 | NIFTY candle integrity | PASS | OHLC violations 0, duplicates 0, gaps > 6 days in last year 0 |  |
-| BANKNIFTY daily candles | PASS | last 2026-12-21; expected 2026-12-21; 0 trading day(s) behind (NSE holidays count as lag) |  |
+| BANKNIFTY daily candles | PASS | last 2026-12-22; expected 2026-12-22; 0 trading day(s) behind (NSE holidays count as lag) |  |
 | BANKNIFTY candle integrity | PASS | OHLC violations 0, duplicates 0, gaps > 6 days in last year 0 |  |
-| NIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-21 |  |
-| NIFTY live option chain | PASS | 3 expiries, 918 quotes; IV solved 80%; two-sided bid/ask 100%; market open |  |
-| BANKNIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-21 |  |
-| BANKNIFTY live option chain | PASS | 2 expiries, 906 quotes; IV solved 81%; two-sided bid/ask 92%; market open |  |
-| Index futures (bhavcopy) | PASS | last 2026-12-21; live futures quote not pulled - forward implied from option chain | optional: Upstox market-quote for live futures |
+| NIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-22 |  |
+| NIFTY live option chain | PASS | 3 expiries, 844 quotes; IV solved 81%; two-sided bid/ask 100%; market open |  |
+| BANKNIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-22 |  |
+| BANKNIFTY live option chain | PASS | 2 expiries, 906 quotes; IV solved 71%; two-sided bid/ask 93%; market open |  |
+| Index futures (bhavcopy) | PASS | last 2026-12-22; live futures quote not pulled - forward implied from option chain | optional: Upstox market-quote for live futures |
 | NIFTY intraday history (seasonality) | PASS | 1-min history 2022+ present |  |
 | BANKNIFTY intraday history (seasonality) | PASS | 1-min history 2022+ present |  |
 | MCX commodity contracts | FAIL | real MCX daily contract history not available (cloud access blocked); commodity work uses international proxies | download MCX bhavcopy history on a home PC or buy Upstox Plus |

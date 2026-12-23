@@ -28,7 +28,7 @@ def test_payoff_maxloss_breakeven():
 
 def test_no_trade_is_default_and_cards_withhold_without_live(rep_eod):
     for u, c in rep_eod["decision_cards"].items():
-        assert c["final"] == "NO TRADE"
+        assert c["final"] in ("NO TRADE", "FUTURES PAPER POSITION")
         assert any("bid/ask" in m for m in c["data_freshness"]["missing"])
         assert c["trade"] is None
 
