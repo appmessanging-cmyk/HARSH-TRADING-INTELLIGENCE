@@ -12,47 +12,13 @@
  },
  "warnings": [
   {
-   "id": "hold_too_long",
-   "severity": "info",
-   "title": "S-INDUSINDBK open 13 days",
-   "detail": "Options lose value over time (theta decay). This option has been open more than 10 days.",
-   "action": "Review whether the thesis still holds."
-  },
-  {
    "id": "anchoring_to_peak",
    "trade": "SWING #1",
    "severity": "action_required",
-   "title": "SWING #1: was ~Rs 26,800 profit, now Rs -5,200",
+   "title": "SWING #1: was ~Rs 64,400 profit, now Rs +13,600",
    "detail": "You're anchored to peak profit. Would you enter this trade fresh at today's price?",
    "action": "RE-EVALUATE NOW: If you wouldn't enter at today's price, EXIT. The past profit is gone.",
    "psychology": "anchoring_bias"
-  },
-  {
-   "id": "anti_averaging",
-   "trade": "SWING #1",
-   "severity": "action_required",
-   "title": "SWING #1: DO NOT average down (Rs -5,200)",
-   "detail": "Your biggest loss pattern: averaging down on losing trades (Nov 2026 data).",
-   "action": "RULE: NEVER add to this position. If you feel the urge, that IS the bias talking.",
-   "psychology": "averaging_down_bias"
-  },
-  {
-   "id": "anchoring_to_peak",
-   "trade": "S-INDUSINDBK",
-   "severity": "action_required",
-   "title": "S-INDUSINDBK: was ~Rs 13,075 profit, now Rs +2,705",
-   "detail": "You're anchored to peak profit. Would you enter this trade fresh at today's price?",
-   "action": "RE-EVALUATE NOW: If you wouldn't enter at today's price, EXIT. The past profit is gone.",
-   "psychology": "anchoring_bias"
-  },
-  {
-   "id": "time_urgency",
-   "trade": "S-INDUSINDBK",
-   "severity": "action_required",
-   "title": "S-INDUSINDBK: 6d to expiry \u2014 theta accelerating",
-   "detail": "Time decay picks up exponentially. Each day costs more than the last.",
-   "action": "SET A DEADLINE: If not at target by tomorrow, book what you have.",
-   "psychology": "time_decay_awareness"
   }
  ],
  "trade_risk": [
@@ -62,17 +28,8 @@
    "stop": null,
    "stop_reason": "H-50: stops at 100%/200% hurt swing results.",
    "max_loss_rs": 62500,
-   "current_pnl_rs": -5200,
+   "current_pnl_rs": 13600,
    "type": "stock_swing_no_stop"
-  },
-  {
-   "id": "S-INDUSINDBK",
-   "family": "STOCK 1:2",
-   "stop": 12.05,
-   "stop_reason": "Each trade has 1:2 R:R with explicit stop and target.",
-   "max_loss_rs": 25000,
-   "current_pnl_rs": 2705,
-   "type": "stock_with_stop"
   }
  ],
  "open_trade_risk": [
@@ -80,13 +37,13 @@
    "id": "SWING #1",
    "symbol": "DIVISLAB EQ",
    "family": "SWING",
-   "risk_score": 40,
+   "risk_score": 30,
    "risk_level": "MODERATE",
-   "action": "EXIT",
-   "action_reason": "Gave back all profit, now in loss",
-   "action_detail": "Was +Rs 26,800, now Rs -5,200. Anchoring bias \u2014 this trade is done.",
+   "action": "TRAIL_STOP",
+   "action_reason": "Protect remaining profit",
+   "action_detail": "Profit Rs +13,600 (was +Rs 64,400). Move stop to breakeven or trail.",
    "expected_value": {
-    "exit_now_rs": -5200,
+    "exit_now_rs": 13600,
     "gain_if_target_rs": null,
     "loss_if_stop_rs": null,
     "ev_hold_rs": null,
@@ -98,11 +55,11 @@
    "breakdown": {
     "time_risk": 18,
     "time_detail": "15d held, 68d remaining",
-    "pnl_risk": 8,
-    "pnl_detail": "Rs -5,200 (loss budget Rs 62,500)",
-    "peak_drawdown": 100,
-    "peak_est_rs": 26800,
-    "peak_detail": "Est peak ~Rs 26,800, now Rs -5,200 (gave back Rs 32,000)",
+    "pnl_risk": 0,
+    "pnl_detail": "Rs +13,600 (loss budget Rs 62,500)",
+    "peak_drawdown": 79,
+    "peak_est_rs": 64400,
+    "peak_detail": "Est peak ~Rs 64,400, now Rs +13,600 (gave back Rs 50,800)",
     "target_risk": 0,
     "target_detail": "No target set",
     "pct_to_target": null,
@@ -112,46 +69,8 @@
    },
    "days_held": 15,
    "days_remaining": 68
-  },
-  {
-   "id": "S-INDUSINDBK",
-   "symbol": "INDUSINDBK 2026-12-29 980 CE",
-   "family": "STOCK 1:2",
-   "risk_score": 58,
-   "risk_level": "HIGH",
-   "action": "PARTIAL_EXIT",
-   "action_reason": "Theta eats profit in ~3 days",
-   "action_detail": "Profit Rs +2,705, theta Rs 805/day. Book 50-75% now.",
-   "expected_value": {
-    "exit_now_rs": 2705,
-    "gain_if_target_rs": 13965,
-    "loss_if_stop_rs": 11340,
-    "ev_hold_rs": -3318,
-    "theta_cost_remaining_rs": 4830,
-    "theta_per_day_rs": 805,
-    "ev_hold_after_theta_rs": -5733,
-    "days_before_theta_eats_profit": 3.4
-   },
-   "breakdown": {
-    "time_risk": 45,
-    "time_detail": "6d left of 20d",
-    "est_daily_theta_rs": 805,
-    "pnl_risk": 0,
-    "pnl_detail": "Rs +2,705 (loss budget Rs 25,000)",
-    "peak_drawdown": 79,
-    "peak_est_rs": 13075,
-    "peak_detail": "Est peak ~Rs 13,075, now Rs +2,705 (gave back Rs 10,370)",
-    "target_risk": 100,
-    "target_detail": "Need +70.6% in 6d",
-    "pct_to_target": 70.6,
-    "daily_pct_needed": 11.77,
-    "stop_status": "57.3% away",
-    "stop_breached": false
-   },
-   "days_held": 14,
-   "days_remaining": 6
   }
  ],
- "generated_at": "2026-12-23 05:51 UTC",
+ "generated_at": "2026-12-23 09:28 UTC",
  "note": "ACTIONABLE: daily re-assessed risk, return, theta, and action per open trade. Run every pipeline cycle."
 }
