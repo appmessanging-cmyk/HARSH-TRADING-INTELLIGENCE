@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 14:58",
+ "updated": "2026-12-24 14:33",
  "open": [
   {
    "entry": 12705.0,
@@ -31,10 +31,10 @@
    "stop": null,
    "symbol": "DIVISLAB EQ",
    "target": null,
-   "ltp": 12843.0,
-   "open_pnl_rs": 13600,
+   "ltp": 12951.0,
+   "open_pnl_rs": 24400,
    "worst_open_rs": -37200,
-   "candles": 4191,
+   "candles": 4551,
    "segment": "Stock",
    "method": "SWING #1 \u00b7 DIVISLAB: closes near the day's low (bottom 10% of the day's range) while above its 200-day average",
    "prob_pct": 68.2,
@@ -51,7 +51,7 @@
    "capital_rs": 1270500,
    "capital_basis": "premium paid (entry x qty)",
    "capital_at_entry_rs": 1270500,
-   "underlying_today_pct": -0.63,
+   "underlying_today_pct": 0.52,
    "why": null
   }
  ],
@@ -1772,7 +1772,7 @@
    "family": "SELL-80",
    "stars": 4,
    "history_win": 87.5,
-   "signals": 0,
+   "signals": 1,
    "closed": 0,
    "open": 0,
    "wins": 0,
@@ -2046,7 +2046,7 @@
   "win_pct_all": 46.7,
   "rule_closed": 11,
   "realised_pnl_rs": -44027,
-  "open_pnl_rs": 13600,
+  "open_pnl_rs": 24400,
   "invested_premium_rs": 1270500,
   "margin_blocked_rs": 0,
   "capital_in_use_rs": 1270500,
@@ -2059,7 +2059,7 @@
    "wins": 3,
    "realised_pnl_rs": -31759,
    "open": 1,
-   "open_pnl_rs": 13600,
+   "open_pnl_rs": 24400,
    "below_closed": 5,
    "below_realised_pnl_rs": -12268,
    "below_open": 0,
@@ -2380,6 +2380,7 @@
   "2026-12-10",
   "2026-12-18",
   "2026-12-23",
+  "2026-12-24",
   "cas_probe_2026-12-02",
   "cas_probe_2026-12-03",
   "cas_probe_2026-12-04",
@@ -2388,7 +2389,17 @@
   "cas_probe_2026-12-09",
   "cas_probe_2026-12-10"
  ],
- "pending": [],
+ "pending": [
+  {
+   "id": "SELL-80 #5",
+   "name": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
+   "family": "SELL-80",
+   "side": "SELL",
+   "symbol": "BANKNIFTY 2026-12-29 60500 PUT",
+   "price": 12.6,
+   "reason": "closing-price rule: paper entry right after the official close (closing auction), in the 3:33 PM run, if the signal is still true on the close"
+  }
+ ],
  "disclosures": [
   {
    "kind": "corrections",
@@ -5351,7 +5362,7 @@
    },
    "2026-12-08": {
     "n": 1,
-    "pnl_rs": 13600,
+    "pnl_rs": 24400,
     "ids": [
      "SWING #1"
     ]
@@ -5549,7 +5560,7 @@
    "Swing shares": {
     "n": 1,
     "capital_rs": 1270500,
-    "open_pnl_rs": 13600
+    "open_pnl_rs": 24400
    }
   },
   "missed": {
@@ -5958,6 +5969,13 @@
    "title": "Portfolio heat 16.9% (limit 5%)",
    "detail": "Total open risk Rs 422,208",
    "action": "No new large positions until heat drops"
+  },
+  {
+   "severity": "warning",
+   "category": "signal",
+   "title": "Pending entry: SELL-80 #5",
+   "detail": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
+   "action": "Place paper trade at next market open"
   },
   {
    "severity": "warning",
