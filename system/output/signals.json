@@ -3,7 +3,7 @@
   {
    "id": "HRB-02",
    "name": "VIX Overpricing Edge",
-   "signal": "VIX below realized vol \u2014 selling premium edge is absent today",
+   "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)",
    "edge": "Structural edge for option sellers \u2014 VIX > realized 84% of days",
    "applies_to": [
     "SELL-80",
@@ -19,18 +19,6 @@
    "edge": "Jul: 70% positive months (+1.78%), Nov: 63% (+3.06%), Dec: 63% (+2.35%)",
    "applies_to": [
     "ALL"
-   ],
-   "action": "advisory"
-  },
-  {
-   "id": "HRB-08",
-   "name": "Wednesday Safety",
-   "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)",
-   "edge": "Wed: +0.098% avg, only 1.2% chance of >2% drop (safest day)",
-   "applies_to": [
-    "SELL-80",
-    "+0.80 SELL-PUT",
-    "LOST"
    ],
    "action": "advisory"
   }
@@ -49,16 +37,16 @@
  "conditional_patterns_active": [],
  "portfolio_heat": {
   "max_per_direction": 2,
-  "today": "2026-12-23",
+  "today": "2026-12-24",
   "open_today_by_direction": {},
   "directions_at_limit": []
  },
  "min_profit_rs": 1400,
- "generated_at": "2026-12-23 14:58 IST",
+ "generated_at": "2026-12-24 14:36 IST",
  "version": "SYS-4.58",
  "freshness": {
-  "data_date": "2026-12-22",
-  "expected_date": "2026-12-22",
+  "data_date": "2026-12-23",
+  "expected_date": "2026-12-23",
   "fresh": true
  },
  "holidays": [
@@ -67,37 +55,37 @@
  "market_meter": {
   "NIFTY": {
    "name": "NIFTY",
-   "official": 25444.9,
-   "official_chg_pct": -0.08,
-   "future": 25507.0,
-   "future_chg_pct": 0.03,
-   "prev_day": "2026-12-22",
-   "prev_free_314": 25433.15,
-   "prev_official_close": 25465.2,
-   "prev_auction_jump_pts": 32.05,
-   "prev_auction_jump_pct": 0.13,
+   "official": 25283.4,
+   "official_chg_pct": -0.95,
+   "future": 25335.0,
+   "future_chg_pct": -0.66,
+   "prev_day": "2026-12-23",
+   "prev_free_314": 25432.35,
+   "prev_official_close": 25526.0,
+   "prev_auction_jump_pts": 93.65,
+   "prev_auction_jump_pct": 0.37,
    "frozen_now": false,
-   "explain": "Real market (futures) +0.03% vs index -0.08%. Index and futures agree today."
+   "explain": "Real market (futures) -0.66% vs index -0.95%. Yesterday's auction moved the official close +94 points from the 3:14 PM price, so today's index % is distorted. Options follow the futures."
   },
   "BANKNIFTY": {
    "name": "BANKNIFTY",
-   "official": 62823.1,
-   "official_chg_pct": 0.13,
-   "future": 62985.4,
-   "future_chg_pct": 0.18,
-   "prev_day": "2026-12-22",
-   "prev_free_314": 62771.8,
-   "prev_official_close": 62739.0,
-   "prev_auction_jump_pts": -32.8,
-   "prev_auction_jump_pct": -0.05,
+   "official": 63031.1,
+   "official_chg_pct": 0.06,
+   "future": 63079.8,
+   "future_chg_pct": 0.17,
+   "prev_day": "2026-12-23",
+   "prev_free_314": 62790.6,
+   "prev_official_close": 62990.5,
+   "prev_auction_jump_pts": 199.9,
+   "prev_auction_jump_pct": 0.32,
    "frozen_now": false,
-   "explain": "Real market (futures) +0.18% vs index +0.13%. Index and futures agree today."
+   "explain": "Real market (futures) +0.17% vs index +0.06%. Yesterday's auction moved the official close +200 points from the 3:14 PM price, so today's index % is distorted. Index and futures agree today."
   }
  },
- "nifty": 25465.2,
- "banknifty": 62739.0,
- "vix": 13.06,
- "firing": 0,
+ "nifty": 25526.0,
+ "banknifty": 62990.5,
+ "vix": 13.19,
+ "firing": 1,
  "signals": [
   {
    "id": "I7",
@@ -105,21 +93,21 @@
    "family": "+0.80",
    "status": "WAITING",
    "side": "BUY",
-   "symbol": "NIFTY 2027-01-19 25450 CE",
-   "instrument_key": "NSE_FO|50627",
+   "symbol": "NIFTY 2027-01-25 25300 CE",
+   "instrument_key": "NSE_FO|60011",
    "lot": 65,
-   "price": 449.9,
-   "target": 629.86,
-   "stop": 359.92,
-   "hold_till": "2027-01-06",
+   "price": 466.7,
+   "target": 653.38,
+   "stop": 373.36,
+   "hold_till": "2027-01-07",
    "product": "D",
    "prob": "46.7% \u00b7 avg +8.0%/trade",
-   "today": "Nifty -0.07% (LIVE 14:57 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
+   "today": "Nifty -0.95% (LIVE 14:35 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
    "evidence": "CONDITIONAL",
    "truth": "avg +4.0% per trade if fills are 2% worse",
    "exp_profit": {
-    "rs": 1941,
-    "per_lot_rs": 1941,
+    "rs": 2021,
+    "per_lot_rs": 2021,
     "lots": 1,
     "basis": "average % of premium per trade, weaker of 2016-22 (7.3%) / 2023-26 (9.4%), real NSE prices",
     "gate": "EXECUTE",
@@ -140,21 +128,21 @@
    "family": "+0.80",
    "status": "WAITING",
    "side": "SELL",
-   "symbol": "NIFTY 2027-01-19 25450 PE",
-   "instrument_key": "NSE_FO|50628",
+   "symbol": "NIFTY 2027-01-25 25300 PE",
+   "instrument_key": "NSE_FO|60024",
    "lot": 65,
-   "price": 259.15,
-   "target": 207.32,
-   "stop": 414.64,
-   "hold_till": "2026-12-30",
+   "price": 308.45,
+   "target": 246.76,
+   "stop": 493.52,
+   "hold_till": "2026-12-31",
    "product": "D",
    "prob": "84.1% \u00b7 avg +8.1%/trade",
-   "today": "Nifty -0.07% (LIVE 14:57 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
+   "today": "Nifty -0.95% (LIVE 14:35 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
    "evidence": "CONDITIONAL",
    "truth": "avg +4.1% per trade if fills are 2% worse",
    "exp_profit": {
-    "rs": 1138,
-    "per_lot_rs": 1138,
+    "rs": 1393,
+    "per_lot_rs": 1393,
     "lots": 1,
     "basis": "average % of premium per trade, weaker of 2016-22 (8.1%) / 2023-26 (7.9%), real NSE prices",
     "gate": "BELOW",
@@ -175,21 +163,21 @@
    "family": "+0.80",
    "status": "WAITING",
    "side": "SELL",
-   "symbol": "BANKNIFTY 2027-01-25 62800 PE",
-   "instrument_key": "NSE_FO|56556",
+   "symbol": "BANKNIFTY 2027-01-25 63000 PE",
+   "instrument_key": "NSE_FO|56568",
    "lot": 30,
-   "price": 848.55,
-   "target": 678.84,
-   "stop": 1357.68,
-   "hold_till": "2026-12-30",
+   "price": 885.05,
+   "target": 708.04,
+   "stop": 1416.08,
+   "hold_till": "2026-12-31",
    "product": "D",
    "prob": "80.1% \u00b7 avg +5.2%/trade",
-   "today": "Nifty -0.07%, BankNifty +0.15% (LIVE 14:57 (candle not closed - confirm near 3:15-3:25 PM)) - not triggered",
+   "today": "Nifty -0.95%, BankNifty +0.07% (LIVE 14:35 (candle not closed - confirm near 3:15-3:25 PM)) - not triggered",
    "evidence": "CONDITIONAL",
    "truth": "avg +1.2% per trade if fills are 2% worse",
    "exp_profit": {
-    "rs": 892,
-    "per_lot_rs": 892,
+    "rs": 939,
+    "per_lot_rs": 939,
     "lots": 1,
     "basis": "average % of premium per trade, weaker of 2016-22 (5.7%) / 2023-26 (4.3%), real NSE prices",
     "gate": "BELOW",
@@ -210,16 +198,16 @@
    "family": "SELL-80",
    "status": "WAITING",
    "side": "SELL",
-   "symbol": "NIFTY 2026-12-29 24700 PUT",
-   "instrument_key": "NSE_FO|63732",
+   "symbol": "NIFTY 2026-12-29 24500 PUT",
+   "instrument_key": "NSE_FO|63625",
    "lot": 65,
-   "price": 5.45,
+   "price": 2.9,
    "target": 0.0,
    "stop": null,
    "hold_till": "expiry",
    "product": "D",
    "prob": "92%+ won \u00b7 avg win : avg loss 18 : 1",
-   "today": "NIFTY -0.07% \u00b7 VIX 13.1 (LIVE 14:58 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
+   "today": "NIFTY -0.95% \u00b7 VIX 13.2 (LIVE 14:35 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-29 is 3 sessions away",
    "evidence": "REJECTED",
    "truth": "win 93.3% at the close price, 79.6% if you sell Rs 1 lower; crash stress about Rs 198,588/lot",
    "exp_profit": {
@@ -234,24 +222,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -261,16 +244,16 @@
    "family": "SELL-80",
    "status": "WAITING",
    "side": "SELL",
-   "symbol": "NIFTY 2026-12-29 24700 PUT",
-   "instrument_key": "NSE_FO|63732",
+   "symbol": "NIFTY 2026-12-29 24500 PUT",
+   "instrument_key": "NSE_FO|63625",
    "lot": 65,
-   "price": 5.45,
+   "price": 2.95,
    "target": 0.0,
    "stop": null,
    "hold_till": "expiry",
    "product": "D",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss",
-   "today": "NIFTY -0.07% \u00b7 VIX 13.1 (LIVE 14:58 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
+   "today": "NIFTY -0.95% \u00b7 VIX 13.2 (LIVE 14:35 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-29 is 3 sessions away",
    "evidence": "REJECTED",
    "truth": "win 100.0% at the close price, 92.1% if you sell Rs 1 lower; crash stress about Rs 198,588/lot",
    "exp_profit": {
@@ -285,24 +268,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -312,16 +290,16 @@
    "family": "SELL-80",
    "status": "WAITING",
    "side": "SELL",
-   "symbol": "NIFTY 2026-12-29 24450 PUT",
-   "instrument_key": "NSE_FO|63611",
+   "symbol": "NIFTY 2026-12-29 24250 PUT",
+   "instrument_key": "NSE_FO|63287",
    "lot": 65,
-   "price": 3.2,
+   "price": 1.8,
    "target": 0.0,
    "stop": null,
    "hold_till": "expiry",
    "product": "D",
    "prob": "83%+ won \u00b7 avg win : avg loss 25 : 1",
-   "today": "NIFTY -0.07% \u00b7 VIX 13.1 (LIVE 14:58 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
+   "today": "NIFTY -0.95% \u00b7 VIX 13.2 (LIVE 14:35 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-29 is 3 sessions away",
    "evidence": "REJECTED",
    "truth": "win 90.8% at the close price, 78.9% if you sell Rs 1 lower; crash stress about Rs 181,943/lot",
    "exp_profit": {
@@ -336,24 +314,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -363,16 +336,16 @@
    "family": "SELL-80",
    "status": "WAITING",
    "side": "SELL",
-   "symbol": "NIFTY 2027-01-05 24150 PUT",
-   "instrument_key": "NSE_FO|43948",
+   "symbol": "NIFTY 2027-01-05 24000 PUT",
+   "instrument_key": "NSE_FO|43942",
    "lot": 65,
-   "price": 5.75,
+   "price": 5.5,
    "target": 0.0,
    "stop": null,
    "hold_till": "expiry",
    "product": "D",
    "prob": "92%+ won \u00b7 avg win : avg loss 4 : 1 to 28 : 1",
-   "today": "NIFTY -0.07% \u00b7 VIX 13.1 (LIVE 14:58 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-25",
+   "today": "NIFTY -0.95% \u00b7 VIX 13.2 (LIVE 14:35 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-25",
    "evidence": "REJECTED",
    "truth": "win 96.1% at the close price, 86.0% if you sell Rs 1 lower; crash stress about Rs 298,557/lot",
    "exp_profit": {
@@ -387,24 +360,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -412,18 +380,18 @@
    "id": "SELL-80 #5",
    "name": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
    "family": "SELL-80",
-   "status": "WAITING",
+   "status": "FIRES",
    "side": "SELL",
-   "symbol": "BANKNIFTY 2026-12-29 60300 PUT",
-   "instrument_key": "NSE_FO|59872",
+   "symbol": "BANKNIFTY 2026-12-29 60500 PUT",
+   "instrument_key": "NSE_FO|59878",
    "lot": 30,
-   "price": 16.75,
+   "price": 12.5,
    "target": 0.0,
-   "stop": 50.2,
+   "stop": 37.5,
    "hold_till": "expiry",
    "product": "D",
    "prob": "88%+ won \u00b7 avg win : avg loss 32 : 1",
-   "today": "BANKNIFTY -0.27% \u00b7 VIX 13.1 \u00b7 20-day high gap -3.2% \u00b7 20-day vol 17.0% \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.40% \u00b7 VIX 13.2 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.8% \u00b7 condition MET \u00b7 monthly expiry 2026-12-29 is 3 sessions away",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -438,24 +406,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -465,16 +428,16 @@
    "family": "SELL-80",
    "status": "WAITING",
    "side": "SELL",
-   "symbol": "BANKNIFTY 2027-01-25 59700 PUT",
-   "instrument_key": "NSE_FO|56460",
+   "symbol": "BANKNIFTY 2027-01-25 59900 PUT",
+   "instrument_key": "NSE_FO|56464",
    "lot": 30,
-   "price": 190.6,
+   "price": 196.9,
    "target": 0.0,
-   "stop": 571.8,
+   "stop": 590.7,
    "hold_till": "expiry",
    "product": "D",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss",
-   "today": "BANKNIFTY -0.27% \u00b7 VIX 13.1 \u00b7 20-day high gap -3.2% \u00b7 20-day vol 17.0% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-18 (monthly 2027-01-25)",
+   "today": "BANKNIFTY +0.40% \u00b7 VIX 13.2 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.8% \u00b7 condition MET \u00b7 next entry day \u2248 2027-01-18 (monthly 2027-01-25)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -489,24 +452,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -516,16 +474,16 @@
    "family": "SELL-80",
    "status": "WAITING",
    "side": "SELL",
-   "symbol": "BANKNIFTY 2027-01-25 59100 PUT",
-   "instrument_key": "NSE_FO|56448",
+   "symbol": "BANKNIFTY 2027-01-25 59200 PUT",
+   "instrument_key": "NSE_FO|56450",
    "lot": 30,
-   "price": 135.55,
+   "price": 134.9,
    "target": 0.0,
-   "stop": 406.7,
+   "stop": 404.7,
    "hold_till": "expiry",
    "product": "D",
    "prob": "88%+ won \u00b7 avg win : avg loss 6.6 : 1",
-   "today": "BANKNIFTY -0.27% \u00b7 VIX 13.1 \u00b7 20-day high gap -3.2% \u00b7 20-day vol 17.0% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-14 (monthly 2027-01-25)",
+   "today": "BANKNIFTY +0.40% \u00b7 VIX 13.2 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.8% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-14 (monthly 2027-01-25)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -540,24 +498,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -567,16 +520,16 @@
    "family": "SELL-80",
    "status": "WAITING",
    "side": "SELL",
-   "symbol": "BANKNIFTY 2027-01-25 59100 PUT",
-   "instrument_key": "NSE_FO|56448",
+   "symbol": "BANKNIFTY 2027-01-25 59200 PUT",
+   "instrument_key": "NSE_FO|56450",
    "lot": 30,
-   "price": 135.55,
+   "price": 134.9,
    "target": 0.0,
-   "stop": 406.7,
+   "stop": 404.7,
    "hold_till": "expiry",
    "product": "D",
    "prob": "89%+ won \u00b7 avg win : avg loss 0.8 : 1",
-   "today": "BANKNIFTY -0.27% \u00b7 VIX 13.1 \u00b7 20-day high gap -3.2% \u00b7 20-day vol 17.0% \u00b7 condition MET \u00b7 next entry day \u2248 2027-01-18 (monthly 2027-01-25)",
+   "today": "BANKNIFTY +0.40% \u00b7 VIX 13.2 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.8% \u00b7 condition MET \u00b7 next entry day \u2248 2027-01-18 (monthly 2027-01-25)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
@@ -591,24 +544,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -621,18 +569,18 @@
    "symbol": "NIFTY 2027-06-29 21000 CE",
    "instrument_key": "NSE_FO|71553",
    "lot": 65,
-   "price": 5197.8,
+   "price": 5023.35,
    "target": null,
    "stop": null,
    "hold_till": "expiry",
    "product": "D",
    "prob": "8/8 crash episodes profitable 2009-2022 (model-priced); paying 1.25x fair -> 6/8",
-   "today": "VIX 13.1 (needs 30)",
+   "today": "VIX 13.2 (needs 30)",
    "evidence": "INSUFFICIENT",
    "truth": "",
    "exp_profit": {
-    "rs": 292935,
-    "per_lot_rs": 292935,
+    "rs": 283097,
+    "per_lot_rs": 283097,
     "lots": 1,
     "basis": "average % of premium, 8 crash episodes 2009-2022, model prices",
     "gate": "EXECUTE",
@@ -653,16 +601,16 @@
    "family": "LOST",
    "status": "WAITING",
    "side": "SELL",
-   "symbol": "NIFTY 2026-12-29 24450 PE",
-   "instrument_key": "NSE_FO|63611",
+   "symbol": "NIFTY 2026-12-29 24250 PE",
+   "instrument_key": "NSE_FO|63287",
    "lot": 65,
-   "price": 3.2,
+   "price": 1.8,
    "target": null,
    "stop": null,
    "hold_till": "expiry",
    "product": "D",
    "prob": "The worst strategy (BUY this put) lost 96.6% of the time. Its opposite (SELL) won 94.9% after \u20b9200 cost (93.0% in 2019-2",
-   "today": "Next suitable expiry 2026-12-29 is 4 sessions away - not the entry day",
+   "today": "Next suitable expiry 2026-12-29 is 3 sessions away - not the entry day",
    "evidence": "REJECTED",
    "truth": "",
    "exp_profit": {
@@ -677,24 +625,19 @@
    "magic": {
     "pass": true,
     "rule": "VIX < 16 (NIFTY) or VIX < 18 + above 50DMA (BANKNIFTY)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "test avg improves from Rs -1 to Rs +9-12"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -707,18 +650,18 @@
    "symbol": "DIVISLAB EQ",
    "instrument_key": "NSE_EQ|INE361B01024",
    "lot": 100,
-   "price": 12842.0,
+   "price": 12949.0,
    "target": null,
    "stop": null,
-   "hold_till": "2027-03-16",
+   "hold_till": "2027-03-17",
    "product": "D",
    "prob": "68% won \u00b7 R:R 2.8 : 1",
-   "today": "DIVISLAB close 12924.0 on 2026-12-22: day-range position 91% (needs < 10%), above 200-DMA 8315",
+   "today": "DIVISLAB close 12887.0 on 2026-12-23: day-range position 43% (needs < 10%), above 200-DMA 8347",
    "evidence": "CONDITIONAL",
    "truth": "",
    "exp_profit": {
-    "rs": 113010,
-    "per_lot_rs": 113010,
+    "rs": 113951,
+    "per_lot_rs": 113951,
     "lots": 1,
     "basis": "average +8.8% of the share price per trade after the 0.15% cost (H-43/H-46)",
     "gate": "EXECUTE",
@@ -741,7 +684,7 @@
    "family": "+0.80",
    "status": "WAITING",
    "prob": "46.7% hit +40% before -20%; average +8.0% per trade; 10/11 years profitable (165 trades 2016-2026, real NSE prices)",
-   "today": "Nifty -0.07% (LIVE 14:57 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
+   "today": "Nifty -0.95% (LIVE 14:35 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
    "win": 46.7,
    "evidence": "CONDITIONAL",
    "testing": false,
@@ -774,8 +717,8 @@
     "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
    },
    "exp_profit": {
-    "rs": 1941,
-    "per_lot_rs": 1941,
+    "rs": 2021,
+    "per_lot_rs": 2021,
     "lots": 1,
     "basis": "average % of premium per trade, weaker of 2016-22 (7.3%) / 2023-26 (9.4%), real NSE prices",
     "gate": "EXECUTE",
@@ -796,7 +739,7 @@
    "family": "+0.80",
    "status": "WAITING",
    "prob": "84.1% of trades profitable; average +8.1% of premium; 9/11 years profitable (233 trades 2016-2026)",
-   "today": "Nifty -0.07% (LIVE 14:57 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
+   "today": "Nifty -0.95% (LIVE 14:35 (candle not closed - confirm near 3:15-3:25 PM)) - needs +0.80%",
    "win": 84.1,
    "evidence": "CONDITIONAL",
    "testing": false,
@@ -829,8 +772,8 @@
     "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
    },
    "exp_profit": {
-    "rs": 1138,
-    "per_lot_rs": 1138,
+    "rs": 1393,
+    "per_lot_rs": 1393,
     "lots": 1,
     "basis": "average % of premium per trade, weaker of 2016-22 (8.1%) / 2023-26 (7.9%), real NSE prices",
     "gate": "BELOW",
@@ -851,7 +794,7 @@
    "family": "+0.80",
    "status": "WAITING",
    "prob": "80.1% of trades profitable; average +5.2% of premium (266 trades 2016-2026, either trigger)",
-   "today": "Nifty -0.07%, BankNifty +0.15% (LIVE 14:57 (candle not closed - confirm near 3:15-3:25 PM)) - not triggered",
+   "today": "Nifty -0.95%, BankNifty +0.07% (LIVE 14:35 (candle not closed - confirm near 3:15-3:25 PM)) - not triggered",
    "win": 80.1,
    "evidence": "CONDITIONAL",
    "testing": false,
@@ -884,8 +827,8 @@
     "basis": "weaker of 2016-22 / 2023-26, real NSE prices"
    },
    "exp_profit": {
-    "rs": 892,
-    "per_lot_rs": 892,
+    "rs": 939,
+    "per_lot_rs": 939,
     "lots": 1,
     "basis": "average % of premium per trade, weaker of 2016-22 (5.7%) / 2023-26 (4.3%), real NSE prices",
     "gate": "BELOW",
@@ -906,7 +849,7 @@
    "family": "RARE",
    "status": "WAITING",
    "prob": "8/8 crash episodes profitable 2009-2022 (model-priced); paying 1.25x fair -> 6/8",
-   "today": "VIX 13.1 (needs 30)",
+   "today": "VIX 13.2 (needs 30)",
    "win": 100.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -939,8 +882,8 @@
     "basis": "8 crash episodes 2009-2022, model prices"
    },
    "exp_profit": {
-    "rs": 292935,
-    "per_lot_rs": 292935,
+    "rs": 283097,
+    "per_lot_rs": 283097,
     "lots": 1,
     "basis": "average % of premium, 8 crash episodes 2009-2022, model prices",
     "gate": "EXECUTE",
@@ -1008,7 +951,7 @@
    "family": "RARE",
    "status": "WAITING",
    "prob": "91.9% NIFTY / 91.7% BANKNIFTY (235 entries, 6 periods, model-priced)",
-   "today": "Nifty above 200-DMA (+6.1%)",
+   "today": "Nifty above 200-DMA (+6.3%)",
    "win": 91.9,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1055,7 +998,7 @@
    "family": "RARE",
    "status": "WAITING",
    "prob": "7/8 episodes profitable (87.5%, model-priced)",
-   "today": "Nifty -3.3% from 52w high, VIX 13.1",
+   "today": "Nifty -3.0% from 52w high, VIX 13.2",
    "win": 87.5,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1102,7 +1045,7 @@
    "family": "RARE",
    "status": "WAITING",
    "prob": "95.5% profitable (94.1% before 2016, 100% after); average win +100.5% vs average loss -7.6% = 13 : 1 (110 entry days, ~13 episodes)",
-   "today": "VIX 13.1 (needs above 25)",
+   "today": "VIX 13.2 (needs above 25)",
    "win": 95.5,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -1149,7 +1092,7 @@
    "family": "RARE",
    "status": "NOT TRADABLE",
    "prob": "93.8% profitable (92.3% before 2016, 100% after); average win +161.6% vs average loss -8.7% = 18.5 : 1 (129 entry days)",
-   "today": "NOT TRADABLE: NSE lists BANKNIFTY options only up to 2027-09-28, so a 3.4-year BANKNIFTY call does not exist. (NIFTY -3.3% from its 1-year high)",
+   "today": "NOT TRADABLE: NSE lists BANKNIFTY options only up to 2027-09-28, so a 3.4-year BANKNIFTY call does not exist. (NIFTY -3.0% from its 1-year high)",
    "win": 93.8,
    "evidence": "NOT TRADABLE",
    "testing": false,
@@ -1194,7 +1137,7 @@
    "family": "LOST",
    "status": "WAITING",
    "prob": "The worst strategy (BUY this put) lost 96.6% of the time. Its opposite (SELL) won 94.9% after \u20b9200 cost (93.0% in 2019-23, 98.0% in 2024-26)",
-   "today": "Next suitable expiry 2026-12-29 is 4 sessions away - not the entry day",
+   "today": "Next suitable expiry 2026-12-29 is 3 sessions away - not the entry day",
    "win": 96.6,
    "evidence": "REJECTED",
    "testing": false,
@@ -1236,24 +1179,19 @@
    "magic": {
     "pass": true,
     "rule": "VIX < 16 (NIFTY) or VIX < 18 + above 50DMA (BANKNIFTY)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "test avg improves from Rs -1 to Rs +9-12"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -1263,7 +1201,7 @@
    "family": "LOST",
    "status": "WAITING",
    "prob": "The Lost Strategy (BUY this put) lost 97.5%. Its opposite (SELL) won 95.3% after costs (95.4% 2019-23, 95.0% 2024-26); 28/30 stocks positive",
-   "today": "Monthly expiry 2026-12-29 is 4 sessions away - entry around 2026-12-15",
+   "today": "Monthly expiry 2026-12-29 is 3 sessions away - entry around 2026-12-15",
    "win": 97.5,
    "evidence": "REJECTED",
    "testing": false,
@@ -1301,24 +1239,19 @@
    "magic": {
     "pass": true,
     "rule": "VIX < 16 (NIFTY) or VIX < 18 + above 50DMA (BANKNIFTY)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "test avg improves from Rs -1 to Rs +9-12"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -1373,7 +1306,7 @@
    "family": "OTHER",
    "status": "WAITING",
    "prob": "46.5% win, average +\u20b94,704/lot, 127 monthly trades 2016-2026; holdout PF 4.3 (15 trades)",
-   "today": "REJECTED: tested entry rule: enter only on the first trading day after the monthly expiry (last expiry 2026-11-23; next entry day is the day after 2027-01-25); one lot max loss Rs67,949 exceeds per-trade max-loss budget Rs62,500; capital-at-risk budget exhausted",
+   "today": "REJECTED: tested entry rule: enter only on the first trading day after the monthly expiry (last expiry 2026-11-23; next entry day is the day after 2027-01-25); one lot max loss Rs66,073 exceeds per-trade max-loss budget Rs62,500; capital-at-risk budget exhausted",
    "win": 46.5,
    "evidence": "CONDITIONAL",
    "testing": false,
@@ -1419,7 +1352,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "92%+ won \u00b7 avg win : avg loss 18 : 1 \u00b7 225 trades",
-   "today": "NIFTY -0.07% \u00b7 VIX 13.1 (LIVE 14:58 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
+   "today": "NIFTY -0.95% \u00b7 VIX 13.2 (LIVE 14:35 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-29 is 3 sessions away",
    "win": 92.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1471,24 +1404,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -1498,7 +1426,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss \u00b7 76 trades",
-   "today": "NIFTY -0.07% \u00b7 VIX 13.1 (LIVE 14:58 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
+   "today": "NIFTY -0.95% \u00b7 VIX 13.2 (LIVE 14:35 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-29 is 3 sessions away",
    "win": 100.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1549,24 +1477,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -1576,7 +1499,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "83%+ won \u00b7 avg win : avg loss 25 : 1 \u00b7 76 trades",
-   "today": "NIFTY -0.07% \u00b7 VIX 13.1 (LIVE 14:58 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24",
+   "today": "NIFTY -0.95% \u00b7 VIX 13.2 (LIVE 14:35 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 expiry 2026-12-29 is 3 sessions away",
    "win": 83.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1628,24 +1551,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -1655,7 +1573,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "92%+ won \u00b7 avg win : avg loss 4 : 1 to 28 : 1 \u00b7 130 trades",
-   "today": "NIFTY -0.07% \u00b7 VIX 13.1 (LIVE 14:58 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-25",
+   "today": "NIFTY -0.95% \u00b7 VIX 13.2 (LIVE 14:35 IST - candle not closed, confirm at 3:15-3:25 PM) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-25",
    "win": 92.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -1704,24 +1622,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -1729,9 +1642,9 @@
    "id": "SELL-80 #5",
    "name": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
    "family": "SELL-80",
-   "status": "WAITING",
+   "status": "FIRES",
    "prob": "88%+ won \u00b7 avg win : avg loss 32 : 1 \u00b7 33 trades",
-   "today": "BANKNIFTY -0.27% \u00b7 VIX 13.1 \u00b7 20-day high gap -3.2% \u00b7 20-day vol 17.0% \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-24 (monthly 2026-12-29)",
+   "today": "BANKNIFTY +0.40% \u00b7 VIX 13.2 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.8% \u00b7 condition MET \u00b7 monthly expiry 2026-12-29 is 3 sessions away",
    "win": 88.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1773,24 +1686,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -1800,7 +1708,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss \u00b7 26 trades",
-   "today": "BANKNIFTY -0.27% \u00b7 VIX 13.1 \u00b7 20-day high gap -3.2% \u00b7 20-day vol 17.0% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-18 (monthly 2027-01-25)",
+   "today": "BANKNIFTY +0.40% \u00b7 VIX 13.2 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.8% \u00b7 condition MET \u00b7 next entry day \u2248 2027-01-18 (monthly 2027-01-25)",
    "win": 100.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1842,24 +1750,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -1869,7 +1772,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "88%+ won \u00b7 avg win : avg loss 6.6 : 1 \u00b7 23 trades",
-   "today": "BANKNIFTY -0.27% \u00b7 VIX 13.1 \u00b7 20-day high gap -3.2% \u00b7 20-day vol 17.0% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-14 (monthly 2027-01-25)",
+   "today": "BANKNIFTY +0.40% \u00b7 VIX 13.2 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.8% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-14 (monthly 2027-01-25)",
    "win": 88.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1911,24 +1814,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -1938,7 +1836,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "89%+ won \u00b7 avg win : avg loss 0.8 : 1 \u00b7 43 trades",
-   "today": "BANKNIFTY -0.27% \u00b7 VIX 13.1 \u00b7 20-day high gap -3.2% \u00b7 20-day vol 17.0% \u00b7 condition MET \u00b7 next entry day \u2248 2027-01-18 (monthly 2027-01-25)",
+   "today": "BANKNIFTY +0.40% \u00b7 VIX 13.2 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.8% \u00b7 condition MET \u00b7 next entry day \u2248 2027-01-18 (monthly 2027-01-25)",
    "win": 89.0,
    "evidence": "INSUFFICIENT",
    "testing": true,
@@ -1980,24 +1878,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -2007,7 +1900,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "87%+ won \u00b7 avg win : avg loss 16 : 1+ \u00b7 353 trades",
-   "today": "4 stock(s) meet the condition: BHARTIARTL, ADANIPORTS, ULTRACEMCO, WIPRO \u00b7 monthly expiry 2026-12-29 is 4 sessions away (enter \u2248 2026-12-15)",
+   "today": "4 stock(s) meet the condition: TCS, BHARTIARTL, ADANIPORTS, WIPRO \u00b7 monthly expiry 2026-12-29 is 3 sessions away (enter \u2248 2026-12-15)",
    "win": 87.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -2048,24 +1941,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -2075,7 +1963,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "84%+ won \u00b7 avg win : avg loss 4 : 1+ \u00b7 391 trades",
-   "today": "0 stock(s) meet the condition: none \u00b7 monthly expiry 2026-12-29 is 4 sessions away (enter \u2248 2026-12-18)",
+   "today": "0 stock(s) meet the condition: none \u00b7 monthly expiry 2026-12-29 is 3 sessions away (enter \u2248 2026-12-18)",
    "win": 84.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -2116,24 +2004,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -2143,7 +2026,7 @@
    "family": "SELL-80",
    "status": "WAITING",
    "prob": "82%+ won \u00b7 avg win : avg loss 3.2 : 1+ \u00b7 339 trades",
-   "today": "4 stock(s) meet the condition: BHARTIARTL, ADANIPORTS, ULTRACEMCO, WIPRO \u00b7 monthly expiry 2026-12-29 is 4 sessions away (enter \u2248 2026-12-18)",
+   "today": "4 stock(s) meet the condition: TCS, BHARTIARTL, ADANIPORTS, WIPRO \u00b7 monthly expiry 2026-12-29 is 3 sessions away (enter \u2248 2026-12-18)",
    "win": 82.0,
    "evidence": "REJECTED",
    "testing": false,
@@ -2184,24 +2067,19 @@
    "magic": {
     "pass": false,
     "rule": "VIX >= 14 OR (month Jan-Jun AND VIX >= 12)",
-    "vix": 13.06,
+    "vix": 13.19,
     "effect": "removes 68% of losses, keeps 94% of profit"
    },
    "rule_book": [
     {
      "id": "HRB-02",
      "name": "VIX Overpricing Edge",
-     "signal": "VIX below realized vol \u2014 selling premium edge is absent today"
+     "signal": "VIX overpricing active: VIX 13.2 vs realized 12.2 (+1.0pp edge)"
     },
     {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
-    },
-    {
-     "id": "HRB-08",
-     "name": "Wednesday Safety",
-     "signal": "WEDNESDAY: safest day for option selling \u2014 lowest crash probability (1.2%)"
     }
    ]
   },
@@ -2211,7 +2089,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "86%+ won \u00b7 avg win : avg loss 5 : 1 \u00b7 110 trades",
-   "today": "India VIX 13.1 (needs above 25)",
+   "today": "India VIX 13.2 (needs above 25)",
    "win": 86.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -2259,7 +2137,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "84%+ won \u00b7 avg win : avg loss 5 : 1 \u00b7 110 trades",
-   "today": "India VIX 13.1 (needs above 25)",
+   "today": "India VIX 13.2 (needs above 25)",
    "win": 84.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -2307,7 +2185,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "84%+ won \u00b7 avg win : avg loss 3.4 : 1 \u00b7 110 trades",
-   "today": "India VIX 13.1 (needs above 25)",
+   "today": "India VIX 13.2 (needs above 25)",
    "win": 84.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -2355,7 +2233,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "86%+ won \u00b7 avg win : avg loss 3.7 : 1 \u00b7 111 trades",
-   "today": "India VIX 13.1 (needs above 25)",
+   "today": "India VIX 13.2 (needs above 25)",
    "win": 86.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -2403,7 +2281,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "84%+ won \u00b7 avg win : avg loss 4.5 : 1 \u00b7 114 trades",
-   "today": "India VIX 13.1 (needs above 25)",
+   "today": "India VIX 13.2 (needs above 25)",
    "win": 84.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -2451,7 +2329,7 @@
    "family": "BUY-80",
    "status": "WAITING",
    "prob": "88%+ won \u00b7 avg win : avg loss 4 : 1 \u00b7 110 trades",
-   "today": "India VIX 13.1 (needs above 25)",
+   "today": "India VIX 13.2 (needs above 25)",
    "win": 88.0,
    "evidence": "INSUFFICIENT",
    "testing": false,
@@ -2500,7 +2378,7 @@
    "family": "SWING",
    "status": "WAITING",
    "prob": "68% won \u00b7 R:R 2.8 : 1 \u00b7 35 trades",
-   "today": "DIVISLAB close 12924.0 on 2026-12-22: day-range position 91% (needs < 10%), above 200-DMA 8315",
+   "today": "DIVISLAB close 12887.0 on 2026-12-23: day-range position 43% (needs < 10%), above 200-DMA 8347",
    "win": 68.0,
    "evidence": "CONDITIONAL",
    "testing": false,
@@ -2536,8 +2414,8 @@
     "basis": "weaker of 2006-15 / 2016-26, NSE daily prices, 0.15% cost; passed the H-46 audit"
    },
    "exp_profit": {
-    "rs": 113010,
-    "per_lot_rs": 113010,
+    "rs": 113951,
+    "per_lot_rs": 113951,
     "lots": 1,
     "basis": "average +8.8% of the share price per trade after the 0.15% cost (H-43/H-46)",
     "gate": "EXECUTE",
