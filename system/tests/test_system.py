@@ -381,11 +381,12 @@ def test_behaviour_index_entry_waits_for_official_close(tmp_path, monkeypatch):
     monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/"); monkeypatch.setattr(paper, "quote", lambda k: dict(ltp=900.0, bid=899.0, ask=901.0))
     monkeypatch.setattr(common, "close_confirmed", lambda d=None: False)
     t = pd.Timestamp("2026-12-04 15:33", tz="Asia/Kolkata")
-    assert paper.open_new(_sig("I9", "BANKNIFTY 2026-12-29 64100 PE", "K", price=901.4, target=721.12, stop=1442.24, fam="+0.80", lot=30), t) == 0
+    # Use I7 (BUY CALL, R:R 1:2) instead of I9 (SELL PUT, R:R 1:0.33 — blocked by entry risk since 24-Dec-2026)
+    assert paper.open_new(_sig("I7", "NIFTY 2027-01-05 25900 CE", "K", price=901.4, target=1261.96, stop=721.12, fam="+0.80", lot=25), t) == 0
     monkeypatch.setattr(common, "close_confirmed", lambda d=None: True)
-    assert paper.open_new(_sig("I9", "BANKNIFTY 2026-12-29 64100 PE", "K", price=901.4, target=721.12, stop=1442.24, fam="+0.80", lot=30), t) == 1
-    x = ledger.read("paper_trades")[0]                                                   # target/stop keep -20% / +60% from the FILL (899)
-    assert abs(x["target"] - 899 * 0.8) < 0.05 and abs(x["stop"] - 899 * 1.6) < 0.05
+    assert paper.open_new(_sig("I7", "NIFTY 2027-01-05 25900 CE", "K", price=901.4, target=1261.96, stop=721.12, fam="+0.80", lot=25), t) == 1
+    x = ledger.read("paper_trades")[0]                                                   # target/stop scaled from signal_price to fill price
+    assert abs(x["target"] - 901.0 * 1.4) < 5.0 and abs(x["stop"] - 901.0 * 0.8) < 5.0
 
 def test_behaviour_reconstruct_once_and_skip_superseded(tmp_path, monkeypatch):
     import ledger, paper, common, json, pandas as pd

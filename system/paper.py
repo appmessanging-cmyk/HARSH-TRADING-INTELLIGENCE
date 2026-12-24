@@ -318,12 +318,32 @@ def open_new(sig, now):
         sp = o.get("price"); scale = (float(px) / float(sp)) if sp else 1.0          # target/stop keep the rule's % distance from the FILL (auditor 5-Dec-2026)
         _tg = o.get("target") if o.get("target") not in (0, 0.0) else None; _sl = o.get("stop")
         _tg = round(_tg * scale, 2) if _tg is not None else None; _sl = round(_sl * scale, 2) if _sl is not None else None
+        # --- ENTRY-TIME RISK ASSESSMENT (user rule 24-Dec-2026: R:R must be >= 1:2, uses performance materiality) ---
+        import risk_meter
+        _vix = None
+        try:
+            _pg = json.load(open(os.path.join(common.SYS, "output", "psych_guard.json")))
+            _vix = (_pg.get("details") or {}).get("vix")
+        except Exception: pass
+        _entry_risk = risk_meter.assess_entry(
+            dict(id=o["id"], entry=float(px), target=_tg, stop=_sl, side=o["side"],
+                 family=o["family"], expiry=str(ps[1].date()) if ps else None,
+                 qty=o["lot"], max_loss_rs=o.get("max_loss_rs"), max_profit_rs=o.get("max_profit_rs")),
+            vix=_vix)
+        if _entry_risk["verdict"] == "BLOCK":
+            _block_reasons = "; ".join(f["msg"] for f in _entry_risk["flags"] if f["severity"] == "BLOCK")
+            print(f"paper: BLOCKED {o['id']} — entry risk {_entry_risk['risk_score']}/100: {_block_reasons}")
+            ledger.append("paper_skips", dict(id=o["id"], date=str(now.date()),
+                reason=f"ENTRY RISK BLOCKED (score {_entry_risk['risk_score']}/100): {_block_reasons}",
+                entry_risk=_entry_risk))
+            continue
         ledger.append("paper_trades", dict(id=o["id"], name=o["name"], family=o["family"], side=o["side"], symbol=o["symbol"], instrument_key=o["instrument_key"], lot=o["lot"], qty=o["lot"],
                                            entry=float(px), entry_basis=basis, quote=q, signal_price=o.get("price"), entry_time=str(now), entry_date=str(now.date()),
                                            target=_tg, stop=_sl, hold_till=o.get("hold_till"),
                                            expiry=str(ps[1].date()) if ps else None, stars=(r.get("rating") or {}).get("stars"), history_win=(r.get("rating") or {}).get("win"),
                                            evidence=o.get("evidence"), model_version=ledger.model_version(common.CFG), cas=C_["rule"],
                                            underlying_at_entry=uq.get("ltp"), underlying_time=uq.get("ltt"),
+                                           entry_risk=_entry_risk,
                                            exp_profit_at_entry=__import__("min_profit").expected(o["id"], o["side"], px, o["lot"], o["lot"], o.get("name"), o.get("symbol"), uq.get("ltp")),
                                            manual=bool(manual and not allowed(o)), note=("user-requested morning entry; the rule itself enters at the close - kept out of the forward win %" if manual and not allowed(o) else None)))
         n += 1

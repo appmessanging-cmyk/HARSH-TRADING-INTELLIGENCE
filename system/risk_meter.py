@@ -425,6 +425,186 @@ def run():
     return assessments, psych
 
 
+def _performance_materiality(materiality_pct, family, side):
+    """Performance materiality = materiality (history-tested stop) + buffer for real-world slippage/gaps.
+    Concept from audit: materiality is the calculated threshold, performance materiality adds a safety margin
+    so the stop doesn't get hit by normal market noise."""
+    if side == "BUY":
+        buffer_pct = 10.0
+    else:
+        buffer_pct = 15.0
+    return round(materiality_pct + buffer_pct, 1)
+
+
+# History-tested stop levels per strategy (from H-50, H-51, H-53 research).
+# materiality_pct = the history-optimal stop as % of premium.
+# perf_mat_pct = materiality + buffer (performance materiality).
+# h50_verdict = what happened when stop was applied in history.
+HISTORY_STOPS = {
+    "I7":  {"materiality_pct": 20, "perf_mat_pct": 30, "rr_at_perf_mat": 1.33,
+            "h50_verdict": "PASS: -20% stop, +40% target, R:R 1:2, 46.7% win history. With -30% perf mat: R:R 1:1.33 — still acceptable, fewer gap-throughs"},
+    "I8":  {"materiality_pct": 60, "perf_mat_pct": 75, "rr_at_perf_mat": 0.27,
+            "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Even with perf mat +75%, R:R stays 1:0.27 — terrible. H-50: stops on sellers drop stars to 1"},
+    "I9":  {"materiality_pct": 60, "perf_mat_pct": 75, "rr_at_perf_mat": 0.27,
+            "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Same as I8"},
+    "SELL-80": {"materiality_pct": None, "perf_mat_pct": None, "rr_at_perf_mat": None,
+                "h50_verdict": "NO STOP: H-50 tested +100/200/300% stops — all drop to 1 star. History works best without stop (hold to expiry)"},
+    "LOST": {"materiality_pct": None, "perf_mat_pct": None, "rr_at_perf_mat": None,
+             "h50_verdict": "NO STOP: H-50 tested stops — hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)"},
+    "RARE": {"materiality_pct": None, "perf_mat_pct": None, "rr_at_perf_mat": None,
+             "h50_verdict": "NO STOP: a -30% stop would cut wins from 8/8 to 5/8 (option fell -35% to -54% in 2011, 2020, 2022 before recovering)"},
+    "SWING": {"materiality_pct": None, "perf_mat_pct": None, "rr_at_perf_mat": None,
+              "h50_verdict": "NO STOP: tested without stop, time-based exit (60 sessions). R:R 2.8:1 history"},
+    "STOCK 1:2": {"materiality_pct": None, "perf_mat_pct": None, "rr_at_perf_mat": None,
+                  "h50_verdict": "History uses strategy's own stop. 1:2 R:R on paper but 29% win live — needs VIX filter"},
+}
+
+
+def assess_entry(trade_dict, vix=None, rule_book_score=None):
+    """Entry-time risk assessment. Called BEFORE a paper trade is booked.
+    Returns dict with verdict (PASS/WARN/BLOCK), risk_score, and breakdown.
+    BLOCK rule: R:R must be >= 1:2 (risk 1 rupee for minimum 2 rupee reward).
+    Uses performance materiality: stop = materiality (history) + buffer (real-world gaps/slippage).
+    Non-blocking flags: VIX context, crash risk, stop tightness."""
+
+    entry = trade_dict.get("entry", 0) or 0
+    target = trade_dict.get("target")
+    stop = trade_dict.get("stop")
+    side = trade_dict.get("side", "BUY")
+    family = trade_dict.get("family", "")
+    trade_id = trade_dict.get("id", "")
+    is_option = trade_dict.get("expiry") is not None
+    lot = trade_dict.get("qty", 1) or 1
+    max_loss_rs = trade_dict.get("max_loss_rs")
+    max_profit_rs = trade_dict.get("max_profit_rs")
+
+    bd = {}
+    flags = []
+    verdict = "PASS"
+
+    # --- 0. HISTORY-TESTED STOP DATA (materiality + performance materiality) ---
+    hist_key = trade_id if trade_id in HISTORY_STOPS else family
+    hist = HISTORY_STOPS.get(hist_key, {})
+    if hist:
+        bd["h50_verdict"] = hist.get("h50_verdict", "")
+        if hist.get("materiality_pct") is not None:
+            bd["materiality_pct"] = hist["materiality_pct"]
+            bd["perf_mat_pct"] = hist["perf_mat_pct"]
+            bd["rr_at_perf_mat"] = hist["rr_at_perf_mat"]
+            if hist["rr_at_perf_mat"] is not None and hist["rr_at_perf_mat"] < 1.0:
+                flags.append({"id": "bad_rr_history", "severity": "BLOCK",
+                              "msg": f"History-tested R:R at performance materiality = 1:{hist['rr_at_perf_mat']} (need 1:2 min). "
+                                     f"Stop {hist['materiality_pct']}% + buffer = {hist['perf_mat_pct']}% — reward doesn't cover risk"})
+                verdict = "BLOCK"
+
+    # --- 1. RISK:REWARD RATIO (mandatory 1:2 minimum) ---
+    rr_ratio = None
+    if target is not None and stop is not None and entry > 0:
+        if side == "BUY":
+            reward_pts = target - entry
+            risk_pts = entry - stop
+        else:
+            reward_pts = entry - target
+            risk_pts = stop - entry
+        if risk_pts > 0:
+            rr_ratio = round(reward_pts / risk_pts, 2)
+            bd["reward_pts"] = round(reward_pts, 2)
+            bd["risk_pts"] = round(risk_pts, 2)
+            bd["rr_ratio"] = rr_ratio
+            bd["risk_rs"] = round(risk_pts * lot)
+            bd["reward_rs"] = round(reward_pts * lot)
+            if rr_ratio < 2.0:
+                flags.append({"id": "bad_rr", "severity": "BLOCK",
+                              "msg": f"R:R = 1:{rr_ratio} (need minimum 1:2). Risk Rs {round(risk_pts * lot):,} for reward Rs {round(reward_pts * lot):,}"})
+                verdict = "BLOCK"
+            elif rr_ratio < 3.0:
+                flags.append({"id": "marginal_rr", "severity": "WARN",
+                              "msg": f"R:R = 1:{rr_ratio} (acceptable but not strong)"})
+        elif risk_pts <= 0:
+            bd["rr_ratio"] = None
+            flags.append({"id": "no_risk_distance", "severity": "WARN",
+                          "msg": "Stop at or above entry — no downside defined"})
+    elif max_loss_rs is not None and max_profit_rs is not None and max_loss_rs > 0:
+        rr_ratio = round(max_profit_rs / max_loss_rs, 2)
+        bd["rr_ratio"] = rr_ratio
+        bd["risk_rs"] = max_loss_rs
+        bd["reward_rs"] = max_profit_rs
+        if rr_ratio < 2.0:
+            flags.append({"id": "bad_rr", "severity": "BLOCK",
+                          "msg": f"R:R = 1:{rr_ratio} (need minimum 1:2). Risk Rs {max_loss_rs:,} for reward Rs {max_profit_rs:,}"})
+            verdict = "BLOCK"
+    elif target is None and stop is None:
+        bd["rr_ratio"] = None
+        flags.append({"id": "no_stops", "severity": "INFO",
+                      "msg": "No target/stop — time-based or no-stop strategy (history-tested without stop)"})
+    else:
+        bd["rr_ratio"] = None
+
+    # --- 2. STOP-LOSS TIGHTNESS vs PERFORMANCE MATERIALITY ---
+    if is_option and stop is not None and entry > 0:
+        if side == "BUY":
+            stop_pct = (entry - stop) / entry * 100
+        else:
+            stop_pct = (stop - entry) / entry * 100
+        bd["stop_pct_of_premium"] = round(stop_pct, 1)
+        pm = hist.get("perf_mat_pct")
+        if pm is not None and stop_pct < pm:
+            flags.append({"id": "stop_tighter_than_perf_mat", "severity": "WARN",
+                          "msg": f"Stop at {stop_pct:.0f}% but performance materiality says {pm}% needed. "
+                                 f"History shows tighter stop gets hit by normal swings"})
+        if side == "BUY" and stop_pct >= 80:
+            flags.append({"id": "tight_stop", "severity": "WARN",
+                          "msg": f"Stop at {stop_pct:.0f}% of premium — almost total loss before stop triggers"})
+
+    # --- 3. VIX CONTEXT (low VIX + option buying = theta trap) ---
+    if vix is not None:
+        bd["vix"] = vix
+        if is_option and side == "BUY" and vix < 15:
+            flags.append({"id": "low_vix_buying", "severity": "WARN",
+                          "msg": f"VIX = {vix} (low). Option buying in low-vol = theta eats premium fast"})
+            if verdict != "BLOCK":
+                verdict = "WARN"
+        elif is_option and side == "SELL" and vix > 25:
+            flags.append({"id": "high_vix_selling", "severity": "WARN",
+                          "msg": f"VIX = {vix} (high). Selling options in high-VIX = large adverse move risk"})
+
+    # --- 4. CRASH RISK (short-put / naked selling) ---
+    if side == "SELL" and is_option and family in ("LOST", "SELL-80"):
+        budget = 25000
+        worst_crash_rs = 110000
+        bd["crash_risk_rs"] = worst_crash_rs
+        bd["budget_rs"] = budget
+        bd["crash_vs_budget"] = round(worst_crash_rs / budget, 1)
+        flags.append({"id": "crash_risk", "severity": "WARN",
+                      "msg": f"Short-put crash risk: worst-case Rs {worst_crash_rs:,} vs budget Rs {budget:,} ({worst_crash_rs / budget:.1f}x)"})
+
+    # --- 5. RULE BOOK SCORE (informational) ---
+    if rule_book_score is not None:
+        bd["rules_in_favor"] = rule_book_score.get("in_favor", 0)
+        bd["rules_against"] = rule_book_score.get("against", 0)
+        bd["rules_total"] = rule_book_score.get("total", 15)
+
+    # --- COMPOSITE ENTRY RISK SCORE ---
+    score = 0
+    for f in flags:
+        if f["severity"] == "BLOCK":
+            score += 40
+        elif f["severity"] == "WARN":
+            score += 20
+        elif f["severity"] == "INFO":
+            score += 5
+    score = min(100, score)
+
+    return {
+        "verdict": verdict,
+        "risk_score": score,
+        "risk_level": _risk_level(score),
+        "rr_ratio": rr_ratio,
+        "flags": flags,
+        "breakdown": bd,
+    }
+
+
 if __name__ == "__main__":
     import sys
     sys.path.insert(0, os.path.join(ROOT, "research", "code"))
