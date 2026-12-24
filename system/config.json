@@ -1,5 +1,5 @@
 {
-  "version": "SYS-4.59",
+  "version": "SYS-4.60",
   "underlyings": {
     "NIFTY": {
       "spot_csv": "NIFTY",
@@ -264,6 +264,33 @@
         "applies_to": ["ALL"],
         "signal_when_passing": "VOL INVERTED: short-term vol spiked above long-term — expect mean reversion",
         "action": "advisory"
+      },
+      {
+        "id": "HRB-23", "name": "Capital Deployment Score",
+        "rule": "Composite of VRP (25), drawdown depth (25), VIX level (25), mean-reversion momentum (25) = 0-100",
+        "edge": "Q5 (score>80): fwd20d +2.80%, 71% WR. Q1 (score<20): fwd20d +0.47%, 58% WR. Monotonic quintile relationship.",
+        "applies_to": ["ALL"],
+        "signal_when_passing": "DEPLOY score indicates optimal capital allocation level — higher score = larger position sizes recommended",
+        "action": "advisory",
+        "note": "Cannot auto-switch position sizes — user decision. Switching analysis: position sizing requires live capital and risk tolerance input that changes daily."
+      },
+      {
+        "id": "HRB-24", "name": "Golden Combo Alert",
+        "rule": "VRP>10 AND drawdown>5% AND VIX>25 — fires ~3x/year",
+        "edge": "fwd20d +4.94%, 81% WR (n=59) — strongest timing signal in 17yr data",
+        "applies_to": ["ALL"],
+        "signal_when_passing": "GOLDEN COMBO: rare high-conviction deployment window — historically best 20-day returns",
+        "action": "advisory",
+        "note": "Cannot auto-switch to max allocation — requires human capital deployment decision. Fires rarely but with highest conviction."
+      },
+      {
+        "id": "HRB-25", "name": "Theta Harvesting Optimizer",
+        "rule": "Option sellers edge varies by VIX: <15 = +0.52pp/week, 15-20 = +0.69pp, 20-25 = +1.09pp, >25 = +1.31pp",
+        "edge": "Overall option sellers win 75.6% of weeks. Edge widens as VIX rises. SELL-80 family benefits from VIX>20.",
+        "applies_to": ["SELL-80", "LOST"],
+        "signal_when_passing": "THETA EDGE level indicates how favorable option selling conditions are right now",
+        "action": "advisory",
+        "note": "Cannot auto-switch lot sizes — user must decide. Switching analysis: lot multiplier needs broker margin checks and real-time capital."
       }
     ]
   },

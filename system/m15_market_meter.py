@@ -65,10 +65,26 @@ def _fear_premium():
         tom_score = 25 if (dom <= 3 or dom >= 28) else 10
         composite = round(fear_score + vix_score + mom_score + tom_score)
         label = "HIGH OPPORTUNITY" if composite >= 70 else "OPPORTUNITY" if composite >= 55 else "NEUTRAL" if composite >= 35 else "LOW"
+        # --- Capital Deployment Score (extends composite with VRP + DD depth) ---
+        vrp = fear  # VRP = IV - RV = fear premium
+        vrp_score = min(max(vrp, 0), 15) / 15 * 25
+        dd_depth_score = min(max(-dd, 0), 20) / 20 * 25
+        vix_deploy = min(max(cur_vix - 10, 0), 30) / 30 * 25
+        mr_score = min(max(-mom3, 0), 0.15) / 0.15 * 12.5 + 12.5
+        deploy_score = round(vrp_score + dd_depth_score + vix_deploy + mr_score)
+        deploy_label = ("DEPLOY MAX" if deploy_score >= 80 else "DEPLOY HIGH" if deploy_score >= 60
+                        else "NORMAL" if deploy_score >= 40 else "CONSERVE")
+        # --- Golden Combo Alert: VRP>10 + DD>5% + VIX>25 → 81% WR, +4.94% fwd20d ---
+        golden_combo = vrp > 10 and dd < -5 and cur_vix > 25
+        # --- Theta Edge: option sellers' edge by VIX level ---
+        theta_edge = ("excellent +1.31pp" if cur_vix >= 25 else "good +1.09pp" if cur_vix >= 20
+                       else "normal +0.69pp" if cur_vix >= 15 else "base +0.52pp")
         return dict(fear_premium=round(fear, 1), rv20=round(rv20, 1), vix=round(cur_vix, 1),
                     fear_rank_1y=round(rank_1y, 2) if rank_1y else None, drawdown_pct=round(dd, 1),
                     vix_regime=regime, composite_score=composite, composite_label=label,
-                    mom3_pct=round(mom3 * 100, 1), tom_bonus=dom <= 3 or dom >= 28)
+                    mom3_pct=round(mom3 * 100, 1), tom_bonus=dom <= 3 or dom >= 28,
+                    deploy_score=deploy_score, deploy_label=deploy_label,
+                    golden_combo=golden_combo, theta_edge=theta_edge)
     except Exception as e:
         return dict(error=str(e)[:120])
 

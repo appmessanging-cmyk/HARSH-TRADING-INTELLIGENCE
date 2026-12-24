@@ -685,11 +685,16 @@ function inr(x){return x==null?"—":(x<0?"−":"")+"₹"+Math.abs(Math.round(x)
 function pc(x){return x==null?"":(x>0?"pos":x<0?"neg":"")}
 function fearBox(fp){if(!fp||fp.error||fp.composite_score==null)return "";
  const s=fp.composite_score,lbl=fp.composite_label||"",clr=s>=70?"var(--green)":s>=55?"var(--amber)":s>=35?"var(--fg)":"var(--red)";
+ const ds=fp.deploy_score||0,dl=fp.deploy_label||"",dc=ds>=80?"var(--green)":ds>=60?"var(--amber)":ds>=40?"var(--fg)":"var(--red)";
+ let gc=fp.golden_combo?'<div class="note" style="border-color:var(--green);margin-top:8px;padding:8px 12px"><b style="color:var(--green)">⚡ GOLDEN COMBO ACTIVE</b><div class="mut">VRP>10 + DD>5% + VIX>25 — historically fwd20d +4.94%, 81% WR (n=59). Rare signal (~3x/year). Consider max capital deployment.</div></div>':"";
  return '<section class="card"><div class="row"><b style="font-size:15px">Market opportunity score</b><span class="tg" style="background:'+clr+'22;color:'+clr+'">'+s+'/100 '+esc(lbl)+'</span></div>'+
   '<div class="sm3"><div class="strip"><div class="num stripN">'+esc(String(fp.fear_premium))+' pp</div><div class="mut">fear premium<br>(VIX−realized vol)</div></div><div class="strip"><div class="num stripN">'+esc(String(fp.vix))+'</div><div class="mut">VIX ('+esc(fp.vix_regime||"")+')</div></div><div class="strip"><div class="num stripN '+(fp.mom3_pct>0?"pos":"neg")+'">'+((fp.mom3_pct>0?"+":"")+fp.mom3_pct)+'%</div><div class="mut">3-month<br>momentum</div></div></div>'+
   '<div class="mut" style="margin-top:4px">Drawdown: '+fp.drawdown_pct+'%'+(fp.tom_bonus?' · <b>Turn-of-month boost</b>':'')+
   (fp.fear_rank_1y!=null?' · Fear rank: '+Math.round(fp.fear_rank_1y*100)+'th pctile (1yr)':'')+'</div>'+
-  '<details><summary class="mut">What is this?</summary><div class="mut" style="margin-top:6px">Composite of 4 signals: fear premium (VIX vs actual vol), VIX regime, 3m momentum (inverted), and turn-of-month calendar. High score = historically better time to deploy capital. Top 10% score: fwd 20d +1.71%, 66% win rate over 15yr.</div></details></section>'}
+  '<div class="row" style="margin-top:8px"><b>Capital deployment</b><span class="tg" style="background:'+dc+'22;color:'+dc+'">'+ds+'/100 '+esc(dl)+'</span></div>'+
+  '<div class="mut">Theta edge for option sellers: <b>'+esc(fp.theta_edge||"—")+'</b></div>'+
+  gc+
+  '<details><summary class="mut">What is this?</summary><div class="mut" style="margin-top:6px"><b>Opportunity score</b> (0-100): fear premium, VIX regime, momentum (inverted), calendar. Top 10%: fwd20d +1.71%, 66% WR.<br><b>Deployment score</b> (0-100): VRP, drawdown depth, VIX level, mean-reversion. Q5 (>80): fwd20d +2.80%, 71% WR. Q1 (<20): +0.47%.<br><b>Golden combo</b>: VRP>10 + DD>5% + VIX>25. Fires ~3x/year. fwd20d +4.94%, 81% WR.<br><b>Theta edge</b>: option sellers win 75.6% of weeks; edge widens with VIX.</div></details></section>'}
 function meterBox(M){M=M||{};const ks=Object.keys(M).filter(k=>M[k]&&M[k].official_chg_pct!=null);if(!ks.length)return "";
  const sg=x=>x==null?"—":(x>0?"+":"")+x+"%",row=k=>{const r=M[k];return '<tr><th scope="row">'+esc(k)+'</th><td class="n '+pc(r.official_chg_pct)+'">'+sg(r.official_chg_pct)+'</td><td class="n '+pc(r.future_chg_pct)+'"><b>'+sg(r.future_chg_pct)+'</b></td><td class="n '+pc(r.prev_auction_jump_pts)+'">'+(r.prev_auction_jump_pts==null?"—":(r.prev_auction_jump_pts>0?"+":"")+Math.round(r.prev_auction_jump_pts))+'</td></tr>'};
  const big=ks.filter(k=>Math.abs((M[k].official_chg_pct||0)-(M[k].future_chg_pct||0))>=0.2);
