@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 14:58",
+ "updated": "2026-12-24 15:20",
  "open": [
   {
    "entry": 12705.0,
@@ -31,10 +31,27 @@
    "stop": null,
    "symbol": "DIVISLAB EQ",
    "target": null,
-   "ltp": 12843.0,
-   "open_pnl_rs": 13600,
+   "ltp": 12942.0,
+   "open_pnl_rs": 23500,
    "worst_open_rs": -37200,
-   "candles": 4191,
+   "candles": 4598,
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 5,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: tested without stop, time-based exit (60 sessions). R:R 2.8:1 history",
+     "rr_ratio": null
+    }
+   },
    "segment": "Stock",
    "method": "SWING #1 \u00b7 DIVISLAB: closes near the day's low (bottom 10% of the day's range) while above its 200-day average",
    "prob_pct": 68.2,
@@ -51,7 +68,7 @@
    "capital_rs": 1270500,
    "capital_basis": "premium paid (entry x qty)",
    "capital_at_entry_rs": 1270500,
-   "underlying_today_pct": -0.63,
+   "underlying_today_pct": 0.44,
    "why": null
   }
  ],
@@ -112,6 +129,28 @@
     "trade_hash": "ba484243afbe372e82db6281d5424a784810280081257903426e3589c0dbec7a",
     "win": false,
     "worst_open_rs": -8995
+   },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 20,
+    "risk_level": "LOW",
+    "rr_ratio": 2.0,
+    "flags": [
+     {
+      "id": "marginal_rr",
+      "severity": "WARN",
+      "msg": "R:R = 1:2.0 (acceptable but not strong)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "History uses strategy's own stop. 1:2 R:R on paper but 29% win live \u2014 needs VIX filter",
+     "reward_pts": 24.1,
+     "risk_pts": 12.05,
+     "rr_ratio": 2.0,
+     "risk_rs": 8435,
+     "reward_rs": 16870,
+     "stop_pct_of_premium": 50.0
+    }
    },
    "segment": "Stock",
    "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
@@ -176,6 +215,31 @@
     "win": true,
     "worst_open_rs": 0
    },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested +100/200/300% stops \u2014 all drop to 1 star. History works best without stop (hold to expiry)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
    "segment": "Index",
    "method": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
    "prob_pct": 91.7,
@@ -238,6 +302,31 @@
     "trade_hash": "3428b7aa20f7586c7bbf2484fa77fcf761c4dd5893fdb3570e29ffd3a9eab3bf",
     "win": true,
     "worst_open_rs": 0
+   },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested stops \u2014 hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
    },
    "segment": "Index",
    "method": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
@@ -313,6 +402,28 @@
     "win": false,
     "worst_open_rs": -9124
    },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 20,
+    "risk_level": "LOW",
+    "rr_ratio": 2.0,
+    "flags": [
+     {
+      "id": "marginal_rr",
+      "severity": "WARN",
+      "msg": "R:R = 1:2.0 (acceptable but not strong)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "History uses strategy's own stop. 1:2 R:R on paper but 29% win live \u2014 needs VIX filter",
+     "reward_pts": 80.55,
+     "risk_pts": 40.27,
+     "rr_ratio": 2.0,
+     "risk_rs": 9061,
+     "reward_rs": 18124,
+     "stop_pct_of_premium": 50.0
+    }
+   },
    "segment": "Stock",
    "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
    "prob_pct": 31.7,
@@ -386,6 +497,28 @@
     "trade_hash": "f45828cd9c7890a1f37b1134220d5ff68b4a8c5c89974334d7fcdbcadd906a88",
     "win": false,
     "worst_open_rs": -8900
+   },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 20,
+    "risk_level": "LOW",
+    "rr_ratio": 2.0,
+    "flags": [
+     {
+      "id": "marginal_rr",
+      "severity": "WARN",
+      "msg": "R:R = 1:2.0 (acceptable but not strong)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "History uses strategy's own stop. 1:2 R:R on paper but 29% win live \u2014 needs VIX filter",
+     "reward_pts": 38.15,
+     "risk_pts": 19.08,
+     "rr_ratio": 2.0,
+     "risk_rs": 7632,
+     "reward_rs": 15260,
+     "stop_pct_of_premium": 50.0
+    }
    },
    "segment": "Stock",
    "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
@@ -461,6 +594,36 @@
     "win": false,
     "worst_open_rs": -6536
    },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 40,
+    "risk_level": "MODERATE",
+    "rr_ratio": 2.0,
+    "flags": [
+     {
+      "id": "marginal_rr",
+      "severity": "WARN",
+      "msg": "R:R = 1:2.0 (acceptable but not strong)"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 20% but performance materiality says 30% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "PASS: -20% stop, +40% target, R:R 1:2, 46.7% win history. With -30% perf mat: R:R 1:1.33 \u2014 still acceptable, fewer gap-throughs",
+     "materiality_pct": 20,
+     "perf_mat_pct": 30,
+     "rr_at_perf_mat": 1.33,
+     "reward_pts": 191.06,
+     "risk_pts": 95.53,
+     "rr_ratio": 2.0,
+     "risk_rs": 6209,
+     "reward_rs": 12419,
+     "stop_pct_of_premium": 20.0
+    }
+   },
    "segment": "Index",
    "method": "+0.80 Strategy (BUY CALL, 1:2)",
    "prob_pct": 45.5,
@@ -535,6 +698,28 @@
     "win": true,
     "worst_open_rs": -4400
    },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 20,
+    "risk_level": "LOW",
+    "rr_ratio": 2.0,
+    "flags": [
+     {
+      "id": "marginal_rr",
+      "severity": "WARN",
+      "msg": "R:R = 1:2.0 (acceptable but not strong)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "History uses strategy's own stop. 1:2 R:R on paper but 29% win live \u2014 needs VIX filter",
+     "reward_pts": 42.0,
+     "risk_pts": 21.0,
+     "rr_ratio": 2.0,
+     "risk_rs": 8400,
+     "reward_rs": 16800,
+     "stop_pct_of_premium": 50.0
+    }
+   },
    "segment": "Stock",
    "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
    "prob_pct": 31.7,
@@ -604,6 +789,31 @@
     "trade_hash": "805a625810b51f7a0585ac7af6b2a4b3ad4f6055db4b99f8d8e66e73fb99cf40",
     "win": true,
     "worst_open_rs": 0
+   },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested stops \u2014 hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
    },
    "segment": "Index",
    "method": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
@@ -679,6 +889,42 @@
     "win": true,
     "worst_open_rs": 0
    },
+   "entry_risk": {
+    "verdict": "BLOCK",
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "rr_ratio": 0.33,
+    "flags": [
+     {
+      "id": "bad_rr_history",
+      "severity": "BLOCK",
+      "msg": "History-tested R:R at performance materiality = 1:0.27 (need 1:2 min). Stop 60% + buffer = 75% \u2014 reward doesn't cover risk"
+     },
+     {
+      "id": "bad_rr",
+      "severity": "BLOCK",
+      "msg": "R:R = 1:0.33 (need minimum 1:2). Risk Rs 13,028 for reward Rs 4,343"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 60% but performance materiality says 75% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Even with perf mat +75%, R:R stays 1:0.27 \u2014 terrible. H-50: stops on sellers drop stars to 1",
+     "materiality_pct": 60,
+     "perf_mat_pct": 75,
+     "rr_at_perf_mat": 0.27,
+     "reward_pts": 66.81,
+     "risk_pts": 200.43,
+     "rr_ratio": 0.33,
+     "risk_rs": 13028,
+     "reward_rs": 4343,
+     "stop_pct_of_premium": 60.0
+    }
+   },
+   "retroactive_block": true,
    "segment": "Index",
    "method": "+0.80 Sell-Put (SELL PUT, high win rate)",
    "prob_pct": 83.8,
@@ -742,6 +988,42 @@
     "win": true,
     "worst_open_rs": -6798
    },
+   "entry_risk": {
+    "verdict": "BLOCK",
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "rr_ratio": 0.33,
+    "flags": [
+     {
+      "id": "bad_rr_history",
+      "severity": "BLOCK",
+      "msg": "History-tested R:R at performance materiality = 1:0.27 (need 1:2 min). Stop 60% + buffer = 75% \u2014 reward doesn't cover risk"
+     },
+     {
+      "id": "bad_rr",
+      "severity": "BLOCK",
+      "msg": "R:R = 1:0.33 (need minimum 1:2). Risk Rs 15,721 for reward Rs 5,240"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 60% but performance materiality says 75% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Same as I8",
+     "materiality_pct": 60,
+     "perf_mat_pct": 75,
+     "rr_at_perf_mat": 0.27,
+     "reward_pts": 174.68,
+     "risk_pts": 524.04,
+     "rr_ratio": 0.33,
+     "risk_rs": 15721,
+     "reward_rs": 5240,
+     "stop_pct_of_premium": 60.0
+    }
+   },
+   "retroactive_block": true,
    "segment": "Index",
    "method": "+0.80 BankNifty Sell-Put",
    "prob_pct": 80.0,
@@ -815,6 +1097,28 @@
     "trade_hash": "c59579be36a2544baca2513a0e93faa02abaeef39caffffd1cff7c8d7d112675",
     "win": false,
     "worst_open_rs": -18720
+   },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 20,
+    "risk_level": "LOW",
+    "rr_ratio": 2.0,
+    "flags": [
+     {
+      "id": "marginal_rr",
+      "severity": "WARN",
+      "msg": "R:R = 1:2.0 (acceptable but not strong)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "History uses strategy's own stop. 1:2 R:R on paper but 29% win live \u2014 needs VIX filter",
+     "reward_pts": 29.85,
+     "risk_pts": 14.93,
+     "rr_ratio": 2.0,
+     "risk_rs": 17916,
+     "reward_rs": 35820,
+     "stop_pct_of_premium": 50.0
+    }
    },
    "segment": "Stock",
    "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
@@ -890,6 +1194,28 @@
     "win": true,
     "worst_open_rs": -160
    },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 20,
+    "risk_level": "LOW",
+    "rr_ratio": 1.99,
+    "flags": [
+     {
+      "id": "marginal_rr",
+      "severity": "WARN",
+      "msg": "R:R = 1:1.99 (acceptable but not strong)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "History uses strategy's own stop. 1:2 R:R on paper but 29% win live \u2014 needs VIX filter",
+     "reward_pts": 44.1,
+     "risk_pts": 22.2,
+     "rr_ratio": 1.99,
+     "risk_rs": 8880,
+     "reward_rs": 17640,
+     "stop_pct_of_premium": 50.1
+    }
+   },
    "segment": "Stock",
    "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
    "prob_pct": 31.7,
@@ -958,6 +1284,42 @@
     "win": false,
     "worst_open_rs": -21508
    },
+   "entry_risk": {
+    "verdict": "BLOCK",
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "rr_ratio": 0.33,
+    "flags": [
+     {
+      "id": "bad_rr_history",
+      "severity": "BLOCK",
+      "msg": "History-tested R:R at performance materiality = 1:0.27 (need 1:2 min). Stop 60% + buffer = 75% \u2014 reward doesn't cover risk"
+     },
+     {
+      "id": "bad_rr",
+      "severity": "BLOCK",
+      "msg": "R:R = 1:0.33 (need minimum 1:2). Risk Rs 19,135 for reward Rs 6,378"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 60% but performance materiality says 75% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Same as I8",
+     "materiality_pct": 60,
+     "perf_mat_pct": 75,
+     "rr_at_perf_mat": 0.27,
+     "reward_pts": 212.61,
+     "risk_pts": 637.83,
+     "rr_ratio": 0.33,
+     "risk_rs": 19135,
+     "reward_rs": 6378,
+     "stop_pct_of_premium": 60.0
+    }
+   },
+   "retroactive_block": true,
    "segment": "Index",
    "method": "+0.80 BankNifty Sell-Put",
    "prob_pct": 80.0,
@@ -1031,6 +1393,28 @@
     "win": false,
     "worst_open_rs": 0
    },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 20,
+    "risk_level": "LOW",
+    "rr_ratio": 1.99,
+    "flags": [
+     {
+      "id": "marginal_rr",
+      "severity": "WARN",
+      "msg": "R:R = 1:1.99 (acceptable but not strong)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "History uses strategy's own stop. 1:2 R:R on paper but 29% win live \u2014 needs VIX filter",
+     "reward_pts": 118.9,
+     "risk_pts": 59.6,
+     "rr_ratio": 1.99,
+     "risk_rs": 18416,
+     "reward_rs": 36740,
+     "stop_pct_of_premium": 50.0
+    }
+   },
    "segment": "Stock",
    "method": "Stock call option, 1:2 target/stop, after a 'Bullish marubozu' candle",
    "prob_pct": 31.7,
@@ -1101,6 +1485,42 @@
     "win": false,
     "worst_open_rs": 0
    },
+   "entry_risk": {
+    "verdict": "BLOCK",
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "rr_ratio": 0.31,
+    "flags": [
+     {
+      "id": "bad_rr_history",
+      "severity": "BLOCK",
+      "msg": "History-tested R:R at performance materiality = 1:0.27 (need 1:2 min). Stop 60% + buffer = 75% \u2014 reward doesn't cover risk"
+     },
+     {
+      "id": "bad_rr",
+      "severity": "BLOCK",
+      "msg": "R:R = 1:0.31 (need minimum 1:2). Risk Rs 13,078 for reward Rs 4,082"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 62% but performance materiality says 75% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Even with perf mat +75%, R:R stays 1:0.27 \u2014 terrible. H-50: stops on sellers drop stars to 1",
+     "materiality_pct": 60,
+     "perf_mat_pct": 75,
+     "rr_at_perf_mat": 0.27,
+     "reward_pts": 62.8,
+     "risk_pts": 201.2,
+     "rr_ratio": 0.31,
+     "risk_rs": 13078,
+     "reward_rs": 4082,
+     "stop_pct_of_premium": 61.6
+    }
+   },
+   "retroactive_block": true,
    "segment": "Index",
    "method": "+0.80 Sell-Put (SELL PUT, high win rate)",
    "prob_pct": 83.8,
@@ -1166,6 +1586,42 @@
     "win": false,
     "worst_open_rs": -12415
    },
+   "entry_risk": {
+    "verdict": "BLOCK",
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "rr_ratio": 0.33,
+    "flags": [
+     {
+      "id": "bad_rr_history",
+      "severity": "BLOCK",
+      "msg": "History-tested R:R at performance materiality = 1:0.27 (need 1:2 min). Stop 60% + buffer = 75% \u2014 reward doesn't cover risk"
+     },
+     {
+      "id": "bad_rr",
+      "severity": "BLOCK",
+      "msg": "R:R = 1:0.33 (need minimum 1:2). Risk Rs 12,332 for reward Rs 4,111"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 60% but performance materiality says 75% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Even with perf mat +75%, R:R stays 1:0.27 \u2014 terrible. H-50: stops on sellers drop stars to 1",
+     "materiality_pct": 60,
+     "perf_mat_pct": 75,
+     "rr_at_perf_mat": 0.27,
+     "reward_pts": 63.24,
+     "risk_pts": 189.72,
+     "rr_ratio": 0.33,
+     "risk_rs": 12332,
+     "reward_rs": 4111,
+     "stop_pct_of_premium": 60.0
+    }
+   },
+   "retroactive_block": true,
    "segment": "Index",
    "method": "+0.80 Sell-Put (SELL PUT, high win rate)",
    "prob_pct": 83.8,
@@ -1239,6 +1695,36 @@
     "win": false,
     "worst_open_rs": 0
    },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 40,
+    "risk_level": "MODERATE",
+    "rr_ratio": 1.92,
+    "flags": [
+     {
+      "id": "marginal_rr",
+      "severity": "WARN",
+      "msg": "R:R = 1:1.92 (acceptable but not strong)"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 20% but performance materiality says 30% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "PASS: -20% stop, +40% target, R:R 1:2, 46.7% win history. With -30% perf mat: R:R 1:1.33 \u2014 still acceptable, fewer gap-throughs",
+     "materiality_pct": 20,
+     "perf_mat_pct": 30,
+     "rr_at_perf_mat": 1.33,
+     "reward_pts": 197.59,
+     "risk_pts": 102.92,
+     "rr_ratio": 1.92,
+     "risk_rs": 6690,
+     "reward_rs": 12843,
+     "stop_pct_of_premium": 20.4
+    }
+   },
    "segment": "Index",
    "method": "+0.80 Strategy (BUY CALL, 1:2)",
    "prob_pct": 45.5,
@@ -1309,6 +1795,42 @@
     "win": false,
     "worst_open_rs": 0
    },
+   "entry_risk": {
+    "verdict": "BLOCK",
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "rr_ratio": 0.33,
+    "flags": [
+     {
+      "id": "bad_rr_history",
+      "severity": "BLOCK",
+      "msg": "History-tested R:R at performance materiality = 1:0.27 (need 1:2 min). Stop 60% + buffer = 75% \u2014 reward doesn't cover risk"
+     },
+     {
+      "id": "bad_rr",
+      "severity": "BLOCK",
+      "msg": "R:R = 1:0.33 (need minimum 1:2). Risk Rs 19,882 for reward Rs 6,513"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 60% but performance materiality says 75% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Same as I8",
+     "materiality_pct": 60,
+     "perf_mat_pct": 75,
+     "rr_at_perf_mat": 0.27,
+     "reward_pts": 217.11,
+     "risk_pts": 662.73,
+     "rr_ratio": 0.33,
+     "risk_rs": 19882,
+     "reward_rs": 6513,
+     "stop_pct_of_premium": 60.4
+    }
+   },
+   "retroactive_block": true,
    "segment": "Index",
    "method": "+0.80 BankNifty Sell-Put",
    "prob_pct": 80.0,
@@ -1373,6 +1895,36 @@
     "trade_hash": "ad019a0ad3f1ac220a956356eee36b42292c969bb56a17c8dad62170853a7dad",
     "win": false,
     "worst_open_rs": -7085
+   },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 40,
+    "risk_level": "MODERATE",
+    "rr_ratio": 2.0,
+    "flags": [
+     {
+      "id": "marginal_rr",
+      "severity": "WARN",
+      "msg": "R:R = 1:2.0 (acceptable but not strong)"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 20% but performance materiality says 30% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "PASS: -20% stop, +40% target, R:R 1:2, 46.7% win history. With -30% perf mat: R:R 1:1.33 \u2014 still acceptable, fewer gap-throughs",
+     "materiality_pct": 20,
+     "perf_mat_pct": 30,
+     "rr_at_perf_mat": 1.33,
+     "reward_pts": 213.82,
+     "risk_pts": 106.91,
+     "rr_ratio": 2.0,
+     "risk_rs": 6949,
+     "reward_rs": 13898,
+     "stop_pct_of_premium": 20.0
+    }
    },
    "segment": "Index",
    "method": "+0.80 Strategy (BUY CALL, 1:2)",
@@ -1445,6 +1997,31 @@
     "win": false,
     "worst_open_rs": 0
    },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested stops \u2014 hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
    "segment": "Index",
    "method": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
    "prob_pct": 92.2,
@@ -1485,17 +2062,17 @@
    "stars": 1,
    "history_win": 83.8,
    "signals": 3,
-   "closed": 2,
+   "closed": 0,
    "open": 0,
-   "wins": 1,
-   "win_pct": 50.0,
-   "total_pnl_rs": -8389,
-   "capital_used_rs": 378430,
-   "return_on_capital_pct": -2.22,
-   "avg_win_rs": 4143,
-   "avg_loss_rs": -12532,
-   "avg_entry_vs_signal": -7.12,
-   "verdict": "too few trades to judge (2 of 30)"
+   "wins": 0,
+   "win_pct": null,
+   "total_pnl_rs": 0,
+   "capital_used_rs": 0,
+   "return_on_capital_pct": null,
+   "avg_win_rs": null,
+   "avg_loss_rs": null,
+   "avg_entry_vs_signal": null,
+   "verdict": "no forward trades yet"
   },
   "I9": {
    "name": "+0.80 BankNifty Sell-Put",
@@ -1503,17 +2080,17 @@
    "stars": 1,
    "history_win": 80.0,
    "signals": 6,
-   "closed": 1,
+   "closed": 0,
    "open": 0,
    "wins": 0,
-   "win_pct": 0.0,
-   "total_pnl_rs": -19335,
-   "capital_used_rs": 202455,
-   "return_on_capital_pct": -9.55,
+   "win_pct": null,
+   "total_pnl_rs": 0,
+   "capital_used_rs": 0,
+   "return_on_capital_pct": null,
    "avg_win_rs": null,
-   "avg_loss_rs": -19335,
-   "avg_entry_vs_signal": -36.75,
-   "verdict": "too few trades to judge (1 of 30)"
+   "avg_loss_rs": null,
+   "avg_entry_vs_signal": null,
+   "verdict": "no forward trades yet"
   },
   "I1": {
    "name": "Crash buy: VIX first close >= 30",
@@ -1772,7 +2349,7 @@
    "family": "SELL-80",
    "stars": 4,
    "history_win": 87.5,
-   "signals": 0,
+   "signals": 1,
    "closed": 0,
    "open": 0,
    "wins": 0,
@@ -2040,32 +2617,36 @@
  },
  "totals": {
   "open": 1,
-  "closed": 15,
-  "wins": 7,
-  "win_pct": 27.3,
-  "win_pct_all": 46.7,
-  "rule_closed": 11,
-  "realised_pnl_rs": -44027,
-  "open_pnl_rs": 13600,
+  "closed": 11,
+  "wins": 5,
+  "win_pct": 25.0,
+  "win_pct_all": 45.5,
+  "rule_closed": 8,
+  "realised_pnl_rs": -21343,
+  "open_pnl_rs": 23500,
   "invested_premium_rs": 1270500,
   "margin_blocked_rs": 0,
   "capital_in_use_rs": 1270500,
   "premium_received_rs": 0,
-  "closed_capital_rs": 1313410,
-  "return_on_capital_pct": -3.35,
+  "closed_capital_rs": 530070,
+  "return_on_capital_pct": -4.03,
   "min_profit_book": {
    "min_rs": 1400,
-   "closed": 10,
-   "wins": 3,
-   "realised_pnl_rs": -31759,
+   "closed": 8,
+   "wins": 2,
+   "realised_pnl_rs": -23370,
    "open": 1,
-   "open_pnl_rs": 13600,
-   "below_closed": 5,
-   "below_realised_pnl_rs": -12268,
+   "open_pnl_rs": 23500,
+   "below_closed": 3,
+   "below_realised_pnl_rs": 2027,
    "below_open": 0,
    "below_open_pnl_rs": 0,
    "note": "Every rule trade is still paper-traded and kept in the ledger (the forward test needs all of them). This view counts only the trades whose probable profit at entry (history average x size) was at least the minimum. Trades before 10-Dec-2026 are labelled the same way, from their entry price."
-  }
+  },
+  "blocked_trades": 4,
+  "blocked_pnl_rs": -22684,
+  "original_pnl_rs": -44027,
+  "pnl_saved_rs": 22684
  },
  "skips": [
   {
@@ -2380,15 +2961,27 @@
   "2026-12-10",
   "2026-12-18",
   "2026-12-23",
+  "2026-12-24",
   "cas_probe_2026-12-02",
   "cas_probe_2026-12-03",
   "cas_probe_2026-12-04",
   "cas_probe_2026-12-07",
   "cas_probe_2026-12-08",
   "cas_probe_2026-12-09",
-  "cas_probe_2026-12-10"
+  "cas_probe_2026-12-10",
+  "cas_probe_2026-12-24"
  ],
- "pending": [],
+ "pending": [
+  {
+   "id": "SELL-80 #5",
+   "name": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
+   "family": "SELL-80",
+   "side": "SELL",
+   "symbol": "BANKNIFTY 2026-12-29 60400 PUT",
+   "price": 10.0,
+   "reason": "closing-price rule: paper entry right after the official close (closing auction), in the 3:33 PM run, if the signal is still true on the close"
+  }
+ ],
  "disclosures": [
   {
    "kind": "corrections",
@@ -2433,7 +3026,185 @@
    "why": "SA audit: entries taken before the official close (30-Nov). Re-booked at the rule time and exits re-simulated; S-ADANIENT voided because its signal did not fire on the official close. Original lines stay in the ledger as VOID."
   }
  ],
- "note": "Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed.",
+ "blocked_by_risk": [
+  {
+   "id": "I9",
+   "family": "+0.80",
+   "side": "SELL",
+   "symbol": "BANKNIFTY 2026-12-29 64100 PE",
+   "entry": 873.4,
+   "pnl_rs": 5040,
+   "exit_reason": "target",
+   "entry_risk": {
+    "verdict": "BLOCK",
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "rr_ratio": 0.33,
+    "flags": [
+     {
+      "id": "bad_rr_history",
+      "severity": "BLOCK",
+      "msg": "History-tested R:R at performance materiality = 1:0.27 (need 1:2 min). Stop 60% + buffer = 75% \u2014 reward doesn't cover risk"
+     },
+     {
+      "id": "bad_rr",
+      "severity": "BLOCK",
+      "msg": "R:R = 1:0.33 (need minimum 1:2). Risk Rs 15,721 for reward Rs 5,240"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 60% but performance materiality says 75% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Same as I8",
+     "materiality_pct": 60,
+     "perf_mat_pct": 75,
+     "rr_at_perf_mat": 0.27,
+     "reward_pts": 174.68,
+     "risk_pts": 524.04,
+     "rr_ratio": 0.33,
+     "risk_rs": 15721,
+     "reward_rs": 5240,
+     "stop_pct_of_premium": 60.0
+    }
+   }
+  },
+  {
+   "id": "I8",
+   "family": "+0.80",
+   "side": "SELL",
+   "symbol": "NIFTY 2026-12-29 25950 PE",
+   "entry": 316.2,
+   "pnl_rs": -12532,
+   "exit_reason": "stop-loss",
+   "entry_risk": {
+    "verdict": "BLOCK",
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "rr_ratio": 0.33,
+    "flags": [
+     {
+      "id": "bad_rr_history",
+      "severity": "BLOCK",
+      "msg": "History-tested R:R at performance materiality = 1:0.27 (need 1:2 min). Stop 60% + buffer = 75% \u2014 reward doesn't cover risk"
+     },
+     {
+      "id": "bad_rr",
+      "severity": "BLOCK",
+      "msg": "R:R = 1:0.33 (need minimum 1:2). Risk Rs 12,332 for reward Rs 4,111"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 60% but performance materiality says 75% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Even with perf mat +75%, R:R stays 1:0.27 \u2014 terrible. H-50: stops on sellers drop stars to 1",
+     "materiality_pct": 60,
+     "perf_mat_pct": 75,
+     "rr_at_perf_mat": 0.27,
+     "reward_pts": 63.24,
+     "risk_pts": 189.72,
+     "rr_ratio": 0.33,
+     "risk_rs": 12332,
+     "reward_rs": 4111,
+     "stop_pct_of_premium": 60.0
+    }
+   }
+  },
+  {
+   "id": "I9",
+   "family": "+0.80",
+   "side": "SELL",
+   "symbol": "BANKNIFTY 2026-12-29 64100 PE",
+   "entry": 1063.05,
+   "pnl_rs": -19335,
+   "exit_reason": "stop-loss",
+   "entry_risk": {
+    "verdict": "BLOCK",
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "rr_ratio": 0.33,
+    "flags": [
+     {
+      "id": "bad_rr_history",
+      "severity": "BLOCK",
+      "msg": "History-tested R:R at performance materiality = 1:0.27 (need 1:2 min). Stop 60% + buffer = 75% \u2014 reward doesn't cover risk"
+     },
+     {
+      "id": "bad_rr",
+      "severity": "BLOCK",
+      "msg": "R:R = 1:0.33 (need minimum 1:2). Risk Rs 19,135 for reward Rs 6,378"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 60% but performance materiality says 75% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Same as I8",
+     "materiality_pct": 60,
+     "perf_mat_pct": 75,
+     "rr_at_perf_mat": 0.27,
+     "reward_pts": 212.61,
+     "risk_pts": 637.83,
+     "rr_ratio": 0.33,
+     "risk_rs": 19135,
+     "reward_rs": 6378,
+     "stop_pct_of_premium": 60.0
+    }
+   }
+  },
+  {
+   "id": "I8",
+   "family": "+0.80",
+   "side": "SELL",
+   "symbol": "NIFTY 2027-01-05 25900 PE",
+   "entry": 334.05,
+   "pnl_rs": 4143,
+   "exit_reason": "target",
+   "entry_risk": {
+    "verdict": "BLOCK",
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "rr_ratio": 0.33,
+    "flags": [
+     {
+      "id": "bad_rr_history",
+      "severity": "BLOCK",
+      "msg": "History-tested R:R at performance materiality = 1:0.27 (need 1:2 min). Stop 60% + buffer = 75% \u2014 reward doesn't cover risk"
+     },
+     {
+      "id": "bad_rr",
+      "severity": "BLOCK",
+      "msg": "R:R = 1:0.33 (need minimum 1:2). Risk Rs 13,028 for reward Rs 4,343"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 60% but performance materiality says 75% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Even with perf mat +75%, R:R stays 1:0.27 \u2014 terrible. H-50: stops on sellers drop stars to 1",
+     "materiality_pct": 60,
+     "perf_mat_pct": 75,
+     "rr_at_perf_mat": 0.27,
+     "reward_pts": 66.81,
+     "risk_pts": 200.43,
+     "rr_ratio": 0.33,
+     "risk_rs": 13028,
+     "reward_rs": 4343,
+     "stop_pct_of_premium": 60.0
+    }
+   }
+  }
+ ],
+ "note": "Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed. Trades retroactively blocked by entry risk are excluded from totals but kept for comparison.",
  "shadow_spreads": {
   "rows": [
    {
@@ -5351,7 +6122,7 @@
    },
    "2026-12-08": {
     "n": 1,
-    "pnl_rs": 13600,
+    "pnl_rs": 23500,
     "ids": [
      "SWING #1"
     ]
@@ -5549,7 +6320,7 @@
    "Swing shares": {
     "n": 1,
     "capital_rs": 1270500,
-    "open_pnl_rs": 13600
+    "open_pnl_rs": 23500
    }
   },
   "missed": {
@@ -5958,6 +6729,13 @@
    "title": "Portfolio heat 16.9% (limit 5%)",
    "detail": "Total open risk Rs 422,208",
    "action": "No new large positions until heat drops"
+  },
+  {
+   "severity": "warning",
+   "category": "signal",
+   "title": "Pending entry: SELL-80 #5",
+   "detail": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
+   "action": "Place paper trade at next market open"
   },
   {
    "severity": "warning",

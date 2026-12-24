@@ -1,0 +1,178 @@
+{
+ "date": "2026-12-24",
+ "final": false,
+ "generated": "2026-12-24 15:20",
+ "version": "SYS-4.58",
+ "nifty": 25526.0,
+ "vix": 12.8,
+ "runs_today": 1,
+ "fired_today": [],
+ "fired_intraday_only": [
+  "SELL-80 #5"
+ ],
+ "entries": [],
+ "exits": [],
+ "open": [
+  {
+   "entry": 12705.0,
+   "entry_basis": "official closing-auction price 12,705 (Upstox quote ohlc.close, 8-Dec-2026; the 1-minute candles stop at 15:39 with zero volume and miss the auction print)",
+   "entry_date": "2026-12-08",
+   "entry_time": "2026-12-08 15:40:00+05:30",
+   "expiry": null,
+   "family": "SWING",
+   "hash": "bb41a43b257eaf75853175c63d6ea9a17da99b671c65e206df7200c39fe5cee4",
+   "hold_till": "2027-03-01",
+   "id": "SWING #1",
+   "instrument_key": "NSE_EQ|INE361B01024",
+   "lot": 100,
+   "manual": true,
+   "model_version": {
+    "code_and_models_sha256_16": "9508997a03965e74",
+    "git_head": "39cf914",
+    "system": "SYS-4.40"
+   },
+   "name": "SWING #1 \u00b7 DIVISLAB: closes near the day's low (bottom 10% of the day's range) while above its 200-day average",
+   "note": "MISSED by a system bug on 8-Dec-2026: the stock's same-day candle was built only after a fixed 3:45 PM (old CAS time), so the 3:42 PM run used the 7-Dec close (WAITING) and the rule fired only in the 3:48 PM run, after the entry window. Fixed to follow common.cas() (SYS-4.31). Reconstructed at the official close 12,705 (closing auction; a stock BUY at the close fills at the auction price); kept out of the forward win %.",
+   "prev_hash": "c59579be36a2544baca2513a0e93faa02abaeef39caffffd1cff7c8d7d112675",
+   "qty": 100,
+   "quote": {},
+   "reconstructed": true,
+   "recorded_at_utc": "2026-12-09 03:52:13.486566+00:00",
+   "side": "BUY",
+   "signal_price": null,
+   "stop": null,
+   "symbol": "DIVISLAB EQ",
+   "target": null,
+   "ltp": 12942.0,
+   "open_pnl_rs": 23500,
+   "worst_open_rs": -37200,
+   "candles": 4598,
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 5,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: tested without stop, time-based exit (60 sessions). R:R 2.8:1 history",
+     "rr_ratio": null
+    }
+   },
+   "segment": "Stock",
+   "method": "SWING #1 \u00b7 DIVISLAB: closes near the day's low (bottom 10% of the day's range) while above its 200-day average",
+   "prob_pct": 68.2,
+   "prob_basis": "historical win rate, 35 trades (weaker of 2006-15 / 2016-26, NSE daily prices, 0.15% cost; passed the H-46 audit)",
+   "exp_profit": {
+    "rs": 111804,
+    "per_lot_rs": 111804,
+    "lots": 1,
+    "basis": "average +8.8% of the share price per trade after the 0.15% cost (H-43/H-46)",
+    "gate": "EXECUTE",
+    "min_rs": 1400,
+    "trades": 35
+   },
+   "capital_rs": 1270500,
+   "capital_basis": "premium paid (entry x qty)",
+   "capital_at_entry_rs": 1270500,
+   "underlying_today_pct": 0.43,
+   "why": null
+  }
+ ],
+ "expiry": [],
+ "totals": {
+  "open": 1,
+  "closed": 11,
+  "wins": 5,
+  "win_pct": 25.0,
+  "win_pct_all": 45.5,
+  "rule_closed": 8,
+  "realised_pnl_rs": -21343,
+  "open_pnl_rs": 23500,
+  "invested_premium_rs": 1270500,
+  "margin_blocked_rs": 0,
+  "capital_in_use_rs": 1270500,
+  "premium_received_rs": 0,
+  "closed_capital_rs": 530070,
+  "return_on_capital_pct": -4.03,
+  "min_profit_book": {
+   "min_rs": 1400,
+   "closed": 8,
+   "wins": 2,
+   "realised_pnl_rs": -23370,
+   "open": 1,
+   "open_pnl_rs": 23500,
+   "below_closed": 3,
+   "below_realised_pnl_rs": 2027,
+   "below_open": 0,
+   "below_open_pnl_rs": 0,
+   "note": "Every rule trade is still paper-traded and kept in the ledger (the forward test needs all of them). This view counts only the trades whose probable profit at entry (history average x size) was at least the minimum. Trades before 10-Dec-2026 are labelled the same way, from their entry price."
+  },
+  "blocked_trades": 4,
+  "blocked_pnl_rs": -22684,
+  "original_pnl_rs": -44027,
+  "pnl_saved_rs": 22684
+ },
+ "scorecard": {
+  "I7": {
+   "name": "+0.80 Strategy (BUY CALL, 1:2)",
+   "family": "+0.80",
+   "stars": 1,
+   "history_win": 45.5,
+   "signals": 3,
+   "closed": 2,
+   "open": 0,
+   "wins": 0,
+   "win_pct": 0.0,
+   "total_pnl_rs": -13566,
+   "capital_used_rs": 65793,
+   "return_on_capital_pct": -20.62,
+   "avg_win_rs": null,
+   "avg_loss_rs": -6783,
+   "avg_entry_vs_signal": 17.12,
+   "verdict": "too few trades to judge (2 of 30)"
+  },
+  "SWING #1": {
+   "name": "SWING #1 \u00b7 DIVISLAB: closes near the day's low (bottom 10% of the day's range) while above its 200-day average",
+   "family": "SWING",
+   "stars": 2,
+   "history_win": 68.2,
+   "signals": 2,
+   "closed": 0,
+   "open": 1,
+   "wins": 0,
+   "win_pct": null,
+   "total_pnl_rs": 0,
+   "capital_used_rs": 0,
+   "return_on_capital_pct": null,
+   "avg_win_rs": null,
+   "avg_loss_rs": null,
+   "avg_entry_vs_signal": null,
+   "verdict": "no forward trades yet"
+  }
+ },
+ "ledger": {
+  "chains": {
+   "audit_reports.jsonl": true,
+   "decisions.jsonl": true,
+   "forecasts.jsonl": true,
+   "outcomes.jsonl": true,
+   "paper_exits.jsonl": true,
+   "paper_skips.jsonl": true,
+   "paper_trades.jsonl": true,
+   "strategy_outcomes.jsonl": true,
+   "strategy_runs.jsonl": true,
+   "strategy_signals.jsonl": true
+  },
+  "complete": true
+ },
+ "issues": [
+  "none"
+ ],
+ "note": "Paper trading, 1 lot per signal at the live bid/ask. History win % comes from the backtests; forward win % needs about 30 closed trades per strategy before it means much."
+}
