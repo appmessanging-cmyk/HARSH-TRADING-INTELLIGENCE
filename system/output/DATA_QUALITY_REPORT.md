@@ -1,4 +1,4 @@
-# Data-Quality Report — 2026-12-24 15:45 IST
+# Data-Quality Report — 2026-12-24 15:48 IST
 
 Overall: **WARN** (expected last trading day 2026-12-24)
 
@@ -9,9 +9,9 @@ Overall: **WARN** (expected last trading day 2026-12-24)
 | BANKNIFTY daily candles | PASS | last 2026-12-24 (provisional from intraday); expected 2026-12-24; 0 trading day(s) behind (NSE holidays count as lag) |  |
 | BANKNIFTY candle integrity | PASS | OHLC violations 0, duplicates 0, gaps > 6 days in last year 0 |  |
 | NIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-23 |  |
-| NIFTY live option chain | WARN | 3 expiries, 844 quotes; IV solved 83%; two-sided bid/ask 100%; market CLOSED - post-close snapshot | re-run during market hours (9:15-15:30 IST) |
+| NIFTY live option chain | WARN | 3 expiries, 844 quotes; IV solved 82%; two-sided bid/ask 100%; market CLOSED - post-close snapshot | re-run during market hours (9:15-15:30 IST) |
 | BANKNIFTY option bhavcopy panel (IV history) | PASS | last 2026-12-23 |  |
-| BANKNIFTY live option chain | WARN | 2 expiries, 906 quotes; IV solved 77%; two-sided bid/ask 92%; market CLOSED - post-close snapshot | re-run during market hours (9:15-15:30 IST) |
+| BANKNIFTY live option chain | WARN | 2 expiries, 906 quotes; IV solved 76%; two-sided bid/ask 91%; market CLOSED - post-close snapshot | re-run during market hours (9:15-15:30 IST) |
 | Index futures (bhavcopy) | PASS | last 2026-12-23; live futures quote not pulled - forward implied from option chain | optional: Upstox market-quote for live futures |
 | NIFTY intraday history (seasonality) | PASS | 1-min history 2022+ present |  |
 | BANKNIFTY intraday history (seasonality) | PASS | 1-min history 2022+ present |  |

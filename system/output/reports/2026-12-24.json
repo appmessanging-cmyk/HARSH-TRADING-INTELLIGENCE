@@ -1,15 +1,13 @@
 {
  "date": "2026-12-24",
  "final": true,
- "generated": "2026-12-24 15:46",
+ "generated": "2026-12-24 15:48",
  "version": "SYS-4.58",
  "nifty": 25280.4,
  "vix": 12.58,
- "runs_today": 4,
+ "runs_today": 1,
  "fired_today": [],
- "fired_intraday_only": [
-  "SELL-80 #5"
- ],
+ "fired_intraday_only": [],
  "entries": [],
  "exits": [],
  "open": [
@@ -85,24 +83,572 @@
    "capital_at_entry_rs": 1270500,
    "underlying_today_pct": 0.33,
    "why": null
+  },
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 0.27,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-17",
+   "entry_time": "2026-12-17 15:43:21.870559+05:30",
+   "evidence": "REJECTED",
+   "exp_profit_at_entry": {
+    "basis": "average % of share value per trade after costs, all years, real NSE closes",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 631,
+    "rs": 631,
+    "trades": 339
+   },
+   "expiry": "2026-12-29",
+   "family": "SELL-80",
+   "hash": "c689f2a3fda04f42f86e6fd99ecb34d849cb65e232cdea4916af2a8ec0300e89",
+   "history_win": 81.8,
+   "hold_till": "expiry",
+   "id": "SELL-80 #11",
+   "instrument_key": "NSE_FO|150810",
+   "lot": 3000,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "f31d2ed0e38c0624",
+    "git_head": "4831574",
+    "system": "SYS-4.57"
+   },
+   "name": "SELL-80 #11 \u00b7 Stock below its 50-DMA but above its 200-DMA",
+   "note": null,
+   "prev_hash": "1160f8f94180f52d3602aaa7e812651cc58979179111cf7bdf62d463affe376c",
+   "qty": 3000,
+   "quote": {
+    "ask": 0.3,
+    "bid": 0.27,
+    "chg": 0.0,
+    "ltp": 0.28,
+    "ltt": "2026-12-17 15:41:11.598999977+05:30"
+   },
+   "recorded_at_utc": "2026-12-17 10:13:27.157113+00:00",
+   "side": "SELL",
+   "signal_price": 0.27,
+   "stars": 2,
+   "stop": null,
+   "symbol": "WIPRO 2026-12-29 170 PUT",
+   "target": null,
+   "underlying_at_entry": 187.7,
+   "underlying_time": "2026-12-17 15:39:34.289999962+05:30",
+   "ltp": 0.03,
+   "open_pnl_rs": 520,
+   "worst_open_rs": -60,
+   "candles": 1898,
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested +100/200/300% stops \u2014 all drop to 1 star. History works best without stop (hold to expiry)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
+   "segment": "Stock",
+   "method": "SELL-80 #11 \u00b7 Stock below its 50-DMA but above its 200-DMA",
+   "prob_pct": 81.8,
+   "prob_basis": "historical win rate, 339 trades (weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes)",
+   "exp_profit": {
+    "basis": "average % of share value per trade after costs, all years, real NSE closes",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 631,
+    "rs": 631,
+    "trades": 339
+   },
+   "capital_rs": 57287,
+   "capital_basis": "Upstox margin calculator: SPAN 38160 + exposure 19126",
+   "capital_at_entry_rs": 57298,
+   "underlying_today_pct": -2.64,
+   "why": {
+    "underlying_entry": 187.7,
+    "underlying_now": 182.13,
+    "underlying_move_pct": -2.97,
+    "move_rs": -1417,
+    "time_rs": 1832,
+    "iv_rs": 305,
+    "iv_entry": 35.1,
+    "iv_now": 27.5,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+   }
+  },
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 5.2,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-18",
+   "entry_time": "2026-12-18 15:43:32.873970+05:30",
+   "evidence": "REJECTED",
+   "exp_profit_at_entry": {
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 343,
+    "rs": 343,
+    "trades": 130
+   },
+   "expiry": "2026-12-29",
+   "family": "SELL-80",
+   "hash": "73c6be945458a8f4bfefb6c3b1f2fedcfa19407aaf3751f122340a107b9961c8",
+   "history_win": 91.7,
+   "hold_till": "expiry",
+   "id": "SELL-80 #4",
+   "instrument_key": "NSE_FO|63611",
+   "lot": 65,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "f31d2ed0e38c0624",
+    "git_head": "4831574",
+    "system": "SYS-4.57"
+   },
+   "name": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "note": null,
+   "prev_hash": "c689f2a3fda04f42f86e6fd99ecb34d849cb65e232cdea4916af2a8ec0300e89",
+   "qty": 65,
+   "quote": {
+    "ask": 5.25,
+    "bid": 5.2,
+    "chg": -3.75,
+    "ltp": 5.25,
+    "ltt": "2026-12-18 15:43:36.677999973+05:30"
+   },
+   "recorded_at_utc": "2026-12-18 10:13:38.187229+00:00",
+   "side": "SELL",
+   "signal_price": 5.1,
+   "stars": 3,
+   "stop": null,
+   "symbol": "NIFTY 2026-12-29 24450 PUT",
+   "target": null,
+   "underlying_at_entry": 25728.55,
+   "underlying_time": "2026-12-18 15:43:37+05:30",
+   "ltp": 1.8,
+   "open_pnl_rs": 21,
+   "worst_open_rs": -377,
+   "candles": 1561,
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested +100/200/300% stops \u2014 all drop to 1 star. History works best without stop (hold to expiry)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
+   "segment": "Index",
+   "method": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "prob_pct": 91.7,
+   "prob_basis": "historical win rate, 130 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
+   "exp_profit": {
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 343,
+    "rs": 343,
+    "trades": 130
+   },
+   "capital_rs": 116058,
+   "capital_basis": "Upstox margin calculator: SPAN 83191 + exposure 32866",
+   "capital_at_entry_rs": 113611,
+   "underlying_today_pct": -0.96,
+   "future_today_pct": -0.88,
+   "why": {
+    "underlying_entry": 25751.55,
+    "underlying_now": 25254.56,
+    "underlying_move_pct": -1.93,
+    "move_rs": -1629,
+    "time_rs": 1617,
+    "iv_rs": 234,
+    "iv_entry": 15.3,
+    "iv_now": 12.9,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
+    "basis": "futures (continuous market, carry removed)",
+    "future_entry": 25802.0,
+    "future_now": 25277.0
+   }
+  },
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 0.25,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-18",
+   "entry_time": "2026-12-18 15:43:32.873970+05:30",
+   "evidence": "REJECTED",
+   "exp_profit_at_entry": {
+    "basis": "average % of share value per trade after costs, all years, real NSE closes",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 855,
+    "rs": 855,
+    "trades": 391
+   },
+   "expiry": "2026-12-29",
+   "family": "SELL-80",
+   "hash": "0b353c5ace1082e5f6b52193f11b191361052fc5fa80e028aca615e7fc49ae69",
+   "history_win": 84.3,
+   "hold_till": "expiry",
+   "id": "SELL-80 #10",
+   "instrument_key": "NSE_FO|96373",
+   "lot": 650,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "f31d2ed0e38c0624",
+    "git_head": "4831574",
+    "system": "SYS-4.57"
+   },
+   "name": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
+   "note": null,
+   "prev_hash": "73c6be945458a8f4bfefb6c3b1f2fedcfa19407aaf3751f122340a107b9961c8",
+   "qty": 650,
+   "quote": {
+    "ask": 0.3,
+    "bid": 0.25,
+    "chg": -0.15,
+    "ltp": 0.25,
+    "ltt": "2026-12-18 15:41:48.947000027+05:30"
+   },
+   "recorded_at_utc": "2026-12-18 10:13:39.462413+00:00",
+   "side": "SELL",
+   "signal_price": 0.25,
+   "stars": 2,
+   "stop": null,
+   "symbol": "HDFCBANK 2026-12-29 980 CALL",
+   "target": null,
+   "underlying_at_entry": 876.45,
+   "underlying_time": "2026-12-18 15:39:20.252000092+05:30",
+   "ltp": 0.1,
+   "open_pnl_rs": -102,
+   "worst_open_rs": -32,
+   "candles": 1540,
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested +100/200/300% stops \u2014 all drop to 1 star. History works best without stop (hold to expiry)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
+   "segment": "Stock",
+   "method": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
+   "prob_pct": 84.3,
+   "prob_basis": "historical win rate, 391 trades (weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes)",
+   "exp_profit": {
+    "basis": "average % of share value per trade after costs, all years, real NSE closes",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 855,
+    "rs": 855,
+    "trades": 391
+   },
+   "capital_rs": 49502,
+   "capital_basis": "Upstox margin calculator: SPAN 29939 + exposure 19562",
+   "capital_at_entry_rs": 53992,
+   "underlying_today_pct": -0.6,
+   "why": {
+    "underlying_entry": 876.45,
+    "underlying_now": 859.8,
+    "underlying_move_pct": -1.9,
+    "move_rs": 110,
+    "time_rs": 52,
+    "iv_rs": -65,
+    "iv_entry": 29.2,
+    "iv_now": 44.7,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+   }
+  },
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 5.2,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-18",
+   "entry_time": "2026-12-18 15:43:32.873970+05:30",
+   "evidence": "REJECTED",
+   "exp_profit_at_entry": {
+    "basis": "average % of share value per trade after costs, all years, real NSE closes",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 1106,
+    "rs": 1106,
+    "trades": 391
+   },
+   "expiry": "2026-12-29",
+   "family": "SELL-80",
+   "hash": "52207cb8531165a8b34a500c198921883b25315cf8b1622552162b2f105f9a3e",
+   "history_win": 84.3,
+   "hold_till": "expiry",
+   "id": "SELL-80 #10",
+   "instrument_key": "NSE_FO|68763",
+   "lot": 309,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "f31d2ed0e38c0624",
+    "git_head": "4831574",
+    "system": "SYS-4.57"
+   },
+   "name": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
+   "note": null,
+   "prev_hash": "0b353c5ace1082e5f6b52193f11b191361052fc5fa80e028aca615e7fc49ae69",
+   "qty": 309,
+   "quote": {
+    "ask": 5.3,
+    "bid": 5.2,
+    "chg": -1.75,
+    "ltp": 5.15,
+    "ltt": "2026-12-18 15:41:55.783999920+05:30"
+   },
+   "recorded_at_utc": "2026-12-18 10:13:41.080795+00:00",
+   "side": "SELL",
+   "signal_price": 5.15,
+   "stars": 2,
+   "stop": null,
+   "symbol": "ADANIENT 2026-12-29 2650 CALL",
+   "target": null,
+   "underlying_at_entry": 2385.8,
+   "underlying_time": "2026-12-18 15:39:20.177000046+05:30",
+   "ltp": 0.4,
+   "open_pnl_rs": 1283,
+   "worst_open_rs": 0,
+   "candles": 1556,
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested +100/200/300% stops \u2014 all drop to 1 star. History works best without stop (hold to expiry)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
+   "segment": "Stock",
+   "method": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
+   "prob_pct": 84.3,
+   "prob_basis": "historical win rate, 391 trades (weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes)",
+   "exp_profit": {
+    "basis": "average % of share value per trade after costs, all years, real NSE closes",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 1106,
+    "rs": 1106,
+    "trades": 391
+   },
+   "capital_rs": 77764,
+   "capital_basis": "Upstox margin calculator: SPAN 53027 + exposure 24736",
+   "capital_at_entry_rs": 100955,
+   "underlying_today_pct": 1.19,
+   "why": {
+    "underlying_entry": 2385.8,
+    "underlying_now": 2286.8,
+    "underlying_move_pct": -4.15,
+    "move_rs": 1270,
+    "time_rs": 329,
+    "iv_rs": -116,
+    "iv_entry": 39.9,
+    "iv_now": 52.1,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+   }
+  },
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 8.25,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-18",
+   "entry_time": "2026-12-18 15:43:32.873970+05:30",
+   "evidence": "REJECTED",
+   "exp_profit_at_entry": {
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 670,
+    "rs": 670,
+    "trades": 408
+   },
+   "expiry": "2026-12-29",
+   "family": "LOST",
+   "hash": "df307358dfc8dd668a2ad40472f15b9028767e66ec405c8eb4f252b3cbd1a810",
+   "history_win": 92.2,
+   "hold_till": "expiry",
+   "id": "I10",
+   "instrument_key": "NSE_FO|63732",
+   "lot": 65,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "f31d2ed0e38c0624",
+    "git_head": "4831574",
+    "system": "SYS-4.57"
+   },
+   "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "note": null,
+   "prev_hash": "52207cb8531165a8b34a500c198921883b25315cf8b1622552162b2f105f9a3e",
+   "qty": 65,
+   "quote": {
+    "ask": 8.3,
+    "bid": 8.25,
+    "chg": -8.0,
+    "ltp": 8.25,
+    "ltt": "2026-12-18 15:43:42.644999981+05:30"
+   },
+   "recorded_at_utc": "2026-12-18 10:13:43.598605+00:00",
+   "side": "SELL",
+   "signal_price": 8.1,
+   "stars": 1,
+   "stop": null,
+   "symbol": "NIFTY 2026-12-29 24700 PE",
+   "target": null,
+   "underlying_at_entry": 25728.55,
+   "underlying_time": "2026-12-18 15:43:43+05:30",
+   "ltp": 3.7,
+   "open_pnl_rs": 96,
+   "worst_open_rs": -920,
+   "candles": 1561,
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested stops \u2014 hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
+   "segment": "Index",
+   "method": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "prob_pct": 92.2,
+   "prob_basis": "historical win rate, 408 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
+   "exp_profit": {
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 670,
+    "rs": 670,
+    "trades": 408
+   },
+   "capital_rs": 131723,
+   "capital_basis": "Upstox margin calculator: SPAN 98853 + exposure 32869",
+   "capital_at_entry_rs": 122886,
+   "underlying_today_pct": -0.96,
+   "future_today_pct": -0.88,
+   "why": {
+    "underlying_entry": 25751.55,
+    "underlying_now": 25254.56,
+    "underlying_move_pct": -1.93,
+    "move_rs": -2669,
+    "time_rs": 2300,
+    "iv_rs": 664,
+    "iv_entry": 13.8,
+    "iv_now": 10.6,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
+    "basis": "futures (continuous market, carry removed)",
+    "future_entry": 25802.0,
+    "future_now": 25277.0
+   }
   }
  ],
  "expiry": [],
  "totals": {
-  "open": 1,
-  "closed": 11,
-  "wins": 5,
-  "win_pct": 25.0,
-  "win_pct_all": 45.5,
-  "rule_closed": 8,
-  "realised_pnl_rs": -21343,
-  "open_pnl_rs": 22200,
+  "open": 6,
+  "closed": 13,
+  "wins": 7,
+  "win_pct": 40.0,
+  "win_pct_all": 53.8,
+  "rule_closed": 10,
+  "realised_pnl_rs": -19744,
+  "open_pnl_rs": 24018,
   "invested_premium_rs": 1270500,
-  "margin_blocked_rs": 0,
-  "capital_in_use_rs": 1270500,
-  "premium_received_rs": 0,
-  "closed_capital_rs": 530070,
-  "return_on_capital_pct": -4.03,
+  "margin_blocked_rs": 432334,
+  "capital_in_use_rs": 1702834,
+  "premium_received_rs": 3453,
+  "closed_capital_rs": 779512,
+  "return_on_capital_pct": -2.53,
   "min_profit_book": {
    "min_rs": 1400,
    "closed": 8,
@@ -110,16 +656,16 @@
    "realised_pnl_rs": -23370,
    "open": 1,
    "open_pnl_rs": 22200,
-   "below_closed": 3,
-   "below_realised_pnl_rs": 2027,
-   "below_open": 0,
-   "below_open_pnl_rs": 0,
+   "below_closed": 5,
+   "below_realised_pnl_rs": 3626,
+   "below_open": 5,
+   "below_open_pnl_rs": 1818,
    "note": "Every rule trade is still paper-traded and kept in the ledger (the forward test needs all of them). This view counts only the trades whose probable profit at entry (history average x size) was at least the minimum. Trades before 10-Dec-2026 are labelled the same way, from their entry price."
   },
-  "blocked_trades": 4,
-  "blocked_pnl_rs": -22684,
-  "original_pnl_rs": -44027,
-  "pnl_saved_rs": 22684
+  "blocked_trades": 5,
+  "blocked_pnl_rs": -17781,
+  "original_pnl_rs": -37525,
+  "pnl_saved_rs": 17781
  },
  "scorecard": {
   "I7": {
@@ -127,7 +673,7 @@
    "family": "+0.80",
    "stars": 1,
    "history_win": 45.5,
-   "signals": 3,
+   "signals": 4,
    "closed": 2,
    "open": 0,
    "wins": 0,
@@ -139,6 +685,78 @@
    "avg_loss_rs": -6783,
    "avg_entry_vs_signal": 17.12,
    "verdict": "too few trades to judge (2 of 30)"
+  },
+  "I10": {
+   "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "family": "LOST",
+   "stars": 1,
+   "history_win": 92.2,
+   "signals": 9,
+   "closed": 1,
+   "open": 1,
+   "wins": 1,
+   "win_pct": 100.0,
+   "total_pnl_rs": 1100,
+   "capital_used_rs": 132010,
+   "return_on_capital_pct": 0.83,
+   "avg_win_rs": 1100,
+   "avg_loss_rs": null,
+   "avg_entry_vs_signal": 0.02,
+   "verdict": "too few trades to judge (1 of 30)"
+  },
+  "SELL-80 #4": {
+   "name": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "family": "SELL-80",
+   "stars": 3,
+   "history_win": 91.7,
+   "signals": 6,
+   "closed": 1,
+   "open": 1,
+   "wins": 1,
+   "win_pct": 100.0,
+   "total_pnl_rs": 499,
+   "capital_used_rs": 117432,
+   "return_on_capital_pct": 0.42,
+   "avg_win_rs": 499,
+   "avg_loss_rs": null,
+   "avg_entry_vs_signal": 0.1,
+   "verdict": "too few trades to judge (1 of 30)"
+  },
+  "SELL-80 #10": {
+   "name": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
+   "family": "SELL-80",
+   "stars": 2,
+   "history_win": 84.3,
+   "signals": 2,
+   "closed": 0,
+   "open": 2,
+   "wins": 0,
+   "win_pct": null,
+   "total_pnl_rs": 0,
+   "capital_used_rs": 0,
+   "return_on_capital_pct": null,
+   "avg_win_rs": null,
+   "avg_loss_rs": null,
+   "avg_entry_vs_signal": 0.02,
+   "verdict": "no forward trades yet"
+  },
+  "SELL-80 #11": {
+   "name": "SELL-80 #11 \u00b7 Stock below its 50-DMA but above its 200-DMA",
+   "family": "SELL-80",
+   "stars": 2,
+   "history_win": 81.8,
+   "signals": 3,
+   "closed": 0,
+   "open": 1,
+   "wins": 0,
+   "win_pct": null,
+   "total_pnl_rs": 0,
+   "capital_used_rs": 0,
+   "return_on_capital_pct": null,
+   "avg_win_rs": null,
+   "avg_loss_rs": null,
+   "avg_entry_vs_signal": 0.0,
+   "verdict": "no forward trades yet"
   },
   "SWING #1": {
    "name": "SWING #1 \u00b7 DIVISLAB: closes near the day's low (bottom 10% of the day's range) while above its 200-day average",
@@ -175,7 +793,7 @@
   "complete": true
  },
  "issues": [
-  "none"
+  "only 1 system runs recorded today (expected about 7)"
  ],
  "note": "Paper trading, 1 lot per signal at the live bid/ask. History win % comes from the backtests; forward win % needs about 30 closed trades per strategy before it means much."
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 15:46",
+ "updated": "2026-12-24 15:48",
  "open": [
   {
    "entry": 12705.0,
@@ -73,9 +73,773 @@
    "capital_at_entry_rs": 1270500,
    "underlying_today_pct": 0.33,
    "why": null
+  },
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 0.27,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-17",
+   "entry_time": "2026-12-17 15:43:21.870559+05:30",
+   "evidence": "REJECTED",
+   "exp_profit_at_entry": {
+    "basis": "average % of share value per trade after costs, all years, real NSE closes",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 631,
+    "rs": 631,
+    "trades": 339
+   },
+   "expiry": "2026-12-29",
+   "family": "SELL-80",
+   "hash": "c689f2a3fda04f42f86e6fd99ecb34d849cb65e232cdea4916af2a8ec0300e89",
+   "history_win": 81.8,
+   "hold_till": "expiry",
+   "id": "SELL-80 #11",
+   "instrument_key": "NSE_FO|150810",
+   "lot": 3000,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "f31d2ed0e38c0624",
+    "git_head": "4831574",
+    "system": "SYS-4.57"
+   },
+   "name": "SELL-80 #11 \u00b7 Stock below its 50-DMA but above its 200-DMA",
+   "note": null,
+   "prev_hash": "1160f8f94180f52d3602aaa7e812651cc58979179111cf7bdf62d463affe376c",
+   "qty": 3000,
+   "quote": {
+    "ask": 0.3,
+    "bid": 0.27,
+    "chg": 0.0,
+    "ltp": 0.28,
+    "ltt": "2026-12-17 15:41:11.598999977+05:30"
+   },
+   "recorded_at_utc": "2026-12-17 10:13:27.157113+00:00",
+   "side": "SELL",
+   "signal_price": 0.27,
+   "stars": 2,
+   "stop": null,
+   "symbol": "WIPRO 2026-12-29 170 PUT",
+   "target": null,
+   "underlying_at_entry": 187.7,
+   "underlying_time": "2026-12-17 15:39:34.289999962+05:30",
+   "ltp": 0.03,
+   "open_pnl_rs": 520,
+   "worst_open_rs": -60,
+   "candles": 1898,
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested +100/200/300% stops \u2014 all drop to 1 star. History works best without stop (hold to expiry)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
+   "segment": "Stock",
+   "method": "SELL-80 #11 \u00b7 Stock below its 50-DMA but above its 200-DMA",
+   "prob_pct": 81.8,
+   "prob_basis": "historical win rate, 339 trades (weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes)",
+   "exp_profit": {
+    "basis": "average % of share value per trade after costs, all years, real NSE closes",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 631,
+    "rs": 631,
+    "trades": 339
+   },
+   "capital_rs": 57287,
+   "capital_basis": "Upstox margin calculator: SPAN 38160 + exposure 19126",
+   "capital_at_entry_rs": 57298,
+   "underlying_today_pct": -2.64,
+   "why": {
+    "underlying_entry": 187.7,
+    "underlying_now": 182.13,
+    "underlying_move_pct": -2.97,
+    "move_rs": -1417,
+    "time_rs": 1832,
+    "iv_rs": 305,
+    "iv_entry": 35.1,
+    "iv_now": 27.5,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+   }
+  },
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 5.2,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-18",
+   "entry_time": "2026-12-18 15:43:32.873970+05:30",
+   "evidence": "REJECTED",
+   "exp_profit_at_entry": {
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 343,
+    "rs": 343,
+    "trades": 130
+   },
+   "expiry": "2026-12-29",
+   "family": "SELL-80",
+   "hash": "73c6be945458a8f4bfefb6c3b1f2fedcfa19407aaf3751f122340a107b9961c8",
+   "history_win": 91.7,
+   "hold_till": "expiry",
+   "id": "SELL-80 #4",
+   "instrument_key": "NSE_FO|63611",
+   "lot": 65,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "f31d2ed0e38c0624",
+    "git_head": "4831574",
+    "system": "SYS-4.57"
+   },
+   "name": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "note": null,
+   "prev_hash": "c689f2a3fda04f42f86e6fd99ecb34d849cb65e232cdea4916af2a8ec0300e89",
+   "qty": 65,
+   "quote": {
+    "ask": 5.25,
+    "bid": 5.2,
+    "chg": -3.75,
+    "ltp": 5.25,
+    "ltt": "2026-12-18 15:43:36.677999973+05:30"
+   },
+   "recorded_at_utc": "2026-12-18 10:13:38.187229+00:00",
+   "side": "SELL",
+   "signal_price": 5.1,
+   "stars": 3,
+   "stop": null,
+   "symbol": "NIFTY 2026-12-29 24450 PUT",
+   "target": null,
+   "underlying_at_entry": 25728.55,
+   "underlying_time": "2026-12-18 15:43:37+05:30",
+   "ltp": 1.8,
+   "open_pnl_rs": 21,
+   "worst_open_rs": -377,
+   "candles": 1561,
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested +100/200/300% stops \u2014 all drop to 1 star. History works best without stop (hold to expiry)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
+   "segment": "Index",
+   "method": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "prob_pct": 91.7,
+   "prob_basis": "historical win rate, 130 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
+   "exp_profit": {
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 343,
+    "rs": 343,
+    "trades": 130
+   },
+   "capital_rs": 116058,
+   "capital_basis": "Upstox margin calculator: SPAN 83191 + exposure 32866",
+   "capital_at_entry_rs": 113611,
+   "underlying_today_pct": -0.96,
+   "future_today_pct": -0.88,
+   "why": {
+    "underlying_entry": 25751.55,
+    "underlying_now": 25254.56,
+    "underlying_move_pct": -1.93,
+    "move_rs": -1629,
+    "time_rs": 1617,
+    "iv_rs": 234,
+    "iv_entry": 15.3,
+    "iv_now": 12.9,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
+    "basis": "futures (continuous market, carry removed)",
+    "future_entry": 25802.0,
+    "future_now": 25277.0
+   }
+  },
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 0.25,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-18",
+   "entry_time": "2026-12-18 15:43:32.873970+05:30",
+   "evidence": "REJECTED",
+   "exp_profit_at_entry": {
+    "basis": "average % of share value per trade after costs, all years, real NSE closes",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 855,
+    "rs": 855,
+    "trades": 391
+   },
+   "expiry": "2026-12-29",
+   "family": "SELL-80",
+   "hash": "0b353c5ace1082e5f6b52193f11b191361052fc5fa80e028aca615e7fc49ae69",
+   "history_win": 84.3,
+   "hold_till": "expiry",
+   "id": "SELL-80 #10",
+   "instrument_key": "NSE_FO|96373",
+   "lot": 650,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "f31d2ed0e38c0624",
+    "git_head": "4831574",
+    "system": "SYS-4.57"
+   },
+   "name": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
+   "note": null,
+   "prev_hash": "73c6be945458a8f4bfefb6c3b1f2fedcfa19407aaf3751f122340a107b9961c8",
+   "qty": 650,
+   "quote": {
+    "ask": 0.3,
+    "bid": 0.25,
+    "chg": -0.15,
+    "ltp": 0.25,
+    "ltt": "2026-12-18 15:41:48.947000027+05:30"
+   },
+   "recorded_at_utc": "2026-12-18 10:13:39.462413+00:00",
+   "side": "SELL",
+   "signal_price": 0.25,
+   "stars": 2,
+   "stop": null,
+   "symbol": "HDFCBANK 2026-12-29 980 CALL",
+   "target": null,
+   "underlying_at_entry": 876.45,
+   "underlying_time": "2026-12-18 15:39:20.252000092+05:30",
+   "ltp": 0.1,
+   "open_pnl_rs": -102,
+   "worst_open_rs": -32,
+   "candles": 1540,
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested +100/200/300% stops \u2014 all drop to 1 star. History works best without stop (hold to expiry)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
+   "segment": "Stock",
+   "method": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
+   "prob_pct": 84.3,
+   "prob_basis": "historical win rate, 391 trades (weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes)",
+   "exp_profit": {
+    "basis": "average % of share value per trade after costs, all years, real NSE closes",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 855,
+    "rs": 855,
+    "trades": 391
+   },
+   "capital_rs": 49502,
+   "capital_basis": "Upstox margin calculator: SPAN 29939 + exposure 19562",
+   "capital_at_entry_rs": 53992,
+   "underlying_today_pct": -0.6,
+   "why": {
+    "underlying_entry": 876.45,
+    "underlying_now": 859.8,
+    "underlying_move_pct": -1.9,
+    "move_rs": 110,
+    "time_rs": 52,
+    "iv_rs": -65,
+    "iv_entry": 29.2,
+    "iv_now": 44.7,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+   }
+  },
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 5.2,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-18",
+   "entry_time": "2026-12-18 15:43:32.873970+05:30",
+   "evidence": "REJECTED",
+   "exp_profit_at_entry": {
+    "basis": "average % of share value per trade after costs, all years, real NSE closes",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 1106,
+    "rs": 1106,
+    "trades": 391
+   },
+   "expiry": "2026-12-29",
+   "family": "SELL-80",
+   "hash": "52207cb8531165a8b34a500c198921883b25315cf8b1622552162b2f105f9a3e",
+   "history_win": 84.3,
+   "hold_till": "expiry",
+   "id": "SELL-80 #10",
+   "instrument_key": "NSE_FO|68763",
+   "lot": 309,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "f31d2ed0e38c0624",
+    "git_head": "4831574",
+    "system": "SYS-4.57"
+   },
+   "name": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
+   "note": null,
+   "prev_hash": "0b353c5ace1082e5f6b52193f11b191361052fc5fa80e028aca615e7fc49ae69",
+   "qty": 309,
+   "quote": {
+    "ask": 5.3,
+    "bid": 5.2,
+    "chg": -1.75,
+    "ltp": 5.15,
+    "ltt": "2026-12-18 15:41:55.783999920+05:30"
+   },
+   "recorded_at_utc": "2026-12-18 10:13:41.080795+00:00",
+   "side": "SELL",
+   "signal_price": 5.15,
+   "stars": 2,
+   "stop": null,
+   "symbol": "ADANIENT 2026-12-29 2650 CALL",
+   "target": null,
+   "underlying_at_entry": 2385.8,
+   "underlying_time": "2026-12-18 15:39:20.177000046+05:30",
+   "ltp": 0.4,
+   "open_pnl_rs": 1283,
+   "worst_open_rs": 0,
+   "candles": 1556,
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested +100/200/300% stops \u2014 all drop to 1 star. History works best without stop (hold to expiry)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
+   "segment": "Stock",
+   "method": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
+   "prob_pct": 84.3,
+   "prob_basis": "historical win rate, 391 trades (weaker of 2019-22 / 2023-26 (profit/loss: all years), real NSE closes)",
+   "exp_profit": {
+    "basis": "average % of share value per trade after costs, all years, real NSE closes",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 1106,
+    "rs": 1106,
+    "trades": 391
+   },
+   "capital_rs": 77764,
+   "capital_basis": "Upstox margin calculator: SPAN 53027 + exposure 24736",
+   "capital_at_entry_rs": 100955,
+   "underlying_today_pct": 1.19,
+   "why": {
+    "underlying_entry": 2385.8,
+    "underlying_now": 2286.8,
+    "underlying_move_pct": -4.15,
+    "move_rs": 1270,
+    "time_rs": 329,
+    "iv_rs": -116,
+    "iv_entry": 39.9,
+    "iv_now": 52.1,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
+   }
+  },
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 8.25,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-18",
+   "entry_time": "2026-12-18 15:43:32.873970+05:30",
+   "evidence": "REJECTED",
+   "exp_profit_at_entry": {
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 670,
+    "rs": 670,
+    "trades": 408
+   },
+   "expiry": "2026-12-29",
+   "family": "LOST",
+   "hash": "df307358dfc8dd668a2ad40472f15b9028767e66ec405c8eb4f252b3cbd1a810",
+   "history_win": 92.2,
+   "hold_till": "expiry",
+   "id": "I10",
+   "instrument_key": "NSE_FO|63732",
+   "lot": 65,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "f31d2ed0e38c0624",
+    "git_head": "4831574",
+    "system": "SYS-4.57"
+   },
+   "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "note": null,
+   "prev_hash": "52207cb8531165a8b34a500c198921883b25315cf8b1622552162b2f105f9a3e",
+   "qty": 65,
+   "quote": {
+    "ask": 8.3,
+    "bid": 8.25,
+    "chg": -8.0,
+    "ltp": 8.25,
+    "ltt": "2026-12-18 15:43:42.644999981+05:30"
+   },
+   "recorded_at_utc": "2026-12-18 10:13:43.598605+00:00",
+   "side": "SELL",
+   "signal_price": 8.1,
+   "stars": 1,
+   "stop": null,
+   "symbol": "NIFTY 2026-12-29 24700 PE",
+   "target": null,
+   "underlying_at_entry": 25728.55,
+   "underlying_time": "2026-12-18 15:43:43+05:30",
+   "ltp": 3.7,
+   "open_pnl_rs": 96,
+   "worst_open_rs": -920,
+   "candles": 1561,
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested stops \u2014 hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
+   "segment": "Index",
+   "method": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "prob_pct": 92.2,
+   "prob_basis": "historical win rate, 408 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
+   "exp_profit": {
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 670,
+    "rs": 670,
+    "trades": 408
+   },
+   "capital_rs": 131723,
+   "capital_basis": "Upstox margin calculator: SPAN 98853 + exposure 32869",
+   "capital_at_entry_rs": 122886,
+   "underlying_today_pct": -0.96,
+   "future_today_pct": -0.88,
+   "why": {
+    "underlying_entry": 25751.55,
+    "underlying_now": 25254.56,
+    "underlying_move_pct": -1.93,
+    "move_rs": -2669,
+    "time_rs": 2300,
+    "iv_rs": 664,
+    "iv_entry": 13.8,
+    "iv_now": 10.6,
+    "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
+    "basis": "futures (continuous market, carry removed)",
+    "future_entry": 25802.0,
+    "future_now": 25277.0
+   }
   }
  ],
  "closed": [
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 10.75,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-11",
+   "entry_time": "2026-12-11 15:42:57.466002+05:30",
+   "evidence": "REJECTED",
+   "exp_profit_at_entry": {
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 343,
+    "rs": 343,
+    "trades": 130
+   },
+   "expiry": "2026-12-22",
+   "family": "SELL-80",
+   "hash": "e14844870fd43f4502cf834b971a7ec9449cda1c05ee783cbb7a9fa02136034d",
+   "history_win": 91.7,
+   "hold_till": "expiry",
+   "id": "SELL-80 #4",
+   "instrument_key": "NSE_FO|58493",
+   "lot": 65,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "fe60199f42050641",
+    "git_head": "939149c",
+    "system": "SYS-4.46"
+   },
+   "name": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "note": null,
+   "prev_hash": "c857f98ede638993a68417621614e713ad90678dca16c91605a4b58fc207ab79",
+   "qty": 65,
+   "quote": {
+    "ask": 10.9,
+    "bid": 10.75,
+    "chg": -3.25,
+    "ltp": 10.7,
+    "ltt": "2026-12-11 15:42:40.878999949+05:30"
+   },
+   "recorded_at_utc": "2026-12-11 10:13:00.123565+00:00",
+   "side": "SELL",
+   "signal_price": 10.65,
+   "stars": 3,
+   "stop": null,
+   "symbol": "NIFTY 2026-12-22 24650 PUT",
+   "target": null,
+   "underlying_at_entry": 25921.8,
+   "underlying_time": "2026-12-11 15:42:59+05:30",
+   "exit": {
+    "entry": 10.75,
+    "exit": 0,
+    "exit_time": "2026-12-22 15:30:00+05:30",
+    "hash": "3e09f598991530e7d79d4d7bae0f496f65d67a14e6da1c0fc0e5e8c6c5bbe65e",
+    "id": "SELL-80 #4",
+    "pnl_rs": 499,
+    "prev_hash": "45d63fe04be56e5435bec872978153eea1c74843bc259151a34c5652f2ad3af7",
+    "reason": "expiry settlement (index 3:00-3:30 PM average 25426.04 (approx. of the exchange VWAP settlement))",
+    "recorded_at_utc": "2026-12-24 10:19:04.425564+00:00",
+    "side": "SELL",
+    "symbol": "NIFTY 2026-12-22 24650 PUT",
+    "trade_hash": "e14844870fd43f4502cf834b971a7ec9449cda1c05ee783cbb7a9fa02136034d",
+    "win": true,
+    "worst_open_rs": 0
+   },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested +100/200/300% stops \u2014 all drop to 1 star. History works best without stop (hold to expiry)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
+   "segment": "Index",
+   "method": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "prob_pct": 91.7,
+   "prob_basis": "historical win rate, 130 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
+   "exp_profit": {
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 343,
+    "rs": 343,
+    "trades": 130
+   },
+   "capital_rs": 117432,
+   "capital_basis": "Upstox margin calculator: SPAN 83719 + exposure 33712",
+   "return_pct": 0.42
+  },
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 20.0,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-11",
+   "entry_time": "2026-12-11 15:42:57.466002+05:30",
+   "evidence": "REJECTED",
+   "exp_profit_at_entry": {
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 670,
+    "rs": 670,
+    "trades": 408
+   },
+   "expiry": "2026-12-22",
+   "family": "LOST",
+   "hash": "1160f8f94180f52d3602aaa7e812651cc58979179111cf7bdf62d463affe376c",
+   "history_win": 92.2,
+   "hold_till": "expiry",
+   "id": "I10",
+   "instrument_key": "NSE_FO|58523",
+   "lot": 65,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "fe60199f42050641",
+    "git_head": "939149c",
+    "system": "SYS-4.46"
+   },
+   "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "note": null,
+   "prev_hash": "e14844870fd43f4502cf834b971a7ec9449cda1c05ee783cbb7a9fa02136034d",
+   "qty": 65,
+   "quote": {
+    "ask": 20.15,
+    "bid": 20.0,
+    "chg": -8.1,
+    "ltp": 20.15,
+    "ltt": "2026-12-11 15:42:58.747999907+05:30"
+   },
+   "recorded_at_utc": "2026-12-11 10:13:00.645106+00:00",
+   "side": "SELL",
+   "signal_price": 20.1,
+   "stars": 1,
+   "stop": null,
+   "symbol": "NIFTY 2026-12-22 24900 PE",
+   "target": null,
+   "underlying_at_entry": 25921.8,
+   "underlying_time": "2026-12-11 15:43:00+05:30",
+   "exit": {
+    "entry": 20.0,
+    "exit": 0,
+    "exit_time": "2026-12-22 15:30:00+05:30",
+    "hash": "8d32e11ef9855eb6378a2c19ce52a9a3de80d6f965ce2c1c1854168e37f308e5",
+    "id": "I10",
+    "pnl_rs": 1100,
+    "prev_hash": "3e09f598991530e7d79d4d7bae0f496f65d67a14e6da1c0fc0e5e8c6c5bbe65e",
+    "reason": "expiry settlement (index 3:00-3:30 PM average 25426.04 (approx. of the exchange VWAP settlement))",
+    "recorded_at_utc": "2026-12-24 10:19:05.311280+00:00",
+    "side": "SELL",
+    "symbol": "NIFTY 2026-12-22 24900 PE",
+    "trade_hash": "1160f8f94180f52d3602aaa7e812651cc58979179111cf7bdf62d463affe376c",
+    "win": true,
+    "worst_open_rs": 0
+   },
+   "entry_risk": {
+    "verdict": "PASS",
+    "risk_score": 25,
+    "risk_level": "LOW",
+    "rr_ratio": null,
+    "flags": [
+     {
+      "id": "no_stops",
+      "severity": "INFO",
+      "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
+     },
+     {
+      "id": "crash_risk",
+      "severity": "WARN",
+      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "NO STOP: H-50 tested stops \u2014 hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)",
+     "rr_ratio": null,
+     "crash_risk_rs": 110000,
+     "budget_rs": 25000,
+     "crash_vs_budget": 4.4
+    }
+   },
+   "segment": "Index",
+   "method": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "prob_pct": 92.2,
+   "prob_basis": "historical win rate, 408 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
+   "exp_profit": {
+    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 670,
+    "rs": 670,
+    "trades": 408
+   },
+   "capital_rs": 132010,
+   "capital_basis": "Upstox margin calculator: SPAN 98285 + exposure 33724",
+   "return_pct": 0.83
+  },
   {
    "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
    "entry": 24.1,
@@ -121,12 +885,12 @@
     "entry": 24.1,
     "exit": 12.05,
     "exit_time": "2026-12-22 10:43:00+05:30",
-    "hash": "390967876bf82d23c51f4b89d8b6058221cbe7ecb918c9162b7813e8412f1f40",
+    "hash": "45d63fe04be56e5435bec872978153eea1c74843bc259151a34c5652f2ad3af7",
     "id": "S-INDUSINDBK",
     "pnl_rs": -8635,
-    "prev_hash": "4eadd2e706fe0a4edf5043a36ff19909af7ef99130a03ae5ace1340aadec83ca",
+    "prev_hash": "d1bed8ba34f58d7e20ed14f8c9498fa63c30db28d2cd0128cd148f848fe570ee",
     "reason": "stop-loss",
-    "recorded_at_utc": "2026-12-23 09:28:34.228755+00:00",
+    "recorded_at_utc": "2026-12-24 10:19:03.453492+00:00",
     "side": "BUY",
     "symbol": "INDUSINDBK 2026-12-29 980 CE",
     "trade_hash": "ba484243afbe372e82db6281d5424a784810280081257903426e3589c0dbec7a",
@@ -209,17 +973,17 @@
     "entry": 7.9,
     "exit": 0,
     "exit_time": "2026-12-15 15:30:00+05:30",
-    "hash": "5bb157223ebaab8bdfb6350d54a276c7f240a54bf652bf6c18ba35b715d88239",
+    "hash": "320e6fb3a935844e4c1eea998e7f40f9104193339ca155757d31bff4cdb06809",
     "id": "SELL-80 #4",
     "pnl_rs": 314,
-    "prev_hash": "2ff42be4f114127dfbeecd185f5eeb2f369a9e607bb4fb0fee21f3dd3ad6c7a3",
+    "prev_hash": "50590ef11e52f2d5c6fbd189d022d2a2ebc97d38084da533b521ea3315105572",
     "reason": "expiry settlement (index 3:00-3:30 PM average 25920.85 (approx. of the exchange VWAP settlement))",
-    "recorded_at_utc": "2026-12-18 12:43:00.796504+00:00",
+    "recorded_at_utc": "2026-12-15 10:13:08.136796+00:00",
     "side": "SELL",
     "symbol": "NIFTY 2026-12-15 24400 PE",
     "trade_hash": "0fd8753817f858ad420ca811f6e44e4b0d64af9a279569f6130b9cdd152b7fe1",
     "win": true,
-    "worst_open_rs": 0
+    "worst_open_rs": -39
    },
    "entry_risk": {
     "verdict": "PASS",
@@ -300,17 +1064,17 @@
     "entry": 13.9,
     "exit": 0,
     "exit_time": "2026-12-15 15:30:00+05:30",
-    "hash": "00376d1fb1bb2ccfaf74c45a9257cefc20efaad066c377c2809ab29d334a9807",
+    "hash": "d1bed8ba34f58d7e20ed14f8c9498fa63c30db28d2cd0128cd148f848fe570ee",
     "id": "I10",
     "pnl_rs": 704,
-    "prev_hash": "5bb157223ebaab8bdfb6350d54a276c7f240a54bf652bf6c18ba35b715d88239",
+    "prev_hash": "320e6fb3a935844e4c1eea998e7f40f9104193339ca155757d31bff4cdb06809",
     "reason": "expiry settlement (index 3:00-3:30 PM average 25920.85 (approx. of the exchange VWAP settlement))",
-    "recorded_at_utc": "2026-12-18 12:43:02.349971+00:00",
+    "recorded_at_utc": "2026-12-15 10:13:09.343022+00:00",
     "side": "SELL",
     "symbol": "NIFTY 2026-12-15 24650 PE",
     "trade_hash": "3428b7aa20f7586c7bbf2484fa77fcf761c4dd5893fdb3570e29ffd3a9eab3bf",
     "win": true,
-    "worst_open_rs": 0
+    "worst_open_rs": -195
    },
    "entry_risk": {
     "verdict": "PASS",
@@ -359,6 +1123,125 @@
   },
   {
    "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
+   "entry": 850.5,
+   "entry_basis": "bid",
+   "entry_date": "2026-12-11",
+   "entry_time": "2026-12-11 15:42:57.466002+05:30",
+   "evidence": "CONDITIONAL",
+   "exp_profit_at_entry": {
+    "basis": "average % of premium per trade, weaker of 2016-22 (5.7%) / 2023-26 (4.3%), real NSE prices",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 895,
+    "rs": 895,
+    "trades": 266
+   },
+   "expiry": "2026-12-29",
+   "family": "+0.80",
+   "hash": "c857f98ede638993a68417621614e713ad90678dca16c91605a4b58fc207ab79",
+   "history_win": 80.0,
+   "hold_till": "2026-12-18",
+   "id": "I9",
+   "instrument_key": "NSE_FO|59974",
+   "lot": 30,
+   "manual": false,
+   "model_version": {
+    "code_and_models_sha256_16": "fe60199f42050641",
+    "git_head": "939149c",
+    "system": "SYS-4.46"
+   },
+   "name": "+0.80 BankNifty Sell-Put",
+   "note": null,
+   "prev_hash": "ba484243afbe372e82db6281d5424a784810280081257903426e3589c0dbec7a",
+   "qty": 30,
+   "quote": {
+    "ask": 853.4,
+    "bid": 850.5,
+    "chg": -281.2,
+    "ltp": 850.95,
+    "ltt": "2026-12-11 15:42:57.483999968+05:30"
+   },
+   "recorded_at_utc": "2026-12-11 10:12:59.585415+00:00",
+   "side": "SELL",
+   "signal_price": 862.0,
+   "stars": 1,
+   "stop": 1360.8,
+   "symbol": "BANKNIFTY 2026-12-29 64600 PE",
+   "target": 680.4,
+   "underlying_at_entry": 64552.9,
+   "underlying_time": "2026-12-11 15:42:59+05:30",
+   "exit": {
+    "entry": 850.5,
+    "exit": 680.4,
+    "exit_time": "2026-12-15 09:18:00+05:30",
+    "hash": "50590ef11e52f2d5c6fbd189d022d2a2ebc97d38084da533b521ea3315105572",
+    "id": "I9",
+    "pnl_rs": 4903,
+    "prev_hash": "90601a3faa4ffd23ae6477d8b10766fd91ac598491c7642f24bcf65eab004949",
+    "reason": "target",
+    "recorded_at_utc": "2026-12-15 03:52:29.413656+00:00",
+    "side": "SELL",
+    "symbol": "BANKNIFTY 2026-12-29 64600 PE",
+    "trade_hash": "c857f98ede638993a68417621614e713ad90678dca16c91605a4b58fc207ab79",
+    "win": true,
+    "worst_open_rs": -9389
+   },
+   "entry_risk": {
+    "verdict": "BLOCK",
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "rr_ratio": 0.33,
+    "flags": [
+     {
+      "id": "bad_rr_history",
+      "severity": "BLOCK",
+      "msg": "History-tested R:R at performance materiality = 1:0.27 (need 1:2 min). Stop 60% + buffer = 75% \u2014 reward doesn't cover risk"
+     },
+     {
+      "id": "bad_rr",
+      "severity": "BLOCK",
+      "msg": "R:R = 1:0.33 (need minimum 1:2). Risk Rs 15,309 for reward Rs 5,103"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 60% but performance materiality says 75% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Same as I8",
+     "materiality_pct": 60,
+     "perf_mat_pct": 75,
+     "rr_at_perf_mat": 0.27,
+     "reward_pts": 170.1,
+     "risk_pts": 510.3,
+     "rr_ratio": 0.33,
+     "risk_rs": 15309,
+     "reward_rs": 5103,
+     "stop_pct_of_premium": 60.0
+    }
+   },
+   "retroactive_block": true,
+   "segment": "Index",
+   "method": "+0.80 BankNifty Sell-Put",
+   "prob_pct": 80.0,
+   "prob_basis": "historical win rate, 266 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
+   "exp_profit": {
+    "basis": "average % of premium per trade, weaker of 2016-22 (5.7%) / 2023-26 (4.3%), real NSE prices",
+    "gate": "BELOW",
+    "lots": 1,
+    "min_rs": 1400,
+    "per_lot_rs": 895,
+    "rs": 895,
+    "trades": 266
+   },
+   "capital_rs": 223925,
+   "capital_basis": "Upstox margin calculator: SPAN 184683 + exposure 39241",
+   "return_pct": 2.19
+  },
+  {
+   "cas": "CAS revised (reported): auction 3:30-3:40, options to 3:45",
    "entry": 80.55,
    "entry_basis": "ask",
    "entry_date": "2026-12-07",
@@ -402,12 +1285,12 @@
     "entry": 80.55,
     "exit": 40.28,
     "exit_time": "2026-12-14 15:26:00+05:30",
-    "hash": "4eadd2e706fe0a4edf5043a36ff19909af7ef99130a03ae5ace1340aadec83ca",
+    "hash": "90601a3faa4ffd23ae6477d8b10766fd91ac598491c7642f24bcf65eab004949",
     "id": "S-TCS",
     "pnl_rs": -9261,
-    "prev_hash": "bb0c980411ec9f9c54063242c2d41010604176eaa3687a42ea08474f5a72f674",
+    "prev_hash": "3b6a6dbdb94218cf5228b4c0cb141913a5f89c2c6ff75c690b06ecddd3a5f3cf",
     "reason": "stop-loss",
-    "recorded_at_utc": "2026-12-18 12:43:04.333660+00:00",
+    "recorded_at_utc": "2026-12-14 10:03:07.742269+00:00",
     "side": "BUY",
     "symbol": "TCS 2026-12-29 2660 CE",
     "trade_hash": "4414cbf743bef73c5878f87797a27178d8d14fe6dae1ca910df1fb0c00fd0b78",
@@ -501,12 +1384,12 @@
     "entry": 38.15,
     "exit": 19.07,
     "exit_time": "2026-12-14 09:15:00+05:30",
-    "hash": "bb0c980411ec9f9c54063242c2d41010604176eaa3687a42ea08474f5a72f674",
+    "hash": "3b6a6dbdb94218cf5228b4c0cb141913a5f89c2c6ff75c690b06ecddd3a5f3cf",
     "id": "S-INFY",
     "pnl_rs": -7832,
-    "prev_hash": "00376d1fb1bb2ccfaf74c45a9257cefc20efaad066c377c2809ab29d334a9807",
+    "prev_hash": "2ff42be4f114127dfbeecd185f5eeb2f369a9e607bb4fb0fee21f3dd3ad6c7a3",
     "reason": "stop-loss",
-    "recorded_at_utc": "2026-12-18 12:43:03.237293+00:00",
+    "recorded_at_utc": "2026-12-14 03:52:46.538864+00:00",
     "side": "BUY",
     "symbol": "INFY 2026-12-29 1220 CE",
     "trade_hash": "f45828cd9c7890a1f37b1134220d5ff68b4a8c5c89974334d7fcdbcadd906a88",
@@ -2106,7 +2989,7 @@
    "family": "+0.80",
    "stars": 1,
    "history_win": 45.5,
-   "signals": 3,
+   "signals": 4,
    "closed": 2,
    "open": 0,
    "wins": 0,
@@ -2124,7 +3007,7 @@
    "family": "+0.80",
    "stars": 1,
    "history_win": 83.8,
-   "signals": 3,
+   "signals": 4,
    "closed": 0,
    "open": 0,
    "wins": 0,
@@ -2142,7 +3025,7 @@
    "family": "+0.80",
    "stars": 1,
    "history_win": 80.0,
-   "signals": 6,
+   "signals": 7,
    "closed": 0,
    "open": 0,
    "wins": 0,
@@ -2178,7 +3061,7 @@
    "family": "RARE",
    "stars": 2,
    "history_win": 84.1,
-   "signals": 1,
+   "signals": 0,
    "closed": 0,
    "open": 0,
    "wins": 0,
@@ -2268,25 +3151,25 @@
    "family": "LOST",
    "stars": 1,
    "history_win": 92.2,
-   "signals": 6,
-   "closed": 0,
-   "open": 0,
-   "wins": 0,
-   "win_pct": null,
-   "total_pnl_rs": 0,
-   "capital_used_rs": 0,
-   "return_on_capital_pct": null,
-   "avg_win_rs": null,
+   "signals": 9,
+   "closed": 1,
+   "open": 1,
+   "wins": 1,
+   "win_pct": 100.0,
+   "total_pnl_rs": 1100,
+   "capital_used_rs": 132010,
+   "return_on_capital_pct": 0.83,
+   "avg_win_rs": 1100,
    "avg_loss_rs": null,
-   "avg_entry_vs_signal": null,
-   "verdict": "no forward trades yet"
+   "avg_entry_vs_signal": 0.02,
+   "verdict": "too few trades to judge (1 of 30)"
   },
   "I11": {
    "name": "Lost Strategy (opposite) - stocks Sell-Put 10% OTM",
    "family": "LOST",
    "stars": 1,
    "history_win": 94.8,
-   "signals": 2,
+   "signals": 4,
    "closed": 0,
    "open": 0,
    "wins": 0,
@@ -2394,25 +3277,25 @@
    "family": "SELL-80",
    "stars": 3,
    "history_win": 91.7,
-   "signals": 3,
-   "closed": 0,
-   "open": 0,
-   "wins": 0,
-   "win_pct": null,
-   "total_pnl_rs": 0,
-   "capital_used_rs": 0,
-   "return_on_capital_pct": null,
-   "avg_win_rs": null,
+   "signals": 6,
+   "closed": 1,
+   "open": 1,
+   "wins": 1,
+   "win_pct": 100.0,
+   "total_pnl_rs": 499,
+   "capital_used_rs": 117432,
+   "return_on_capital_pct": 0.42,
+   "avg_win_rs": 499,
    "avg_loss_rs": null,
-   "avg_entry_vs_signal": null,
-   "verdict": "no forward trades yet"
+   "avg_entry_vs_signal": 0.1,
+   "verdict": "too few trades to judge (1 of 30)"
   },
   "SELL-80 #5": {
    "name": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
    "family": "SELL-80",
    "stars": 4,
    "history_win": 87.5,
-   "signals": 1,
+   "signals": 0,
    "closed": 0,
    "open": 0,
    "wins": 0,
@@ -2430,7 +3313,7 @@
    "family": "SELL-80",
    "stars": 5,
    "history_win": 100.0,
-   "signals": 1,
+   "signals": 0,
    "closed": 0,
    "open": 0,
    "wins": 0,
@@ -2466,7 +3349,7 @@
    "family": "SELL-80",
    "stars": 1,
    "history_win": 88.9,
-   "signals": 2,
+   "signals": 0,
    "closed": 0,
    "open": 0,
    "wins": 0,
@@ -2484,7 +3367,7 @@
    "family": "SELL-80",
    "stars": 3,
    "history_win": 86.7,
-   "signals": 0,
+   "signals": 2,
    "closed": 0,
    "open": 0,
    "wins": 0,
@@ -2502,9 +3385,9 @@
    "family": "SELL-80",
    "stars": 2,
    "history_win": 84.3,
-   "signals": 1,
+   "signals": 2,
    "closed": 0,
-   "open": 0,
+   "open": 2,
    "wins": 0,
    "win_pct": null,
    "total_pnl_rs": 0,
@@ -2512,7 +3395,7 @@
    "return_on_capital_pct": null,
    "avg_win_rs": null,
    "avg_loss_rs": null,
-   "avg_entry_vs_signal": null,
+   "avg_entry_vs_signal": 0.02,
    "verdict": "no forward trades yet"
   },
   "SELL-80 #11": {
@@ -2520,9 +3403,9 @@
    "family": "SELL-80",
    "stars": 2,
    "history_win": 81.8,
-   "signals": 1,
+   "signals": 3,
    "closed": 0,
-   "open": 0,
+   "open": 1,
    "wins": 0,
    "win_pct": null,
    "total_pnl_rs": 0,
@@ -2530,7 +3413,7 @@
    "return_on_capital_pct": null,
    "avg_win_rs": null,
    "avg_loss_rs": null,
-   "avg_entry_vs_signal": null,
+   "avg_entry_vs_signal": 0.0,
    "verdict": "no forward trades yet"
   },
   "BUY-80 #1": {
@@ -2679,20 +3562,20 @@
   }
  },
  "totals": {
-  "open": 1,
-  "closed": 11,
-  "wins": 5,
-  "win_pct": 25.0,
-  "win_pct_all": 45.5,
-  "rule_closed": 8,
-  "realised_pnl_rs": -21343,
-  "open_pnl_rs": 22200,
+  "open": 6,
+  "closed": 13,
+  "wins": 7,
+  "win_pct": 40.0,
+  "win_pct_all": 53.8,
+  "rule_closed": 10,
+  "realised_pnl_rs": -19744,
+  "open_pnl_rs": 24018,
   "invested_premium_rs": 1270500,
-  "margin_blocked_rs": 0,
-  "capital_in_use_rs": 1270500,
-  "premium_received_rs": 0,
-  "closed_capital_rs": 530070,
-  "return_on_capital_pct": -4.03,
+  "margin_blocked_rs": 432334,
+  "capital_in_use_rs": 1702834,
+  "premium_received_rs": 3453,
+  "closed_capital_rs": 779512,
+  "return_on_capital_pct": -2.53,
   "min_profit_book": {
    "min_rs": 1400,
    "closed": 8,
@@ -2700,16 +3583,16 @@
    "realised_pnl_rs": -23370,
    "open": 1,
    "open_pnl_rs": 22200,
-   "below_closed": 3,
-   "below_realised_pnl_rs": 2027,
-   "below_open": 0,
-   "below_open_pnl_rs": 0,
+   "below_closed": 5,
+   "below_realised_pnl_rs": 3626,
+   "below_open": 5,
+   "below_open_pnl_rs": 1818,
    "note": "Every rule trade is still paper-traded and kept in the ledger (the forward test needs all of them). This view counts only the trades whose probable profit at entry (history average x size) was at least the minimum. Trades before 10-Dec-2026 are labelled the same way, from their entry price."
   },
-  "blocked_trades": 4,
-  "blocked_pnl_rs": -22684,
-  "original_pnl_rs": -44027,
-  "pnl_saved_rs": 22684
+  "blocked_trades": 5,
+  "blocked_pnl_rs": -17781,
+  "original_pnl_rs": -37525,
+  "pnl_saved_rs": 17781
  },
  "skips": [
   {
@@ -2974,40 +3857,76 @@
    "today": "fresh: signal on the latest close - buy at today's close / next open"
   },
   {
-   "date": "2026-12-18",
-   "hash": "e781f986ce3d753224653a04760a941a955838bbe78a956cdeab63c924742a1e",
-   "id": "SELL-80 #4",
+   "date": "2026-12-11",
+   "hash": "4688f7226213fe297588aa4443a9dbdd77e383b316a53ec9613dc126c30f9467",
+   "id": "S-AXISBANK",
    "prev_hash": "60d493b1d16105f5aa44a633a5fb8fbbe2dc82001d2795d510cb0eb27b944bae",
    "reason": "signal still firing after options stopped trading (3:45 PM) - no paper entry was possible",
-   "recorded_at_utc": "2026-12-18 12:42:59.765195+00:00",
-   "today": "NIFTY +0.27% \u00b7 VIX 13.4 (last close) \u00b7 condition MET \u00b7 expiry 2026-12-29 is 7 sessions away"
+   "recorded_at_utc": "2026-12-11 10:19:32.142640+00:00",
+   "today": "fresh: signal on the latest close - buy at today's close / next open"
   },
   {
-   "date": "2026-12-18",
-   "hash": "1ec09a9e8a071b4dce067dfdf38dbf2e8e31a93f3060b6133e7310805e716acd",
-   "id": "SELL-80 #10",
-   "prev_hash": "e781f986ce3d753224653a04760a941a955838bbe78a956cdeab63c924742a1e",
+   "date": "2026-12-14",
+   "hash": "9f0bf6a30b69da8c45d86cd391408cba35e97de13c2096d3079efc17072af61b",
+   "id": "I11",
+   "prev_hash": "4688f7226213fe297588aa4443a9dbdd77e383b316a53ec9613dc126c30f9467",
+   "reason": "strategy fired but no tradable contract was found (no live quote for the required strike/expiry)",
+   "recorded_at_utc": "2026-12-14 10:13:05.329974+00:00",
+   "today": "Monthly expiry 2026-12-29 is 11 sessions away - ENTRY WINDOW"
+  },
+  {
+   "date": "2026-12-15",
+   "hash": "58f1ba872212eb0982b962adfc386eae4870339e9f159849d2fe9d95f5033683",
+   "id": "I11",
+   "prev_hash": "9f0bf6a30b69da8c45d86cd391408cba35e97de13c2096d3079efc17072af61b",
+   "reason": "strategy fired but no tradable contract was found (no live quote for the required strike/expiry)",
+   "recorded_at_utc": "2026-12-15 10:13:07.357314+00:00",
+   "today": "Monthly expiry 2026-12-29 is 10 sessions away - ENTRY WINDOW"
+  },
+  {
+   "date": "2026-12-15",
+   "hash": "d745d32a914270bfbe886828392c333c88969ae2deb3d90a109a8dc7157e0c2b",
+   "id": "SELL-80 #9",
+   "prev_hash": "58f1ba872212eb0982b962adfc386eae4870339e9f159849d2fe9d95f5033683",
    "reason": "signal still firing after options stopped trading (3:45 PM) - no paper entry was possible",
-   "recorded_at_utc": "2026-12-18 12:42:59.765826+00:00",
-   "today": "11 stock(s) meet the condition: HDFCBANK, ICICIBANK, AXISBANK, ADANIENT, BHARTIARTL, ADANIPORTS, M&M, ASIANPAINT, TITAN, WIPRO, POWERGRID \u00b7 monthly expiry 2026-12-29 is 7 sessions away - ENTRY WINDOW"
+   "recorded_at_utc": "2026-12-15 10:19:04.181006+00:00",
+   "today": "1 stock(s) meet the condition: ADANIPORTS \u00b7 monthly expiry 2026-12-29 is 10 sessions away - ENTRY WINDOW"
+  },
+  {
+   "date": "2026-12-16",
+   "hash": "1d938aaa0ad2741001773cf5601f50c41abeeae9d1c5ec327a95c3a4bf4614db",
+   "id": "I11",
+   "prev_hash": "d745d32a914270bfbe886828392c333c88969ae2deb3d90a109a8dc7157e0c2b",
+   "reason": "strategy fired but no tradable contract was found (no live quote for the required strike/expiry)",
+   "recorded_at_utc": "2026-12-16 10:13:20.750490+00:00",
+   "today": "Monthly expiry 2026-12-29 is 9 sessions away - ENTRY WINDOW"
+  },
+  {
+   "date": "2026-12-16",
+   "hash": "f1933c9e8552b2c322966ead921e54c061b21bec6d44d4b36c48f0d939055d8a",
+   "id": "SELL-80 #9",
+   "prev_hash": "1d938aaa0ad2741001773cf5601f50c41abeeae9d1c5ec327a95c3a4bf4614db",
+   "reason": "signal still firing after options stopped trading (3:45 PM) - no paper entry was possible",
+   "recorded_at_utc": "2026-12-16 10:19:20.616187+00:00",
+   "today": "1 stock(s) meet the condition: ADANIPORTS \u00b7 monthly expiry 2026-12-29 is 9 sessions away - ENTRY WINDOW"
+  },
+  {
+   "date": "2026-12-16",
+   "hash": "b086e5f0c7ccefe22bd450070ee6c24846355904792682486a38d72fd20eaabb",
+   "id": "S-SUNPHARMA",
+   "prev_hash": "f1933c9e8552b2c322966ead921e54c061b21bec6d44d4b36c48f0d939055d8a",
+   "reason": "signal still firing after options stopped trading (3:45 PM) - no paper entry was possible",
+   "recorded_at_utc": "2026-12-16 10:19:20.616729+00:00",
+   "today": "fresh: signal on the latest close - buy at today's close / next open"
   },
   {
    "date": "2026-12-18",
-   "hash": "9c6d21136e852fde7ae0ee2308e1ae905966a858c06b688d1c34f2b9cc28ecb3",
+   "hash": "4852566fb8a31c7d21fa3a376407cff869c44460bcb8d0ac41a29b2fc60e3d7e",
    "id": "SELL-80 #11",
-   "prev_hash": "1ec09a9e8a071b4dce067dfdf38dbf2e8e31a93f3060b6133e7310805e716acd",
+   "prev_hash": "cfd810fb6159bbd685c37e067d09f2f3d8ab2a7b0fece4c8d56c6d575ee5ada7",
    "reason": "signal still firing after options stopped trading (3:45 PM) - no paper entry was possible",
-   "recorded_at_utc": "2026-12-18 12:42:59.766261+00:00",
+   "recorded_at_utc": "2026-12-18 10:22:02.315368+00:00",
    "today": "3 stock(s) meet the condition: BHARTIARTL, ADANIPORTS, WIPRO \u00b7 monthly expiry 2026-12-29 is 7 sessions away - ENTRY WINDOW"
-  },
-  {
-   "date": "2026-12-18",
-   "hash": "59f72b8097427cc104d090a75ff5fdde3fce269258b612312f237257afdaf586",
-   "id": "I10",
-   "prev_hash": "9c6d21136e852fde7ae0ee2308e1ae905966a858c06b688d1c34f2b9cc28ecb3",
-   "reason": "signal still firing after options stopped trading (3:45 PM) - no paper entry was possible",
-   "recorded_at_utc": "2026-12-18 12:42:59.766781+00:00",
-   "today": "Next suitable expiry 2026-12-29 is 7 sessions away - ENTRY WINDOW"
   }
  ],
  "reports": [
@@ -3022,6 +3941,11 @@
   "2026-12-08",
   "2026-12-09",
   "2026-12-10",
+  "2026-12-11",
+  "2026-12-14",
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
   "2026-12-18",
   "2026-12-23",
   "2026-12-24",
@@ -3032,6 +3956,12 @@
   "cas_probe_2026-12-08",
   "cas_probe_2026-12-09",
   "cas_probe_2026-12-10",
+  "cas_probe_2026-12-11",
+  "cas_probe_2026-12-14",
+  "cas_probe_2026-12-15",
+  "cas_probe_2026-12-16",
+  "cas_probe_2026-12-17",
+  "cas_probe_2026-12-18",
   "cas_probe_2026-12-24"
  ],
  "pending": [],
@@ -3073,8 +4003,8 @@
      }
     }
    ],
-   "old_total_rs": -38501,
-   "new_total_rs": -44027,
+   "old_total_rs": -31999,
+   "new_total_rs": -37525,
    "date": "2026-12-06",
    "why": "SA audit: entries taken before the official close (30-Nov). Re-booked at the rule time and exits re-simulated; S-ADANIENT voided because its signal did not fire on the official close. Original lines stay in the ledger as VOID."
   }
@@ -3255,6 +4185,50 @@
      "stop_pct_of_premium": 60.0
     }
    }
+  },
+  {
+   "id": "I9",
+   "family": "+0.80",
+   "side": "SELL",
+   "symbol": "BANKNIFTY 2026-12-29 64600 PE",
+   "entry": 850.5,
+   "pnl_rs": 4903,
+   "exit_reason": "target",
+   "entry_risk": {
+    "verdict": "BLOCK",
+    "risk_score": 100,
+    "risk_level": "CRITICAL",
+    "rr_ratio": 0.33,
+    "flags": [
+     {
+      "id": "bad_rr_history",
+      "severity": "BLOCK",
+      "msg": "History-tested R:R at performance materiality = 1:0.27 (need 1:2 min). Stop 60% + buffer = 75% \u2014 reward doesn't cover risk"
+     },
+     {
+      "id": "bad_rr",
+      "severity": "BLOCK",
+      "msg": "R:R = 1:0.33 (need minimum 1:2). Risk Rs 15,309 for reward Rs 5,103"
+     },
+     {
+      "id": "stop_tighter_than_perf_mat",
+      "severity": "WARN",
+      "msg": "Stop at 60% but performance materiality says 75% needed. History shows tighter stop gets hit by normal swings"
+     }
+    ],
+    "breakdown": {
+     "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Same as I8",
+     "materiality_pct": 60,
+     "perf_mat_pct": 75,
+     "rr_at_perf_mat": 0.27,
+     "reward_pts": 170.1,
+     "risk_pts": 510.3,
+     "rr_ratio": 0.33,
+     "risk_rs": 15309,
+     "reward_rs": 5103,
+     "stop_pct_of_premium": 60.0
+    }
+   }
   }
  ],
  "note": "Paper trading only - 1 lot per signal at the live bid/ask. No real order is placed. Trades retroactively blocked by entry risk are excluded from totals but kept for comparison.",
@@ -3279,9 +4253,9 @@
     "max_loss_rs": 56929,
     "max_profit_rs": 18071,
     "exit_date": "2026-12-11",
-    "exit_value": 491.45,
-    "reason": "target (spread at the close)",
-    "pnl_rs": 3328,
+    "exit_value": 725.4,
+    "reason": "time limit (5 sessions)",
+    "pnl_rs": -3691,
     "naked_rs": 5040
    },
    {
@@ -3396,17 +4370,41 @@
     "max_loss_rs": 35052,
     "max_profit_rs": 13698,
     "exit_date": "2026-12-14",
-    "exit_value": 225.0,
+    "exit_value": 203.7,
     "reason": "time limit (5 sessions)",
-    "pnl_rs": -926,
+    "pnl_rs": 458,
     "naked_rs": 4143
+   },
+   {
+    "hash": "c857f98ede638993a68417621614e713ad90678dca16c91605a4b58fc207ab79",
+    "id": "I9",
+    "paper_symbol": "BANKNIFTY 2026-12-29 64600 PE",
+    "entry_date": "2026-12-11",
+    "entry_time": "2026-12-11 15:42:57.466002+05:30",
+    "counted_h54": true,
+    "manual": false,
+    "qty": 30,
+    "main_entry": 850.5,
+    "status": "closed",
+    "hedge": "BANKNIFTY 2026-12-29 62000 PE",
+    "hedge_side": "BUY",
+    "hedge_entry": 193.8,
+    "net": 656.7,
+    "net_kind": "credit",
+    "max_loss_rs": 58699,
+    "max_profit_rs": 19301,
+    "exit_date": "2026-12-16",
+    "exit_value": 1074.2,
+    "reason": "stop (spread at the close)",
+    "pnl_rs": -12925,
+    "naked_rs": 4903
    }
   ],
   "summary": {
-   "trades": 6,
-   "spread_rs": -15178,
-   "naked_rs": -36250,
-   "counted_h54": 0
+   "trades": 7,
+   "spread_rs": -33738,
+   "naked_rs": -31347,
+   "counted_h54": 1
   },
   "note": "Shadow only: the spread version of each +0.80 trade (H-53/H-54), never a real or paper order. Counted for H-54 from 9-Dec-2026."
  },
@@ -3785,52 +4783,324 @@
      "limit": 23.92,
      "rs": -8509
     }
+   },
+   {
+    "id": "I9",
+    "hash": "c857f98ede638993a68417621614e713ad90678dca16c91605a4b58fc207ab79",
+    "date": "2026-12-11",
+    "open": false,
+    "counted": true,
+    "paper_rs": 4903,
+    "daily": {
+     "taken": true,
+     "risk_rs": 15309,
+     "day_risk_before_rs": 0,
+     "rs": 4903
+    },
+    "group": {
+     "group": "2026-12-11 market up",
+     "group_trades": 2,
+     "group_risk_rs": 40309,
+     "scale": 0.62,
+     "rs": 3041
+    },
+    "equal_risk": {
+     "lots": 1,
+     "qty": 30,
+     "risk_per_lot_rs": 15309,
+     "rs": 4903
+    },
+    "limit": {
+     "status": "filled at the limit within 15 min",
+     "filled": true,
+     "fill": 857.69,
+     "limit": 857.69,
+     "rs": 5119
+    }
+   },
+   {
+    "id": "I10",
+    "hash": "1160f8f94180f52d3602aaa7e812651cc58979179111cf7bdf62d463affe376c",
+    "date": "2026-12-11",
+    "open": false,
+    "counted": true,
+    "paper_rs": 1100,
+    "daily": {
+     "taken": true,
+     "risk_rs": 25000,
+     "day_risk_before_rs": 15309,
+     "rs": 1100
+    },
+    "group": {
+     "group": "2026-12-11 market up",
+     "group_trades": 2,
+     "group_risk_rs": 40309,
+     "scale": 0.62,
+     "rs": 682
+    },
+    "equal_risk": {
+     "lots": null,
+     "qty": 65,
+     "rs": 1100,
+     "note": "no stop or spread: paper size kept"
+    },
+    "limit": {
+     "status": "paper fill inside the limit",
+     "filled": true,
+     "fill": 20.0,
+     "limit": 20.0,
+     "rs": 1100
+    }
+   },
+   {
+    "id": "SELL-80 #4",
+    "hash": "e14844870fd43f4502cf834b971a7ec9449cda1c05ee783cbb7a9fa02136034d",
+    "date": "2026-12-11",
+    "open": false,
+    "counted": true,
+    "paper_rs": 499,
+    "daily": {
+     "taken": false,
+     "risk_rs": 25000,
+     "day_risk_before_rs": 40309,
+     "rs": 0
+    },
+    "group": {
+     "group": "2026-12-11 market down",
+     "group_trades": 1,
+     "group_risk_rs": 25000,
+     "scale": 1.0,
+     "rs": 499
+    },
+    "equal_risk": {
+     "lots": null,
+     "qty": 65,
+     "rs": 499,
+     "note": "no stop or spread: paper size kept"
+    },
+    "limit": {
+     "status": "paper fill inside the limit",
+     "filled": true,
+     "fill": 10.75,
+     "limit": 10.6,
+     "rs": 499
+    }
+   },
+   {
+    "id": "SELL-80 #11",
+    "hash": "c689f2a3fda04f42f86e6fd99ecb34d849cb65e232cdea4916af2a8ec0300e89",
+    "date": "2026-12-17",
+    "open": true,
+    "counted": true,
+    "paper_rs": 520,
+    "daily": {
+     "taken": true,
+     "risk_rs": 25000,
+     "day_risk_before_rs": 0,
+     "rs": 520
+    },
+    "group": {
+     "group": "2026-12-17 market down",
+     "group_trades": 1,
+     "group_risk_rs": 25000,
+     "scale": 1.0,
+     "rs": 520
+    },
+    "equal_risk": {
+     "lots": null,
+     "qty": 3000,
+     "rs": 520,
+     "note": "no stop or spread: paper size kept"
+    },
+    "limit": {
+     "status": "paper fill inside the limit",
+     "filled": true,
+     "fill": 0.27,
+     "limit": 0.27,
+     "rs": 520
+    }
+   },
+   {
+    "id": "SELL-80 #10",
+    "hash": "0b353c5ace1082e5f6b52193f11b191361052fc5fa80e028aca615e7fc49ae69",
+    "date": "2026-12-18",
+    "open": true,
+    "counted": true,
+    "paper_rs": -102,
+    "daily": {
+     "taken": true,
+     "risk_rs": 25000,
+     "day_risk_before_rs": 0,
+     "rs": -102
+    },
+    "group": {
+     "group": "2026-12-18 market down",
+     "group_trades": 3,
+     "group_risk_rs": 75000,
+     "scale": 0.333,
+     "rs": -34
+    },
+    "equal_risk": {
+     "lots": null,
+     "qty": 650,
+     "rs": -102,
+     "note": "no stop or spread: paper size kept"
+    },
+    "limit": {
+     "status": "paper fill inside the limit",
+     "filled": true,
+     "fill": 0.25,
+     "limit": 0.25,
+     "rs": -102
+    }
+   },
+   {
+    "id": "SELL-80 #10",
+    "hash": "52207cb8531165a8b34a500c198921883b25315cf8b1622552162b2f105f9a3e",
+    "date": "2026-12-18",
+    "open": true,
+    "counted": true,
+    "paper_rs": 1283,
+    "daily": {
+     "taken": true,
+     "risk_rs": 25000,
+     "day_risk_before_rs": 25000,
+     "rs": 1283
+    },
+    "group": {
+     "group": "2026-12-18 market down",
+     "group_trades": 3,
+     "group_risk_rs": 75000,
+     "scale": 0.333,
+     "rs": 428
+    },
+    "equal_risk": {
+     "lots": null,
+     "qty": 309,
+     "rs": 1283,
+     "note": "no stop or spread: paper size kept"
+    },
+    "limit": {
+     "status": "paper fill inside the limit",
+     "filled": true,
+     "fill": 5.2,
+     "limit": 5.12,
+     "rs": 1283
+    }
+   },
+   {
+    "id": "SELL-80 #4",
+    "hash": "73c6be945458a8f4bfefb6c3b1f2fedcfa19407aaf3751f122340a107b9961c8",
+    "date": "2026-12-18",
+    "open": true,
+    "counted": true,
+    "paper_rs": 21,
+    "daily": {
+     "taken": false,
+     "risk_rs": 25000,
+     "day_risk_before_rs": 50000,
+     "rs": 0
+    },
+    "group": {
+     "group": "2026-12-18 market down",
+     "group_trades": 3,
+     "group_risk_rs": 75000,
+     "scale": 0.333,
+     "rs": 7
+    },
+    "equal_risk": {
+     "lots": null,
+     "qty": 65,
+     "rs": 21,
+     "note": "no stop or spread: paper size kept"
+    },
+    "limit": {
+     "status": "paper fill inside the limit",
+     "filled": true,
+     "fill": 5.2,
+     "limit": 5.07,
+     "rs": 21
+    }
+   },
+   {
+    "id": "I10",
+    "hash": "df307358dfc8dd668a2ad40472f15b9028767e66ec405c8eb4f252b3cbd1a810",
+    "date": "2026-12-18",
+    "open": true,
+    "counted": true,
+    "paper_rs": 96,
+    "daily": {
+     "taken": false,
+     "risk_rs": 25000,
+     "day_risk_before_rs": 50000,
+     "rs": 0
+    },
+    "group": {
+     "group": "2026-12-18 market up",
+     "group_trades": 1,
+     "group_risk_rs": 25000,
+     "scale": 1.0,
+     "rs": 96
+    },
+    "equal_risk": {
+     "lots": null,
+     "qty": 65,
+     "rs": 96,
+     "note": "no stop or spread: paper size kept"
+    },
+    "limit": {
+     "status": "paper fill inside the limit",
+     "filled": true,
+     "fill": 8.25,
+     "limit": 8.06,
+     "rs": 96
+    }
    }
   ],
   "summary": {
    "all": {
-    "trades": 11,
-    "paper_rs": -51094,
+    "trades": 19,
+    "paper_rs": -42774,
     "daily_limit": {
-     "rs": -32978,
-     "skipped": 1
+     "rs": -25274,
+     "skipped": 4
     },
     "equal_risk": {
-     "rs": -57311,
+     "rs": -48991,
      "not_taken": 0
     },
     "group_cap": {
-     "rs": -24973,
-     "scaled": 9
+     "rs": -19734,
+     "scaled": 14
     },
     "limit": {
-     "rs": -11952,
-     "paper_rs": -51094,
-     "decided": 11,
+     "rs": -3416,
+     "paper_rs": -42774,
+     "decided": 19,
      "not_filled": 3,
      "undecidable": 0,
      "pending": 0
     }
    },
    "counted": {
-    "trades": 0,
-    "paper_rs": 0,
+    "trades": 8,
+    "paper_rs": 8320,
     "daily_limit": {
-     "rs": 0,
-     "skipped": 0
+     "rs": 7704,
+     "skipped": 3
     },
     "equal_risk": {
-     "rs": 0,
+     "rs": 8320,
      "not_taken": 0
     },
     "group_cap": {
-     "rs": 0,
-     "scaled": 0
+     "rs": 5239,
+     "scaled": 5
     },
     "limit": {
-     "rs": 0,
-     "paper_rs": 0,
-     "decided": 0,
+     "rs": 8536,
+     "paper_rs": 8320,
+     "decided": 8,
      "not_filled": 0,
      "undecidable": 0,
      "pending": 0
@@ -3891,10 +5161,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -3913,10 +5183,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -3928,9 +5198,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -3955,6 +5225,541 @@
     "reasons": [
      "max_risk_per_trade: risk Rs 127,250 > Rs 15,000 cap",
      "risk_pct_of_capital: 5.09% of Rs 2,500,000 capital > 1.0% limit"
+    ]
+   },
+   "c689f2a3fda04f42f86e6fd99ecb34d849cb65e232cdea4916af2a8ec0300e89": {
+    "risk_rs": 25000,
+    "risk_basis": "sold option, no stop: assumed 1% of capital (Rs 25,000)",
+    "reward_rs": null,
+    "reward_basis": "no target defined",
+    "probable_profit_rs": 631,
+    "ratio": 0.025,
+    "ratio_basis": "probable profit / risk at stop",
+    "risk_pct": 1.0,
+    "recommended_qty": 3000,
+    "slippage_rs": 4,
+    "gates": [
+     {
+      "gate": "risk_known",
+      "status": "PASS",
+      "detail": "risk Rs 25,000 (sold option, no stop: assumed 1% of capital (Rs 25,000))"
+     },
+     {
+      "gate": "profit_to_risk_ratio",
+      "status": "FAIL",
+      "value": 0.025,
+      "min": 0.35,
+      "detail": "ratio 0.03 < minimum 0.35 (Rs 631 probable / Rs 25,000 risk)"
+     },
+     {
+      "gate": "max_risk_per_trade",
+      "status": "FAIL",
+      "value": 25000,
+      "max": 15000,
+      "detail": "risk Rs 25,000 > Rs 15,000 cap"
+     },
+     {
+      "gate": "risk_pct_of_capital",
+      "status": "PASS",
+      "value": 1.0,
+      "max": 1.0,
+      "detail": "1.00% of Rs 2,500,000 capital <= 1.0% limit"
+     },
+     {
+      "gate": "portfolio_heat",
+      "status": "WARN",
+      "value": 10.09,
+      "max": 5.0,
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
+     },
+     {
+      "gate": "position_sizing",
+      "status": "PASS",
+      "recommended_qty": 3000,
+      "actual_qty": 3000,
+      "detail": "qty 3000, recommended 3000 (no stop: cannot risk-size, using strategy qty)"
+     },
+     {
+      "gate": "concentration",
+      "status": "PASS",
+      "value": 1,
+      "max": 3,
+      "detail": "1 same-direction WIPRO trades on 2026-12-17 <= 3 limit"
+     },
+     {
+      "gate": "drawdown_breaker",
+      "status": "PASS",
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
+      "halt_pct": 3.0,
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
+     },
+     {
+      "gate": "strategy_kill_switch",
+      "status": "PASS",
+      "consecutive_losses": 0,
+      "kill_after": 3,
+      "detail": "SELL-80 #11 has 0 consecutive loss(es) < 3 kill threshold"
+     },
+     {
+      "gate": "max_open_trades",
+      "status": "PASS",
+      "value": 6,
+      "max": 8,
+      "detail": "6 open trades <= 8 limit"
+     },
+     {
+      "gate": "theta_decay",
+      "status": "SKIP",
+      "detail": "not a bought option or no entry date"
+     },
+     {
+      "gate": "slippage_estimate",
+      "status": "PASS",
+      "slippage_rs": 4,
+      "slippage_pct": 0.5,
+      "effective_ratio": 0.025,
+      "detail": "estimated slippage Rs 4 (0.5%), effective ratio 0.03"
+     },
+     {
+      "gate": "probability_check",
+      "status": "SKIP",
+      "detail": "no closed trades or probability data"
+     }
+    ],
+    "verdict": "REJECT",
+    "reasons": [
+     "profit_to_risk_ratio: ratio 0.03 < minimum 0.35 (Rs 631 probable / Rs 25,000 risk)",
+     "max_risk_per_trade: risk Rs 25,000 > Rs 15,000 cap"
+    ]
+   },
+   "73c6be945458a8f4bfefb6c3b1f2fedcfa19407aaf3751f122340a107b9961c8": {
+    "risk_rs": 25000,
+    "risk_basis": "sold option, no stop: assumed 1% of capital (Rs 25,000)",
+    "reward_rs": null,
+    "reward_basis": "no target defined",
+    "probable_profit_rs": 343,
+    "ratio": 0.014,
+    "ratio_basis": "probable profit / risk at stop",
+    "risk_pct": 1.0,
+    "recommended_qty": 65,
+    "slippage_rs": 1,
+    "gates": [
+     {
+      "gate": "risk_known",
+      "status": "PASS",
+      "detail": "risk Rs 25,000 (sold option, no stop: assumed 1% of capital (Rs 25,000))"
+     },
+     {
+      "gate": "profit_to_risk_ratio",
+      "status": "FAIL",
+      "value": 0.014,
+      "min": 0.35,
+      "detail": "ratio 0.01 < minimum 0.35 (Rs 343 probable / Rs 25,000 risk)"
+     },
+     {
+      "gate": "max_risk_per_trade",
+      "status": "FAIL",
+      "value": 25000,
+      "max": 15000,
+      "detail": "risk Rs 25,000 > Rs 15,000 cap"
+     },
+     {
+      "gate": "risk_pct_of_capital",
+      "status": "PASS",
+      "value": 1.0,
+      "max": 1.0,
+      "detail": "1.00% of Rs 2,500,000 capital <= 1.0% limit"
+     },
+     {
+      "gate": "portfolio_heat",
+      "status": "WARN",
+      "value": 10.09,
+      "max": 5.0,
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
+     },
+     {
+      "gate": "position_sizing",
+      "status": "PASS",
+      "recommended_qty": 65,
+      "actual_qty": 65,
+      "detail": "qty 65, recommended 65 (no stop: cannot risk-size, using strategy qty)"
+     },
+     {
+      "gate": "concentration",
+      "status": "PASS",
+      "value": 2,
+      "max": 3,
+      "detail": "2 same-direction NIFTY trades on 2026-12-18 <= 3 limit"
+     },
+     {
+      "gate": "drawdown_breaker",
+      "status": "PASS",
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
+      "halt_pct": 3.0,
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
+     },
+     {
+      "gate": "strategy_kill_switch",
+      "status": "PASS",
+      "consecutive_losses": 0,
+      "kill_after": 3,
+      "detail": "SELL-80 #4 has 0 consecutive loss(es) < 3 kill threshold"
+     },
+     {
+      "gate": "max_open_trades",
+      "status": "PASS",
+      "value": 6,
+      "max": 8,
+      "detail": "6 open trades <= 8 limit"
+     },
+     {
+      "gate": "theta_decay",
+      "status": "SKIP",
+      "detail": "not a bought option or no entry date"
+     },
+     {
+      "gate": "slippage_estimate",
+      "status": "PASS",
+      "slippage_rs": 1,
+      "slippage_pct": 0.5,
+      "effective_ratio": 0.014,
+      "detail": "estimated slippage Rs 1 (0.5%), effective ratio 0.01"
+     },
+     {
+      "gate": "probability_check",
+      "status": "SKIP",
+      "detail": "no closed trades or probability data"
+     }
+    ],
+    "verdict": "REJECT",
+    "reasons": [
+     "profit_to_risk_ratio: ratio 0.01 < minimum 0.35 (Rs 343 probable / Rs 25,000 risk)",
+     "max_risk_per_trade: risk Rs 25,000 > Rs 15,000 cap"
+    ]
+   },
+   "0b353c5ace1082e5f6b52193f11b191361052fc5fa80e028aca615e7fc49ae69": {
+    "risk_rs": 25000,
+    "risk_basis": "sold option, no stop: assumed 1% of capital (Rs 25,000)",
+    "reward_rs": null,
+    "reward_basis": "no target defined",
+    "probable_profit_rs": 855,
+    "ratio": 0.034,
+    "ratio_basis": "probable profit / risk at stop",
+    "risk_pct": 1.0,
+    "recommended_qty": 650,
+    "slippage_rs": 0,
+    "gates": [
+     {
+      "gate": "risk_known",
+      "status": "PASS",
+      "detail": "risk Rs 25,000 (sold option, no stop: assumed 1% of capital (Rs 25,000))"
+     },
+     {
+      "gate": "profit_to_risk_ratio",
+      "status": "FAIL",
+      "value": 0.034,
+      "min": 0.35,
+      "detail": "ratio 0.03 < minimum 0.35 (Rs 855 probable / Rs 25,000 risk)"
+     },
+     {
+      "gate": "max_risk_per_trade",
+      "status": "FAIL",
+      "value": 25000,
+      "max": 15000,
+      "detail": "risk Rs 25,000 > Rs 15,000 cap"
+     },
+     {
+      "gate": "risk_pct_of_capital",
+      "status": "PASS",
+      "value": 1.0,
+      "max": 1.0,
+      "detail": "1.00% of Rs 2,500,000 capital <= 1.0% limit"
+     },
+     {
+      "gate": "portfolio_heat",
+      "status": "WARN",
+      "value": 10.09,
+      "max": 5.0,
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
+     },
+     {
+      "gate": "position_sizing",
+      "status": "PASS",
+      "recommended_qty": 650,
+      "actual_qty": 650,
+      "detail": "qty 650, recommended 650 (no stop: cannot risk-size, using strategy qty)"
+     },
+     {
+      "gate": "concentration",
+      "status": "PASS",
+      "value": 1,
+      "max": 3,
+      "detail": "1 same-direction HDFCBANK trades on 2026-12-18 <= 3 limit"
+     },
+     {
+      "gate": "drawdown_breaker",
+      "status": "PASS",
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
+      "halt_pct": 3.0,
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
+     },
+     {
+      "gate": "strategy_kill_switch",
+      "status": "PASS",
+      "consecutive_losses": 0,
+      "kill_after": 3,
+      "detail": "SELL-80 #10 has 0 consecutive loss(es) < 3 kill threshold"
+     },
+     {
+      "gate": "max_open_trades",
+      "status": "PASS",
+      "value": 6,
+      "max": 8,
+      "detail": "6 open trades <= 8 limit"
+     },
+     {
+      "gate": "theta_decay",
+      "status": "SKIP",
+      "detail": "not a bought option or no entry date"
+     },
+     {
+      "gate": "slippage_estimate",
+      "status": "PASS",
+      "slippage_rs": 0,
+      "slippage_pct": 0.5,
+      "effective_ratio": 0.034,
+      "detail": "estimated slippage Rs 0 (0.5%), effective ratio 0.03"
+     },
+     {
+      "gate": "probability_check",
+      "status": "SKIP",
+      "detail": "no closed trades or probability data"
+     }
+    ],
+    "verdict": "REJECT",
+    "reasons": [
+     "profit_to_risk_ratio: ratio 0.03 < minimum 0.35 (Rs 855 probable / Rs 25,000 risk)",
+     "max_risk_per_trade: risk Rs 25,000 > Rs 15,000 cap"
+    ]
+   },
+   "52207cb8531165a8b34a500c198921883b25315cf8b1622552162b2f105f9a3e": {
+    "risk_rs": 25000,
+    "risk_basis": "sold option, no stop: assumed 1% of capital (Rs 25,000)",
+    "reward_rs": null,
+    "reward_basis": "no target defined",
+    "probable_profit_rs": 1106,
+    "ratio": 0.044,
+    "ratio_basis": "probable profit / risk at stop",
+    "risk_pct": 1.0,
+    "recommended_qty": 309,
+    "slippage_rs": 8,
+    "gates": [
+     {
+      "gate": "risk_known",
+      "status": "PASS",
+      "detail": "risk Rs 25,000 (sold option, no stop: assumed 1% of capital (Rs 25,000))"
+     },
+     {
+      "gate": "profit_to_risk_ratio",
+      "status": "FAIL",
+      "value": 0.044,
+      "min": 0.35,
+      "detail": "ratio 0.04 < minimum 0.35 (Rs 1,106 probable / Rs 25,000 risk)"
+     },
+     {
+      "gate": "max_risk_per_trade",
+      "status": "FAIL",
+      "value": 25000,
+      "max": 15000,
+      "detail": "risk Rs 25,000 > Rs 15,000 cap"
+     },
+     {
+      "gate": "risk_pct_of_capital",
+      "status": "PASS",
+      "value": 1.0,
+      "max": 1.0,
+      "detail": "1.00% of Rs 2,500,000 capital <= 1.0% limit"
+     },
+     {
+      "gate": "portfolio_heat",
+      "status": "WARN",
+      "value": 10.09,
+      "max": 5.0,
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
+     },
+     {
+      "gate": "position_sizing",
+      "status": "PASS",
+      "recommended_qty": 309,
+      "actual_qty": 309,
+      "detail": "qty 309, recommended 309 (no stop: cannot risk-size, using strategy qty)"
+     },
+     {
+      "gate": "concentration",
+      "status": "PASS",
+      "value": 1,
+      "max": 3,
+      "detail": "1 same-direction ADANIENT trades on 2026-12-18 <= 3 limit"
+     },
+     {
+      "gate": "drawdown_breaker",
+      "status": "PASS",
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
+      "halt_pct": 3.0,
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
+     },
+     {
+      "gate": "strategy_kill_switch",
+      "status": "PASS",
+      "consecutive_losses": 0,
+      "kill_after": 3,
+      "detail": "SELL-80 #10 has 0 consecutive loss(es) < 3 kill threshold"
+     },
+     {
+      "gate": "max_open_trades",
+      "status": "PASS",
+      "value": 6,
+      "max": 8,
+      "detail": "6 open trades <= 8 limit"
+     },
+     {
+      "gate": "theta_decay",
+      "status": "SKIP",
+      "detail": "not a bought option or no entry date"
+     },
+     {
+      "gate": "slippage_estimate",
+      "status": "PASS",
+      "slippage_rs": 8,
+      "slippage_pct": 0.5,
+      "effective_ratio": 0.044,
+      "detail": "estimated slippage Rs 8 (0.5%), effective ratio 0.04"
+     },
+     {
+      "gate": "probability_check",
+      "status": "SKIP",
+      "detail": "no closed trades or probability data"
+     }
+    ],
+    "verdict": "REJECT",
+    "reasons": [
+     "profit_to_risk_ratio: ratio 0.04 < minimum 0.35 (Rs 1,106 probable / Rs 25,000 risk)",
+     "max_risk_per_trade: risk Rs 25,000 > Rs 15,000 cap"
+    ]
+   },
+   "df307358dfc8dd668a2ad40472f15b9028767e66ec405c8eb4f252b3cbd1a810": {
+    "risk_rs": 25000,
+    "risk_basis": "sold option, no stop: assumed 1% of capital (Rs 25,000)",
+    "reward_rs": null,
+    "reward_basis": "no target defined",
+    "probable_profit_rs": 670,
+    "ratio": 0.027,
+    "ratio_basis": "probable profit / risk at stop",
+    "risk_pct": 1.0,
+    "recommended_qty": 65,
+    "slippage_rs": 2,
+    "gates": [
+     {
+      "gate": "risk_known",
+      "status": "PASS",
+      "detail": "risk Rs 25,000 (sold option, no stop: assumed 1% of capital (Rs 25,000))"
+     },
+     {
+      "gate": "profit_to_risk_ratio",
+      "status": "FAIL",
+      "value": 0.027,
+      "min": 0.35,
+      "detail": "ratio 0.03 < minimum 0.35 (Rs 670 probable / Rs 25,000 risk)"
+     },
+     {
+      "gate": "max_risk_per_trade",
+      "status": "FAIL",
+      "value": 25000,
+      "max": 15000,
+      "detail": "risk Rs 25,000 > Rs 15,000 cap"
+     },
+     {
+      "gate": "risk_pct_of_capital",
+      "status": "PASS",
+      "value": 1.0,
+      "max": 1.0,
+      "detail": "1.00% of Rs 2,500,000 capital <= 1.0% limit"
+     },
+     {
+      "gate": "portfolio_heat",
+      "status": "WARN",
+      "value": 10.09,
+      "max": 5.0,
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
+     },
+     {
+      "gate": "position_sizing",
+      "status": "PASS",
+      "recommended_qty": 65,
+      "actual_qty": 65,
+      "detail": "qty 65, recommended 65 (no stop: cannot risk-size, using strategy qty)"
+     },
+     {
+      "gate": "concentration",
+      "status": "PASS",
+      "value": 2,
+      "max": 3,
+      "detail": "2 same-direction NIFTY trades on 2026-12-18 <= 3 limit"
+     },
+     {
+      "gate": "drawdown_breaker",
+      "status": "PASS",
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
+      "halt_pct": 3.0,
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
+     },
+     {
+      "gate": "strategy_kill_switch",
+      "status": "PASS",
+      "consecutive_losses": 0,
+      "kill_after": 3,
+      "detail": "I10 has 0 consecutive loss(es) < 3 kill threshold"
+     },
+     {
+      "gate": "max_open_trades",
+      "status": "PASS",
+      "value": 6,
+      "max": 8,
+      "detail": "6 open trades <= 8 limit"
+     },
+     {
+      "gate": "theta_decay",
+      "status": "SKIP",
+      "detail": "not a bought option or no entry date"
+     },
+     {
+      "gate": "slippage_estimate",
+      "status": "PASS",
+      "slippage_rs": 2,
+      "slippage_pct": 0.5,
+      "effective_ratio": 0.027,
+      "detail": "estimated slippage Rs 2 (0.5%), effective ratio 0.03"
+     },
+     {
+      "gate": "probability_check",
+      "status": "SKIP",
+      "detail": "no closed trades or probability data"
+     }
+    ],
+    "verdict": "REJECT",
+    "reasons": [
+     "profit_to_risk_ratio: ratio 0.03 < minimum 0.35 (Rs 670 probable / Rs 25,000 risk)",
+     "max_risk_per_trade: risk Rs 25,000 > Rs 15,000 cap"
     ]
    },
    "805a625810b51f7a0585ac7af6b2a4b3ad4f6055db4b99f8d8e66e73fb99cf40": {
@@ -3998,10 +5803,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -4020,10 +5825,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -4035,9 +5840,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -4106,10 +5911,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -4128,10 +5933,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -4143,9 +5948,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -4214,10 +6019,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -4236,10 +6041,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -4251,9 +6056,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -4320,10 +6125,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -4342,10 +6147,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -4357,9 +6162,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -4427,10 +6232,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -4449,24 +6254,24 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
       "status": "PASS",
-      "consecutive_losses": 1,
+      "consecutive_losses": 0,
       "kill_after": 3,
-      "detail": "I9 has 1 consecutive loss(es) < 3 kill threshold"
+      "detail": "I9 has 0 consecutive loss(es) < 3 kill threshold"
      },
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -4534,10 +6339,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -4556,10 +6361,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -4571,9 +6376,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -4640,10 +6445,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -4662,10 +6467,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -4677,9 +6482,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -4702,7 +6507,7 @@
     ],
     "verdict": "CAUTION",
     "reasons": [
-     "portfolio_heat: total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+     "portfolio_heat: total open risk Rs 252,250 (10.1% of capital) > 5% limit"
     ]
    },
    "2635e94a8d0bdc68600eefd65e7acd2bfb51f60a4d4ec058211d6fcc8cdb01d4": {
@@ -4746,10 +6551,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -4768,24 +6573,24 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
       "status": "PASS",
-      "consecutive_losses": 1,
+      "consecutive_losses": 0,
       "kill_after": 3,
-      "detail": "I9 has 1 consecutive loss(es) < 3 kill threshold"
+      "detail": "I9 has 0 consecutive loss(es) < 3 kill threshold"
      },
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -4853,10 +6658,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -4875,10 +6680,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -4890,9 +6695,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -4960,10 +6765,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -4982,10 +6787,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -4997,9 +6802,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -5067,10 +6872,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -5089,10 +6894,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -5104,9 +6909,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -5173,10 +6978,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -5195,10 +7000,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -5210,9 +7015,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -5280,10 +7085,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -5302,24 +7107,24 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
       "status": "PASS",
-      "consecutive_losses": 1,
+      "consecutive_losses": 0,
       "kill_after": 3,
-      "detail": "I9 has 1 consecutive loss(es) < 3 kill threshold"
+      "detail": "I9 has 0 consecutive loss(es) < 3 kill threshold"
      },
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -5387,10 +7192,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -5409,10 +7214,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -5424,9 +7229,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -5449,7 +7254,7 @@
     ],
     "verdict": "CAUTION",
     "reasons": [
-     "portfolio_heat: total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+     "portfolio_heat: total open risk Rs 252,250 (10.1% of capital) > 5% limit"
     ]
    },
    "6da0aa6fda61ce146da3baddfee85ccb8e790acc1a4b825ec4f9c1fa4a7eb232": {
@@ -5493,10 +7298,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -5515,10 +7320,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -5530,9 +7335,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -5599,10 +7404,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -5621,10 +7426,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -5636,9 +7441,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -5661,7 +7466,7 @@
     ],
     "verdict": "CAUTION",
     "reasons": [
-     "portfolio_heat: total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+     "portfolio_heat: total open risk Rs 252,250 (10.1% of capital) > 5% limit"
     ]
    },
    "4414cbf743bef73c5878f87797a27178d8d14fe6dae1ca910df1fb0c00fd0b78": {
@@ -5705,10 +7510,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -5727,10 +7532,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -5742,9 +7547,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -5767,7 +7572,7 @@
     ],
     "verdict": "CAUTION",
     "reasons": [
-     "portfolio_heat: total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+     "portfolio_heat: total open risk Rs 252,250 (10.1% of capital) > 5% limit"
     ]
    },
    "6730db4e4aac490099517f40fa053909a40ad47b2bdbfb15a096c427ccd99070": {
@@ -5811,10 +7616,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -5833,10 +7638,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -5848,9 +7653,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -5873,7 +7678,7 @@
     ],
     "verdict": "CAUTION",
     "reasons": [
-     "portfolio_heat: total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+     "portfolio_heat: total open risk Rs 252,250 (10.1% of capital) > 5% limit"
     ]
    },
    "c59579be36a2544baca2513a0e93faa02abaeef39caffffd1cff7c8d7d112675": {
@@ -5917,10 +7722,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -5939,10 +7744,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -5954,9 +7759,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -6023,10 +7828,10 @@
      {
       "gate": "portfolio_heat",
       "status": "WARN",
-      "value": 5.09,
+      "value": 10.09,
       "max": 5.0,
-      "total_risk_rs": 127250,
-      "detail": "total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
      },
      {
       "gate": "position_sizing",
@@ -6045,10 +7850,10 @@
      {
       "gate": "drawdown_breaker",
       "status": "PASS",
-      "cum_pnl_rs": -51094,
-      "dd_pct": 2.04,
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
       "halt_pct": 3.0,
-      "detail": "cumulative P&L Rs -51,094 (2.0% DD) < 3% halt"
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
      },
      {
       "gate": "strategy_kill_switch",
@@ -6060,9 +7865,9 @@
      {
       "gate": "max_open_trades",
       "status": "PASS",
-      "value": 1,
+      "value": 6,
       "max": 8,
-      "detail": "1 open trades <= 8 limit"
+      "detail": "6 open trades <= 8 limit"
      },
      {
       "gate": "theta_decay",
@@ -6085,25 +7890,346 @@
     ],
     "verdict": "CAUTION",
     "reasons": [
-     "portfolio_heat: total open risk Rs 127,250 (5.1% of capital) > 5% limit"
+     "portfolio_heat: total open risk Rs 252,250 (10.1% of capital) > 5% limit"
+    ]
+   },
+   "c857f98ede638993a68417621614e713ad90678dca16c91605a4b58fc207ab79": {
+    "risk_rs": 15509,
+    "risk_basis": "loss at stop + Rs 200 cost",
+    "reward_rs": 4903,
+    "reward_basis": "profit at target - Rs 200 cost",
+    "probable_profit_rs": 895,
+    "ratio": 0.058,
+    "ratio_basis": "probable profit / risk at stop",
+    "risk_pct": 0.62,
+    "recommended_qty": 30,
+    "slippage_rs": 127,
+    "gates": [
+     {
+      "gate": "risk_known",
+      "status": "PASS",
+      "detail": "risk Rs 15,509 (loss at stop + Rs 200 cost)"
+     },
+     {
+      "gate": "profit_to_risk_ratio",
+      "status": "FAIL",
+      "value": 0.058,
+      "min": 0.35,
+      "detail": "ratio 0.06 < minimum 0.35 (Rs 895 probable / Rs 15,509 risk)"
+     },
+     {
+      "gate": "max_risk_per_trade",
+      "status": "FAIL",
+      "value": 15509,
+      "max": 15000,
+      "detail": "risk Rs 15,509 > Rs 15,000 cap"
+     },
+     {
+      "gate": "risk_pct_of_capital",
+      "status": "PASS",
+      "value": 0.62,
+      "max": 1.0,
+      "detail": "0.62% of Rs 2,500,000 capital <= 1.0% limit"
+     },
+     {
+      "gate": "portfolio_heat",
+      "status": "WARN",
+      "value": 10.09,
+      "max": 5.0,
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
+     },
+     {
+      "gate": "position_sizing",
+      "status": "PASS",
+      "recommended_qty": 30,
+      "actual_qty": 30,
+      "detail": "qty 30, recommended 30 (risk-sized 30 units (Rs 15,000 budget / Rs 510.3 per unit))"
+     },
+     {
+      "gate": "concentration",
+      "status": "PASS",
+      "value": 1,
+      "max": 3,
+      "detail": "1 same-direction BANKNIFTY trades on 2026-12-11 <= 3 limit"
+     },
+     {
+      "gate": "drawdown_breaker",
+      "status": "PASS",
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
+      "halt_pct": 3.0,
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
+     },
+     {
+      "gate": "strategy_kill_switch",
+      "status": "PASS",
+      "consecutive_losses": 0,
+      "kill_after": 3,
+      "detail": "I9 has 0 consecutive loss(es) < 3 kill threshold"
+     },
+     {
+      "gate": "max_open_trades",
+      "status": "PASS",
+      "value": 6,
+      "max": 8,
+      "detail": "6 open trades <= 8 limit"
+     },
+     {
+      "gate": "theta_decay",
+      "status": "SKIP",
+      "detail": "not a bought option or no entry date"
+     },
+     {
+      "gate": "slippage_estimate",
+      "status": "PASS",
+      "slippage_rs": 127,
+      "slippage_pct": 0.5,
+      "effective_ratio": 0.057,
+      "detail": "estimated slippage Rs 127 (0.5%), effective ratio 0.06"
+     },
+     {
+      "gate": "probability_check",
+      "status": "SKIP",
+      "detail": "no closed trades or probability data"
+     }
+    ],
+    "verdict": "REJECT",
+    "reasons": [
+     "profit_to_risk_ratio: ratio 0.06 < minimum 0.35 (Rs 895 probable / Rs 15,509 risk)",
+     "max_risk_per_trade: risk Rs 15,509 > Rs 15,000 cap"
+    ]
+   },
+   "e14844870fd43f4502cf834b971a7ec9449cda1c05ee783cbb7a9fa02136034d": {
+    "risk_rs": 25000,
+    "risk_basis": "sold option, no stop: assumed 1% of capital (Rs 25,000)",
+    "reward_rs": null,
+    "reward_basis": "no target defined",
+    "probable_profit_rs": 343,
+    "ratio": 0.014,
+    "ratio_basis": "probable profit / risk at stop",
+    "risk_pct": 1.0,
+    "recommended_qty": 65,
+    "slippage_rs": 3,
+    "gates": [
+     {
+      "gate": "risk_known",
+      "status": "PASS",
+      "detail": "risk Rs 25,000 (sold option, no stop: assumed 1% of capital (Rs 25,000))"
+     },
+     {
+      "gate": "profit_to_risk_ratio",
+      "status": "FAIL",
+      "value": 0.014,
+      "min": 0.35,
+      "detail": "ratio 0.01 < minimum 0.35 (Rs 343 probable / Rs 25,000 risk)"
+     },
+     {
+      "gate": "max_risk_per_trade",
+      "status": "FAIL",
+      "value": 25000,
+      "max": 15000,
+      "detail": "risk Rs 25,000 > Rs 15,000 cap"
+     },
+     {
+      "gate": "risk_pct_of_capital",
+      "status": "PASS",
+      "value": 1.0,
+      "max": 1.0,
+      "detail": "1.00% of Rs 2,500,000 capital <= 1.0% limit"
+     },
+     {
+      "gate": "portfolio_heat",
+      "status": "WARN",
+      "value": 10.09,
+      "max": 5.0,
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
+     },
+     {
+      "gate": "position_sizing",
+      "status": "PASS",
+      "recommended_qty": 65,
+      "actual_qty": 65,
+      "detail": "qty 65, recommended 65 (no stop: cannot risk-size, using strategy qty)"
+     },
+     {
+      "gate": "concentration",
+      "status": "PASS",
+      "value": 2,
+      "max": 3,
+      "detail": "2 same-direction NIFTY trades on 2026-12-11 <= 3 limit"
+     },
+     {
+      "gate": "drawdown_breaker",
+      "status": "PASS",
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
+      "halt_pct": 3.0,
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
+     },
+     {
+      "gate": "strategy_kill_switch",
+      "status": "PASS",
+      "consecutive_losses": 0,
+      "kill_after": 3,
+      "detail": "SELL-80 #4 has 0 consecutive loss(es) < 3 kill threshold"
+     },
+     {
+      "gate": "max_open_trades",
+      "status": "PASS",
+      "value": 6,
+      "max": 8,
+      "detail": "6 open trades <= 8 limit"
+     },
+     {
+      "gate": "theta_decay",
+      "status": "SKIP",
+      "detail": "not a bought option or no entry date"
+     },
+     {
+      "gate": "slippage_estimate",
+      "status": "PASS",
+      "slippage_rs": 3,
+      "slippage_pct": 0.5,
+      "effective_ratio": 0.014,
+      "detail": "estimated slippage Rs 3 (0.5%), effective ratio 0.01"
+     },
+     {
+      "gate": "probability_check",
+      "status": "SKIP",
+      "detail": "no closed trades or probability data"
+     }
+    ],
+    "verdict": "REJECT",
+    "reasons": [
+     "profit_to_risk_ratio: ratio 0.01 < minimum 0.35 (Rs 343 probable / Rs 25,000 risk)",
+     "max_risk_per_trade: risk Rs 25,000 > Rs 15,000 cap"
+    ]
+   },
+   "1160f8f94180f52d3602aaa7e812651cc58979179111cf7bdf62d463affe376c": {
+    "risk_rs": 25000,
+    "risk_basis": "sold option, no stop: assumed 1% of capital (Rs 25,000)",
+    "reward_rs": null,
+    "reward_basis": "no target defined",
+    "probable_profit_rs": 670,
+    "ratio": 0.027,
+    "ratio_basis": "probable profit / risk at stop",
+    "risk_pct": 1.0,
+    "recommended_qty": 65,
+    "slippage_rs": 6,
+    "gates": [
+     {
+      "gate": "risk_known",
+      "status": "PASS",
+      "detail": "risk Rs 25,000 (sold option, no stop: assumed 1% of capital (Rs 25,000))"
+     },
+     {
+      "gate": "profit_to_risk_ratio",
+      "status": "FAIL",
+      "value": 0.027,
+      "min": 0.35,
+      "detail": "ratio 0.03 < minimum 0.35 (Rs 670 probable / Rs 25,000 risk)"
+     },
+     {
+      "gate": "max_risk_per_trade",
+      "status": "FAIL",
+      "value": 25000,
+      "max": 15000,
+      "detail": "risk Rs 25,000 > Rs 15,000 cap"
+     },
+     {
+      "gate": "risk_pct_of_capital",
+      "status": "PASS",
+      "value": 1.0,
+      "max": 1.0,
+      "detail": "1.00% of Rs 2,500,000 capital <= 1.0% limit"
+     },
+     {
+      "gate": "portfolio_heat",
+      "status": "WARN",
+      "value": 10.09,
+      "max": 5.0,
+      "total_risk_rs": 252250,
+      "detail": "total open risk Rs 252,250 (10.1% of capital) > 5% limit"
+     },
+     {
+      "gate": "position_sizing",
+      "status": "PASS",
+      "recommended_qty": 65,
+      "actual_qty": 65,
+      "detail": "qty 65, recommended 65 (no stop: cannot risk-size, using strategy qty)"
+     },
+     {
+      "gate": "concentration",
+      "status": "PASS",
+      "value": 2,
+      "max": 3,
+      "detail": "2 same-direction NIFTY trades on 2026-12-11 <= 3 limit"
+     },
+     {
+      "gate": "drawdown_breaker",
+      "status": "PASS",
+      "cum_pnl_rs": -44592,
+      "dd_pct": 1.78,
+      "halt_pct": 3.0,
+      "detail": "cumulative P&L Rs -44,592 (1.8% DD) < 3% halt"
+     },
+     {
+      "gate": "strategy_kill_switch",
+      "status": "PASS",
+      "consecutive_losses": 0,
+      "kill_after": 3,
+      "detail": "I10 has 0 consecutive loss(es) < 3 kill threshold"
+     },
+     {
+      "gate": "max_open_trades",
+      "status": "PASS",
+      "value": 6,
+      "max": 8,
+      "detail": "6 open trades <= 8 limit"
+     },
+     {
+      "gate": "theta_decay",
+      "status": "SKIP",
+      "detail": "not a bought option or no entry date"
+     },
+     {
+      "gate": "slippage_estimate",
+      "status": "PASS",
+      "slippage_rs": 6,
+      "slippage_pct": 0.5,
+      "effective_ratio": 0.027,
+      "detail": "estimated slippage Rs 6 (0.5%), effective ratio 0.03"
+     },
+     {
+      "gate": "probability_check",
+      "status": "SKIP",
+      "detail": "no closed trades or probability data"
+     }
+    ],
+    "verdict": "REJECT",
+    "reasons": [
+     "profit_to_risk_ratio: ratio 0.03 < minimum 0.35 (Rs 670 probable / Rs 25,000 risk)",
+     "max_risk_per_trade: risk Rs 25,000 > Rs 15,000 cap"
     ]
    }
   },
   "summary": {
-   "trades": 21,
+   "trades": 29,
    "accept": 0,
-   "reject": 15,
+   "reject": 23,
    "caution": 6,
-   "total_risk_rs": 422208,
-   "total_risk_pct": 16.89,
-   "avg_ratio": 1.052,
+   "total_risk_rs": 612717,
+   "total_risk_pct": 24.51,
+   "avg_ratio": 0.77,
    "min_ratio": 0.013,
    "max_risk_rs": 127250,
-   "total_slippage_rs": 8414,
+   "total_slippage_rs": 8565,
    "fail_counts": {
-    "max_risk_per_trade": 10,
+    "max_risk_per_trade": 18,
     "risk_pct_of_capital": 1,
-    "profit_to_risk_ratio": 10,
+    "profit_to_risk_ratio": 18,
     "concentration": 6
    },
    "thresholds": {
@@ -6123,17 +8249,17 @@
  },
  "analysis": {
   "exit_reasons": {
+   "expiry": {
+    "n": 5,
+    "pnl_rs": 3626
+   },
    "stop-loss": {
     "n": 8,
     "pnl_rs": -89277
    },
-   "expiry": {
-    "n": 3,
-    "pnl_rs": 2027
-   },
    "target": {
-    "n": 4,
-    "pnl_rs": 43223
+    "n": 5,
+    "pnl_rs": 48126
    }
   },
   "days": {
@@ -6182,6 +8308,32 @@
     "ids": [
      "S-INDUSINDBK"
     ]
+   },
+   "2026-12-11": {
+    "n": 3,
+    "pnl_rs": 6502,
+    "ids": [
+     "SELL-80 #4",
+     "I10",
+     "I9"
+    ]
+   },
+   "2026-12-17": {
+    "n": 1,
+    "pnl_rs": 520,
+    "ids": [
+     "SELL-80 #11"
+    ]
+   },
+   "2026-12-18": {
+    "n": 4,
+    "pnl_rs": 1298,
+    "ids": [
+     "SELL-80 #4",
+     "SELL-80 #10",
+     "SELL-80 #10",
+     "I10"
+    ]
    }
   },
   "worst_day": {
@@ -6197,9 +8349,24 @@
   },
   "slippage": [
    {
+    "id": "SELL-80 #4",
+    "rs": -6,
+    "pct": -0.94
+   },
+   {
+    "id": "I10",
+    "rs": 7,
+    "pct": 0.5
+   },
+   {
     "id": "S-INDUSINDBK",
     "rs": 210,
     "pct": 1.26
+   },
+   {
+    "id": "I9",
+    "rs": 345,
+    "pct": 1.33
    },
    {
     "id": "S-TCS",
@@ -6255,9 +8422,44 @@
     "id": "I7",
     "rs": 2190,
     "pct": 6.73
+   },
+   {
+    "id": "SELL-80 #11",
+    "rs": 0,
+    "pct": -0.0
+   },
+   {
+    "id": "SELL-80 #4",
+    "rs": -7,
+    "pct": -1.96
+   },
+   {
+    "id": "SELL-80 #10",
+    "rs": 0,
+    "pct": -0.0
+   },
+   {
+    "id": "SELL-80 #10",
+    "rs": -15,
+    "pct": -0.97
+   },
+   {
+    "id": "I10",
+    "rs": -10,
+    "pct": -1.85
    }
   ],
   "risk": [
+   {
+    "id": "SELL-80 #4",
+    "rs": null,
+    "note": "no stop (sold option)"
+   },
+   {
+    "id": "I10",
+    "rs": null,
+    "note": "no stop (sold option)"
+   },
    {
     "id": "S-INDUSINDBK",
     "rs": 8435
@@ -6271,6 +8473,10 @@
     "id": "I10",
     "rs": null,
     "note": "no stop (sold option)"
+   },
+   {
+    "id": "I9",
+    "rs": 15309
    },
    {
     "id": "S-TCS",
@@ -6320,19 +8526,59 @@
    {
     "id": "I7",
     "rs": 6949
+   },
+   {
+    "id": "SELL-80 #11",
+    "rs": null,
+    "note": "no stop (sold option)"
+   },
+   {
+    "id": "SELL-80 #4",
+    "rs": null,
+    "note": "no stop (sold option)"
+   },
+   {
+    "id": "SELL-80 #10",
+    "rs": null,
+    "note": "no stop (sold option)"
+   },
+   {
+    "id": "SELL-80 #10",
+    "rs": null,
+    "note": "no stop (sold option)"
+   },
+   {
+    "id": "I10",
+    "rs": null,
+    "note": "no stop (sold option)"
    }
   ],
   "risk_budget_rs": 25000,
   "mae": [
    {
     "id": "SELL-80 #4",
-    "pnl_rs": 314,
+    "pnl_rs": 499,
     "worst_rs": 0
    },
    {
     "id": "I10",
-    "pnl_rs": 704,
+    "pnl_rs": 1100,
     "worst_rs": 0
+   },
+   {
+    "id": "SELL-80 #4",
+    "pnl_rs": 314,
+    "worst_rs": -39
+   },
+   {
+    "id": "I10",
+    "pnl_rs": 704,
+    "worst_rs": -195
+   },
+   {
+    "id": "I9",
+    "pnl_rs": 4903,
+    "worst_rs": -9389
    },
    {
     "id": "S-HCLTECH",
@@ -6361,19 +8607,30 @@
    }
   ],
   "why_open": {
-   "move_rs": 0,
-   "time_rs": 0,
-   "iv_rs": 0
+   "move_rs": -4335,
+   "time_rs": 6130,
+   "iv_rs": 1022
   },
   "capital": {
    "Swing shares": {
     "n": 1,
     "capital_rs": 1270500,
     "open_pnl_rs": 22200
+   },
+   "Stock sold options": {
+    "n": 3,
+    "capital_rs": 184553,
+    "open_pnl_rs": 1701
+   },
+   "Index sold options": {
+    "n": 2,
+    "capital_rs": 247781,
+    "open_pnl_rs": 117
    }
   },
   "missed": {
-   "signal confirmed after options stopped trading": 33
+   "signal confirmed after options stopped trading": 34,
+   "no live quote / contract": 3
   },
   "readiness": [
    {
@@ -6444,24 +8701,112 @@
    {
     "id": "I9",
     "paper_only": null,
-    "trades": 1,
+    "trades": 2,
     "open": 0,
-    "wins": 0,
-    "win_pct": 0.0,
+    "wins": 1,
+    "win_pct": 50.0,
     "win_ci95": [
-     0.0,
-     79.3
+     9.5,
+     90.5
     ],
     "history_win": 80.0,
-    "pnl_rs": -19335,
+    "pnl_rs": -14432,
     "worst_rs": -19335,
+    "checks": {
+     "trades": false,
+     "history_in_range": true,
+     "profit": false,
+     "worst_within_budget": true
+    },
+    "status": "collecting data (2 of 30 trades)"
+   },
+   {
+    "id": "I10",
+    "paper_only": "high crash risk, below the minimum probable profit",
+    "trades": 1,
+    "open": 1,
+    "wins": 1,
+    "win_pct": 100.0,
+    "win_ci95": [
+     20.7,
+     100.0
+    ],
+    "history_win": 92.2,
+    "pnl_rs": 1100,
+    "worst_rs": 1100,
+    "checks": {
+     "trades": false,
+     "history_in_range": true,
+     "profit": true,
+     "worst_within_budget": true
+    },
+    "status": "collecting data (1 of 30 trades); paper only: high crash risk, below the minimum probable profit"
+   },
+   {
+    "id": "SELL-80 #4",
+    "paper_only": "high crash risk, below the minimum probable profit",
+    "trades": 1,
+    "open": 1,
+    "wins": 1,
+    "win_pct": 100.0,
+    "win_ci95": [
+     20.7,
+     100.0
+    ],
+    "history_win": 91.7,
+    "pnl_rs": 499,
+    "worst_rs": 499,
+    "checks": {
+     "trades": false,
+     "history_in_range": true,
+     "profit": true,
+     "worst_within_budget": true
+    },
+    "status": "collecting data (1 of 30 trades); paper only: high crash risk, below the minimum probable profit"
+   },
+   {
+    "id": "SELL-80 #10",
+    "paper_only": "high crash risk",
+    "trades": 0,
+    "open": 2,
+    "wins": 0,
+    "win_pct": null,
+    "win_ci95": [
+     null,
+     null
+    ],
+    "history_win": 84.3,
+    "pnl_rs": 0,
+    "worst_rs": 0,
     "checks": {
      "trades": false,
      "history_in_range": false,
      "profit": false,
      "worst_within_budget": true
     },
-    "status": "collecting data (1 of 30 trades)"
+    "status": "collecting data (0 of 30 trades); paper only: high crash risk"
+   },
+   {
+    "id": "SELL-80 #11",
+    "paper_only": "high crash risk",
+    "trades": 0,
+    "open": 1,
+    "wins": 0,
+    "win_pct": null,
+    "win_ci95": [
+     null,
+     null
+    ],
+    "history_win": 81.8,
+    "pnl_rs": 0,
+    "worst_rs": 0,
+    "checks": {
+     "trades": false,
+     "history_in_range": false,
+     "profit": false,
+     "worst_within_budget": true
+    },
+    "status": "collecting data (0 of 30 trades); paper only: high crash risk"
    },
    {
     "id": "SWING #1",
@@ -6487,20 +8832,35 @@
    }
   ],
   "lessons": [
-   "Stops: 8 trades hit the stop-loss for -89,277; 4 hit the target for +43,223.",
+   "Stops: 8 trades hit the stop-loss for -89,277; 5 hit the target for +48,126.",
    "Correlation: 4 trades entered on 2026-11-30 (I10, I7, I8, I9) lost -38,007 together. One market move hits every rule that fires on the same day; a daily risk limit across rules would cap this.",
-   "Entry price vs signal price: +3,971 in total over 12 trades (+331 per trade). Fills were worse than the signal: use limit orders near the signal price.",
+   "Entry price vs signal price: +4,285 in total over 20 trades (+214 per trade). Fills were worse than the signal: use limit orders near the signal price.",
    "Sizing: risk at the stop ranges from 6,209 (I7) to 19,135 (I9) per trade because the size is fixed (1 lot, or a fixed number of shares). Equal-risk sizing (same rupees at the stop) would stop one trade from dominating.",
-   "Winners also went against us first: I9 was at -6,798 at its worst before closing at +5,040. A stop tighter than that would have turned this winner into a loss, so check these numbers before tightening any stop.",
-   "Capital: Swing shares use 100% of the money in use (1,270,500), so the return % of the whole book mostly measures them.",
-   "Spreads: the +0.80 trades as spreads would have made -15,178 vs -36,250 as single options (6 trades, shadow).",
-   "Missed: 33 signals were not paper-traded (signal confirmed after options stopped trading 33).",
-   "Readiness: 0 of 5 strategies have 30 forward trades; no strategy can be judged yet. Paper only, nothing is approved for real money."
+   "Winners also went against us first: I9 was at -9,389 at its worst before closing at +4,903. A stop tighter than that would have turned this winner into a loss, so check these numbers before tightening any stop.",
+   "Capital: Swing shares use 75% of the money in use (1,270,500), so the return % of the whole book mostly measures them.",
+   "Spreads: the +0.80 trades as spreads would have made -33,738 vs -31,347 as single options (7 trades, shadow).",
+   "Missed: 37 signals were not paper-traded (signal confirmed after options stopped trading 34, no live quote / contract 3).",
+   "Readiness: 0 of 9 strategies have 30 forward trades; no strategy can be judged yet. Paper only, nothing is approved for real money."
   ],
   "note": "Computed from the paper ledger on every run. Small samples: these are observations to check, not proven rules."
  },
  "strategy_health": {
   "strategies": [
+   {
+    "id": "I10",
+    "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+    "trades": 1,
+    "wins": 1,
+    "losses": 0,
+    "win_pct": 100.0,
+    "history_win_pct": 92.2,
+    "drift_pp": 7.8,
+    "total_pnl": 1100,
+    "consec_losses": 0,
+    "open_count": 1,
+    "status": "OK",
+    "flags": []
+   },
    {
     "id": "I7",
     "name": "+0.80 Strategy (BUY CALL, 1:2)",
@@ -6534,13 +8894,13 @@
    {
     "id": "I9",
     "name": "+0.80 BankNifty Sell-Put",
-    "trades": 1,
-    "wins": 0,
+    "trades": 2,
+    "wins": 1,
     "losses": 1,
-    "win_pct": 0.0,
+    "win_pct": 50.0,
     "history_win_pct": 80.0,
-    "drift_pp": -80.0,
-    "total_pnl": -19335,
+    "drift_pp": -30.0,
+    "total_pnl": -14432,
     "consec_losses": 1,
     "open_count": 0,
     "status": "OK",
@@ -6620,6 +8980,21 @@
     "open_count": 0,
     "status": "OK",
     "flags": []
+   },
+   {
+    "id": "SELL-80 #4",
+    "name": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
+    "trades": 1,
+    "wins": 1,
+    "losses": 0,
+    "win_pct": 100.0,
+    "history_win_pct": 91.7,
+    "drift_pp": 8.3,
+    "total_pnl": 499,
+    "consec_losses": 0,
+    "open_count": 1,
+    "status": "OK",
+    "flags": []
    }
   ],
   "calibration": {
@@ -6639,10 +9014,18 @@
      "drift_pp": -33.8,
      "trades": 2,
      "inverted": true
+    },
+    {
+     "id": "I9",
+     "claimed_pct": 80.0,
+     "actual_pct": 50.0,
+     "drift_pp": -30.0,
+     "trades": 2,
+     "inverted": true
     }
    ],
-   "inverted_count": 2,
-   "total_checked": 2,
+   "inverted_count": 3,
+   "total_checked": 3,
    "model_suspect": true,
    "note": "Probability model appears inverted on early data"
   },
@@ -6653,26 +9036,26 @@
   "gate_effectiveness": [
    {
     "gate": "max_risk_per_trade",
-    "would_reject": 2,
+    "would_reject": 5,
     "saved_rs": 37451,
-    "missed_profit_rs": 0,
-    "total": 11,
-    "net_value_rs": 37451
+    "missed_profit_rs": 6502,
+    "total": 14,
+    "net_value_rs": 30949
    },
    {
     "gate": "profit_to_risk_ratio",
-    "would_reject": 3,
+    "would_reject": 6,
     "saved_rs": 31867,
-    "missed_profit_rs": 4143,
-    "total": 11,
-    "net_value_rs": 27724
+    "missed_profit_rs": 10645,
+    "total": 14,
+    "net_value_rs": 21222
    },
    {
     "gate": "risk_known",
     "would_reject": 0,
     "saved_rs": 0,
     "missed_profit_rs": 0,
-    "total": 11,
+    "total": 14,
     "net_value_rs": 0
    },
    {
@@ -6680,7 +9063,7 @@
     "would_reject": 0,
     "saved_rs": 0,
     "missed_profit_rs": 0,
-    "total": 11,
+    "total": 14,
     "net_value_rs": 0
    },
    {
@@ -6688,7 +9071,7 @@
     "would_reject": 0,
     "saved_rs": 0,
     "missed_profit_rs": 0,
-    "total": 11,
+    "total": 14,
     "net_value_rs": 0
    },
    {
@@ -6696,7 +9079,7 @@
     "would_reject": 0,
     "saved_rs": 0,
     "missed_profit_rs": 0,
-    "total": 11,
+    "total": 14,
     "net_value_rs": 0
    },
    {
@@ -6704,7 +9087,7 @@
     "would_reject": 0,
     "saved_rs": 0,
     "missed_profit_rs": 0,
-    "total": 11,
+    "total": 14,
     "net_value_rs": 0
    },
    {
@@ -6712,7 +9095,7 @@
     "would_reject": 0,
     "saved_rs": 0,
     "missed_profit_rs": 0,
-    "total": 11,
+    "total": 14,
     "net_value_rs": 0
    },
    {
@@ -6720,7 +9103,7 @@
     "would_reject": 0,
     "saved_rs": 0,
     "missed_profit_rs": 0,
-    "total": 11,
+    "total": 14,
     "net_value_rs": 0
    },
    {
@@ -6728,7 +9111,7 @@
     "would_reject": 0,
     "saved_rs": 0,
     "missed_profit_rs": 0,
-    "total": 11,
+    "total": 14,
     "net_value_rs": 0
    },
    {
@@ -6736,7 +9119,7 @@
     "would_reject": 0,
     "saved_rs": 0,
     "missed_profit_rs": 0,
-    "total": 11,
+    "total": 14,
     "net_value_rs": 0
    },
    {
@@ -6744,7 +9127,7 @@
     "would_reject": 0,
     "saved_rs": 0,
     "missed_profit_rs": 0,
-    "total": 11,
+    "total": 14,
     "net_value_rs": 0
    },
    {
@@ -6752,7 +9135,7 @@
     "would_reject": 0,
     "saved_rs": 0,
     "missed_profit_rs": 0,
-    "total": 11,
+    "total": 14,
     "net_value_rs": 0
    }
   ]
@@ -6762,21 +9145,14 @@
    "severity": "critical",
    "category": "model",
    "title": "Probability model appears inverted",
-   "detail": "2 strategies show actual win rate far below claimed: I7, I8",
+   "detail": "3 strategies show actual win rate far below claimed: I7, I8, I9",
    "action": "Do not trust claimed win rates for trade sizing"
   },
   {
    "severity": "warning",
-   "category": "drawdown",
-   "title": "Drawdown at 2.0% of capital",
-   "detail": "Cumulative loss Rs 51,094. Circuit breaker at 3.0%.",
-   "action": "Watch closely"
-  },
-  {
-   "severity": "warning",
    "category": "risk",
-   "title": "Portfolio heat 16.9% (limit 5%)",
-   "detail": "Total open risk Rs 422,208",
+   "title": "Portfolio heat 24.5% (limit 5%)",
+   "detail": "Total open risk Rs 612,717",
    "action": "No new large positions until heat drops"
   },
   {
@@ -6789,16 +9165,44 @@
   {
    "severity": "info",
    "category": "gate",
-   "title": "Gate 'max_risk_per_trade' would save Rs 37,451",
-   "detail": "Rejected 2 trades, saved Rs 37,451, missed Rs 0 profit",
+   "title": "Gate 'max_risk_per_trade' would save Rs 30,949",
+   "detail": "Rejected 5 trades, saved Rs 37,451, missed Rs 6,502 profit",
    "action": "Strong candidate for enforcement after 30+ trades"
   },
   {
    "severity": "info",
    "category": "gate",
-   "title": "Gate 'profit_to_risk_ratio' would save Rs 27,724",
-   "detail": "Rejected 3 trades, saved Rs 31,867, missed Rs 4,143 profit",
+   "title": "Gate 'profit_to_risk_ratio' would save Rs 21,222",
+   "detail": "Rejected 6 trades, saved Rs 31,867, missed Rs 10,645 profit",
    "action": "Strong candidate for enforcement after 30+ trades"
+  },
+  {
+   "severity": "info",
+   "category": "signal",
+   "title": "I10 has 1 open trade",
+   "detail": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
+   "action": "Monitor for exit signal"
+  },
+  {
+   "severity": "info",
+   "category": "signal",
+   "title": "SELL-80 #4 has 1 open trade",
+   "detail": "SELL-80 #4 \u00b7 India VIX below 16 AND NIFTY closes green",
+   "action": "Monitor for exit signal"
+  },
+  {
+   "severity": "info",
+   "category": "signal",
+   "title": "SELL-80 #10 has 2 open trades",
+   "detail": "SELL-80 #10 \u00b7 Stock closes red AND NIFTY closes green",
+   "action": "Monitor for exit signal"
+  },
+  {
+   "severity": "info",
+   "category": "signal",
+   "title": "SELL-80 #11 has 1 open trade",
+   "detail": "SELL-80 #11 \u00b7 Stock below its 50-DMA but above its 200-DMA",
+   "action": "Monitor for exit signal"
   },
   {
    "severity": "info",
@@ -6810,7 +9214,7 @@
   {
    "severity": "info",
    "category": "system",
-   "title": "Small sample: 0 of 8 strategies have 30 trades",
+   "title": "Small sample: 0 of 10 strategies have 30 trades",
    "detail": "All conclusions are preliminary",
    "action": "Keep paper trading; decisions at 30+ trades per strategy"
   }
