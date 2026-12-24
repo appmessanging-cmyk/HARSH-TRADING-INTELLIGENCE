@@ -1,11 +1,11 @@
 {
  "date": "2026-12-24",
  "final": true,
- "generated": "2026-12-24 15:48",
+ "generated": "2026-12-24 16:15",
  "version": "SYS-4.58",
  "nifty": 25280.4,
- "vix": 12.58,
- "runs_today": 1,
+ "vix": 12.66,
+ "runs_today": 2,
  "fired_today": [],
  "fired_intraday_only": [],
  "entries": [],
@@ -185,10 +185,10 @@
     "underlying_now": 182.13,
     "underlying_move_pct": -2.97,
     "move_rs": -1417,
-    "time_rs": 1832,
-    "iv_rs": 305,
+    "time_rs": 1836,
+    "iv_rs": 301,
     "iv_entry": 35.1,
-    "iv_now": 27.5,
+    "iv_now": 27.6,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
    }
   },
@@ -291,11 +291,11 @@
    "future_today_pct": -0.88,
    "why": {
     "underlying_entry": 25751.55,
-    "underlying_now": 25254.56,
+    "underlying_now": 25254.64,
     "underlying_move_pct": -1.93,
     "move_rs": -1629,
-    "time_rs": 1617,
-    "iv_rs": 234,
+    "time_rs": 1620,
+    "iv_rs": 230,
     "iv_entry": 15.3,
     "iv_now": 12.9,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -408,7 +408,7 @@
     "time_rs": 52,
     "iv_rs": -65,
     "iv_entry": 29.2,
-    "iv_now": 44.7,
+    "iv_now": 44.8,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
    }
   },
@@ -516,7 +516,7 @@
     "time_rs": 329,
     "iv_rs": -116,
     "iv_entry": 39.9,
-    "iv_now": 52.1,
+    "iv_now": 52.2,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
    }
   },
@@ -619,11 +619,11 @@
    "future_today_pct": -0.88,
    "why": {
     "underlying_entry": 25751.55,
-    "underlying_now": 25254.56,
+    "underlying_now": 25254.64,
     "underlying_move_pct": -1.93,
-    "move_rs": -2669,
-    "time_rs": 2300,
-    "iv_rs": 664,
+    "move_rs": -2668,
+    "time_rs": 2306,
+    "iv_rs": 657,
     "iv_entry": 13.8,
     "iv_now": 10.6,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -793,7 +793,7 @@
   "complete": true
  },
  "issues": [
-  "only 1 system runs recorded today (expected about 7)"
+  "only 2 system runs recorded today (expected about 7)"
  ],
  "note": "Paper trading, 1 lot per signal at the live bid/ask. History win % comes from the backtests; forward win % needs about 30 closed trades per strategy before it means much."
 }
