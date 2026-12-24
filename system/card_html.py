@@ -264,14 +264,14 @@ def _render_portfolio_heat(out):
     heat = sig.get("portfolio_heat")
     if not heat: return
     strats = sig.get("all_strategies", [])
-    blocked = [s for s in strats if s.get("heat_blocked")]
+    blocked = [s for s in strats if s.get("heat_warn")]
     dirs = heat.get("open_today_by_direction", {})
     mx = heat.get("max_per_direction", 2)
     at_limit = heat.get("directions_at_limit", [])
-    cls_overall = "c-block" if at_limit else "c-ok"
-    badge = "AT LIMIT" if at_limit else "OK"
-    out.append(f'<section class="ticket"><div class="strip"><h2>PORTFOLIO HEAT METER</h2><span class="verdict {"v-no" if at_limit else "v-trade"}">{badge}</span></div><div class="body"><div class="sec full">')
-    out.append(f'<p class="note">Max {mx} same-direction entries per day. Paper trades show Magic+Heat saved Rs 60,030 vs actual Rs -35,392.</p>')
+    cls_overall = "c-warn" if at_limit else "c-ok"
+    badge = "AT LIMIT (advisory)" if at_limit else "OK"
+    out.append(f'<section class="ticket"><div class="strip"><h2>PORTFOLIO HEAT METER</h2><span class="verdict {"v-warn" if at_limit else "v-trade"}">{badge}</span></div><div class="body"><div class="sec full">')
+    out.append(f'<p class="note">Max {mx} same-direction entries per day (advisory — does not block paper trades).</p>')
     out.append('<div style="display:flex;gap:18px;flex-wrap:wrap;margin:8px 0">')
     for d in ["SELL", "BUY", "LONG"]:
         c = dirs.get(d, 0)
@@ -282,7 +282,7 @@ def _render_portfolio_heat(out):
     if blocked:
         out.append('<div class="tbl"><table><thead><tr><th>Strategy</th><th>Status</th><th>Reason</th></tr></thead><tbody>')
         for s in blocked:
-            out.append(f'<tr><td class="l">{esc(s["id"])}</td><td><span class="chip c-block"><b>HEAT BLOCK</b></span></td><td>{esc(s.get("heat_reason",""))}</td></tr>')
+            out.append(f'<tr><td class="l">{esc(s["id"])}</td><td><span class="chip c-warn"><b>HEAT WARNING</b></span></td><td>{esc(s.get("heat_reason",""))}</td></tr>')
         out.append('</tbody></table></div>')
     out.append('</div></div></section>')
 

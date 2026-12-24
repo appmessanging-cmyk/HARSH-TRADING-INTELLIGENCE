@@ -349,12 +349,12 @@ def build(rep):
         afam = a.get("family", "")
         adir = _fam_to_dir.get(afam)
         if adir and adir in _heat["directions_at_limit"]:
-            a["heat_blocked"] = True
+            a["heat_warn"] = True
             a["heat_reason"] = f"{adir} direction: {_today_dirs[adir]}/{_max_dir} today"
     for o in uniq:
         a_match = next((a for a in allr if a["id"] == o["id"]), None)
         if a_match and a_match.get("magic"): o["magic"] = a_match["magic"]
-        if a_match and a_match.get("heat_blocked"): o["heat_blocked"] = True; o["heat_reason"] = a_match["heat_reason"]
+        if a_match and a_match.get("heat_warn"): o["heat_warn"] = True; o["heat_reason"] = a_match["heat_reason"]
     # Attach active rule book signals to each strategy (advisory only)
     for a in allr:
         afam = a.get("family", "")
@@ -487,20 +487,20 @@ def build(rep):
         a_match = next((a for a in allr if a["id"] == o["id"]), None)
         ep = o.get("exp_profit") or {}
         g = {}
-        g["magic"] = "PASS" if not o.get("magic") else ("PASS" if o["magic"].get("pass") else "BLOCK")
-        g["min_profit"] = "PASS" if ep.get("ok") else ("SKIP" if ep.get("rs") is None else "BLOCK")
+        g["magic"] = "PASS" if not o.get("magic") else ("PASS" if o["magic"].get("pass") else "WARN")
+        g["min_profit"] = "PASS" if ep.get("ok") else ("SKIP" if ep.get("rs") is None else "WARN")
         g["entry_risk"] = "PASS" if not o.get("entry_risk") else ("BLOCK" if (o["entry_risk"].get("risk_score", 0) >= 70) else "PASS")
-        g["portfolio_heat"] = "BLOCK" if o.get("heat_blocked") else "PASS"
-        g["overall"] = "BLOCK" if "BLOCK" in g.values() else ("SKIP" if "SKIP" in g.values() else "PASS")
+        g["portfolio_heat"] = "WARN" if o.get("heat_warn") else "PASS"
+        g["overall"] = "BLOCK" if g["entry_risk"] == "BLOCK" else ("WARN" if "WARN" in g.values() else "PASS")
         o["gate"] = g
     for a in allr:
         ep = a.get("exp_profit") or {}
         g = {}
-        g["magic"] = "PASS" if not a.get("magic") else ("PASS" if a["magic"].get("pass") else "BLOCK")
-        g["min_profit"] = "PASS" if ep.get("ok") else ("SKIP" if ep.get("rs") is None else "BLOCK")
+        g["magic"] = "PASS" if not a.get("magic") else ("PASS" if a["magic"].get("pass") else "WARN")
+        g["min_profit"] = "PASS" if ep.get("ok") else ("SKIP" if ep.get("rs") is None else "WARN")
         g["entry_risk"] = "PASS"
-        g["portfolio_heat"] = "BLOCK" if a.get("heat_blocked") else "PASS"
-        g["overall"] = "BLOCK" if "BLOCK" in g.values() else ("SKIP" if "SKIP" in g.values() else "PASS")
+        g["portfolio_heat"] = "WARN" if a.get("heat_warn") else "PASS"
+        g["overall"] = "BLOCK" if g["entry_risk"] == "BLOCK" else ("WARN" if "WARN" in g.values() else "PASS")
         a["gate"] = g
     return dict(rule_book_active=_hrb_active, novel_patterns_active=_np_active, conditional_patterns_active=_cp_active, portfolio_heat=_heat,min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
                 nifty=_num((m1.get("NIFTY") or {}).get("price")), banknifty=_num((m1.get("BANKNIFTY") or {}).get("price")), vix=_num(s8.get("vix")),
