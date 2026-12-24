@@ -12,7 +12,7 @@ def build(rep):
     def add(**k):
         if k.get("instrument_key"): out.append(k)
     # +0.80 family
-    for rid, side, tgt, stp, fam in [("I7", "BUY", 0.40, -0.20, "+0.80"), ("I8", "SELL", -0.20, 0.60, "+0.80"), ("I9", "SELL", -0.20, 0.60, "+0.80")]:
+    for rid, side, tgt, stp, fam in [("I7", "BUY", 0.40, -0.20, "INDEX-OPT"), ("I8", "SELL", -0.20, 0.60, "INDEX-OPT"), ("I9", "SELL", -0.20, 0.60, "INDEX-OPT")]:
         r = R.get(rid); c = (r or {}).get("contract") or {}
         if not r or c.get("error"): continue
         add(id=rid, name=r["name"], family=fam, status="FIRES" if r["active"] else "WAITING", side=side, symbol=c.get("contract"), instrument_key=c.get("instrument_key"), lot=c.get("lot"),
@@ -45,7 +45,7 @@ def build(rep):
         r = R.get(rid); c = (r or {}).get("contract") or {}
         if not r or not isinstance(c, dict) or c.get("error"): continue
         side = "SELL" if rid == "I10" else "BUY"
-        add(id=rid, name=r["name"], family="RARE" if r.get("rare") else "LOST", status="FIRES" if r["active"] else "WAITING", side=side, symbol=c.get("contract"), instrument_key=c.get("instrument_key"),
+        add(id=rid, name=r["name"], family="CRASH-BUY" if r.get("rare") else "REV-SIG", status="FIRES" if r["active"] else "WAITING", side=side, symbol=c.get("contract"), instrument_key=c.get("instrument_key"),
             lot=c.get("lot"), price=_num(c.get("entry") if side == "SELL" else c.get("ask")), target=None, stop=None, hold_till="expiry", product="D", prob=(r.get("probability") or "")[:120], today=r.get("today"))
     # 2-star stock swing (H-46 audited)
     for x in ((rep.get("swing") or {}).get("value") or {}).get("swing", []):
@@ -70,7 +70,8 @@ def build(rep):
         return i
     for o in out:
         t = TR.get(key(o)) or {}
-        o["evidence"] = "INSUFFICIENT" if o["id"] in ("SELL-80 #5", "SELL-80 #6", "SELL-80 #7", "SELL-80 #8") else t.get("status", "NOT AUDITED")
+        _raw_ev = "INSUFFICIENT" if o["id"] in ("SELL-80 #5", "SELL-80 #6", "SELL-80 #7", "SELL-80 #8") else t.get("status", "NOT AUDITED")
+        o["evidence"] = {"CONDITIONAL": "NEEDS CONDITION", "REJECTED": "HIGH CRASH RISK", "INSUFFICIENT": "TOO FEW TRADES"}.get(_raw_ev, _raw_ev)
         bits = []
         if t.get("slippage"): bits.append(f"win {t['rule']['win_pct']}% at the close price, {t['slippage']['1.0']['win_pct']}% if you sell Rs 1 lower")
         if t.get("crash_stress_rs"): bits.append(f"crash stress about Rs {-t['crash_stress_rs']:,}/lot")
@@ -113,6 +114,8 @@ def build(rep):
             if _mm.get("match") == "exact" and _mm.get("nearest_blocked"): _guard.check(_mm["nearest_blocked"])
         except PermissionError as _e: ev = "NOT TRADABLE"; status = "NOT TRADABLE"; tr = ["BLOCKED by the method guard: " + str(_e)[:200]] + list(tr)
         except Exception: pass
+        _EV_MAP = {"CONDITIONAL": "NEEDS CONDITION", "REJECTED": "HIGH CRASH RISK", "INSUFFICIENT": "TOO FEW TRADES"}
+        ev = _EV_MAP.get(ev, ev)
         allr.append(dict(id=i, name=name, family=fam, status=status or "WAITING", prob=prob, today=today, win=win, evidence=ev, testing=i in ("SELL-80 #5", "SELL-80 #6", "SELL-80 #7", "SELL-80 #8"),
                          truth=tr, never=list(t.get("not_tested") or []), has_order=i in have, plan=_with_rr(PLAN.get(i, {}), win), rating=STARS.get(i)))
     try: STARS = json.load(open(__import__("common").ROOT + "research/results/results_h42_stars.json"))["strategies"]
@@ -151,7 +154,7 @@ def build(rep):
     for x in ((rep.get("swing") or {}).get("value") or {}).get("swing", []):
         PLAN[x["id"]] = dict(do=x["buy"], target="none - sell after %d sessions" % x["hold"], stop="none (tested without a stop)", hold=f'{x["hold"]} sessions', rr=f'{x["rr"]} (profit/loss {x["pf"]})',
                              max_loss="what the stock falls in %d sessions (worst so far %s)" % (x["hold"], x["worst"]), worst_final=x["worst"], audit=x.get("audit", ""))
-    famof = {"I1": "RARE", "I2": "RARE", "I3": "RARE", "I4": "RARE", "I12": "RARE", "I13": "RARE", "I7": "+0.80", "I8": "+0.80", "I9": "+0.80", "I10": "LOST", "I11": "LOST", "I5": "OTHER", "I6": "OTHER"}
+    famof = {"I1": "CRASH-BUY", "I2": "CRASH-BUY", "I3": "CRASH-BUY", "I4": "CRASH-BUY", "I12": "CRASH-BUY", "I13": "CRASH-BUY", "I7": "INDEX-OPT", "I8": "INDEX-OPT", "I9": "INDEX-OPT", "I10": "REV-SIG", "I11": "REV-SIG", "I5": "OTHER", "I6": "OTHER"}
     for rid in ["I7", "I8", "I9", "I1", "I2", "I3", "I4", "I12", "I13", "I10", "I11", "I5", "I6"]:
         r = R.get(rid)
         if r: info(rid, r["name"], famof[rid], "FIRES" if r.get("active") else ("NOT TRADABLE" if r.get("tradable") is False else ("NOT AVAILABLE" if r.get("available") is False else "WAITING")), (r.get("probability") or "")[:140], r.get("today"))
@@ -308,18 +311,18 @@ def build(rep):
             p = _mcfg["SELL-80"]["params"]
             ok = _vix >= p["vix_floor"] or (_month in p["seasonal_months"] and _vix >= p["seasonal_vix_floor"])
             mf = {"pass": ok, "rule": _mcfg["SELL-80"]["rule"], "vix": _vix, "effect": _mcfg["SELL-80"]["effect"]}
-        elif fam == "+0.80" and "Sell-Put" in _aname and _bn_div is not None and "+0.80 SELL-PUT" in _mcfg:
-            p = _mcfg["+0.80 SELL-PUT"]["params"]
+        elif fam == "INDEX-OPT" and "Sell-Put" in _aname and _bn_div is not None and "INDEX-OPT SELL-PUT" in _mcfg:
+            p = _mcfg["INDEX-OPT SELL-PUT"]["params"]
             ok = _bn_div <= p["max_bn_divergence_pct"]
-            mf = {"pass": ok, "rule": _mcfg["+0.80 SELL-PUT"]["rule"], "bn_div": _bn_div, "effect": _mcfg["+0.80 SELL-PUT"]["effect"]}
-        elif fam == "+0.80" and "CALL" in _aname and _bn_div is not None and "+0.80 CALL" in _mcfg:
-            p = _mcfg["+0.80 CALL"]["params"]
+            mf = {"pass": ok, "rule": _mcfg["INDEX-OPT SELL-PUT"]["rule"], "bn_div": _bn_div, "effect": _mcfg["INDEX-OPT SELL-PUT"]["effect"]}
+        elif fam == "INDEX-OPT" and "CALL" in _aname and _bn_div is not None and "INDEX-OPT CALL" in _mcfg:
+            p = _mcfg["INDEX-OPT CALL"]["params"]
             ok = _bn_div <= p["max_bn_divergence_pct"]
-            mf = {"pass": ok, "rule": _mcfg["+0.80 CALL"]["rule"], "bn_div": _bn_div, "effect": _mcfg["+0.80 CALL"]["effect"]}
-        elif fam == "LOST" and _vix is not None and "LOST" in _mcfg:
-            p = _mcfg["LOST"]["params"]
+            mf = {"pass": ok, "rule": _mcfg["INDEX-OPT CALL"]["rule"], "bn_div": _bn_div, "effect": _mcfg["INDEX-OPT CALL"]["effect"]}
+        elif fam == "REV-SIG" and _vix is not None and "REV-SIG" in _mcfg:
+            p = _mcfg["REV-SIG"]["params"]
             ok = _vix < p["nifty_vix_cap"]
-            mf = {"pass": ok, "rule": _mcfg["LOST"]["rule"], "vix": _vix, "effect": _mcfg["LOST"]["effect"]}
+            mf = {"pass": ok, "rule": _mcfg["REV-SIG"]["rule"], "vix": _vix, "effect": _mcfg["REV-SIG"]["effect"]}
         if mf: a["magic"] = mf
     # Portfolio Heat: count open trades by direction, flag if at limit
     _hcfg = __import__("common").CFG.get("portfolio_heat", {})

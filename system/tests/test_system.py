@@ -240,8 +240,8 @@ def test_paper_manual_morning_request(tmp_path, monkeypatch):
     import ledger, paper, json, pandas as pd, common
     monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/"); monkeypatch.setattr(paper, "quote", lambda k: dict(ltp=27.0, bid=26.5, ask=27.5))
     monkeypatch.setattr(common, "SYS", str(tmp_path) + "/"); json.dump([dict(id="S", date="2026-12-01")], open(str(tmp_path) + "/paper_requests.json", "w"))
-    sig = dict(signals=[dict(id="S", name="S", family="LOST", status="FIRES", side="SELL", symbol="NIFTY 2026-12-08 24600 PE", instrument_key="K", lot=65, price=27, target=None, stop=None, hold_till="expiry")],
-               all_strategies=[dict(id="S", family="LOST", status="FIRES", name="S")])
+    sig = dict(signals=[dict(id="S", name="S", family="REV-SIG", status="FIRES", side="SELL", symbol="NIFTY 2026-12-08 24600 PE", instrument_key="K", lot=65, price=27, target=None, stop=None, hold_till="expiry")],
+               all_strategies=[dict(id="S", family="REV-SIG", status="FIRES", name="S")])
     assert paper.open_new(sig, pd.Timestamp("2026-12-01 09:20", tz="Asia/Kolkata")) == 1
     t = ledger.read("paper_trades")[0]; assert t["manual"] is True and t["entry"] == 26.5
 
@@ -249,8 +249,8 @@ def test_paper_one_trade_per_strategy_even_if_strike_changes(tmp_path, monkeypat
     import ledger, paper, json, pandas as pd, common
     monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/"); monkeypatch.setattr(paper, "quote", lambda k: dict(ltp=18.0, bid=18.0, ask=19.0))
     monkeypatch.setattr(common, "SYS", str(tmp_path) + "/"); json.dump([dict(id="I10", date="2026-11-30")], open(str(tmp_path) + "/paper_requests.json", "w"))
-    mk = lambda k, sym: dict(signals=[dict(id="I10", name="I10", family="LOST", status="FIRES", side="SELL", symbol=sym, instrument_key=k, lot=65, price=18, target=None, stop=None, hold_till="expiry")],
-                             all_strategies=[dict(id="I10", family="LOST", status="FIRES", name="I10")])
+    mk = lambda k, sym: dict(signals=[dict(id="I10", name="I10", family="REV-SIG", status="FIRES", side="SELL", symbol=sym, instrument_key=k, lot=65, price=18, target=None, stop=None, hold_till="expiry")],
+                             all_strategies=[dict(id="I10", family="REV-SIG", status="FIRES", name="I10")])
     assert paper.open_new(mk("K1", "NIFTY 2026-12-08 24800 PE"), pd.Timestamp("2026-11-30 09:22", tz="Asia/Kolkata")) == 1
     assert paper.open_new(mk("K2", "NIFTY 2026-12-08 24850 PE"), pd.Timestamp("2026-11-30 12:22", tz="Asia/Kolkata")) == 0   # new strike, same strategy: no second trade
     ledger.append("paper_trades", dict(id="I10", symbol="NIFTY 2026-12-08 24850 PE", instrument_key="K2", side="SELL", entry=14.15, qty=65, entry_time="2026-11-30 12:22:00+05:30", entry_date="2026-11-30"))
@@ -260,9 +260,9 @@ def test_paper_one_trade_per_strategy_even_if_strike_changes(tmp_path, monkeypat
 def test_paper_no_false_skip_after_close(tmp_path, monkeypatch):
     import ledger, paper, pandas as pd
     monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/"); monkeypatch.setattr(paper, "quote", lambda k: dict(ltp=500.0, bid=499.0, ask=501.0))
-    sig = dict(signals=[dict(id="I7", name="I7", family="+0.80", status="FIRES", side="BUY", symbol="NIFTY 2026-12-29 25950 CE", instrument_key="K1", lot=65, price=500, target=700, stop=400, hold_till="2026-12-11"),
+    sig = dict(signals=[dict(id="I7", name="I7", family="INDEX-OPT", status="FIRES", side="BUY", symbol="NIFTY 2026-12-29 25950 CE", instrument_key="K1", lot=65, price=500, target=700, stop=400, hold_till="2026-12-11"),
                         dict(id="S-TCS", name="S", family="STOCK 1:2", status="FIRES", side="BUY", symbol="TCS 2026-12-29 2600 CE", instrument_key="K3", lot=175, price=96, target=192, stop=48, hold_till="2026-12-28", today="close -> buy next session")],
-               all_strategies=[dict(id="I7", family="+0.80", status="FIRES", name="I7"), dict(id="S-TCS", family="STOCK 1:2", status="FIRES", name="S")])
+               all_strategies=[dict(id="I7", family="INDEX-OPT", status="FIRES", name="I7"), dict(id="S-TCS", family="STOCK 1:2", status="FIRES", name="S")])
     assert paper.open_new(sig, pd.Timestamp("2026-11-30 15:33", tz="Asia/Kolkata")) == 2
     sig["signals"][0]["symbol"] = "NIFTY 2026-12-29 26150 CE"; sig["signals"][0]["instrument_key"] = "K2"      # strike moved by 3:47 PM
     sig["signals"].append(dict(id="S-INFY", name="S", family="STOCK 1:2", status="FIRES", side="BUY", symbol="INFY 2026-12-29 1180 CE", instrument_key="K4", lot=400, price=45, target=90, stop=22.5, hold_till="2026-12-28"))
@@ -312,13 +312,13 @@ def test_stop_gap_fills_at_open_and_correction(tmp_path, monkeypatch):
     _, ex = paper.state(); e = ex[t["hash"]]; assert e["exit"] == 385.0 and e["pnl_rs"] == round((385.0 - 503.6) * 65 - 200)
 
 def test_app_rely_label_never_on_rejected_or_untradable():
-    """Home/Trade: 'RELY' only for 3-star+ strategies that are not REJECTED by audit and are tradable; trust line present."""
+    """Home/Trade: 'TRADEABLE' only for 3-star+ strategies that are not HIGH CRASH RISK by audit and are tradable; trust line present."""
     import subprocess
     w = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")
     src = open(w).read(); i = src.index("function relyOf"); fn = src[i:src.index("\n", i)]
-    js = fn + ';const t=(s,e,st)=>relyOf({rating:{stars:s},evidence:e,status:st||"WAITING"})[0];console.log([t(5,"REJECTED"),t(3,"NOT TRADABLE"),t(2,"INSUFFICIENT"),t(3,"INSUFFICIENT"),t(4,"CONDITIONAL","NOT TRADABLE")].join(","))'
+    js = fn + ';const t=(s,e,st)=>relyOf({rating:{stars:s},evidence:e,status:st||"WAITING"})[0];console.log([t(5,"HIGH CRASH RISK"),t(3,"NOT TRADABLE"),t(2,"TOO FEW TRADES"),t(3,"TOO FEW TRADES"),t(4,"NEEDS CONDITION","NOT TRADABLE")].join(","))'
     out = subprocess.run(["node", "-e", js], capture_output=True, text=True).stdout.strip()
-    assert out == "false,false,false,true,false" and "Rely only on cards that say RELY (3★ and above)" in src
+    assert out == "false,false,false,true,false" and "Only cards marked TRADEABLE (3 stars and above)" in src
 
 def test_app_blocks_orders_for_audit_failed():
     w = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../phone_app/worker.js")).read()
@@ -362,7 +362,7 @@ def test_i10_exactly_seven_sessions_and_openkey_per_expiry():
     assert 'openkey = {(t["id"], _und(t["symbol"]), t.get("expiry"))' in ps and "def reconstruct_missed" in ps
 
 
-def _sig(i, sym, key, price=14.0, side="SELL", target=None, stop=None, fam="LOST", lot=65):
+def _sig(i, sym, key, price=14.0, side="SELL", target=None, stop=None, fam="REV-SIG", lot=65):
     return dict(signals=[dict(id=i, name=i, family=fam, status="FIRES", side=side, symbol=sym, instrument_key=key, lot=lot, price=price, target=target, stop=stop, hold_till="expiry")],
                 all_strategies=[dict(id=i, family=fam, status="FIRES", name=i)])
 
@@ -382,9 +382,9 @@ def test_behaviour_index_entry_waits_for_official_close(tmp_path, monkeypatch):
     monkeypatch.setattr(common, "close_confirmed", lambda d=None: False)
     t = pd.Timestamp("2026-12-04 15:33", tz="Asia/Kolkata")
     # Use I7 (BUY CALL, R:R 1:2) instead of I9 (SELL PUT, R:R 1:0.33 — blocked by entry risk since 24-Dec-2026)
-    assert paper.open_new(_sig("I7", "NIFTY 2027-01-05 25900 CE", "K", price=901.4, target=1261.96, stop=721.12, fam="+0.80", lot=25), t) == 0
+    assert paper.open_new(_sig("I7", "NIFTY 2027-01-05 25900 CE", "K", price=901.4, target=1261.96, stop=721.12, fam="INDEX-OPT", lot=25), t) == 0
     monkeypatch.setattr(common, "close_confirmed", lambda d=None: True)
-    assert paper.open_new(_sig("I7", "NIFTY 2027-01-05 25900 CE", "K", price=901.4, target=1261.96, stop=721.12, fam="+0.80", lot=25), t) == 1
+    assert paper.open_new(_sig("I7", "NIFTY 2027-01-05 25900 CE", "K", price=901.4, target=1261.96, stop=721.12, fam="INDEX-OPT", lot=25), t) == 1
     x = ledger.read("paper_trades")[0]                                                   # target/stop scaled from signal_price to fill price
     assert abs(x["target"] - 901.0 * 1.4) < 5.0 and abs(x["stop"] - 901.0 * 0.8) < 5.0
 
@@ -433,7 +433,7 @@ def test_stock_signals_recorded_in_signal_ledger(tmp_path, monkeypatch):
     """Audit E4: per-stock STOCK 1:2 signals are written to the signal ledger and the run manifest."""
     import ledger
     monkeypatch.setattr(ledger, "LEDGER", str(tmp_path) + "/")
-    sig = dict(all_strategies=[dict(id="I9", family="+0.80", status="WAITING", evidence="X", today="")],
+    sig = dict(all_strategies=[dict(id="I9", family="INDEX-OPT", status="WAITING", evidence="X", today="")],
                signals=[dict(id="S-HCLTECH", family="STOCK 1:2", status="FIRES", symbol="HCLTECH 2026-12-29 1440 CE", side="BUY", price=44.2, lot=400, instrument_key="K")])
     ledger.record_strategies(sig, common.CFG, "2026-12-04"); ledger.record_strategies(sig, common.CFG, "2026-12-04")      # twice: no duplicate line
     assert sum(1 for r in ledger.read("strategy_signals") if r["id"] == "S-HCLTECH" and r["status"] == "FIRES") == 1
@@ -608,7 +608,7 @@ def test_i7s_spread_paper_trade(monkeypatch):
     monkeypatch.setattr(ledger, "model_version", lambda cfg: "test")
     monkeypatch.setattr(SS, "_key", lambda sym, exp, tgt, typ, P: (26800.0, "HK"))
     monkeypatch.setattr(paper, "quote", lambda k: {"bid": 100.0, "ltp": 101.0})
-    o = dict(id="I7", symbol="NIFTY 2026-12-29 26000 CE", instrument_key="MK", lot=65, family="+0.80")
+    o = dict(id="I7", symbol="NIFTY 2026-12-29 26000 CE", instrument_key="MK", lot=65, family="INDEX-OPT")
     now = pd.Timestamp("2026-12-09 15:34", tz="Asia/Kolkata"); ps = paper.parse(o["symbol"])
     assert paper.open_spread(o, 300.0, "ask", {}, {"ltp": 26020.0}, ps, now, False, [], {}) == 1
     t = [r for n_, r in book if n_ == "paper_trades"][0]

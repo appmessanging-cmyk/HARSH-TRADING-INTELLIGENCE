@@ -583,7 +583,7 @@ def build_state(sig, marks, now):
     prem = sum(o["capital_rs"] or 0 for o in op if o["side"] == "BUY"); mrg = sum(o["capital_rs"] or 0 for o in op if o["side"] == "SELL")
     rat = {a["id"]: a for a in sig.get("all_strategies", [])}
     sc = {}
-    _sp = [dict(id=R["id"], name=R["name"], family="+0.80", rating=dict(win=R["hist_win"], stars=None)) for R in SPREAD_OF.values()]
+    _sp = [dict(id=R["id"], name=R["name"], family="INDEX-OPT", rating=dict(win=R["hist_win"], stars=None)) for R in SPREAD_OF.values()]
     for a in sig.get("all_strategies", []) + [x for x in _sp if x["id"] not in rat]:
         mine = [c for c in cl_active if c["id"] == a["id"] and not c.get("manual")]; o_ = [o for o in op_active if o["id"] == a["id"]]
         pn = [c["exit"]["pnl_rs"] for c in mine]; w = [p for p in pn if p > 0]; l = [p for p in pn if p <= 0]

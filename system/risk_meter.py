@@ -449,9 +449,9 @@ HISTORY_STOPS = {
             "h50_verdict": "BLOCK: SELL PUT, stop at +60% (risk 3x reward). Same as I8"},
     "SELL-80": {"materiality_pct": None, "perf_mat_pct": None, "rr_at_perf_mat": None,
                 "h50_verdict": "NO STOP: H-50 tested +100/200/300% stops — all drop to 1 star. History works best without stop (hold to expiry)"},
-    "LOST": {"materiality_pct": None, "perf_mat_pct": None, "rr_at_perf_mat": None,
+    "REV-SIG": {"materiality_pct": None, "perf_mat_pct": None, "rr_at_perf_mat": None,
              "h50_verdict": "NO STOP: H-50 tested stops — hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)"},
-    "RARE": {"materiality_pct": None, "perf_mat_pct": None, "rr_at_perf_mat": None,
+    "CRASH-BUY": {"materiality_pct": None, "perf_mat_pct": None, "rr_at_perf_mat": None,
              "h50_verdict": "NO STOP: a -30% stop would cut wins from 8/8 to 5/8 (option fell -35% to -54% in 2011, 2020, 2022 before recovering)"},
     "SWING": {"materiality_pct": None, "perf_mat_pct": None, "rr_at_perf_mat": None,
               "h50_verdict": "NO STOP: tested without stop, time-based exit (60 sessions). R:R 2.8:1 history"},
@@ -569,7 +569,7 @@ def assess_entry(trade_dict, vix=None, rule_book_score=None):
                           "msg": f"VIX = {vix} (high). Selling options in high-VIX = large adverse move risk"})
 
     # --- 4. CRASH RISK (short-put / naked selling) ---
-    if side == "SELL" and is_option and family in ("LOST", "SELL-80"):
+    if side == "SELL" and is_option and family in ("REV-SIG", "SELL-80"):
         budget = 25000
         worst_crash_rs = 110000
         bd["crash_risk_rs"] = worst_crash_rs
