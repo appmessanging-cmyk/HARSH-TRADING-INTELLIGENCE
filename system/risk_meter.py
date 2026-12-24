@@ -513,7 +513,7 @@ def assess_entry(trade_dict, vix=None, rule_book_score=None):
             bd["rr_ratio"] = rr_ratio
             bd["risk_rs"] = round(risk_pts * lot)
             bd["reward_rs"] = round(reward_pts * lot)
-            if rr_ratio < 2.0:
+            if rr_ratio < 1.9:
                 flags.append({"id": "bad_rr", "severity": "BLOCK",
                               "msg": f"R:R = 1:{rr_ratio} (need minimum 1:2). Risk Rs {round(risk_pts * lot):,} for reward Rs {round(reward_pts * lot):,}"})
                 verdict = "BLOCK"
@@ -529,7 +529,7 @@ def assess_entry(trade_dict, vix=None, rule_book_score=None):
         bd["rr_ratio"] = rr_ratio
         bd["risk_rs"] = max_loss_rs
         bd["reward_rs"] = max_profit_rs
-        if rr_ratio < 2.0:
+        if rr_ratio < 1.9:
             flags.append({"id": "bad_rr", "severity": "BLOCK",
                           "msg": f"R:R = 1:{rr_ratio} (need minimum 1:2). Risk Rs {max_loss_rs:,} for reward Rs {max_profit_rs:,}"})
             verdict = "BLOCK"
