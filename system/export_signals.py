@@ -502,7 +502,8 @@ def build(rep):
         g["portfolio_heat"] = "WARN" if a.get("heat_warn") else "PASS"
         g["overall"] = "BLOCK" if g["entry_risk"] == "BLOCK" else ("WARN" if "WARN" in g.values() else "PASS")
         a["gate"] = g
-    return dict(rule_book_active=_hrb_active, novel_patterns_active=_np_active, conditional_patterns_active=_cp_active, portfolio_heat=_heat,min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}),
+    _fp = ((rep.get("market_meter") or {}).get("value") or {}).get("fear_premium", {})
+    return dict(rule_book_active=_hrb_active, novel_patterns_active=_np_active, conditional_patterns_active=_cp_active, portfolio_heat=_heat,min_profit_rs=min_profit.MIN_RS(), generated_at=pd.Timestamp.now(tz="UTC").tz_convert("Asia/Kolkata").strftime("%Y-%m-%d %H:%M IST"), version=rep.get("version"), freshness=__import__("common").data_freshness(), holidays=sorted(__import__("common").NSE_HOLIDAYS), market_meter=((rep.get("market_meter") or {}).get("value") or {}).get("meter", {}), fear_premium=_fp,
                 nifty=_num((m1.get("NIFTY") or {}).get("price")), banknifty=_num((m1.get("BANKNIFTY") or {}).get("price")), vix=_num(s8.get("vix")),
                 firing=sum(1 for o in uniq if o["status"] == "FIRES"), signals=uniq, all_strategies=allr,
                 rule_book_all=__import__("common").CFG.get("historical_rule_book", {}).get("rules", []),
