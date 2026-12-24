@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 16:15",
+ "updated": "2026-12-24 16:51",
  "open": [
   {
    "entry": 12705.0,
@@ -175,8 +175,8 @@
     "underlying_now": 182.13,
     "underlying_move_pct": -2.97,
     "move_rs": -1417,
-    "time_rs": 1836,
-    "iv_rs": 301,
+    "time_rs": 1841,
+    "iv_rs": 296,
     "iv_entry": 35.1,
     "iv_now": 27.6,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
@@ -281,13 +281,13 @@
    "future_today_pct": -0.88,
    "why": {
     "underlying_entry": 25751.55,
-    "underlying_now": 25254.64,
+    "underlying_now": 25254.76,
     "underlying_move_pct": -1.93,
-    "move_rs": -1629,
-    "time_rs": 1620,
-    "iv_rs": 230,
+    "move_rs": -1628,
+    "time_rs": 1624,
+    "iv_rs": 225,
     "iv_entry": 15.3,
-    "iv_now": 12.9,
+    "iv_now": 13.0,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
     "basis": "futures (continuous market, carry removed)",
     "future_entry": 25802.0,
@@ -398,7 +398,7 @@
     "time_rs": 52,
     "iv_rs": -65,
     "iv_entry": 29.2,
-    "iv_now": 44.8,
+    "iv_now": 44.9,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
    }
   },
@@ -506,7 +506,7 @@
     "time_rs": 329,
     "iv_rs": -116,
     "iv_entry": 39.9,
-    "iv_now": 52.2,
+    "iv_now": 52.3,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost"
    }
   },
@@ -566,7 +566,7 @@
    "candles": 1561,
    "entry_risk": {
     "verdict": "PASS",
-    "risk_score": 25,
+    "risk_score": 5,
     "risk_level": "LOW",
     "rr_ratio": null,
     "flags": [
@@ -574,19 +574,10 @@
       "id": "no_stops",
       "severity": "INFO",
       "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
-     },
-     {
-      "id": "crash_risk",
-      "severity": "WARN",
-      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
      }
     ],
     "breakdown": {
-     "h50_verdict": "NO STOP: H-50 tested stops \u2014 hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)",
-     "rr_ratio": null,
-     "crash_risk_rs": 110000,
-     "budget_rs": 25000,
-     "crash_vs_budget": 4.4
+     "rr_ratio": null
     }
    },
    "segment": "Index",
@@ -609,11 +600,11 @@
    "future_today_pct": -0.88,
    "why": {
     "underlying_entry": 25751.55,
-    "underlying_now": 25254.64,
+    "underlying_now": 25254.76,
     "underlying_move_pct": -1.93,
-    "move_rs": -2668,
-    "time_rs": 2306,
-    "iv_rs": 657,
+    "move_rs": -2667,
+    "time_rs": 2315,
+    "iv_rs": 648,
     "iv_entry": 13.8,
     "iv_now": 10.6,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -800,7 +791,7 @@
    },
    "entry_risk": {
     "verdict": "PASS",
-    "risk_score": 25,
+    "risk_score": 5,
     "risk_level": "LOW",
     "rr_ratio": null,
     "flags": [
@@ -808,19 +799,10 @@
       "id": "no_stops",
       "severity": "INFO",
       "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
-     },
-     {
-      "id": "crash_risk",
-      "severity": "WARN",
-      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
      }
     ],
     "breakdown": {
-     "h50_verdict": "NO STOP: H-50 tested stops \u2014 hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)",
-     "rr_ratio": null,
-     "crash_risk_rs": 110000,
-     "budget_rs": 25000,
-     "crash_vs_budget": 4.4
+     "rr_ratio": null
     }
    },
    "segment": "Index",
@@ -1078,7 +1060,7 @@
    },
    "entry_risk": {
     "verdict": "PASS",
-    "risk_score": 25,
+    "risk_score": 5,
     "risk_level": "LOW",
     "rr_ratio": null,
     "flags": [
@@ -1086,19 +1068,10 @@
       "id": "no_stops",
       "severity": "INFO",
       "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
-     },
-     {
-      "id": "crash_risk",
-      "severity": "WARN",
-      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
      }
     ],
     "breakdown": {
-     "h50_verdict": "NO STOP: H-50 tested stops \u2014 hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)",
-     "rr_ratio": null,
-     "crash_risk_rs": 110000,
-     "budget_rs": 25000,
-     "crash_vs_budget": 4.4
+     "rr_ratio": null
     }
    },
    "segment": "Index",
@@ -1699,7 +1672,7 @@
    },
    "entry_risk": {
     "verdict": "PASS",
-    "risk_score": 25,
+    "risk_score": 5,
     "risk_level": "LOW",
     "rr_ratio": null,
     "flags": [
@@ -1707,19 +1680,10 @@
       "id": "no_stops",
       "severity": "INFO",
       "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
-     },
-     {
-      "id": "crash_risk",
-      "severity": "WARN",
-      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
      }
     ],
     "breakdown": {
-     "h50_verdict": "NO STOP: H-50 tested stops \u2014 hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)",
-     "rr_ratio": null,
-     "crash_risk_rs": 110000,
-     "budget_rs": 25000,
-     "crash_vs_budget": 4.4
+     "rr_ratio": null
     }
    },
    "segment": "Index",
@@ -2942,7 +2906,7 @@
    },
    "entry_risk": {
     "verdict": "PASS",
-    "risk_score": 25,
+    "risk_score": 5,
     "risk_level": "LOW",
     "rr_ratio": null,
     "flags": [
@@ -2950,19 +2914,10 @@
       "id": "no_stops",
       "severity": "INFO",
       "msg": "No target/stop \u2014 time-based or no-stop strategy (history-tested without stop)"
-     },
-     {
-      "id": "crash_risk",
-      "severity": "WARN",
-      "msg": "Short-put crash risk: worst-case Rs 110,000 vs budget Rs 25,000 (4.4x)"
      }
     ],
     "breakdown": {
-     "h50_verdict": "NO STOP: H-50 tested stops \u2014 hurt results. Paper trading confirms: 2W/0L without stop. Crash risk Rs 1.1L exists but stop doesn't help (gap-through)",
-     "rr_ratio": null,
-     "crash_risk_rs": 110000,
-     "budget_rs": 25000,
-     "crash_vs_budget": 4.4
+     "rr_ratio": null
     }
    },
    "segment": "Index",
@@ -2986,7 +2941,7 @@
  "scorecard": {
   "I7": {
    "name": "+0.80 Strategy (BUY CALL, 1:2)",
-   "family": "+0.80",
+   "family": "INDEX-OPT",
    "stars": 1,
    "history_win": 45.5,
    "signals": 4,
@@ -3004,7 +2959,7 @@
   },
   "I8": {
    "name": "+0.80 Sell-Put (SELL PUT, high win rate)",
-   "family": "+0.80",
+   "family": "INDEX-OPT",
    "stars": 1,
    "history_win": 83.8,
    "signals": 4,
@@ -3022,7 +2977,7 @@
   },
   "I9": {
    "name": "+0.80 BankNifty Sell-Put",
-   "family": "+0.80",
+   "family": "INDEX-OPT",
    "stars": 1,
    "history_win": 80.0,
    "signals": 7,
@@ -3040,7 +2995,7 @@
   },
   "I1": {
    "name": "Crash buy: VIX first close >= 30",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "stars": 5,
    "history_win": 100.0,
    "signals": 0,
@@ -3058,7 +3013,7 @@
   },
   "I2": {
    "name": "Long-term deep ITM Nifty call (any day)",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "stars": 2,
    "history_win": 84.1,
    "signals": 0,
@@ -3076,7 +3031,7 @@
   },
   "I3": {
    "name": "Nifty below 200-DMA: long-term deep ITM call",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "stars": 3,
    "history_win": 87.3,
    "signals": 0,
@@ -3094,7 +3049,7 @@
   },
   "I4": {
    "name": "Deep fall + fear: 3-month call",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "stars": 3,
    "history_win": 87.5,
    "signals": 0,
@@ -3112,7 +3067,7 @@
   },
   "I12": {
    "name": "Fear Buy 3Y: VIX above 25 -> 3.4-year NIFTY call",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "stars": 3,
    "history_win": 94.1,
    "signals": 0,
@@ -3130,7 +3085,7 @@
   },
   "I13": {
    "name": "Deep Fall 3Y: NIFTY 15% down -> 3.4-year BANKNIFTY call",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "stars": 3,
    "history_win": 92.3,
    "signals": 0,
@@ -3148,7 +3103,7 @@
   },
   "I10": {
    "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
-   "family": "LOST",
+   "family": "REV-SIG",
    "stars": 1,
    "history_win": 92.2,
    "signals": 9,
@@ -3166,7 +3121,7 @@
   },
   "I11": {
    "name": "Lost Strategy (opposite) - stocks Sell-Put 10% OTM",
-   "family": "LOST",
+   "family": "REV-SIG",
    "stars": 1,
    "history_win": 94.8,
    "signals": 4,
@@ -3544,7 +3499,7 @@
   },
   "I7S": {
    "name": "+0.80 Strategy as a bull call spread (I7 + sell a call ~3% higher)",
-   "family": "+0.80",
+   "family": "INDEX-OPT",
    "stars": null,
    "history_win": 52.7,
    "signals": 0,
@@ -8607,9 +8562,9 @@
    }
   ],
   "why_open": {
-   "move_rs": -4334,
-   "time_rs": 6143,
-   "iv_rs": 1007
+   "move_rs": -4332,
+   "time_rs": 6161,
+   "iv_rs": 988
   },
   "capital": {
    "Swing shares": {
@@ -8722,7 +8677,7 @@
    },
    {
     "id": "I10",
-    "paper_only": "high crash risk, below the minimum probable profit",
+    "paper_only": "below the minimum probable profit",
     "trades": 1,
     "open": 1,
     "wins": 1,
@@ -8740,11 +8695,11 @@
      "profit": true,
      "worst_within_budget": true
     },
-    "status": "collecting data (1 of 30 trades); paper only: high crash risk, below the minimum probable profit"
+    "status": "collecting data (1 of 30 trades); paper only: below the minimum probable profit"
    },
    {
     "id": "SELL-80 #4",
-    "paper_only": "high crash risk, below the minimum probable profit",
+    "paper_only": "below the minimum probable profit",
     "trades": 1,
     "open": 1,
     "wins": 1,
@@ -8762,11 +8717,11 @@
      "profit": true,
      "worst_within_budget": true
     },
-    "status": "collecting data (1 of 30 trades); paper only: high crash risk, below the minimum probable profit"
+    "status": "collecting data (1 of 30 trades); paper only: below the minimum probable profit"
    },
    {
     "id": "SELL-80 #10",
-    "paper_only": "high crash risk",
+    "paper_only": null,
     "trades": 0,
     "open": 2,
     "wins": 0,
@@ -8784,11 +8739,11 @@
      "profit": false,
      "worst_within_budget": true
     },
-    "status": "collecting data (0 of 30 trades); paper only: high crash risk"
+    "status": "collecting data (0 of 30 trades)"
    },
    {
     "id": "SELL-80 #11",
-    "paper_only": "high crash risk",
+    "paper_only": null,
     "trades": 0,
     "open": 1,
     "wins": 0,
@@ -8806,7 +8761,7 @@
      "profit": false,
      "worst_within_budget": true
     },
-    "status": "collecting data (0 of 30 trades); paper only: high crash risk"
+    "status": "collecting data (0 of 30 trades)"
    },
    {
     "id": "SWING #1",

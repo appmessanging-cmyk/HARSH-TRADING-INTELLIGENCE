@@ -19,6 +19,51 @@
    "detail": "You're anchored to peak profit. Would you enter this trade fresh at today's price?",
    "action": "RE-EVALUATE NOW: If you wouldn't enter at today's price, EXIT. The past profit is gone.",
    "psychology": "anchoring_bias"
+  },
+  {
+   "id": "time_urgency",
+   "trade": "SELL-80 #11",
+   "severity": "action_required",
+   "title": "SELL-80 #11: 5d to expiry \u2014 theta accelerating",
+   "detail": "Time decay picks up exponentially. Each day costs more than the last.",
+   "action": "SET A DEADLINE: If not at target by tomorrow, book what you have.",
+   "psychology": "time_decay_awareness"
+  },
+  {
+   "id": "time_urgency",
+   "trade": "SELL-80 #4",
+   "severity": "action_required",
+   "title": "SELL-80 #4: 5d to expiry \u2014 theta accelerating",
+   "detail": "Time decay picks up exponentially. Each day costs more than the last.",
+   "action": "SET A DEADLINE: If not at target by tomorrow, book what you have.",
+   "psychology": "time_decay_awareness"
+  },
+  {
+   "id": "time_urgency",
+   "trade": "SELL-80 #10",
+   "severity": "action_required",
+   "title": "SELL-80 #10: 5d to expiry \u2014 theta accelerating",
+   "detail": "Time decay picks up exponentially. Each day costs more than the last.",
+   "action": "SET A DEADLINE: If not at target by tomorrow, book what you have.",
+   "psychology": "time_decay_awareness"
+  },
+  {
+   "id": "time_urgency",
+   "trade": "SELL-80 #10",
+   "severity": "action_required",
+   "title": "SELL-80 #10: 5d to expiry \u2014 theta accelerating",
+   "detail": "Time decay picks up exponentially. Each day costs more than the last.",
+   "action": "SET A DEADLINE: If not at target by tomorrow, book what you have.",
+   "psychology": "time_decay_awareness"
+  },
+  {
+   "id": "time_urgency",
+   "trade": "I10",
+   "severity": "action_required",
+   "title": "I10: 5d to expiry \u2014 theta accelerating",
+   "detail": "Time decay picks up exponentially. Each day costs more than the last.",
+   "action": "SET A DEADLINE: If not at target by tomorrow, book what you have.",
+   "psychology": "time_decay_awareness"
   }
  ],
  "trade_risk": [
@@ -30,6 +75,51 @@
    "max_loss_rs": 62500,
    "current_pnl_rs": 22200,
    "type": "stock_swing_no_stop"
+  },
+  {
+   "id": "SELL-80 #11",
+   "family": "SELL-80",
+   "stop": null,
+   "stop_reason": "H-50: stops turn winners into losers for this family. Hold to expiry.",
+   "max_loss_rs": 62500,
+   "current_pnl_rs": 520,
+   "type": "option_sell_hold_to_expiry"
+  },
+  {
+   "id": "SELL-80 #4",
+   "family": "SELL-80",
+   "stop": null,
+   "stop_reason": "H-50: stops turn winners into losers for this family. Hold to expiry.",
+   "max_loss_rs": 62500,
+   "current_pnl_rs": 21,
+   "type": "option_sell_hold_to_expiry"
+  },
+  {
+   "id": "SELL-80 #10",
+   "family": "SELL-80",
+   "stop": null,
+   "stop_reason": "H-50: stops turn winners into losers for this family. Hold to expiry.",
+   "max_loss_rs": 62500,
+   "current_pnl_rs": -102,
+   "type": "option_sell_hold_to_expiry"
+  },
+  {
+   "id": "SELL-80 #10",
+   "family": "SELL-80",
+   "stop": null,
+   "stop_reason": "H-50: stops turn winners into losers for this family. Hold to expiry.",
+   "max_loss_rs": 62500,
+   "current_pnl_rs": 1283,
+   "type": "option_sell_hold_to_expiry"
+  },
+  {
+   "id": "I10",
+   "family": "LOST",
+   "stop": null,
+   "stop_reason": "Opposite-of-worst strategy (H-29): naked put sell, hold to expiry.",
+   "max_loss_rs": 62500,
+   "current_pnl_rs": 96,
+   "type": "option_sell_hold_to_expiry"
   }
  ],
  "open_trade_risk": [
@@ -69,8 +159,198 @@
    },
    "days_held": 16,
    "days_remaining": 67
+  },
+  {
+   "id": "SELL-80 #11",
+   "symbol": "WIPRO 2026-12-29 170 PUT",
+   "family": "SELL-80",
+   "risk_score": 20,
+   "risk_level": "LOW",
+   "action": "MONITOR",
+   "action_reason": "Theta accelerating \u2014 5d to expiry",
+   "action_detail": "Theta Rs 55/day. Review daily. PnL Rs +520.",
+   "expected_value": {
+    "exit_now_rs": 520,
+    "gain_if_target_rs": null,
+    "loss_if_stop_rs": null,
+    "ev_hold_rs": null,
+    "theta_cost_remaining_rs": 275,
+    "theta_per_day_rs": 55,
+    "ev_hold_after_theta_rs": null,
+    "days_before_theta_eats_profit": 9.5
+   },
+   "breakdown": {
+    "time_risk": 35,
+    "time_detail": "5d left of 12d",
+    "est_daily_theta_rs": 55,
+    "pnl_risk": 0,
+    "pnl_detail": "Rs +520 (loss budget Rs 62,500)",
+    "peak_drawdown": 53,
+    "peak_est_rs": 1100,
+    "peak_detail": "Est peak ~Rs 1,100, now Rs +520 (gave back Rs 580)",
+    "target_risk": 0,
+    "target_detail": "No target set",
+    "pct_to_target": null,
+    "daily_pct_needed": null,
+    "stop_status": "No stop",
+    "stop_breached": false
+   },
+   "days_held": 7,
+   "days_remaining": 5
+  },
+  {
+   "id": "SELL-80 #4",
+   "symbol": "NIFTY 2026-12-29 24450 PUT",
+   "family": "SELL-80",
+   "risk_score": 26,
+   "risk_level": "MODERATE",
+   "action": "MONITOR",
+   "action_reason": "Theta accelerating \u2014 5d to expiry",
+   "action_detail": "Theta Rs 24/day. Review daily. PnL Rs +21.",
+   "expected_value": {
+    "exit_now_rs": 21,
+    "gain_if_target_rs": null,
+    "loss_if_stop_rs": null,
+    "ev_hold_rs": null,
+    "theta_cost_remaining_rs": 120,
+    "theta_per_day_rs": 24,
+    "ev_hold_after_theta_rs": null,
+    "days_before_theta_eats_profit": 0.9
+   },
+   "breakdown": {
+    "time_risk": 33,
+    "time_detail": "5d left of 11d",
+    "est_daily_theta_rs": 24,
+    "pnl_risk": 0,
+    "pnl_detail": "Rs +21 (loss budget Rs 62,500)",
+    "peak_drawdown": 95,
+    "peak_est_rs": 419,
+    "peak_detail": "Est peak ~Rs 419, now Rs +21 (gave back Rs 398)",
+    "target_risk": 0,
+    "target_detail": "No target set",
+    "pct_to_target": null,
+    "daily_pct_needed": null,
+    "stop_status": "No stop",
+    "stop_breached": false
+   },
+   "days_held": 6,
+   "days_remaining": 5
+  },
+  {
+   "id": "SELL-80 #10",
+   "symbol": "HDFCBANK 2026-12-29 980 CALL",
+   "family": "SELL-80",
+   "risk_score": 12,
+   "risk_level": "LOW",
+   "action": "MONITOR",
+   "action_reason": "Theta accelerating \u2014 5d to expiry",
+   "action_detail": "Theta Rs 12/day. Review daily. PnL Rs -102.",
+   "expected_value": {
+    "exit_now_rs": -102,
+    "gain_if_target_rs": null,
+    "loss_if_stop_rs": null,
+    "ev_hold_rs": null,
+    "theta_cost_remaining_rs": 60,
+    "theta_per_day_rs": 12,
+    "ev_hold_after_theta_rs": null,
+    "days_before_theta_eats_profit": null
+   },
+   "breakdown": {
+    "time_risk": 33,
+    "time_detail": "5d left of 11d",
+    "est_daily_theta_rs": 12,
+    "pnl_risk": 0,
+    "pnl_detail": "Rs -102 (loss budget Rs 62,500)",
+    "peak_drawdown": 0,
+    "peak_est_rs": 0,
+    "peak_detail": "At or near peak",
+    "target_risk": 0,
+    "target_detail": "No target set",
+    "pct_to_target": null,
+    "daily_pct_needed": null,
+    "stop_status": "No stop",
+    "stop_breached": false
+   },
+   "days_held": 6,
+   "days_remaining": 5
+  },
+  {
+   "id": "SELL-80 #10",
+   "symbol": "ADANIENT 2026-12-29 2650 CALL",
+   "family": "SELL-80",
+   "risk_score": 19,
+   "risk_level": "LOW",
+   "action": "MONITOR",
+   "action_reason": "Theta accelerating \u2014 5d to expiry",
+   "action_detail": "Theta Rs 114/day. Review daily. PnL Rs +1,283.",
+   "expected_value": {
+    "exit_now_rs": 1283,
+    "gain_if_target_rs": null,
+    "loss_if_stop_rs": null,
+    "ev_hold_rs": null,
+    "theta_cost_remaining_rs": 570,
+    "theta_per_day_rs": 114,
+    "ev_hold_after_theta_rs": null,
+    "days_before_theta_eats_profit": 11.3
+   },
+   "breakdown": {
+    "time_risk": 33,
+    "time_detail": "5d left of 11d",
+    "est_daily_theta_rs": 114,
+    "pnl_risk": 0,
+    "pnl_detail": "Rs +1,283 (loss budget Rs 62,500)",
+    "peak_drawdown": 50,
+    "peak_est_rs": 2566,
+    "peak_detail": "Est peak ~Rs 2,566, now Rs +1,283 (gave back Rs 1,283)",
+    "target_risk": 0,
+    "target_detail": "No target set",
+    "pct_to_target": null,
+    "daily_pct_needed": null,
+    "stop_status": "No stop",
+    "stop_breached": false
+   },
+   "days_held": 6,
+   "days_remaining": 5
+  },
+  {
+   "id": "I10",
+   "symbol": "NIFTY 2026-12-29 24700 PE",
+   "family": "LOST",
+   "risk_score": 25,
+   "risk_level": "LOW",
+   "action": "MONITOR",
+   "action_reason": "Theta accelerating \u2014 5d to expiry",
+   "action_detail": "Theta Rs 38/day. Review daily. PnL Rs +96.",
+   "expected_value": {
+    "exit_now_rs": 96,
+    "gain_if_target_rs": null,
+    "loss_if_stop_rs": null,
+    "ev_hold_rs": null,
+    "theta_cost_remaining_rs": 190,
+    "theta_per_day_rs": 38,
+    "ev_hold_after_theta_rs": null,
+    "days_before_theta_eats_profit": 2.5
+   },
+   "breakdown": {
+    "time_risk": 33,
+    "time_detail": "5d left of 11d",
+    "est_daily_theta_rs": 38,
+    "pnl_risk": 0,
+    "pnl_detail": "Rs +96 (loss budget Rs 62,500)",
+    "peak_drawdown": 91,
+    "peak_est_rs": 1112,
+    "peak_detail": "Est peak ~Rs 1,112, now Rs +96 (gave back Rs 1,016)",
+    "target_risk": 0,
+    "target_detail": "No target set",
+    "pct_to_target": null,
+    "daily_pct_needed": null,
+    "stop_status": "No stop",
+    "stop_breached": false
+   },
+   "days_held": 6,
+   "days_remaining": 5
   }
  ],
- "generated_at": "2026-12-24 10:16 UTC",
+ "generated_at": "2026-12-24 11:21 UTC",
  "note": "ACTIONABLE: daily re-assessed risk, return, theta, and action per open trade. Run every pipeline cycle."
 }

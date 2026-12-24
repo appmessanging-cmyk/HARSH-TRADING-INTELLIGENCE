@@ -42,7 +42,7 @@
   "directions_at_limit": []
  },
  "min_profit_rs": 1400,
- "generated_at": "2026-12-24 16:15 IST",
+ "generated_at": "2026-12-24 16:51 IST",
  "version": "SYS-4.58",
  "freshness": {
   "data_date": "2026-12-24",
@@ -90,7 +90,7 @@
   {
    "id": "I7",
    "name": "+0.80 Strategy (BUY CALL, 1:2)",
-   "family": "+0.80",
+   "family": "INDEX-OPT",
    "status": "WAITING",
    "side": "BUY",
    "symbol": "NIFTY 2027-01-25 25300 CE",
@@ -103,7 +103,7 @@
    "product": "D",
    "prob": "46.7% \u00b7 avg +8.0%/trade",
    "today": "Nifty -0.96% (last close) - needs +0.80%",
-   "evidence": "CONDITIONAL",
+   "evidence": "NEEDS CONDITION",
    "truth": "avg +4.0% per trade if fills are 2% worse",
    "exp_profit": {
     "rs": 10742,
@@ -123,12 +123,19 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "I8",
    "name": "+0.80 Sell-Put (SELL PUT, high win rate)",
-   "family": "+0.80",
+   "family": "INDEX-OPT",
    "status": "WAITING",
    "side": "SELL",
    "symbol": "NIFTY 2027-01-25 25300 PE",
@@ -141,7 +148,7 @@
    "product": "D",
    "prob": "84.1% \u00b7 avg +8.1%/trade",
    "today": "Nifty -0.96% (last close) - needs +0.80%",
-   "evidence": "CONDITIONAL",
+   "evidence": "NEEDS CONDITION",
    "truth": "avg +4.1% per trade if fills are 2% worse",
    "exp_profit": {
     "rs": 3881,
@@ -161,12 +168,19 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "I9",
    "name": "+0.80 BankNifty Sell-Put",
-   "family": "+0.80",
+   "family": "INDEX-OPT",
    "status": "WAITING",
    "side": "SELL",
    "symbol": "BANKNIFTY 2027-01-25 63000 PE",
@@ -179,7 +193,7 @@
    "product": "D",
    "prob": "80.1% \u00b7 avg +5.2%/trade",
    "today": "Nifty -0.96%, BankNifty -0.02% (last close) - not triggered",
-   "evidence": "CONDITIONAL",
+   "evidence": "NEEDS CONDITION",
    "truth": "avg +1.2% per trade if fills are 2% worse",
    "exp_profit": {
     "rs": 5388,
@@ -199,7 +213,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #1",
@@ -217,7 +238,7 @@
    "product": "D",
    "prob": "92%+ won \u00b7 avg win : avg loss 18 : 1",
    "today": "NIFTY -0.96% \u00b7 VIX 12.7 (last close) \u00b7 condition not met \u00b7 expiry 2026-12-29 is 3 sessions away",
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "truth": "win 93.3% at the close price, 79.6% if you sell Rs 1 lower; crash stress about Rs 198,588/lot",
    "exp_profit": {
     "rs": -70,
@@ -248,7 +269,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #2",
@@ -266,7 +294,7 @@
    "product": "D",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss",
    "today": "NIFTY -0.96% \u00b7 VIX 12.7 (last close) \u00b7 condition not met \u00b7 expiry 2026-12-29 is 3 sessions away",
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "truth": "win 100.0% at the close price, 92.1% if you sell Rs 1 lower; crash stress about Rs 198,588/lot",
    "exp_profit": {
     "rs": -70,
@@ -297,7 +325,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #3",
@@ -315,7 +350,7 @@
    "product": "D",
    "prob": "83%+ won \u00b7 avg win : avg loss 25 : 1",
    "today": "NIFTY -0.96% \u00b7 VIX 12.7 (last close) \u00b7 condition not met \u00b7 expiry 2026-12-29 is 3 sessions away",
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "truth": "win 90.8% at the close price, 78.9% if you sell Rs 1 lower; crash stress about Rs 181,943/lot",
    "exp_profit": {
     "rs": -116,
@@ -346,7 +381,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #4",
@@ -364,7 +406,7 @@
    "product": "D",
    "prob": "92%+ won \u00b7 avg win : avg loss 4 : 1 to 28 : 1",
    "today": "NIFTY -0.96% \u00b7 VIX 12.7 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-25",
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "truth": "win 96.1% at the close price, 86.0% if you sell Rs 1 lower; crash stress about Rs 298,557/lot",
    "exp_profit": {
     "rs": 112,
@@ -395,7 +437,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #5",
@@ -413,7 +462,7 @@
    "product": "D",
    "prob": "88%+ won \u00b7 avg win : avg loss 32 : 1",
    "today": "BANKNIFTY -0.02% \u00b7 VIX 12.7 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.7% \u00b7 condition not met \u00b7 monthly expiry 2026-12-29 is 3 sessions away",
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "truth": "",
    "exp_profit": {
     "rs": 56,
@@ -444,7 +493,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #6",
@@ -462,7 +518,7 @@
    "product": "D",
    "prob": "100%+ won \u00b7 avg win : avg loss no loss",
    "today": "BANKNIFTY -0.02% \u00b7 VIX 12.7 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.7% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-18 (monthly 2027-01-25)",
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "truth": "",
    "exp_profit": {
     "rs": 5414,
@@ -493,7 +549,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #7",
@@ -511,7 +574,7 @@
    "product": "D",
    "prob": "88%+ won \u00b7 avg win : avg loss 6.6 : 1",
    "today": "BANKNIFTY -0.02% \u00b7 VIX 12.7 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.7% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-14 (monthly 2027-01-25)",
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "truth": "",
    "exp_profit": {
     "rs": 3860,
@@ -542,7 +605,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #8",
@@ -560,7 +630,7 @@
    "product": "D",
    "prob": "89%+ won \u00b7 avg win : avg loss 0.8 : 1",
    "today": "BANKNIFTY -0.02% \u00b7 VIX 12.7 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.7% \u00b7 condition MET \u00b7 next entry day \u2248 2027-01-18 (monthly 2027-01-25)",
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "truth": "",
    "exp_profit": {
     "rs": 3860,
@@ -591,12 +661,19 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "I1",
    "name": "Crash buy: VIX first close >= 30",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "status": "WAITING",
    "side": "BUY",
    "symbol": "NIFTY 2027-06-29 21000 CE",
@@ -609,7 +686,7 @@
    "product": "D",
    "prob": "8/8 crash episodes profitable 2009-2022 (model-priced); paying 1.25x fair -> 6/8",
    "today": "VIX 12.7 (needs 30)",
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "truth": "",
    "exp_profit": {
     "rs": 277268,
@@ -629,12 +706,19 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "I10",
    "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
-   "family": "LOST",
+   "family": "REV-SIG",
    "status": "WAITING",
    "side": "SELL",
    "symbol": "NIFTY 2026-12-29 24250 PE",
@@ -647,7 +731,7 @@
    "product": "D",
    "prob": "The worst strategy (BUY this put) lost 96.6% of the time. Its opposite (SELL) won 94.9% after \u20b9200 cost (93.0% in 2019-2",
    "today": "Next suitable expiry 2026-12-29 is 3 sessions away - not the entry day",
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "truth": "",
    "exp_profit": {
     "rs": -116,
@@ -669,16 +753,18 @@
    },
    "rule_book": [
     {
-     "id": "HRB-02",
-     "name": "VIX Overpricing Edge",
-     "signal": "VIX overpricing active: VIX 12.7 vs realized 12.2 (+0.5pp edge)"
-    },
-    {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SWING #1",
@@ -696,7 +782,7 @@
    "product": "D",
    "prob": "68% won \u00b7 R:R 2.8 : 1",
    "today": "DIVISLAB close 12929.0 on 2026-12-24: day-range position 71% (needs < 10%), above 200-DMA 8380",
-   "evidence": "CONDITIONAL",
+   "evidence": "NEEDS CONDITION",
    "truth": "",
    "exp_profit": {
     "rs": 113775,
@@ -716,19 +802,26 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   }
  ],
  "all_strategies": [
   {
    "id": "I7",
    "name": "+0.80 Strategy (BUY CALL, 1:2)",
-   "family": "+0.80",
+   "family": "INDEX-OPT",
    "status": "WAITING",
    "prob": "46.7% hit +40% before -20%; average +8.0% per trade; 10/11 years profitable (165 trades 2016-2026, real NSE prices)",
    "today": "Nifty -0.96% (last close) - needs +0.80%",
    "win": 46.7,
-   "evidence": "CONDITIONAL",
+   "evidence": "NEEDS CONDITION",
    "testing": false,
    "truth": [
     "2024-26 trades were looked at while building the rule; the forward record is the only clean test",
@@ -776,17 +869,24 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "I8",
    "name": "+0.80 Sell-Put (SELL PUT, high win rate)",
-   "family": "+0.80",
+   "family": "INDEX-OPT",
    "status": "WAITING",
    "prob": "84.1% of trades profitable; average +8.1% of premium; 9/11 years profitable (233 trades 2016-2026)",
    "today": "Nifty -0.96% (last close) - needs +0.80%",
    "win": 84.1,
-   "evidence": "CONDITIONAL",
+   "evidence": "NEEDS CONDITION",
    "testing": false,
    "truth": [
     "2024-26 trades were looked at while building the rule; the forward record is the only clean test",
@@ -834,17 +934,24 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "I9",
    "name": "+0.80 BankNifty Sell-Put",
-   "family": "+0.80",
+   "family": "INDEX-OPT",
    "status": "WAITING",
    "prob": "80.1% of trades profitable; average +5.2% of premium (266 trades 2016-2026, either trigger)",
    "today": "Nifty -0.96%, BankNifty -0.02% (last close) - not triggered",
    "win": 80.1,
-   "evidence": "CONDITIONAL",
+   "evidence": "NEEDS CONDITION",
    "testing": false,
    "truth": [
     "2024-26 trades were looked at while building the rule; the forward record is the only clean test",
@@ -892,17 +999,24 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "I1",
    "name": "Crash buy: VIX first close >= 30",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "status": "WAITING",
    "prob": "8/8 crash episodes profitable 2009-2022 (model-priced); paying 1.25x fair -> 6/8",
    "today": "VIX 12.7 (needs 30)",
    "win": 100.0,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": false,
    "truth": [
     "only 8 crash episodes 2009-2022 - too few to trust a percentage",
@@ -950,17 +1064,24 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "I2",
    "name": "Long-term deep ITM Nifty call (any day)",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "status": "WAITING",
    "prob": "90.1% of entry days 2006-2023 profitable at expiry (867 entries, but only ~5 independent 3.4-year periods)",
    "today": "NOT EXECUTABLE today: 2028-2030 NIFTY options have no live quotes near the 80% strike. The liquid ~1-year version (Dec-2027) has only ~70% history (918 entries) - not the 90% rule.",
    "win": 90.1,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": false,
    "truth": [
     "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
@@ -997,17 +1118,24 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "I3",
    "name": "Nifty below 200-DMA: long-term deep ITM call",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "status": "WAITING",
    "prob": "91.9% NIFTY / 91.7% BANKNIFTY (235 entries, 6 periods, model-priced)",
    "today": "Nifty above 200-DMA (+5.3%)",
    "win": 91.9,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": false,
    "truth": [
     "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
@@ -1044,17 +1172,24 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "I4",
    "name": "Deep fall + fear: 3-month call",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "status": "WAITING",
    "prob": "7/8 episodes profitable (87.5%, model-priced)",
    "today": "Nifty -4.0% from 52w high, VIX 12.7",
    "win": 87.5,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": false,
    "truth": [
     "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
@@ -1091,17 +1226,24 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "I12",
    "name": "Fear Buy 3Y: VIX above 25 -> 3.4-year NIFTY call",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "status": "WAITING",
    "prob": "95.5% profitable (94.1% before 2016, 100% after); average win +100.5% vs average loss -7.6% = 13 : 1 (110 entry days, ~13 episodes)",
    "today": "VIX 12.7 (needs above 25)",
    "win": 95.5,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": false,
    "truth": [
     "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
@@ -1138,12 +1280,19 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "I13",
    "name": "Deep Fall 3Y: NIFTY 15% down -> 3.4-year BANKNIFTY call",
-   "family": "RARE",
+   "family": "CRASH-BUY",
    "status": "NOT TRADABLE",
    "prob": "93.8% profitable (92.3% before 2016, 100% after); average win +161.6% vs average loss -8.7% = 18.5 : 1 (129 entry days)",
    "today": "NOT TRADABLE: NSE lists BANKNIFTY options only up to 2027-09-28, so a 3.4-year BANKNIFTY call does not exist. (NIFTY -4.0% from its 1-year high)",
@@ -1183,17 +1332,24 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "I10",
    "name": "Lost Strategy (opposite) - NIFTY weekly Sell-Put 4% OTM",
-   "family": "LOST",
+   "family": "REV-SIG",
    "status": "WAITING",
    "prob": "The worst strategy (BUY this put) lost 96.6% of the time. Its opposite (SELL) won 94.9% after \u20b9200 cost (93.0% in 2019-23, 98.0% in 2024-26)",
    "today": "Next suitable expiry 2026-12-29 is 3 sessions away - not the entry day",
    "win": 96.6,
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "testing": false,
    "truth": [
     "PASSED HISTORY without a stop. A stop-loss was tested (H-50, 3-Dec-2026): with a +100% / +200% stop the history falls to 1 / 1 star - normal swings hit the stop and turn winners into losers. A stop also cannot protect a gap at the open.",
@@ -1241,26 +1397,28 @@
    },
    "rule_book": [
     {
-     "id": "HRB-02",
-     "name": "VIX Overpricing Edge",
-     "signal": "VIX overpricing active: VIX 12.7 vs realized 12.2 (+0.5pp edge)"
-    },
-    {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "I11",
    "name": "Lost Strategy (opposite) - stocks Sell-Put 10% OTM",
-   "family": "LOST",
+   "family": "REV-SIG",
    "status": "WAITING",
    "prob": "The Lost Strategy (BUY this put) lost 97.5%. Its opposite (SELL) won 95.3% after costs (95.4% 2019-23, 95.0% 2024-26); 28/30 stocks positive",
    "today": "Monthly expiry 2026-12-29 is 3 sessions away - entry around 2026-12-15",
    "win": 97.5,
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "testing": false,
    "truth": [
     "PASSED HISTORY without a stop. A stop-loss was tested (H-50, 3-Dec-2026): with a +100% / +200% stop the history falls to 1 / 1 star - normal swings hit the stop and turn winners into losers. A stop also cannot protect a gap at the open.",
@@ -1301,16 +1459,18 @@
    },
    "rule_book": [
     {
-     "id": "HRB-02",
-     "name": "VIX Overpricing Edge",
-     "signal": "VIX overpricing active: VIX 12.7 vs realized 12.2 (+0.5pp edge)"
-    },
-    {
      "id": "HRB-06",
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "I5",
@@ -1320,7 +1480,7 @@
    "prob": "76.6% target before stop (431 trades 2016-2024; real NSE prices)",
    "today": "Nifty above 200-DMA",
    "win": 76.6,
-   "evidence": "CONDITIONAL",
+   "evidence": "NEEDS CONDITION",
    "testing": false,
    "truth": [
     "real NSE monthly option closes 2016-2024, but target and stop were checked on daily closes, not intraday",
@@ -1355,7 +1515,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "I6",
@@ -1365,7 +1532,7 @@
    "prob": "46.5% win, average +\u20b94,704/lot, 127 monthly trades 2016-2026; holdout PF 4.3 (15 trades)",
    "today": "REJECTED: tested entry rule: enter only on the first trading day after the monthly expiry (last expiry 2026-11-23; next entry day is the day after 2027-01-25); bid-ask too wide; one lot max loss Rs68,077 exceeds per-trade max-loss budget Rs62,500; capital-at-risk budget exhausted",
    "win": 46.5,
-   "evidence": "CONDITIONAL",
+   "evidence": "NEEDS CONDITION",
    "testing": false,
    "truth": [
     "wins only 46.5% of months - most months lose; the average is carried by a few big months",
@@ -1401,7 +1568,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "SELL-80 #1",
@@ -1411,7 +1585,7 @@
    "prob": "92%+ won \u00b7 avg win : avg loss 18 : 1 \u00b7 225 trades",
    "today": "NIFTY -0.96% \u00b7 VIX 12.7 (last close) \u00b7 condition not met \u00b7 expiry 2026-12-29 is 3 sessions away",
    "win": 92.0,
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "testing": false,
    "truth": [
     "PASSED HISTORY without a stop. A stop-loss was tested (H-50, 3-Dec-2026): with a +100% / +200% stop the history falls to 1 / 1 star - normal swings hit the stop and turn winners into losers. A stop also cannot protect a gap at the open.",
@@ -1478,7 +1652,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #2",
@@ -1488,7 +1669,7 @@
    "prob": "100%+ won \u00b7 avg win : avg loss no loss \u00b7 76 trades",
    "today": "NIFTY -0.96% \u00b7 VIX 12.7 (last close) \u00b7 condition not met \u00b7 expiry 2026-12-29 is 3 sessions away",
    "win": 100.0,
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "testing": false,
    "truth": [
     "PASSED HISTORY without a stop. A stop-loss was tested (H-50, 3-Dec-2026): with a +100% / +200% stop the history falls to 1 / 1 star - normal swings hit the stop and turn winners into losers. A stop also cannot protect a gap at the open.",
@@ -1554,7 +1735,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #3",
@@ -1564,7 +1752,7 @@
    "prob": "83%+ won \u00b7 avg win : avg loss 25 : 1 \u00b7 76 trades",
    "today": "NIFTY -0.96% \u00b7 VIX 12.7 (last close) \u00b7 condition not met \u00b7 expiry 2026-12-29 is 3 sessions away",
    "win": 83.0,
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "testing": false,
    "truth": [
     "PASSED HISTORY without a stop. A stop-loss was tested (H-50, 3-Dec-2026): with a +100% / +200% stop the history falls to 1 / 1 star - normal swings hit the stop and turn winners into losers. A stop also cannot protect a gap at the open.",
@@ -1631,7 +1819,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #4",
@@ -1641,7 +1836,7 @@
    "prob": "92%+ won \u00b7 avg win : avg loss 4 : 1 to 28 : 1 \u00b7 130 trades",
    "today": "NIFTY -0.96% \u00b7 VIX 12.7 (last close) \u00b7 condition not met \u00b7 next entry day \u2248 2026-12-25",
    "win": 92.0,
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "testing": false,
    "truth": [
     "PASSED HISTORY without a stop. A stop-loss was tested (H-50, 3-Dec-2026): with a +100% / +200% stop the history falls to 1 / 1 star - normal swings hit the stop and turn winners into losers. A stop also cannot protect a gap at the open.",
@@ -1705,7 +1900,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #5",
@@ -1715,7 +1917,7 @@
    "prob": "88%+ won \u00b7 avg win : avg loss 32 : 1 \u00b7 33 trades",
    "today": "BANKNIFTY -0.02% \u00b7 VIX 12.7 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.7% \u00b7 condition not met \u00b7 monthly expiry 2026-12-29 is 3 sessions away",
    "win": 88.0,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": true,
    "truth": [
     "MONTHLY BANKNIFTY version with a +200% stop-loss (H-50, 3-Dec-2026): weekly BANKNIFTY options ended in Nov-2024",
@@ -1772,7 +1974,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #6",
@@ -1782,7 +1991,7 @@
    "prob": "100%+ won \u00b7 avg win : avg loss no loss \u00b7 26 trades",
    "today": "BANKNIFTY -0.02% \u00b7 VIX 12.7 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.7% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-18 (monthly 2027-01-25)",
    "win": 100.0,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": true,
    "truth": [
     "MONTHLY BANKNIFTY version with a +200% stop-loss (H-50, 3-Dec-2026): weekly BANKNIFTY options ended in Nov-2024",
@@ -1839,7 +2048,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #7",
@@ -1849,7 +2065,7 @@
    "prob": "88%+ won \u00b7 avg win : avg loss 6.6 : 1 \u00b7 23 trades",
    "today": "BANKNIFTY -0.02% \u00b7 VIX 12.7 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.7% \u00b7 condition not met \u00b7 next entry day \u2248 2027-01-14 (monthly 2027-01-25)",
    "win": 88.0,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": true,
    "truth": [
     "MONTHLY BANKNIFTY version with a +200% stop-loss (H-50, 3-Dec-2026): weekly BANKNIFTY options ended in Nov-2024",
@@ -1906,7 +2122,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #8",
@@ -1916,7 +2139,7 @@
    "prob": "89%+ won \u00b7 avg win : avg loss 0.8 : 1 \u00b7 43 trades",
    "today": "BANKNIFTY -0.02% \u00b7 VIX 12.7 \u00b7 20-day high gap -2.8% \u00b7 20-day vol 15.7% \u00b7 condition MET \u00b7 next entry day \u2248 2027-01-18 (monthly 2027-01-25)",
    "win": 89.0,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": true,
    "truth": [
     "MONTHLY BANKNIFTY version with a +200% stop-loss (H-50, 3-Dec-2026): weekly BANKNIFTY options ended in Nov-2024",
@@ -1973,7 +2196,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #9",
@@ -1983,7 +2213,7 @@
    "prob": "87%+ won \u00b7 avg win : avg loss 16 : 1+ \u00b7 353 trades",
    "today": "6 stock(s) meet the condition: TCS, BHARTIARTL, ADANIPORTS, HCLTECH, TECHM, ULTRACEMCO \u00b7 monthly expiry 2026-12-29 is 3 sessions away (enter \u2248 2026-12-15)",
    "win": 87.0,
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "testing": false,
    "truth": [
     "PASSED HISTORY without a stop. A stop-loss was tested (H-50, 3-Dec-2026): with a +100% / +200% stop the history falls to 1 / 1 star - normal swings hit the stop and turn winners into losers. A stop also cannot protect a gap at the open.",
@@ -2036,7 +2266,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #10",
@@ -2046,7 +2283,7 @@
    "prob": "84%+ won \u00b7 avg win : avg loss 4 : 1+ \u00b7 391 trades",
    "today": "0 stock(s) meet the condition: none \u00b7 monthly expiry 2026-12-29 is 3 sessions away (enter \u2248 2026-12-18)",
    "win": 84.0,
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "testing": false,
    "truth": [
     "PASSED HISTORY without a stop. A stop-loss was tested (H-50, 3-Dec-2026): with a +100% / +200% stop the history falls to 1 / 1 star - normal swings hit the stop and turn winners into losers. A stop also cannot protect a gap at the open.",
@@ -2099,7 +2336,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "SELL-80 #11",
@@ -2109,7 +2353,7 @@
    "prob": "82%+ won \u00b7 avg win : avg loss 3.2 : 1+ \u00b7 339 trades",
    "today": "6 stock(s) meet the condition: TCS, BHARTIARTL, ADANIPORTS, HCLTECH, TECHM, ULTRACEMCO \u00b7 monthly expiry 2026-12-29 is 3 sessions away (enter \u2248 2026-12-18)",
    "win": 82.0,
-   "evidence": "REJECTED",
+   "evidence": "HIGH CRASH RISK",
    "testing": false,
    "truth": [
     "PASSED HISTORY without a stop. A stop-loss was tested (H-50, 3-Dec-2026): with a +100% / +200% stop the history falls to 1 / 1 star - normal swings hit the stop and turn winners into losers. A stop also cannot protect a gap at the open.",
@@ -2162,7 +2406,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "WARN",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   },
   {
    "id": "BUY-80 #1",
@@ -2172,7 +2423,7 @@
    "prob": "86%+ won \u00b7 avg win : avg loss 5 : 1 \u00b7 110 trades",
    "today": "India VIX 12.7 (needs above 25)",
    "win": 86.0,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": false,
    "truth": [
     "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
@@ -2210,7 +2461,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "BUY-80 #2",
@@ -2220,7 +2478,7 @@
    "prob": "84%+ won \u00b7 avg win : avg loss 5 : 1 \u00b7 110 trades",
    "today": "India VIX 12.7 (needs above 25)",
    "win": 84.0,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": false,
    "truth": [
     "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
@@ -2258,7 +2516,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "BUY-80 #3",
@@ -2268,7 +2533,7 @@
    "prob": "84%+ won \u00b7 avg win : avg loss 3.4 : 1 \u00b7 110 trades",
    "today": "India VIX 12.7 (needs above 25)",
    "win": 84.0,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": false,
    "truth": [
     "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
@@ -2306,7 +2571,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "BUY-80 #4",
@@ -2316,7 +2588,7 @@
    "prob": "86%+ won \u00b7 avg win : avg loss 3.7 : 1 \u00b7 111 trades",
    "today": "India VIX 12.7 (needs above 25)",
    "win": 86.0,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": false,
    "truth": [
     "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
@@ -2354,7 +2626,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "BUY-80 #5",
@@ -2364,7 +2643,7 @@
    "prob": "84%+ won \u00b7 avg win : avg loss 4.5 : 1 \u00b7 114 trades",
    "today": "India VIX 12.7 (needs above 25)",
    "win": 84.0,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": false,
    "truth": [
     "our NSE option file (2016-01-01 to 2026-11-27) only contains contracts up to about 70 days to expiry, so NIFTY calls 5+ months out are NOT in our data at all (0 rows); the BUY-80 prices are model values (Black-Scholes with India VIX). NSE does list long-dated NIFTY options, but they trade thinly and we have no history of their prices",
@@ -2402,7 +2681,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "BUY-80 #6",
@@ -2412,7 +2698,7 @@
    "prob": "88%+ won \u00b7 avg win : avg loss 4 : 1 \u00b7 110 trades",
    "today": "India VIX 12.7 (needs above 25)",
    "win": 88.0,
-   "evidence": "INSUFFICIENT",
+   "evidence": "TOO FEW TRADES",
    "testing": false,
    "truth": [
     "AUDIT PASSED: Added 30-Nov-2026 after the H-45 audit (5/5): recount matches; at 10% above model price 82% / 3.6 : 1; any-day entry only 60%; 10 episodes; NSE contract listed. At 20% above model the win falls to 72%, at 25% to 67% - buy only near the fair price.",
@@ -2451,7 +2737,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "SKIP",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "PASS"
+   }
   },
   {
    "id": "SWING #1",
@@ -2461,7 +2754,7 @@
    "prob": "68% won \u00b7 R:R 2.8 : 1 \u00b7 35 trades",
    "today": "DIVISLAB close 12929.0 on 2026-12-24: day-range position 71% (needs < 10%), above 200-DMA 8380",
    "win": 68.0,
-   "evidence": "CONDITIONAL",
+   "evidence": "NEEDS CONDITION",
    "testing": false,
    "truth": [
     "AUDIT PASSED: H-46 audit passed 5/5: independent recount matches (68.2%); with double costs and entry at the NEXT day's open still 68.2%, R:R 2.5, profit/loss 5.3x; any-day entry only 58.5% / 60.5%; 35 trades over 15 years; NSE stock (cash or futures).",
@@ -2512,7 +2805,14 @@
      "name": "Best Months Jul-Nov",
      "signal": "SEASONAL TAILWIND: historically strong month"
     }
-   ]
+   ],
+   "gate": {
+    "magic": "PASS",
+    "min_profit": "WARN",
+    "entry_risk": "PASS",
+    "portfolio_heat": "PASS",
+    "overall": "WARN"
+   }
   }
  ],
  "rule_book_all": [
@@ -3009,14 +3309,14 @@
     ]
    }
   },
-  "+0.80 SELL-PUT": {
+  "INDEX-OPT SELL-PUT": {
    "rule": "BankNifty_move - Nifty_move <= 0.5%",
    "effect": "win 88.6% vs 74.7%, avg +11.8% vs +0.2%",
    "params": {
     "max_bn_divergence_pct": 0.5
    }
   },
-  "+0.80 CALL": {
+  "INDEX-OPT CALL": {
    "rule": "prefer BN lagging (BN_div < 0) entries",
    "effect": "59% win +18.5% avg when BN lags vs 40-50% otherwise",
    "params": {
@@ -3024,7 +3324,7 @@
     "max_bn_divergence_pct": 0.5
    }
   },
-  "LOST": {
+  "REV-SIG": {
    "rule": "VIX < 16 (NIFTY) or VIX < 18 + above 50DMA (BANKNIFTY)",
    "effect": "test avg improves from Rs -1 to Rs +9-12",
    "params": {
