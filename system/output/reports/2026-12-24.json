@@ -1,11 +1,11 @@
 {
  "date": "2026-12-24",
- "final": false,
- "generated": "2026-12-24 15:20",
+ "final": true,
+ "generated": "2026-12-24 15:48",
  "version": "SYS-4.58",
- "nifty": 25526.0,
- "vix": 12.8,
- "runs_today": 1,
+ "nifty": 25280.4,
+ "vix": 12.58,
+ "runs_today": 2,
  "fired_today": [],
  "fired_intraday_only": [
   "SELL-80 #5"
@@ -43,10 +43,10 @@
    "stop": null,
    "symbol": "DIVISLAB EQ",
    "target": null,
-   "ltp": 12942.0,
-   "open_pnl_rs": 23500,
+   "ltp": 12929.0,
+   "open_pnl_rs": 22200,
    "worst_open_rs": -37200,
-   "candles": 4598,
+   "candles": 4617,
    "entry_risk": {
     "verdict": "PASS",
     "risk_score": 5,
@@ -80,7 +80,7 @@
    "capital_rs": 1270500,
    "capital_basis": "premium paid (entry x qty)",
    "capital_at_entry_rs": 1270500,
-   "underlying_today_pct": 0.43,
+   "underlying_today_pct": 0.33,
    "why": null
   }
  ],
@@ -93,7 +93,7 @@
   "win_pct_all": 45.5,
   "rule_closed": 8,
   "realised_pnl_rs": -21343,
-  "open_pnl_rs": 23500,
+  "open_pnl_rs": 22200,
   "invested_premium_rs": 1270500,
   "margin_blocked_rs": 0,
   "capital_in_use_rs": 1270500,
@@ -106,7 +106,7 @@
    "wins": 2,
    "realised_pnl_rs": -23370,
    "open": 1,
-   "open_pnl_rs": 23500,
+   "open_pnl_rs": 22200,
    "below_closed": 3,
    "below_realised_pnl_rs": 2027,
    "below_open": 0,
@@ -172,7 +172,7 @@
   "complete": true
  },
  "issues": [
-  "none"
+  "only 2 system runs recorded today (expected about 7)"
  ],
  "note": "Paper trading, 1 lot per signal at the live bid/ask. History win % comes from the backtests; forward win % needs about 30 closed trades per strategy before it means much."
 }

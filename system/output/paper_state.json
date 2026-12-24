@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 15:20",
+ "updated": "2026-12-24 15:48",
  "open": [
   {
    "entry": 12705.0,
@@ -31,10 +31,10 @@
    "stop": null,
    "symbol": "DIVISLAB EQ",
    "target": null,
-   "ltp": 12942.0,
-   "open_pnl_rs": 23500,
+   "ltp": 12929.0,
+   "open_pnl_rs": 22200,
    "worst_open_rs": -37200,
-   "candles": 4598,
+   "candles": 4617,
    "entry_risk": {
     "verdict": "PASS",
     "risk_score": 5,
@@ -68,7 +68,7 @@
    "capital_rs": 1270500,
    "capital_basis": "premium paid (entry x qty)",
    "capital_at_entry_rs": 1270500,
-   "underlying_today_pct": 0.44,
+   "underlying_today_pct": 0.33,
    "why": null
   }
  ],
@@ -2623,7 +2623,7 @@
   "win_pct_all": 45.5,
   "rule_closed": 8,
   "realised_pnl_rs": -21343,
-  "open_pnl_rs": 23500,
+  "open_pnl_rs": 22200,
   "invested_premium_rs": 1270500,
   "margin_blocked_rs": 0,
   "capital_in_use_rs": 1270500,
@@ -2636,7 +2636,7 @@
    "wins": 2,
    "realised_pnl_rs": -23370,
    "open": 1,
-   "open_pnl_rs": 23500,
+   "open_pnl_rs": 22200,
    "below_closed": 3,
    "below_realised_pnl_rs": 2027,
    "below_open": 0,
@@ -2971,17 +2971,7 @@
   "cas_probe_2026-12-10",
   "cas_probe_2026-12-24"
  ],
- "pending": [
-  {
-   "id": "SELL-80 #5",
-   "name": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
-   "family": "SELL-80",
-   "side": "SELL",
-   "symbol": "BANKNIFTY 2026-12-29 60400 PUT",
-   "price": 10.0,
-   "reason": "closing-price rule: paper entry right after the official close (closing auction), in the 3:33 PM run, if the signal is still true on the close"
-  }
- ],
+ "pending": [],
  "disclosures": [
   {
    "kind": "corrections",
@@ -6122,7 +6112,7 @@
    },
    "2026-12-08": {
     "n": 1,
-    "pnl_rs": 23500,
+    "pnl_rs": 22200,
     "ids": [
      "SWING #1"
     ]
@@ -6320,7 +6310,7 @@
    "Swing shares": {
     "n": 1,
     "capital_rs": 1270500,
-    "open_pnl_rs": 23500
+    "open_pnl_rs": 22200
    }
   },
   "missed": {
@@ -6372,7 +6362,7 @@
    },
    {
     "id": "I8",
-    "paper_only": "below the minimum probable profit",
+    "paper_only": null,
     "trades": 2,
     "open": 0,
     "wins": 1,
@@ -6390,7 +6380,7 @@
      "profit": false,
      "worst_within_budget": true
     },
-    "status": "collecting data (2 of 30 trades); paper only: below the minimum probable profit"
+    "status": "collecting data (2 of 30 trades)"
    },
    {
     "id": "I9",
@@ -6729,13 +6719,6 @@
    "title": "Portfolio heat 16.9% (limit 5%)",
    "detail": "Total open risk Rs 422,208",
    "action": "No new large positions until heat drops"
-  },
-  {
-   "severity": "warning",
-   "category": "signal",
-   "title": "Pending entry: SELL-80 #5",
-   "detail": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
-   "action": "Place paper trade at next market open"
   },
   {
    "severity": "warning",

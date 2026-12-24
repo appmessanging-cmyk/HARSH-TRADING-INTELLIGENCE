@@ -15,7 +15,7 @@
    "id": "anchoring_to_peak",
    "trade": "SWING #1",
    "severity": "action_required",
-   "title": "SWING #1: was ~Rs 84,200 profit, now Rs +23,500",
+   "title": "SWING #1: was ~Rs 81,600 profit, now Rs +22,200",
    "detail": "You're anchored to peak profit. Would you enter this trade fresh at today's price?",
    "action": "RE-EVALUATE NOW: If you wouldn't enter at today's price, EXIT. The past profit is gone.",
    "psychology": "anchoring_bias"
@@ -28,7 +28,7 @@
    "stop": null,
    "stop_reason": "H-50: stops at 100%/200% hurt swing results.",
    "max_loss_rs": 62500,
-   "current_pnl_rs": 23500,
+   "current_pnl_rs": 22200,
    "type": "stock_swing_no_stop"
   }
  ],
@@ -41,9 +41,9 @@
    "risk_level": "MODERATE",
    "action": "TRAIL_STOP",
    "action_reason": "Protect remaining profit",
-   "action_detail": "Profit Rs +23,500 (was +Rs 84,200). Move stop to breakeven or trail.",
+   "action_detail": "Profit Rs +22,200 (was +Rs 81,600). Move stop to breakeven or trail.",
    "expected_value": {
-    "exit_now_rs": 23500,
+    "exit_now_rs": 22200,
     "gain_if_target_rs": null,
     "loss_if_stop_rs": null,
     "ev_hold_rs": null,
@@ -56,10 +56,10 @@
     "time_risk": 19,
     "time_detail": "16d held, 67d remaining",
     "pnl_risk": 0,
-    "pnl_detail": "Rs +23,500 (loss budget Rs 62,500)",
-    "peak_drawdown": 72,
-    "peak_est_rs": 84200,
-    "peak_detail": "Est peak ~Rs 84,200, now Rs +23,500 (gave back Rs 60,700)",
+    "pnl_detail": "Rs +22,200 (loss budget Rs 62,500)",
+    "peak_drawdown": 73,
+    "peak_est_rs": 81600,
+    "peak_detail": "Est peak ~Rs 81,600, now Rs +22,200 (gave back Rs 59,400)",
     "target_risk": 0,
     "target_detail": "No target set",
     "pct_to_target": null,
@@ -71,6 +71,6 @@
    "days_remaining": 67
   }
  ],
- "generated_at": "2026-12-24 09:50 UTC",
+ "generated_at": "2026-12-24 10:18 UTC",
  "note": "ACTIONABLE: daily re-assessed risk, return, theta, and action per open trade. Run every pipeline cycle."
 }
