@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 15:20",
+ "updated": "2026-12-24 15:46",
  "open": [
   {
    "entry": 12705.0,
@@ -31,10 +31,10 @@
    "stop": null,
    "symbol": "DIVISLAB EQ",
    "target": null,
-   "ltp": 12942.0,
-   "open_pnl_rs": 23500,
+   "ltp": 12929.0,
+   "open_pnl_rs": 22200,
    "worst_open_rs": -37200,
-   "candles": 4598,
+   "candles": 4617,
    "entry_risk": {
     "verdict": "PASS",
     "risk_score": 5,
@@ -60,15 +60,18 @@
     "rs": 111804,
     "per_lot_rs": 111804,
     "lots": 1,
-    "basis": "average +8.8% of the share price per trade after the 0.15% cost (H-43/H-46)",
+    "basis": "history avg Rs 111,804",
     "gate": "EXECUTE",
-    "min_rs": 1400,
-    "trades": 35
+    "min_rs": 1200,
+    "trades": 35,
+    "hist_avg_rs": 111804,
+    "current_rs": null,
+    "stars": 2
    },
    "capital_rs": 1270500,
    "capital_basis": "premium paid (entry x qty)",
    "capital_at_entry_rs": 1270500,
-   "underlying_today_pct": 0.44,
+   "underlying_today_pct": 0.33,
    "why": null
   }
  ],
@@ -157,13 +160,16 @@
    "prob_pct": 31.7,
    "prob_basis": "historical TARGET-HIT rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades). Trades that hit neither target nor stop exit at the 20-session limit, so the 1:2 breakeven of 33% does not apply: history average per trade +11.4% / +16.7%",
    "exp_profit": {
-    "rs": 1716,
-    "per_lot_rs": 1716,
+    "rs": 16670,
+    "per_lot_rs": 16670,
     "lots": 1,
-    "basis": "history average +11.4% of premium per trade (weaker of 2016-24 / Jul-2024+), 1:2 plan 'Bullish marubozu'",
+    "basis": "current trade profit Rs 16,670 (24 \u00d7 700 - cost); history avg Rs 1,716",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 97
+    "trades": 97,
+    "hist_avg_rs": 1716,
+    "current_rs": 16670,
+    "stars": null
    },
    "capital_rs": 16870,
    "capital_basis": "premium paid (entry x qty)",
@@ -245,13 +251,16 @@
    "prob_pct": 91.7,
    "prob_basis": "historical win rate, 130 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
    "exp_profit": {
-    "rs": 343,
-    "per_lot_rs": 343,
+    "rs": 314,
+    "per_lot_rs": 314,
     "lots": 1,
-    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "basis": "current trade profit Rs 314 (7 \u00d7 65 - cost); history avg Rs 343",
     "gate": "BELOW",
-    "min_rs": 1400,
-    "trades": 130
+    "min_rs": 1000,
+    "trades": 130,
+    "hist_avg_rs": 343,
+    "current_rs": 314,
+    "stars": 3
    },
    "capital_rs": 111921,
    "capital_basis": "Upstox margin calculator: SPAN 78501 + exposure 33419",
@@ -333,13 +342,16 @@
    "prob_pct": 92.2,
    "prob_basis": "historical win rate, 408 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
    "exp_profit": {
-    "rs": 670,
-    "per_lot_rs": 670,
+    "rs": 704,
+    "per_lot_rs": 704,
     "lots": 1,
-    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "basis": "current trade profit Rs 704 (13 \u00d7 65 - cost); history avg Rs 670",
     "gate": "BELOW",
     "min_rs": 1400,
-    "trades": 408
+    "trades": 408,
+    "hist_avg_rs": 670,
+    "current_rs": 704,
+    "stars": 1
    },
    "capital_rs": 118237,
    "capital_basis": "Upstox margin calculator: SPAN 84809 + exposure 33427",
@@ -429,13 +441,16 @@
    "prob_pct": 31.7,
    "prob_basis": "historical TARGET-HIT rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades). Trades that hit neither target nor stop exit at the 20-session limit, so the 1:2 breakeven of 33% does not apply: history average per trade +11.4% / +16.7%",
    "exp_profit": {
-    "rs": 1859,
-    "per_lot_rs": 1859,
+    "rs": 17924,
+    "per_lot_rs": 17924,
     "lots": 1,
-    "basis": "history average +11.4% of premium per trade (weaker of 2016-24 / Jul-2024+), 1:2 plan 'Bullish marubozu'",
+    "basis": "current trade profit Rs 17,924 (80 \u00d7 225 - cost); history avg Rs 1,859",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 97
+    "trades": 97,
+    "hist_avg_rs": 1859,
+    "current_rs": 17924,
+    "stars": null
    },
    "capital_rs": 18124,
    "capital_basis": "premium paid (entry x qty)",
@@ -525,13 +540,16 @@
    "prob_pct": 31.7,
    "prob_basis": "historical TARGET-HIT rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades). Trades that hit neither target nor stop exit at the 20-session limit, so the 1:2 breakeven of 33% does not apply: history average per trade +11.4% / +16.7%",
    "exp_profit": {
-    "rs": 1534,
-    "per_lot_rs": 1534,
+    "rs": 15060,
+    "per_lot_rs": 15060,
     "lots": 1,
-    "basis": "history average +11.4% of premium per trade (weaker of 2016-24 / Jul-2024+), 1:2 plan 'Bullish marubozu'",
+    "basis": "current trade profit Rs 15,060 (38 \u00d7 400 - cost); history avg Rs 1,534",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 97
+    "trades": 97,
+    "hist_avg_rs": 1534,
+    "current_rs": 15060,
+    "stars": null
    },
    "capital_rs": 15260,
    "capital_basis": "premium paid (entry x qty)",
@@ -629,13 +647,16 @@
    "prob_pct": 45.5,
    "prob_basis": "historical win rate, 165 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "exp_profit": {
-    "rs": 2073,
-    "per_lot_rs": 2073,
+    "rs": 12219,
+    "per_lot_rs": 12219,
     "lots": 1,
-    "basis": "average % of premium per trade, weaker of 2016-22 (7.3%) / 2023-26 (9.4%), real NSE prices",
+    "basis": "current trade profit Rs 12,219 (477 \u00d7 65 - cost); history avg Rs 2,073",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 165
+    "trades": 165,
+    "hist_avg_rs": 2073,
+    "current_rs": 12219,
+    "stars": 1
    },
    "capital_rs": 31047,
    "capital_basis": "premium paid (entry x qty)",
@@ -725,13 +746,16 @@
    "prob_pct": 31.7,
    "prob_basis": "historical TARGET-HIT rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades). Trades that hit neither target nor stop exit at the 20-session limit, so the 1:2 breakeven of 33% does not apply: history average per trade +11.4% / +16.7%",
    "exp_profit": {
-    "rs": 1708,
-    "per_lot_rs": 1708,
+    "rs": 16600,
+    "per_lot_rs": 16600,
     "lots": 1,
-    "basis": "history average +11.4% of premium per trade (weaker of 2016-24 / Jul-2024+), 1:2 plan 'Bullish marubozu'",
+    "basis": "current trade profit Rs 16,600 (42 \u00d7 400 - cost); history avg Rs 1,708",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 97
+    "trades": 97,
+    "hist_avg_rs": 1708,
+    "current_rs": 16600,
+    "stars": null
    },
    "capital_rs": 16800,
    "capital_basis": "premium paid (entry x qty)",
@@ -820,13 +844,16 @@
    "prob_pct": 92.2,
    "prob_basis": "historical win rate, 408 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
    "exp_profit": {
-    "rs": 670,
-    "per_lot_rs": 670,
+    "rs": 1009,
+    "per_lot_rs": 1009,
     "lots": 1,
-    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "basis": "current trade profit Rs 1,009 (18 \u00d7 65 - cost); history avg Rs 670",
     "gate": "BELOW",
     "min_rs": 1400,
-    "trades": 408
+    "trades": 408,
+    "hist_avg_rs": 670,
+    "current_rs": 1009,
+    "stars": 1
    },
    "capital_rs": 113525,
    "capital_basis": "Upstox margin calculator: SPAN 79857 + exposure 33668",
@@ -930,13 +957,16 @@
    "prob_pct": 83.8,
    "prob_basis": "historical win rate, 233 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "exp_profit": {
-    "rs": 1525,
-    "per_lot_rs": 1525,
+    "rs": 4143,
+    "per_lot_rs": 4143,
     "lots": 1,
-    "basis": "average % of premium per trade, weaker of 2016-22 (8.1%) / 2023-26 (7.9%), real NSE prices",
+    "basis": "current trade profit Rs 4,143 (334 \u00d7 65 - cost); history avg Rs 1,525",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 233
+    "trades": 233,
+    "hist_avg_rs": 1525,
+    "current_rs": 4143,
+    "stars": 1
    },
    "capital_rs": 186859,
    "capital_basis": "Upstox margin calculator: SPAN 152729 + exposure 34130",
@@ -1029,13 +1059,16 @@
    "prob_pct": 80.0,
    "prob_basis": "historical win rate, 266 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "exp_profit": {
-    "rs": 924,
-    "per_lot_rs": 924,
+    "rs": 5040,
+    "per_lot_rs": 5040,
     "lots": 1,
-    "basis": "average % of premium per trade, weaker of 2016-22 (5.7%) / 2023-26 (4.3%), real NSE prices",
-    "gate": "BELOW",
+    "basis": "current trade profit Rs 5,040 (873 \u00d7 30 - cost); history avg Rs 924",
+    "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 266
+    "trades": 266,
+    "hist_avg_rs": 924,
+    "current_rs": 5040,
+    "stars": 1
    },
    "capital_rs": 202455,
    "capital_basis": "Upstox margin calculator: SPAN 163436 + exposure 39018",
@@ -1125,13 +1158,16 @@
    "prob_pct": 31.7,
    "prob_basis": "historical TARGET-HIT rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades). Trades that hit neither target nor stop exit at the 20-session limit, so the 1:2 breakeven of 33% does not apply: history average per trade +11.4% / +16.7%",
    "exp_profit": {
-    "rs": 3869,
-    "per_lot_rs": 3869,
+    "rs": 35620,
+    "per_lot_rs": 35620,
     "lots": 1,
-    "basis": "history average +11.4% of premium per trade (weaker of 2016-24 / Jul-2024+), 1:2 plan 'Bullish marubozu'",
+    "basis": "current trade profit Rs 35,620 (29 \u00d7 1200 - cost); history avg Rs 3,869",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 97
+    "trades": 97,
+    "hist_avg_rs": 3869,
+    "current_rs": 35620,
+    "stars": null
    },
    "capital_rs": 35820,
    "capital_basis": "premium paid (entry x qty)",
@@ -1221,13 +1257,16 @@
    "prob_pct": 31.7,
    "prob_basis": "historical TARGET-HIT rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades). Trades that hit neither target nor stop exit at the 20-session limit, so the 1:2 breakeven of 33% does not apply: history average per trade +11.4% / +16.7%",
    "exp_profit": {
-    "rs": 1813,
-    "per_lot_rs": 1813,
+    "rs": 17440,
+    "per_lot_rs": 17440,
     "lots": 1,
-    "basis": "history average +11.4% of premium per trade (weaker of 2016-24 / Jul-2024+), 1:2 plan 'Bullish marubozu'",
+    "basis": "current trade profit Rs 17,440 (44 \u00d7 400 - cost); history avg Rs 1,813",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 97
+    "trades": 97,
+    "hist_avg_rs": 1813,
+    "current_rs": 17440,
+    "stars": null
    },
    "capital_rs": 17720,
    "capital_basis": "premium paid (entry x qty)",
@@ -1325,13 +1364,16 @@
    "prob_pct": 80.0,
    "prob_basis": "historical win rate, 266 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "exp_profit": {
-    "rs": 1168,
-    "per_lot_rs": 1168,
+    "rs": 6178,
+    "per_lot_rs": 6178,
     "lots": 1,
-    "basis": "average % of premium per trade, weaker of 2016-22 (5.7%) / 2023-26 (4.3%), real NSE prices",
-    "gate": "BELOW",
+    "basis": "current trade profit Rs 6,178 (1,063 \u00d7 30 - cost); history avg Rs 1,168",
+    "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 266
+    "trades": 266,
+    "hist_avg_rs": 1168,
+    "current_rs": 6178,
+    "stars": 1
    },
    "capital_rs": 202455,
    "capital_basis": "Upstox margin calculator: SPAN 163436 + exposure 39018 (measured after the trade closed)",
@@ -1420,13 +1462,16 @@
    "prob_pct": 31.7,
    "prob_basis": "historical TARGET-HIT rate of the 1:2 plan, weaker of 2016-24 (230 trades) and Jul-2024+ (97 trades). Trades that hit neither target nor stop exit at the 20-session limit, so the 1:2 breakeven of 33% does not apply: history average per trade +11.4% / +16.7%",
    "exp_profit": {
-    "rs": 3981,
-    "per_lot_rs": 3981,
+    "rs": 36540,
+    "per_lot_rs": 36540,
     "lots": 1,
-    "basis": "history average +11.4% of premium per trade (weaker of 2016-24 / Jul-2024+), 1:2 plan 'Bullish marubozu'",
+    "basis": "current trade profit Rs 36,540 (119 \u00d7 309 - cost); history avg Rs 3,981",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 97
+    "trades": 97,
+    "hist_avg_rs": 3981,
+    "current_rs": 36540,
+    "stars": null
    }
   },
   {
@@ -1526,13 +1571,16 @@
    "prob_pct": 83.8,
    "prob_basis": "historical win rate, 233 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "exp_profit": {
-    "rs": 1488,
-    "per_lot_rs": 1488,
+    "rs": 3882,
+    "per_lot_rs": 3882,
     "lots": 1,
-    "basis": "average % of premium per trade, weaker of 2016-22 (8.1%) / 2023-26 (7.9%), real NSE prices",
+    "basis": "current trade profit Rs 3,882 (326 \u00d7 65 - cost); history avg Rs 1,488",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 233
+    "trades": 233,
+    "hist_avg_rs": 1488,
+    "current_rs": 3882,
+    "stars": 1
    }
   },
   {
@@ -1627,13 +1675,16 @@
    "prob_pct": 83.8,
    "prob_basis": "historical win rate, 233 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "exp_profit": {
-    "rs": 1433,
-    "per_lot_rs": 1433,
+    "rs": 3911,
+    "per_lot_rs": 3911,
     "lots": 1,
-    "basis": "average % of premium per trade, weaker of 2016-22 (8.1%) / 2023-26 (7.9%), real NSE prices",
+    "basis": "current trade profit Rs 3,911 (316 \u00d7 65 - cost); history avg Rs 1,433",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 233
+    "trades": 233,
+    "hist_avg_rs": 1433,
+    "current_rs": 3911,
+    "stars": 1
    },
    "capital_rs": 191571,
    "capital_basis": "Upstox margin calculator: SPAN 157619 + exposure 33951 (measured after the trade closed)",
@@ -1730,13 +1781,16 @@
    "prob_pct": 45.5,
    "prob_basis": "historical win rate, 165 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "exp_profit": {
-    "rs": 2196,
-    "per_lot_rs": 2196,
+    "rs": 12643,
+    "per_lot_rs": 12643,
     "lots": 1,
-    "basis": "average % of premium per trade, weaker of 2016-22 (7.3%) / 2023-26 (9.4%), real NSE prices",
+    "basis": "current trade profit Rs 12,643 (503 \u00d7 65 - cost); history avg Rs 2,196",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 165
+    "trades": 165,
+    "hist_avg_rs": 2196,
+    "current_rs": 12643,
+    "stars": 1
    }
   },
   {
@@ -1836,13 +1890,16 @@
    "prob_pct": 80.0,
    "prob_basis": "historical win rate, 266 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "exp_profit": {
-    "rs": 1212,
-    "per_lot_rs": 1212,
+    "rs": 6313,
+    "per_lot_rs": 6313,
     "lots": 1,
-    "basis": "average % of premium per trade, weaker of 2016-22 (5.7%) / 2023-26 (4.3%), real NSE prices",
-    "gate": "BELOW",
+    "basis": "current trade profit Rs 6,313 (1,096 \u00d7 30 - cost); history avg Rs 1,212",
+    "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 266
+    "trades": 266,
+    "hist_avg_rs": 1212,
+    "current_rs": 6313,
+    "stars": 1
    }
   },
   {
@@ -1931,13 +1988,16 @@
    "prob_pct": 45.5,
    "prob_basis": "historical win rate, 165 trades (weaker of 2016-22 / 2023-26, real NSE prices)",
    "exp_profit": {
-    "rs": 2344,
-    "per_lot_rs": 2344,
+    "rs": 13698,
+    "per_lot_rs": 13698,
     "lots": 1,
-    "basis": "average % of premium per trade, weaker of 2016-22 (7.3%) / 2023-26 (9.4%), real NSE prices",
+    "basis": "current trade profit Rs 13,698 (534 \u00d7 65 - cost); history avg Rs 2,344",
     "gate": "EXECUTE",
     "min_rs": 1400,
-    "trades": 165
+    "trades": 165,
+    "hist_avg_rs": 2344,
+    "current_rs": 13698,
+    "stars": 1
    },
    "capital_rs": 34746,
    "capital_basis": "premium paid (entry x qty) (measured after the trade closed)",
@@ -2027,13 +2087,16 @@
    "prob_pct": 92.2,
    "prob_basis": "historical win rate, 408 trades (weaker of 2019-22 / 2023-26, real NSE closes, Rs 200 cost)",
    "exp_profit": {
-    "rs": 670,
-    "per_lot_rs": 670,
+    "rs": 720,
+    "per_lot_rs": 720,
     "lots": 1,
-    "basis": "H-50 average Rs per lot, no stop (the live rule), real NSE closes, Rs 200 cost",
+    "basis": "current trade profit Rs 720 (14 \u00d7 65 - cost); history avg Rs 670",
     "gate": "BELOW",
     "min_rs": 1400,
-    "trades": 408
+    "trades": 408,
+    "hist_avg_rs": 670,
+    "current_rs": 720,
+    "stars": 1
    }
   }
  ],
@@ -2623,7 +2686,7 @@
   "win_pct_all": 45.5,
   "rule_closed": 8,
   "realised_pnl_rs": -21343,
-  "open_pnl_rs": 23500,
+  "open_pnl_rs": 22200,
   "invested_premium_rs": 1270500,
   "margin_blocked_rs": 0,
   "capital_in_use_rs": 1270500,
@@ -2636,7 +2699,7 @@
    "wins": 2,
    "realised_pnl_rs": -23370,
    "open": 1,
-   "open_pnl_rs": 23500,
+   "open_pnl_rs": 22200,
    "below_closed": 3,
    "below_realised_pnl_rs": 2027,
    "below_open": 0,
@@ -2971,17 +3034,7 @@
   "cas_probe_2026-12-10",
   "cas_probe_2026-12-24"
  ],
- "pending": [
-  {
-   "id": "SELL-80 #5",
-   "name": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
-   "family": "SELL-80",
-   "side": "SELL",
-   "symbol": "BANKNIFTY 2026-12-29 60400 PUT",
-   "price": 10.0,
-   "reason": "closing-price rule: paper entry right after the official close (closing auction), in the 3:33 PM run, if the signal is still true on the close"
-  }
- ],
+ "pending": [],
  "disclosures": [
   {
    "kind": "corrections",
@@ -3909,8 +3962,8 @@
     "risk_basis": "sold option, no stop: assumed 1% of capital (Rs 25,000)",
     "reward_rs": null,
     "reward_basis": "no target defined",
-    "probable_profit_rs": 670,
-    "ratio": 0.027,
+    "probable_profit_rs": 1009,
+    "ratio": 0.04,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 1.0,
     "recommended_qty": 65,
@@ -3924,9 +3977,9 @@
      {
       "gate": "profit_to_risk_ratio",
       "status": "FAIL",
-      "value": 0.027,
+      "value": 0.04,
       "min": 0.35,
-      "detail": "ratio 0.03 < minimum 0.35 (Rs 670 probable / Rs 25,000 risk)"
+      "detail": "ratio 0.04 < minimum 0.35 (Rs 1,009 probable / Rs 25,000 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -3996,8 +4049,8 @@
       "status": "PASS",
       "slippage_rs": 6,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.027,
-      "detail": "estimated slippage Rs 6 (0.5%), effective ratio 0.03"
+      "effective_ratio": 0.04,
+      "detail": "estimated slippage Rs 6 (0.5%), effective ratio 0.04"
      },
      {
       "gate": "probability_check",
@@ -4007,7 +4060,7 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.03 < minimum 0.35 (Rs 670 probable / Rs 25,000 risk)",
+     "profit_to_risk_ratio: ratio 0.04 < minimum 0.35 (Rs 1,009 probable / Rs 25,000 risk)",
      "max_risk_per_trade: risk Rs 25,000 > Rs 15,000 cap",
      "concentration: 6 same-direction NIFTY trades on 2026-11-30 > 3 limit"
     ]
@@ -4017,8 +4070,8 @@
     "risk_basis": "sold option, no stop: assumed 1% of capital (Rs 25,000)",
     "reward_rs": null,
     "reward_basis": "no target defined",
-    "probable_profit_rs": 670,
-    "ratio": 0.027,
+    "probable_profit_rs": 720,
+    "ratio": 0.029,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 1.0,
     "recommended_qty": 65,
@@ -4032,9 +4085,9 @@
      {
       "gate": "profit_to_risk_ratio",
       "status": "FAIL",
-      "value": 0.027,
+      "value": 0.029,
       "min": 0.35,
-      "detail": "ratio 0.03 < minimum 0.35 (Rs 670 probable / Rs 25,000 risk)"
+      "detail": "ratio 0.03 < minimum 0.35 (Rs 720 probable / Rs 25,000 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -4104,7 +4157,7 @@
       "status": "PASS",
       "slippage_rs": 4,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.027,
+      "effective_ratio": 0.029,
       "detail": "estimated slippage Rs 4 (0.5%), effective ratio 0.03"
      },
      {
@@ -4115,7 +4168,7 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.03 < minimum 0.35 (Rs 670 probable / Rs 25,000 risk)",
+     "profit_to_risk_ratio: ratio 0.03 < minimum 0.35 (Rs 720 probable / Rs 25,000 risk)",
      "max_risk_per_trade: risk Rs 25,000 > Rs 15,000 cap",
      "concentration: 6 same-direction NIFTY trades on 2026-11-30 > 3 limit"
     ]
@@ -4125,8 +4178,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 12643,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 2196,
-    "ratio": 0.319,
+    "probable_profit_rs": 12643,
+    "ratio": 1.835,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.276,
     "recommended_qty": 130,
@@ -4139,10 +4192,10 @@
      },
      {
       "gate": "profit_to_risk_ratio",
-      "status": "FAIL",
-      "value": 0.319,
+      "status": "PASS",
+      "value": 1.835,
       "min": 0.35,
-      "detail": "ratio 0.32 < minimum 0.35 (Rs 2,196 probable / Rs 6,889 risk)"
+      "detail": "ratio 1.83 >= minimum 0.35 (Rs 12,643 probable / Rs 6,889 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -4212,8 +4265,8 @@
       "status": "PASS",
       "slippage_rs": 163,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.311,
-      "detail": "estimated slippage Rs 163 (0.5%), effective ratio 0.31"
+      "effective_ratio": 1.792,
+      "detail": "estimated slippage Rs 163 (0.5%), effective ratio 1.79"
      },
      {
       "gate": "probability_check",
@@ -4223,7 +4276,6 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.32 < minimum 0.35 (Rs 2,196 probable / Rs 6,889 risk)",
      "concentration: 6 same-direction NIFTY trades on 2026-11-30 > 3 limit"
     ]
    },
@@ -4232,8 +4284,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 3882,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 1488,
-    "ratio": 0.112,
+    "probable_profit_rs": 3882,
+    "ratio": 0.292,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.531,
     "recommended_qty": 65,
@@ -4247,9 +4299,9 @@
      {
       "gate": "profit_to_risk_ratio",
       "status": "FAIL",
-      "value": 0.112,
+      "value": 0.292,
       "min": 0.35,
-      "detail": "ratio 0.11 < minimum 0.35 (Rs 1,488 probable / Rs 13,278 risk)"
+      "detail": "ratio 0.29 < minimum 0.35 (Rs 3,882 probable / Rs 13,278 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -4319,8 +4371,8 @@
       "status": "PASS",
       "slippage_rs": 106,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.111,
-      "detail": "estimated slippage Rs 106 (0.5%), effective ratio 0.11"
+      "effective_ratio": 0.29,
+      "detail": "estimated slippage Rs 106 (0.5%), effective ratio 0.29"
      },
      {
       "gate": "probability_check",
@@ -4330,7 +4382,7 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.11 < minimum 0.35 (Rs 1,488 probable / Rs 13,278 risk)",
+     "profit_to_risk_ratio: ratio 0.29 < minimum 0.35 (Rs 3,882 probable / Rs 13,278 risk)",
      "concentration: 6 same-direction NIFTY trades on 2026-11-30 > 3 limit"
     ]
    },
@@ -4339,8 +4391,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 6313,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 1212,
-    "ratio": 0.06,
+    "probable_profit_rs": 6313,
+    "ratio": 0.314,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.803,
     "recommended_qty": 30,
@@ -4354,9 +4406,9 @@
      {
       "gate": "profit_to_risk_ratio",
       "status": "FAIL",
-      "value": 0.06,
+      "value": 0.314,
       "min": 0.35,
-      "detail": "ratio 0.06 < minimum 0.35 (Rs 1,212 probable / Rs 20,081 risk)"
+      "detail": "ratio 0.31 < minimum 0.35 (Rs 6,313 probable / Rs 20,081 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -4426,8 +4478,8 @@
       "status": "PASS",
       "slippage_rs": 164,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.06,
-      "detail": "estimated slippage Rs 164 (0.5%), effective ratio 0.06"
+      "effective_ratio": 0.312,
+      "detail": "estimated slippage Rs 164 (0.5%), effective ratio 0.31"
      },
      {
       "gate": "probability_check",
@@ -4437,7 +4489,7 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.06 < minimum 0.35 (Rs 1,212 probable / Rs 20,081 risk)",
+     "profit_to_risk_ratio: ratio 0.31 < minimum 0.35 (Rs 6,313 probable / Rs 20,081 risk)",
      "max_risk_per_trade: risk Rs 20,081 > Rs 15,000 cap"
     ]
    },
@@ -4446,8 +4498,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 36540,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 3981,
-    "ratio": 0.214,
+    "probable_profit_rs": 36540,
+    "ratio": 1.963,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.745,
     "recommended_qty": 309,
@@ -4460,10 +4512,10 @@
      },
      {
       "gate": "profit_to_risk_ratio",
-      "status": "FAIL",
-      "value": 0.214,
+      "status": "PASS",
+      "value": 1.963,
       "min": 0.35,
-      "detail": "ratio 0.21 < minimum 0.35 (Rs 3,981 probable / Rs 18,616 risk)"
+      "detail": "ratio 1.96 >= minimum 0.35 (Rs 36,540 probable / Rs 18,616 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -4533,8 +4585,8 @@
       "status": "PASS",
       "slippage_rs": 184,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.212,
-      "detail": "estimated slippage Rs 184 (0.5%), effective ratio 0.21"
+      "effective_ratio": 1.944,
+      "detail": "estimated slippage Rs 184 (0.5%), effective ratio 1.94"
      },
      {
       "gate": "probability_check",
@@ -4544,7 +4596,6 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.21 < minimum 0.35 (Rs 3,981 probable / Rs 18,616 risk)",
      "max_risk_per_trade: risk Rs 18,616 > Rs 15,000 cap"
     ]
    },
@@ -4553,8 +4604,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 17440,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 1813,
-    "ratio": 0.2,
+    "probable_profit_rs": 17440,
+    "ratio": 1.921,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.363,
     "recommended_qty": 400,
@@ -4567,10 +4618,10 @@
      },
      {
       "gate": "profit_to_risk_ratio",
-      "status": "FAIL",
-      "value": 0.2,
+      "status": "PASS",
+      "value": 1.921,
       "min": 0.35,
-      "detail": "ratio 0.20 < minimum 0.35 (Rs 1,813 probable / Rs 9,080 risk)"
+      "detail": "ratio 1.92 >= minimum 0.35 (Rs 17,440 probable / Rs 9,080 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -4640,8 +4691,8 @@
       "status": "PASS",
       "slippage_rs": 88,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.198,
-      "detail": "estimated slippage Rs 88 (0.5%), effective ratio 0.20"
+      "effective_ratio": 1.902,
+      "detail": "estimated slippage Rs 88 (0.5%), effective ratio 1.90"
      },
      {
       "gate": "probability_check",
@@ -4649,9 +4700,9 @@
       "detail": "no closed trades or probability data"
      }
     ],
-    "verdict": "REJECT",
+    "verdict": "CAUTION",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.20 < minimum 0.35 (Rs 1,813 probable / Rs 9,080 risk)"
+     "portfolio_heat: total open risk Rs 127,250 (5.1% of capital) > 5% limit"
     ]
    },
    "2635e94a8d0bdc68600eefd65e7acd2bfb51f60a4d4ec058211d6fcc8cdb01d4": {
@@ -4659,8 +4710,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 5040,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 924,
-    "ratio": 0.058,
+    "probable_profit_rs": 5040,
+    "ratio": 0.317,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.637,
     "recommended_qty": 30,
@@ -4674,9 +4725,9 @@
      {
       "gate": "profit_to_risk_ratio",
       "status": "FAIL",
-      "value": 0.058,
+      "value": 0.317,
       "min": 0.35,
-      "detail": "ratio 0.06 < minimum 0.35 (Rs 924 probable / Rs 15,921 risk)"
+      "detail": "ratio 0.32 < minimum 0.35 (Rs 5,040 probable / Rs 15,921 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -4746,8 +4797,8 @@
       "status": "PASS",
       "slippage_rs": 131,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.058,
-      "detail": "estimated slippage Rs 131 (0.5%), effective ratio 0.06"
+      "effective_ratio": 0.314,
+      "detail": "estimated slippage Rs 131 (0.5%), effective ratio 0.31"
      },
      {
       "gate": "probability_check",
@@ -4757,7 +4808,7 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.06 < minimum 0.35 (Rs 924 probable / Rs 15,921 risk)",
+     "profit_to_risk_ratio: ratio 0.32 < minimum 0.35 (Rs 5,040 probable / Rs 15,921 risk)",
      "max_risk_per_trade: risk Rs 15,921 > Rs 15,000 cap"
     ]
    },
@@ -4766,8 +4817,8 @@
     "risk_basis": "sold option, no stop: assumed 1% of capital (Rs 25,000)",
     "reward_rs": null,
     "reward_basis": "no target defined",
-    "probable_profit_rs": 343,
-    "ratio": 0.014,
+    "probable_profit_rs": 314,
+    "ratio": 0.013,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 1.0,
     "recommended_qty": 65,
@@ -4781,9 +4832,9 @@
      {
       "gate": "profit_to_risk_ratio",
       "status": "FAIL",
-      "value": 0.014,
+      "value": 0.013,
       "min": 0.35,
-      "detail": "ratio 0.01 < minimum 0.35 (Rs 343 probable / Rs 25,000 risk)"
+      "detail": "ratio 0.01 < minimum 0.35 (Rs 314 probable / Rs 25,000 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -4853,7 +4904,7 @@
       "status": "PASS",
       "slippage_rs": 2,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.014,
+      "effective_ratio": 0.013,
       "detail": "estimated slippage Rs 2 (0.5%), effective ratio 0.01"
      },
      {
@@ -4864,7 +4915,7 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.01 < minimum 0.35 (Rs 343 probable / Rs 25,000 risk)",
+     "profit_to_risk_ratio: ratio 0.01 < minimum 0.35 (Rs 314 probable / Rs 25,000 risk)",
      "max_risk_per_trade: risk Rs 25,000 > Rs 15,000 cap"
     ]
    },
@@ -4873,8 +4924,8 @@
     "risk_basis": "sold option, no stop: assumed 1% of capital (Rs 25,000)",
     "reward_rs": null,
     "reward_basis": "no target defined",
-    "probable_profit_rs": 670,
-    "ratio": 0.027,
+    "probable_profit_rs": 704,
+    "ratio": 0.028,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 1.0,
     "recommended_qty": 65,
@@ -4888,9 +4939,9 @@
      {
       "gate": "profit_to_risk_ratio",
       "status": "FAIL",
-      "value": 0.027,
+      "value": 0.028,
       "min": 0.35,
-      "detail": "ratio 0.03 < minimum 0.35 (Rs 670 probable / Rs 25,000 risk)"
+      "detail": "ratio 0.03 < minimum 0.35 (Rs 704 probable / Rs 25,000 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -4960,7 +5011,7 @@
       "status": "PASS",
       "slippage_rs": 4,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.027,
+      "effective_ratio": 0.028,
       "detail": "estimated slippage Rs 4 (0.5%), effective ratio 0.03"
      },
      {
@@ -4971,7 +5022,7 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.03 < minimum 0.35 (Rs 670 probable / Rs 25,000 risk)",
+     "profit_to_risk_ratio: ratio 0.03 < minimum 0.35 (Rs 704 probable / Rs 25,000 risk)",
      "max_risk_per_trade: risk Rs 25,000 > Rs 15,000 cap"
     ]
    },
@@ -4980,8 +5031,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 13698,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 2344,
-    "ratio": 0.328,
+    "probable_profit_rs": 13698,
+    "ratio": 1.916,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.286,
     "recommended_qty": 130,
@@ -4994,10 +5045,10 @@
      },
      {
       "gate": "profit_to_risk_ratio",
-      "status": "FAIL",
-      "value": 0.328,
+      "status": "PASS",
+      "value": 1.916,
       "min": 0.35,
-      "detail": "ratio 0.33 < minimum 0.35 (Rs 2,344 probable / Rs 7,149 risk)"
+      "detail": "ratio 1.92 >= minimum 0.35 (Rs 13,698 probable / Rs 7,149 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -5067,8 +5118,8 @@
       "status": "PASS",
       "slippage_rs": 173,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.32,
-      "detail": "estimated slippage Rs 173 (0.5%), effective ratio 0.32"
+      "effective_ratio": 1.871,
+      "detail": "estimated slippage Rs 173 (0.5%), effective ratio 1.87"
      },
      {
       "gate": "probability_check",
@@ -5078,7 +5129,6 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.33 < minimum 0.35 (Rs 2,344 probable / Rs 7,149 risk)",
      "concentration: 6 same-direction NIFTY trades on 2026-11-30 > 3 limit"
     ]
    },
@@ -5087,8 +5137,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 3910,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 1433,
-    "ratio": 0.114,
+    "probable_profit_rs": 3911,
+    "ratio": 0.312,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.501,
     "recommended_qty": 65,
@@ -5102,9 +5152,9 @@
      {
       "gate": "profit_to_risk_ratio",
       "status": "FAIL",
-      "value": 0.114,
+      "value": 0.312,
       "min": 0.35,
-      "detail": "ratio 0.11 < minimum 0.35 (Rs 1,433 probable / Rs 12,531 risk)"
+      "detail": "ratio 0.31 < minimum 0.35 (Rs 3,911 probable / Rs 12,531 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -5174,8 +5224,8 @@
       "status": "PASS",
       "slippage_rs": 102,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.113,
-      "detail": "estimated slippage Rs 102 (0.5%), effective ratio 0.11"
+      "effective_ratio": 0.31,
+      "detail": "estimated slippage Rs 102 (0.5%), effective ratio 0.31"
      },
      {
       "gate": "probability_check",
@@ -5185,7 +5235,7 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.11 < minimum 0.35 (Rs 1,433 probable / Rs 12,531 risk)",
+     "profit_to_risk_ratio: ratio 0.31 < minimum 0.35 (Rs 3,911 probable / Rs 12,531 risk)",
      "concentration: 6 same-direction NIFTY trades on 2026-11-30 > 3 limit"
     ]
    },
@@ -5194,8 +5244,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 6178,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 1168,
-    "ratio": 0.06,
+    "probable_profit_rs": 6178,
+    "ratio": 0.32,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.773,
     "recommended_qty": 30,
@@ -5209,9 +5259,9 @@
      {
       "gate": "profit_to_risk_ratio",
       "status": "FAIL",
-      "value": 0.06,
+      "value": 0.32,
       "min": 0.35,
-      "detail": "ratio 0.06 < minimum 0.35 (Rs 1,168 probable / Rs 19,334 risk)"
+      "detail": "ratio 0.32 < minimum 0.35 (Rs 6,178 probable / Rs 19,334 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -5281,8 +5331,8 @@
       "status": "PASS",
       "slippage_rs": 159,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.06,
-      "detail": "estimated slippage Rs 159 (0.5%), effective ratio 0.06"
+      "effective_ratio": 0.317,
+      "detail": "estimated slippage Rs 159 (0.5%), effective ratio 0.32"
      },
      {
       "gate": "probability_check",
@@ -5292,7 +5342,7 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.06 < minimum 0.35 (Rs 1,168 probable / Rs 19,334 risk)",
+     "profit_to_risk_ratio: ratio 0.32 < minimum 0.35 (Rs 6,178 probable / Rs 19,334 risk)",
      "max_risk_per_trade: risk Rs 19,334 > Rs 15,000 cap"
     ]
    },
@@ -5301,8 +5351,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 12218,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 2073,
-    "ratio": 0.323,
+    "probable_profit_rs": 12219,
+    "ratio": 1.906,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.256,
     "recommended_qty": 130,
@@ -5315,10 +5365,10 @@
      },
      {
       "gate": "profit_to_risk_ratio",
-      "status": "FAIL",
-      "value": 0.323,
+      "status": "PASS",
+      "value": 1.906,
       "min": 0.35,
-      "detail": "ratio 0.32 < minimum 0.35 (Rs 2,073 probable / Rs 6,409 risk)"
+      "detail": "ratio 1.91 >= minimum 0.35 (Rs 12,219 probable / Rs 6,409 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -5388,8 +5438,8 @@
       "status": "PASS",
       "slippage_rs": 155,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.316,
-      "detail": "estimated slippage Rs 155 (0.5%), effective ratio 0.32"
+      "effective_ratio": 1.861,
+      "detail": "estimated slippage Rs 155 (0.5%), effective ratio 1.86"
      },
      {
       "gate": "probability_check",
@@ -5397,9 +5447,9 @@
       "detail": "no closed trades or probability data"
      }
     ],
-    "verdict": "REJECT",
+    "verdict": "CAUTION",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.32 < minimum 0.35 (Rs 2,073 probable / Rs 6,409 risk)"
+     "portfolio_heat: total open risk Rs 127,250 (5.1% of capital) > 5% limit"
     ]
    },
    "6da0aa6fda61ce146da3baddfee85ccb8e790acc1a4b825ec4f9c1fa4a7eb232": {
@@ -5407,8 +5457,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 4142,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 1525,
-    "ratio": 0.115,
+    "probable_profit_rs": 4143,
+    "ratio": 0.313,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.529,
     "recommended_qty": 65,
@@ -5422,9 +5472,9 @@
      {
       "gate": "profit_to_risk_ratio",
       "status": "FAIL",
-      "value": 0.115,
+      "value": 0.313,
       "min": 0.35,
-      "detail": "ratio 0.12 < minimum 0.35 (Rs 1,525 probable / Rs 13,227 risk)"
+      "detail": "ratio 0.31 < minimum 0.35 (Rs 4,143 probable / Rs 13,227 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -5494,8 +5544,8 @@
       "status": "PASS",
       "slippage_rs": 108,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.114,
-      "detail": "estimated slippage Rs 108 (0.5%), effective ratio 0.11"
+      "effective_ratio": 0.311,
+      "detail": "estimated slippage Rs 108 (0.5%), effective ratio 0.31"
      },
      {
       "gate": "probability_check",
@@ -5505,7 +5555,7 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.12 < minimum 0.35 (Rs 1,525 probable / Rs 13,227 risk)"
+     "profit_to_risk_ratio: ratio 0.31 < minimum 0.35 (Rs 4,143 probable / Rs 13,227 risk)"
     ]
    },
    "f45828cd9c7890a1f37b1134220d5ff68b4a8c5c89974334d7fcdbcadd906a88": {
@@ -5513,8 +5563,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 15060,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 1534,
-    "ratio": 0.196,
+    "probable_profit_rs": 15060,
+    "ratio": 1.923,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.313,
     "recommended_qty": 400,
@@ -5527,10 +5577,10 @@
      },
      {
       "gate": "profit_to_risk_ratio",
-      "status": "FAIL",
-      "value": 0.196,
+      "status": "PASS",
+      "value": 1.923,
       "min": 0.35,
-      "detail": "ratio 0.20 < minimum 0.35 (Rs 1,534 probable / Rs 7,832 risk)"
+      "detail": "ratio 1.92 >= minimum 0.35 (Rs 15,060 probable / Rs 7,832 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -5600,8 +5650,8 @@
       "status": "PASS",
       "slippage_rs": 76,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.194,
-      "detail": "estimated slippage Rs 76 (0.5%), effective ratio 0.19"
+      "effective_ratio": 1.904,
+      "detail": "estimated slippage Rs 76 (0.5%), effective ratio 1.90"
      },
      {
       "gate": "probability_check",
@@ -5609,9 +5659,9 @@
       "detail": "no closed trades or probability data"
      }
     ],
-    "verdict": "REJECT",
+    "verdict": "CAUTION",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.20 < minimum 0.35 (Rs 1,534 probable / Rs 7,832 risk)"
+     "portfolio_heat: total open risk Rs 127,250 (5.1% of capital) > 5% limit"
     ]
    },
    "4414cbf743bef73c5878f87797a27178d8d14fe6dae1ca910df1fb0c00fd0b78": {
@@ -5619,8 +5669,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 17923,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 1859,
-    "ratio": 0.201,
+    "probable_profit_rs": 17924,
+    "ratio": 1.935,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.37,
     "recommended_qty": 225,
@@ -5633,10 +5683,10 @@
      },
      {
       "gate": "profit_to_risk_ratio",
-      "status": "FAIL",
-      "value": 0.201,
+      "status": "PASS",
+      "value": 1.935,
       "min": 0.35,
-      "detail": "ratio 0.20 < minimum 0.35 (Rs 1,859 probable / Rs 9,260 risk)"
+      "detail": "ratio 1.94 >= minimum 0.35 (Rs 17,924 probable / Rs 9,260 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -5706,8 +5756,8 @@
       "status": "PASS",
       "slippage_rs": 90,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.199,
-      "detail": "estimated slippage Rs 90 (0.5%), effective ratio 0.20"
+      "effective_ratio": 1.917,
+      "detail": "estimated slippage Rs 90 (0.5%), effective ratio 1.92"
      },
      {
       "gate": "probability_check",
@@ -5715,9 +5765,9 @@
       "detail": "no closed trades or probability data"
      }
     ],
-    "verdict": "REJECT",
+    "verdict": "CAUTION",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.20 < minimum 0.35 (Rs 1,859 probable / Rs 9,260 risk)"
+     "portfolio_heat: total open risk Rs 127,250 (5.1% of capital) > 5% limit"
     ]
    },
    "6730db4e4aac490099517f40fa053909a40ad47b2bdbfb15a096c427ccd99070": {
@@ -5725,8 +5775,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 16600,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 1708,
-    "ratio": 0.199,
+    "probable_profit_rs": 16600,
+    "ratio": 1.93,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.344,
     "recommended_qty": 400,
@@ -5739,10 +5789,10 @@
      },
      {
       "gate": "profit_to_risk_ratio",
-      "status": "FAIL",
-      "value": 0.199,
+      "status": "PASS",
+      "value": 1.93,
       "min": 0.35,
-      "detail": "ratio 0.20 < minimum 0.35 (Rs 1,708 probable / Rs 8,600 risk)"
+      "detail": "ratio 1.93 >= minimum 0.35 (Rs 16,600 probable / Rs 8,600 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -5812,8 +5862,8 @@
       "status": "PASS",
       "slippage_rs": 84,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.197,
-      "detail": "estimated slippage Rs 84 (0.5%), effective ratio 0.20"
+      "effective_ratio": 1.912,
+      "detail": "estimated slippage Rs 84 (0.5%), effective ratio 1.91"
      },
      {
       "gate": "probability_check",
@@ -5821,9 +5871,9 @@
       "detail": "no closed trades or probability data"
      }
     ],
-    "verdict": "REJECT",
+    "verdict": "CAUTION",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.20 < minimum 0.35 (Rs 1,708 probable / Rs 8,600 risk)"
+     "portfolio_heat: total open risk Rs 127,250 (5.1% of capital) > 5% limit"
     ]
    },
    "c59579be36a2544baca2513a0e93faa02abaeef39caffffd1cff7c8d7d112675": {
@@ -5831,8 +5881,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 35620,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 3869,
-    "ratio": 0.214,
+    "probable_profit_rs": 35620,
+    "ratio": 1.966,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.725,
     "recommended_qty": 1200,
@@ -5845,10 +5895,10 @@
      },
      {
       "gate": "profit_to_risk_ratio",
-      "status": "FAIL",
-      "value": 0.214,
+      "status": "PASS",
+      "value": 1.966,
       "min": 0.35,
-      "detail": "ratio 0.21 < minimum 0.35 (Rs 3,869 probable / Rs 18,116 risk)"
+      "detail": "ratio 1.97 >= minimum 0.35 (Rs 35,620 probable / Rs 18,116 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -5918,8 +5968,8 @@
       "status": "PASS",
       "slippage_rs": 179,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.211,
-      "detail": "estimated slippage Rs 179 (0.5%), effective ratio 0.21"
+      "effective_ratio": 1.947,
+      "detail": "estimated slippage Rs 179 (0.5%), effective ratio 1.95"
      },
      {
       "gate": "probability_check",
@@ -5929,7 +5979,6 @@
     ],
     "verdict": "REJECT",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.21 < minimum 0.35 (Rs 3,869 probable / Rs 18,116 risk)",
      "max_risk_per_trade: risk Rs 18,116 > Rs 15,000 cap"
     ]
    },
@@ -5938,8 +5987,8 @@
     "risk_basis": "loss at stop + Rs 200 cost",
     "reward_rs": 16670,
     "reward_basis": "profit at target - Rs 200 cost",
-    "probable_profit_rs": 1716,
-    "ratio": 0.199,
+    "probable_profit_rs": 16670,
+    "ratio": 1.931,
     "ratio_basis": "probable profit / risk at stop",
     "risk_pct": 0.345,
     "recommended_qty": 700,
@@ -5952,10 +6001,10 @@
      },
      {
       "gate": "profit_to_risk_ratio",
-      "status": "FAIL",
-      "value": 0.199,
+      "status": "PASS",
+      "value": 1.931,
       "min": 0.35,
-      "detail": "ratio 0.20 < minimum 0.35 (Rs 1,716 probable / Rs 8,635 risk)"
+      "detail": "ratio 1.93 >= minimum 0.35 (Rs 16,670 probable / Rs 8,635 risk)"
      },
      {
       "gate": "max_risk_per_trade",
@@ -6025,8 +6074,8 @@
       "status": "PASS",
       "slippage_rs": 84,
       "slippage_pct": 0.5,
-      "effective_ratio": 0.197,
-      "detail": "estimated slippage Rs 84 (0.5%), effective ratio 0.20"
+      "effective_ratio": 1.912,
+      "detail": "estimated slippage Rs 84 (0.5%), effective ratio 1.91"
      },
      {
       "gate": "probability_check",
@@ -6034,27 +6083,27 @@
       "detail": "no closed trades or probability data"
      }
     ],
-    "verdict": "REJECT",
+    "verdict": "CAUTION",
     "reasons": [
-     "profit_to_risk_ratio: ratio 0.20 < minimum 0.35 (Rs 1,716 probable / Rs 8,635 risk)"
+     "portfolio_heat: total open risk Rs 127,250 (5.1% of capital) > 5% limit"
     ]
    }
   },
   "summary": {
    "trades": 21,
    "accept": 0,
-   "reject": 21,
-   "caution": 0,
+   "reject": 15,
+   "caution": 6,
    "total_risk_rs": 422208,
    "total_risk_pct": 16.89,
-   "avg_ratio": 0.185,
-   "min_ratio": 0.014,
+   "avg_ratio": 1.052,
+   "min_ratio": 0.013,
    "max_risk_rs": 127250,
    "total_slippage_rs": 8414,
    "fail_counts": {
     "max_risk_per_trade": 10,
     "risk_pct_of_capital": 1,
-    "profit_to_risk_ratio": 20,
+    "profit_to_risk_ratio": 10,
     "concentration": 6
    },
    "thresholds": {
@@ -6122,7 +6171,7 @@
    },
    "2026-12-08": {
     "n": 1,
-    "pnl_rs": 23500,
+    "pnl_rs": 22200,
     "ids": [
      "SWING #1"
     ]
@@ -6320,7 +6369,7 @@
    "Swing shares": {
     "n": 1,
     "capital_rs": 1270500,
-    "open_pnl_rs": 23500
+    "open_pnl_rs": 22200
    }
   },
   "missed": {
@@ -6372,7 +6421,7 @@
    },
    {
     "id": "I8",
-    "paper_only": "below the minimum probable profit",
+    "paper_only": null,
     "trades": 2,
     "open": 0,
     "wins": 1,
@@ -6390,11 +6439,11 @@
      "profit": false,
      "worst_within_budget": true
     },
-    "status": "collecting data (2 of 30 trades); paper only: below the minimum probable profit"
+    "status": "collecting data (2 of 30 trades)"
    },
    {
     "id": "I9",
-    "paper_only": "below the minimum probable profit",
+    "paper_only": null,
     "trades": 1,
     "open": 0,
     "wins": 0,
@@ -6412,7 +6461,7 @@
      "profit": false,
      "worst_within_budget": true
     },
-    "status": "collecting data (1 of 30 trades); paper only: below the minimum probable profit"
+    "status": "collecting data (1 of 30 trades)"
    },
    {
     "id": "SWING #1",
@@ -6603,20 +6652,20 @@
   },
   "gate_effectiveness": [
    {
-    "gate": "profit_to_risk_ratio",
-    "would_reject": 11,
-    "saved_rs": 89277,
-    "missed_profit_rs": 38183,
-    "total": 11,
-    "net_value_rs": 51094
-   },
-   {
     "gate": "max_risk_per_trade",
     "would_reject": 2,
     "saved_rs": 37451,
     "missed_profit_rs": 0,
     "total": 11,
     "net_value_rs": 37451
+   },
+   {
+    "gate": "profit_to_risk_ratio",
+    "would_reject": 3,
+    "saved_rs": 31867,
+    "missed_profit_rs": 4143,
+    "total": 11,
+    "net_value_rs": 27724
    },
    {
     "gate": "risk_known",
@@ -6732,13 +6781,6 @@
   },
   {
    "severity": "warning",
-   "category": "signal",
-   "title": "Pending entry: SELL-80 #5",
-   "detail": "SELL-80 #5 \u00b7 BANKNIFTY within 3% of its 20-day high AND closes green (MONTHLY expiry, 3 sessions before)",
-   "action": "Place paper trade at next market open"
-  },
-  {
-   "severity": "warning",
    "category": "strategy",
    "title": "I7: 2 consecutive losses",
    "detail": "One more loss triggers kill switch",
@@ -6747,15 +6789,15 @@
   {
    "severity": "info",
    "category": "gate",
-   "title": "Gate 'profit_to_risk_ratio' would save Rs 51,094",
-   "detail": "Rejected 11 trades, saved Rs 89,277, missed Rs 38,183 profit",
+   "title": "Gate 'max_risk_per_trade' would save Rs 37,451",
+   "detail": "Rejected 2 trades, saved Rs 37,451, missed Rs 0 profit",
    "action": "Strong candidate for enforcement after 30+ trades"
   },
   {
    "severity": "info",
    "category": "gate",
-   "title": "Gate 'max_risk_per_trade' would save Rs 37,451",
-   "detail": "Rejected 2 trades, saved Rs 37,451, missed Rs 0 profit",
+   "title": "Gate 'profit_to_risk_ratio' would save Rs 27,724",
+   "detail": "Rejected 3 trades, saved Rs 31,867, missed Rs 4,143 profit",
    "action": "Strong candidate for enforcement after 30+ trades"
   },
   {

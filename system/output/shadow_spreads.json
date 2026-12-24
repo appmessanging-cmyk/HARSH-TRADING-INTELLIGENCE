@@ -107,9 +107,9 @@
   "max_loss_rs": 56929,
   "max_profit_rs": 18071,
   "exit_date": "2026-12-11",
-  "exit_value": 491.45,
-  "reason": "target (spread at the close)",
-  "pnl_rs": 3328
+  "exit_value": 725.4,
+  "reason": "time limit (5 sessions)",
+  "pnl_rs": -3691
  },
  "6da0aa6fda61ce146da3baddfee85ccb8e790acc1a4b825ec4f9c1fa4a7eb232": {
   "hash": "6da0aa6fda61ce146da3baddfee85ccb8e790acc1a4b825ec4f9c1fa4a7eb232",
@@ -130,8 +130,31 @@
   "max_loss_rs": 35052,
   "max_profit_rs": 13698,
   "exit_date": "2026-12-14",
-  "exit_value": 225.0,
+  "exit_value": 203.7,
   "reason": "time limit (5 sessions)",
-  "pnl_rs": -926
+  "pnl_rs": 458
+ },
+ "c857f98ede638993a68417621614e713ad90678dca16c91605a4b58fc207ab79": {
+  "hash": "c857f98ede638993a68417621614e713ad90678dca16c91605a4b58fc207ab79",
+  "id": "I9",
+  "paper_symbol": "BANKNIFTY 2026-12-29 64600 PE",
+  "entry_date": "2026-12-11",
+  "entry_time": "2026-12-11 15:42:57.466002+05:30",
+  "counted_h54": true,
+  "manual": false,
+  "qty": 30,
+  "main_entry": 850.5,
+  "status": "closed",
+  "hedge": "BANKNIFTY 2026-12-29 62000 PE",
+  "hedge_side": "BUY",
+  "hedge_entry": 193.8,
+  "net": 656.7,
+  "net_kind": "credit",
+  "max_loss_rs": 58699,
+  "max_profit_rs": 19301,
+  "exit_date": "2026-12-16",
+  "exit_value": 1074.2,
+  "reason": "stop (spread at the close)",
+  "pnl_rs": -12925
  }
 }

@@ -64,5 +64,53 @@
   "filled": true,
   "fill": 23.92,
   "limit": 23.92
+ },
+ "c857f98ede638993a68417621614e713ad90678dca16c91605a4b58fc207ab79": {
+  "status": "filled at the limit within 15 min",
+  "filled": true,
+  "fill": 857.69,
+  "limit": 857.69
+ },
+ "1160f8f94180f52d3602aaa7e812651cc58979179111cf7bdf62d463affe376c": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 20.0,
+  "limit": 20.0
+ },
+ "e14844870fd43f4502cf834b971a7ec9449cda1c05ee783cbb7a9fa02136034d": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 10.75,
+  "limit": 10.6
+ },
+ "c689f2a3fda04f42f86e6fd99ecb34d849cb65e232cdea4916af2a8ec0300e89": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 0.27,
+  "limit": 0.27
+ },
+ "0b353c5ace1082e5f6b52193f11b191361052fc5fa80e028aca615e7fc49ae69": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 0.25,
+  "limit": 0.25
+ },
+ "52207cb8531165a8b34a500c198921883b25315cf8b1622552162b2f105f9a3e": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 5.2,
+  "limit": 5.12
+ },
+ "73c6be945458a8f4bfefb6c3b1f2fedcfa19407aaf3751f122340a107b9961c8": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 5.2,
+  "limit": 5.07
+ },
+ "df307358dfc8dd668a2ad40472f15b9028767e66ec405c8eb4f252b3cbd1a810": {
+  "status": "paper fill inside the limit",
+  "filled": true,
+  "fill": 8.25,
+  "limit": 8.06
  }
 }
