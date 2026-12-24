@@ -629,17 +629,23 @@ def test_i7s_spread_paper_trade(monkeypatch):
     assert 'common.guard.check("i7_bull_call_spread")' in src
 
 def test_min_profit_gate():
-    """10-Dec-2026 user rule (H-55): execute only if probable profit (history average x size) >= the minimum (Rs 1,400); unknown never passes."""
+    """24-Dec-2026: star-based minimum + current trade profit (not just history average)."""
     import min_profit as MP
-    assert MP.MIN_RS() == 1400        # user changed Rs 3,000 -> Rs 1,400 (10-Dec-2026)
-    i7 = MP.expected("I7", "BUY", 500, 65, 65)          # ~7.3% x 500 x 65 - 200 = ~2,180 -> meets Rs 1,400
+    assert MP.MIN_RS() == 1400        # default (no stars)
+    assert MP.MIN_RS(5) == 400 and MP.MIN_RS(4) == 700 and MP.MIN_RS(1) == 1400
+    i7 = MP.expected("I7", "BUY", 500, 65, 65)          # pct_premium: ~7.3% x 500 x 65 - 200 = ~2,180
     assert i7["gate"] == "EXECUTE" and 1500 < i7["rs"] < 3000
-    assert MP.expected("I9", "SELL", 800, 30, 30)["gate"] == "BELOW"     # ~4.3% x 800 x 30 - 200 = ~830
-    s1 = MP.expected("SELL-80 #1", "SELL", 6, 65, 65)   # Rs 743 per lot (H-50)
-    assert s1["rs"] == 743 and s1["gate"] == "BELOW"
-    assert MP.expected("SELL-80 #1", "SELL", 6, 130, 65)["rs"] == 1486      # per lot x lots
+    # SELL-80 #1: sell at 6, lot 65, target 0 -> current = (6-0)*65 - 200 = Rs 190
+    s1 = MP.expected("SELL-80 #1", "SELL", 6, 65, 65, target=0.0, stars=3)
+    assert s1["rs"] == 190 and s1["gate"] == "BELOW" and s1["min_rs"] == 1000
+    # higher premium: (80-0)*65 - 200 = Rs 5000 -> EXECUTE for 3-star (min 1000)
+    s1h = MP.expected("SELL-80 #1", "SELL", 80, 65, 65, target=0.0, stars=3)
+    assert s1h["gate"] == "EXECUTE" and s1h["rs"] == 5000
+    # SELL-80 #5: 4-star, sell at 80, lot 15 -> (80)*15-200 = 1000 >= 700 -> EXECUTE
+    s5 = MP.expected("SELL-80 #5", "SELL", 80, 15, 15, target=0.0, stars=4)
+    assert s5["gate"] == "EXECUTE" and s5["rs"] == 1000 and s5["min_rs"] == 700
     assert MP.expected("SWING #1", "BUY", 12700, 100, 100)["gate"] == "EXECUTE"
-    assert MP.expected("I6", "BUY", 500, 30, 30)["gate"] == "NOT CONFIRMED"   # no number in the repo -> never a pass
+    assert MP.expected("I6", "BUY", 500, 30, 30)["gate"] == "NOT CONFIRMED"
     assert MP.expected("I7", "BUY", None, 65, 65)["gate"] == "NOT CONFIRMED"
     w = open(common.ROOT + "phone_app/worker.js", encoding="utf-8").read()
     assert 'ok.exp_profit.gate !== "EXECUTE"' in w and "epOk(o.exp_profit)" in w and "min_profit_book" in w

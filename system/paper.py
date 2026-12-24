@@ -536,9 +536,10 @@ def build_state(sig, marks, now):
     cl_blocked = [c for c in cl if c.get("retroactive_block")]
     op_active = [o for o in op if not o.get("retroactive_block")]
     for x in op + cl_all: x.update(_method_meta(x, sig))
-    import min_profit       # 10-Dec-2026 user rule (H-55): execute only if the probable profit is >= the config minimum (Rs 1,400); every rule trade stays in the ledger (forward test)
+    import min_profit       # 10-Dec-2026 user rule (H-55): execute only if the probable profit is >= the config minimum; 24-Dec-2026: star-based + current trade profit
+    _sig_stars = {a["id"]: (a.get("rating") or {}).get("stars") for a in sig.get("all_strategies", [])}
     for x in op + cl_all:
-        x["exp_profit"] = x.get("exp_profit_at_entry") or min_profit.expected(x["id"], x.get("side"), x.get("entry"), x.get("qty"), x.get("lot"), x.get("name"), x.get("symbol"), x.get("underlying_at_entry"))
+        x["exp_profit"] = x.get("exp_profit_at_entry") or min_profit.expected(x["id"], x.get("side"), x.get("entry"), x.get("qty"), x.get("lot"), x.get("name"), x.get("symbol"), x.get("underlying_at_entry"), target=x.get("target"), stop=x.get("stop"), stars=_sig_stars.get(x["id"]))
     cf = OUT + "paper_capital.json"   # capital at entry: measured the first time a trade is seen, then kept (return % uses it)
     try: cap = json.load(open(cf))
     except Exception: cap = {}
