@@ -2,20 +2,20 @@
  "fear_greed": 62,
  "zone": "greed",
  "details": {
-  "vix": 13.4,
-  "vix_score": 60,
-  "momentum_20d_pct": 0.46,
-  "momentum_score": 56,
-  "proximity_52w_score": 79,
-  "realised_vol_20d": 13.5,
-  "vol_score": 48
+  "vix": 13.1,
+  "vix_score": 65,
+  "momentum_20d_pct": -1.14,
+  "momentum_score": 37,
+  "proximity_52w_score": 80,
+  "realised_vol_20d": 11.8,
+  "vol_score": 68
  },
  "warnings": [
   {
    "id": "anchoring_to_peak",
    "trade": "SWING #1",
    "severity": "action_required",
-   "title": "SWING #1: was ~Rs 64,400 profit, now Rs +13,600",
+   "title": "SWING #1: was ~Rs 86,000 profit, now Rs +24,400",
    "detail": "You're anchored to peak profit. Would you enter this trade fresh at today's price?",
    "action": "RE-EVALUATE NOW: If you wouldn't enter at today's price, EXIT. The past profit is gone.",
    "psychology": "anchoring_bias"
@@ -28,7 +28,7 @@
    "stop": null,
    "stop_reason": "H-50: stops at 100%/200% hurt swing results.",
    "max_loss_rs": 62500,
-   "current_pnl_rs": 13600,
+   "current_pnl_rs": 24400,
    "type": "stock_swing_no_stop"
   }
  ],
@@ -37,13 +37,13 @@
    "id": "SWING #1",
    "symbol": "DIVISLAB EQ",
    "family": "SWING",
-   "risk_score": 30,
+   "risk_score": 28,
    "risk_level": "MODERATE",
    "action": "TRAIL_STOP",
    "action_reason": "Protect remaining profit",
-   "action_detail": "Profit Rs +13,600 (was +Rs 64,400). Move stop to breakeven or trail.",
+   "action_detail": "Profit Rs +24,400 (was +Rs 86,000). Move stop to breakeven or trail.",
    "expected_value": {
-    "exit_now_rs": 13600,
+    "exit_now_rs": 24400,
     "gain_if_target_rs": null,
     "loss_if_stop_rs": null,
     "ev_hold_rs": null,
@@ -53,13 +53,13 @@
     "days_before_theta_eats_profit": null
    },
    "breakdown": {
-    "time_risk": 18,
-    "time_detail": "15d held, 68d remaining",
+    "time_risk": 19,
+    "time_detail": "16d held, 67d remaining",
     "pnl_risk": 0,
-    "pnl_detail": "Rs +13,600 (loss budget Rs 62,500)",
-    "peak_drawdown": 79,
-    "peak_est_rs": 64400,
-    "peak_detail": "Est peak ~Rs 64,400, now Rs +13,600 (gave back Rs 50,800)",
+    "pnl_detail": "Rs +24,400 (loss budget Rs 62,500)",
+    "peak_drawdown": 72,
+    "peak_est_rs": 86000,
+    "peak_detail": "Est peak ~Rs 86,000, now Rs +24,400 (gave back Rs 61,600)",
     "target_risk": 0,
     "target_detail": "No target set",
     "pct_to_target": null,
@@ -67,10 +67,10 @@
     "stop_status": "No stop",
     "stop_breached": false
    },
-   "days_held": 15,
-   "days_remaining": 68
+   "days_held": 16,
+   "days_remaining": 67
   }
  ],
- "generated_at": "2026-12-23 09:28 UTC",
+ "generated_at": "2026-12-24 09:03 UTC",
  "note": "ACTIONABLE: daily re-assessed risk, return, theta, and action per open trade. Run every pipeline cycle."
 }
