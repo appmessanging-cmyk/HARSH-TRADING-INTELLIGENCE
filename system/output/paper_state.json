@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 16:51",
+ "updated": "2026-12-24 16:55",
  "open": [
   {
    "entry": 12705.0,
@@ -281,11 +281,11 @@
    "future_today_pct": -0.88,
    "why": {
     "underlying_entry": 25751.55,
-    "underlying_now": 25254.76,
+    "underlying_now": 25254.77,
     "underlying_move_pct": -1.93,
     "move_rs": -1628,
-    "time_rs": 1624,
-    "iv_rs": 225,
+    "time_rs": 1625,
+    "iv_rs": 224,
     "iv_entry": 15.3,
     "iv_now": 13.0,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -600,11 +600,11 @@
    "future_today_pct": -0.88,
    "why": {
     "underlying_entry": 25751.55,
-    "underlying_now": 25254.76,
+    "underlying_now": 25254.77,
     "underlying_move_pct": -1.93,
     "move_rs": -2667,
-    "time_rs": 2315,
-    "iv_rs": 648,
+    "time_rs": 2316,
+    "iv_rs": 647,
     "iv_entry": 13.8,
     "iv_now": 10.6,
     "note": "Black-Scholes split, approximate; P&L before the Rs 200 cost",
@@ -8563,8 +8563,8 @@
   ],
   "why_open": {
    "move_rs": -4332,
-   "time_rs": 6161,
-   "iv_rs": 988
+   "time_rs": 6163,
+   "iv_rs": 986
   },
   "capital": {
    "Swing shares": {
